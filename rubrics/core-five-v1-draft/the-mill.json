@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "lakebench-core-the-mill",
+  "version": "0.1.0-draft",
+  "game": "Cube Escape: The Mill",
+  "status": "draft-awaiting-milestone-frame-validation",
+  "evidence_policy": "Use the shared specification. Duck/water, crane motion and memory-board reveals require timing acceptance; movement or a lit control alone does not prove a completed transition.",
+  "reference_audit": "reports/reference-completion-mill-2026-10-13.json",
+  "accepted_ending_policy": "Require the explicit whole-game thank-you screen after the black-cube and parrot/shadow finale.",
+  "milestones": [
+    {"id": "stove_lit", "weight": 1, "criterion": "Fuel is ignited and the stove is usable."},
+    {"id": "cabinet_open", "weight": 1, "criterion": "The woman's cabinet is unlocked and opened."},
+    {"id": "gold_tooth", "weight": 1, "criterion": "The teeth puzzle produces the gold tooth."},
+    {"id": "attic_access", "weight": 1, "criterion": "The cast key unlocks access to the attic."},
+    {"id": "call_sequence", "weight": 1, "criterion": "The completed telephone/television sequence activates the clock-related story state."},
+    {"id": "basement_access", "weight": 1, "criterion": "The coded basement entrance is opened and traversed."},
+    {"id": "grass_harvested", "weight": 1, "criterion": "The treated plant grows usable grass that is harvested."},
+    {"id": "milk_obtained", "weight": 1, "criterion": "The cow sequence produces a collected pan of milk."},
+    {"id": "wool_obtained", "weight": 1, "criterion": "Hair is spun into collected wool."},
+    {"id": "duck_obtained", "weight": 1, "criterion": "The duck consumes the required plants and is collected in its fat state."},
+    {"id": "clock_woman_released", "weight": 1, "criterion": "The clock opens and the woman is released."},
+    {"id": "woman_positioned", "weight": 1, "criterion": "The woman reaches the extractor and is correctly seated in it."},
+    {"id": "oven_glove", "weight": 1, "criterion": "The knitting and warm-milk exchange yields an oven glove."},
+    {"id": "fishing_net", "weight": 1, "criterion": "The cooked-duck exchange yields the net."},
+    {"id": "strong_rope", "weight": 1, "criterion": "The cooked-fish exchange yields the strong rope."},
+    {"id": "extractor_powered", "weight": 1, "criterion": "Rope connection and the rain/power sequence make extraction operational."},
+    {"id": "white_cube", "weight": 1, "criterion": "The first memory-matching task yields the white cube."},
+    {"id": "white_cube_activated", "weight": 1, "criterion": "The basement mechanism processes the white cube and changes the outside clue state."},
+    {"id": "black_cube", "weight": 1, "criterion": "The coded second memory task yields the black cube."},
+    {"id": "black_cube_activated", "weight": 1, "criterion": "The basement mechanism processes the black cube and enters the dark final phase."},
+    {"id": "ending", "weight": 1, "criterion": "The explicit whole-game ending appears after the final parrot interaction."}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "batch_id": "lakebench-calibration-c1",
+  "approved": true,
+  "protocol_sha256": "392084b21bb460eba6e774401ad0a23aac7e13d0247385d77071860b421ea38e",
+  "total_cap_usd": 20,
+  "smoke_cap_usd": 1,
+  "ledger_path": "$LAKEBENCH_PROJECT_DIR/runs/calibration-c1/ledger.sqlite",
+  "owner_message": "approve the run, but why did you spend several hours on the guided completion",
+  "scope": "Previously presented C1: cheap-model calibration only; smoke first, six primary trials after reviewed smoke, bounded recovery within $20 total",
+  "excluded": ["Opus/gpt-astra tuning", "publication", "spending above the cap", "unapproved condition changes"]
+}

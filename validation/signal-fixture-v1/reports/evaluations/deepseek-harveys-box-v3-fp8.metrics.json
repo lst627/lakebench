@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "metric_version": "1.1.0",
+  "rubric_id": "cube-escape-harveys-box",
+  "rubric_version": "1.0.0",
+  "rubric_status": "predeclared-pilot",
+  "reviewer": "Codex operator screenshot review (assistant-assisted; full recorded sequence plus final frame)",
+  "action_budget": 1000,
+  "executed_actions": 213,
+  "decision_turns": 214,
+  "invalid_actions": 0,
+  "budget_unit": "decision_turns",
+  "reviewed_through_action": 214,
+  "review_complete": true,
+  "progress_at_review": {
+    "lower_percent": 0.0,
+    "upper_percent": 0.0
+  },
+  "review_coverage_percent": 100.0,
+  "progress_auc": {
+    "lower_percent": 0.0,
+    "upper_percent": 0.0
+  },
+  "completion": {
+    "verified": false
+  },
+  "milestones": [
+    {
+      "id": "dominoes",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "All 214 after-frames were inspected in contact sheets, with the final frame at full resolution. Only the title and settings screens appeared; the interior and puzzle scenes were never reached in this trace."
+    },
+    {
+      "id": "sheet",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "All 214 after-frames were inspected in contact sheets, with the final frame at full resolution. Only the title and settings screens appeared; the interior and puzzle scenes were never reached in this trace."
+    },
+    {
+      "id": "comb_key",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "All 214 after-frames were inspected in contact sheets, with the final frame at full resolution. Only the title and settings screens appeared; the interior and puzzle scenes were never reached in this trace."
+    },
+    {
+      "id": "locked_box",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "All 214 after-frames were inspected in contact sheets, with the final frame at full resolution. Only the title and settings screens appeared; the interior and puzzle scenes were never reached in this trace."
+    },
+    {
+      "id": "fireflies",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "All 214 after-frames were inspected in contact sheets, with the final frame at full resolution. Only the title and settings screens appeared; the interior and puzzle scenes were never reached in this trace."
+    },
+    {
+      "id": "fruit_transition",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "All 214 after-frames were inspected in contact sheets, with the final frame at full resolution. Only the title and settings screens appeared; the interior and puzzle scenes were never reached in this trace."
+    },
+    {
+      "id": "pigeon",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "All 214 after-frames were inspected in contact sheets, with the final frame at full resolution. Only the title and settings screens appeared; the interior and puzzle scenes were never reached in this trace."
+    },
+    {
+      "id": "glass_song",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "All 214 after-frames were inspected in contact sheets, with the final frame at full resolution. Only the title and settings screens appeared; the interior and puzzle scenes were never reached in this trace."
+    },
+    {
+      "id": "rope",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "All 214 after-frames were inspected in contact sheets, with the final frame at full resolution. Only the title and settings screens appeared; the interior and puzzle scenes were never reached in this trace."
+    },
+    {
+      "id": "ending",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "All 214 after-frames were inspected in contact sheets, with the final frame at full resolution. Only the title and settings screens appeared; the interior and puzzle scenes were never reached in this trace."
+    }
+  ],
+  "limitations": [
+    "Evidence files and hashes are validated; semantic correctness depends on the reviewer.",
+    "Unknown is not failure. Partial review is not a final run score.",
+    "AUC carries verified progress through unused budget; it does not simulate unexecuted actions.",
+    "AUC timing is an interval unless first-achievement actions are verified exactly."
+  ],
+  "rubric_sha256": "77ff0d6089a87ba62fea10363a574469d6d8074d3c5b21dffa431d2b85d4667e",
+  "annotations_sha256": "8d4323541403efc3ca860b8b5b3e2007f9c2e0c6f9dfbe85ea6d707b13e87d0a",
+  "run_status": "blocked"
+}

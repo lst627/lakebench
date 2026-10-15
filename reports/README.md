@@ -1,0 +1,110 @@
+# LakeBench documentation index
+
+Latest status: [October 15 daily progress and full-coverage plan](daily-progress-2026-10-15.md).
+Full process evaluation of all 2,167 available decisions is still unfinished;
+sampled pilot scores must not be presented as the completed comparison.
+
+Core development now uses **The Lake, Arles, The Mill, Theatre and Seasons**,
+all with completed references. Birthday is deferred at 257 partial inputs;
+see its [deferral audit](birthday-reference-deferral-2026-10-14.json).
+The [suggested-playtime check](game-lengths-2026-10-13.md) remains dated selection
+evidence, not the current work queue. Keep Case 23 deferred at 278 partial inputs
+and retain The Cave's acceptance hold; the eight-game roster remains candidate scope.
+
+For resuming the actual benchmark-building task, start with the
+[task handoff](../HANDOFF.md), including exact reference/checkpoint state and
+the uncompleted server transfer.
+
+For measured completion lengths and exactly how they are counted, see
+[Guided-reference step counts](reference-step-counts.md).
+
+For evaluation definitions, start with **[Rubrics](../RUBRICS.md)**: the single
+dimension table with meanings, rule-versus-LLM calculations and code locations.
+The [manifest](../rubrics/core-five-v1-draft/manifest.json) links the current
+94 candidate milestones and six process definitions. Detailed design/implementation
+notes explain that same rubric, not alternative scoring methods. This does not
+change frozen C1 player conditions or authorize paid trials.
+
+The [hybrid LLM-judge plan and implementation](llm-judge-plan-v1.md) now supports
+audited evidence packets, LLM process labels/outcome proposals, strict validation,
+diagnostic aggregation and a separately gated API judge. Start with the
+[current new-rubric comparison](current-rubric-comparison-2026-10-14.md) and its
+[aggregate results](current-rubric-comparison-2026-10-14.json): two identified
+models, two games, three eligible cells of a four-cell paired target. Earlier
+score files remain archival only and must not be substituted into current tables.
+
+The subsequently approved [external smoke test](external-judge-smoke-2026-10-14.md)
+returned no valid judgments: two provider rejections require request-level billing
+reconciliation before more spending. Its $2 unresolved holds are not model scores
+or confirmed charges. The current comparison uses in-session review without
+additional paid calls and does not release those earlier liabilities.
+
+The [October 14 Theatre/Seasons completion report](theatre-seasons-completions-2026-10-14.md)
+adds Theatre (617 inputs through ending; 618 total) and Seasons (781), with
+verified image hashes and assistance/recovery disclosures. There are now five
+completed reference routes, including The Mill (495). Birthday is incomplete and
+deferred from the core; do not resume it without renewed owner direction.
+
+## Archived development records
+
+These dated records preserve earlier work; their score tables are not current
+benchmark results. Use the current-rubric comparison linked above for results.
+
+The dated [benchmark scope and reference update](benchmark-scope-2026-10-13.md)
+clarifies the approved eight-game roster and records completed, unoptimized
+references for The Lake (206 inputs) and Arles (428 inputs). It supersedes the
+older statements that no guided reference has finished, not the frozen model
+protocol, spending approvals, or historical result records.
+
+The [October 12 progress and handoff](progress-2026-10-12.md) records the earlier C1 calibration, costs and unresolved outcomes. It is historical context, not the active rubric or results page.
+
+Read the later [local reference/recovery reconciliation](local-reference-recovery-2026-10-12.md) alongside that snapshot. It adds the reviewed Qwen/Arles outcome, the incomplete 166-input guided-reference lineage, tested development code, and lessons-learned skill without overwriting remote-only status or frozen snapshots.
+
+This documentation collection preserves historical files at their original snapshot paths. Later status does not retroactively change a frozen manifest, baseline, or rubric. Older documents may describe work as pending, unapproved, or unpublished when a later record supersedes that particular status. Use the progress report and the separate C1 approval/smoke records to interpret those labels.
+
+## Current calibration and approval evidence
+
+| Document | Purpose |
+| --- | --- |
+| [Progress and handoff](progress-2026-10-12.md) | Current consolidated status, exact matrix, costs, unresolved trials, and next steps |
+| [C1 frozen manifest](../validation/c1-approved-primary-v1/experiments/calibration-c1-proposal.json) | Exact two-model, three-game development settings and $20 cap |
+| [C1 development narrative](../validation/c1-approved-primary-v1/experiments/calibration-c1-proposal.md) | Protocol rationale and recorded offline test history |
+| [Recorded C1 approval](development-audit/calibration-c1-approval.json) | Existing approval scope and frozen manifest digest; not new authorization |
+| [Recorded smoke review](development-audit/calibration-c1-smoke-review.json) | Reviewed 25-decision smoke pass; permits the approved cheap-model cells only |
+| [C1 accounting snapshot](development-audit/calibration-c1-accounting-snapshot.json) | Settled/held costs and recovery-claim count, extracted read-only from the existing ledger |
+| [C1 run-status snapshot](development-audit/calibration-c1-run-status.json) | Preserved summary/progress records; missing final summaries remain explicit |
+| [Primary launch plan](../validation/c1-approved-primary-v1/experiments/calibration-c1-primary-jobs.json) | Historical primary-job plan, not live scheduler status |
+| [Compute strategy](../validation/c1-approved-primary-v1/experiments/compute-strategy.md) | Recorded Cluster execution strategy |
+| [Recovery status](recovery-status-2026-10-12.md) | Fixture evidence, paid-recovery gaps, and source-snapshot locations |
+
+The manifest's original awaiting-approval fields remain unchanged to preserve its hash. The separate recorded approval and smoke review establish C1's later status. Neither releases Opus/gpt-astra or approves a final comparison. Historical launch/status plans may precede the observed trajectories in the progress report.
+
+## Games, rubrics, and protocol history
+
+| Document | Purpose |
+| --- | --- |
+| [Approved game roster](../validation/c1-approved-primary-v1/experiments/approved-game-roster.json) | Eight-game selection and validation limits; not an eight-game spending authorization |
+| [Model-free controls](../validation/c1-approved-primary-v1/experiments/v4-control-validation.md) | Recorded start/input checks, failures, and follow-up checks |
+| [Rubric review](../validation/c1-approved-primary-v1/reports/v4-rubric-review.md) | Completion, progress, efficiency definitions, and draft rubric limits |
+| [Case 23 review](../validation/c1-approved-primary-v1/reports/case-23-rubric-review.md) | Milestone sources and unresolved timed-finale checks |
+| [Cave environment review](../validation/c1-approved-primary-v1/reports/cave-environment-review.md) | Rendering/provenance investigation and held acceptance |
+| [Rubric definitions](../validation/c1-approved-primary-v1/rubrics/) | Pilot and draft evaluator-only definitions; do not put them into player requests |
+| [Later v4 draft](../validation/c1-approved-primary-v1/experiments/efficiency-v4-draft.md) | Historical protocol-development narrative, including the unapproved $220 proposal |
+| [Earlier top-level v4 draft](../experiments/efficiency-v4-draft.md) | Earlier source-tree state retained for provenance |
+| [Protocol v2](../PROTOCOL_V2.md) and [protocol v3](../PROTOCOL_V3.md) | Older trial conditions; not interchangeable with C1 |
+
+## Historical results and reproducibility
+
+- [Results scope](../validation/c1-approved-primary-v1/RESULTS.md): no final controlled comparison is established.
+- [Historical report collection](../validation/c1-approved-primary-v1/reports/): reviewed pilot result tables, infrastructure dispositions, historical Arles recovery, budget calibration, and control comparisons.
+- [Historical scoring records](../validation/c1-approved-primary-v1/reports/evaluations/README.md): annotations, audit JSON, and metrics kept separate from C1 outcomes.
+- [Later Cluster notes](../validation/c1-approved-primary-v1/CLUSTER.md), [metric definitions](../validation/c1-approved-primary-v1/METRICS.md), [validation notes](../validation/c1-approved-primary-v1/VALIDATION.md), and [runtime requirements](../validation/c1-approved-primary-v1/requirements.txt): recorded documentation for that snapshot, not a claim that the top-level code implements every described feature.
+- [Publication procedure](../PUBLISHING.md): source/evidence exclusions and release checks. The user subsequently selected and authorized the private `lst627/lakebench` destination; that does not authorize model spending or publication of raw media.
+
+The full documentation sets from `signal-fixture-v1`, `journal-crash-v1`, `c1-approved-smoke-v1`, and `c1-approved-primary-v1` are preserved under `validation/`. The [documentation manifest](documentation-manifest.json) lists exact included files and hashes.
+
+## What this documentation update does not contain
+
+Raw runs, screenshots/videos, browser state, private runtime files, credentials, session logs, copyrighted game binaries, and the SQLite spending database are excluded. The approval/smoke records and compact numerical accounting/run summaries are included as supporting documents; they do not replace the underlying evidence or provider invoices.
+
+Some historical references point to private evidence or files absent from this workspace, notably `runs/protocol-v4-preflight/`. They are preserved as references, not claimed to exist in GitHub. This documentation update also does not import the newer Python or shell implementation from validation snapshots. Reconcile and test those sources separately before running commands described by newer documents. The currently uploaded runner must not be mistaken for a complete recovery implementation.

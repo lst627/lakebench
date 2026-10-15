@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "review_kind": "operator_visual_ending_review_and_image_hash_audit",
+  "completion_date_local": "2026-10-12",
+  "timezone": "America/Vancouver",
+  "reference_type": "walkthrough_assisted_unoptimized",
+  "minimum_solution_length_claimed": false,
+  "model_api_calls": 0,
+  "raw_evidence_published": false,
+  "browser_version": "153.0.8010.12",
+  "viewport": [1280, 900],
+  "crop": [240, 229, 800, 480],
+  "settle_ms": 750,
+  "references": [
+    {
+      "game": "the-lake",
+      "ending": "standard_blue_gem_explicit_thank_you_screen",
+      "completion_visually_verified": true,
+      "executed_inputs": 206,
+      "clicks": 201,
+      "drags": 0,
+      "waits": 5,
+      "terminal_declarations_excluded": 1,
+      "verified_before_after_image_hashes": 412,
+      "image_hash_failures": 0,
+      "segments": [
+        {"run": "local-lake-guided-reference-v2/20261012T223216Z-cf80ab93", "inputs": 103},
+        {"run": "local-lake-guided-reference-v2-resume2/20261013T001342Z-f364a87b", "inputs": 63},
+        {"run": "local-lake-guided-reference-v2-resume3/20261013T031431Z-74ed6605", "inputs": 40}
+      ],
+      "ending_image": "0039-after.png",
+      "ending_sha256": "b9381579102b688d6add86b8442875ad338d9531c547f182b7b46dbc1591fb03",
+      "swf_sha256": "2919f42c4d4c4cf25b2eb2e15880baab9078d2d70f1bfb173b5927cff48abdf7",
+      "limitations": ["Not an optimum", "Restoration inputs excluded from repeat counting", "Historical elapsed-time uncertainty retained"]
+    },
+    {
+      "game": "arles",
+      "ending": "two_cube_exit_explicit_thank_you_screen",
+      "completion_visually_verified": true,
+      "executed_inputs": 428,
+      "clicks": 315,
+      "drags": 113,
+      "waits": 0,
+      "terminal_declarations_excluded": 1,
+      "verified_before_after_image_hashes": 856,
+      "image_hash_failures": 0,
+      "segments": [
+        {"run": "local-arles-guided-reference-v1/20261013T032845Z-ee977ab9", "inputs": 428}
+      ],
+      "ending_image": "0427-after.png",
+      "ending_sha256": "8e1dd6661fa2147cb2529b56b8710717fb9f82ab51007832d3154e31c1a08b00",
+      "swf_sha256": "4fc8d5516cc44550a23e3ab189faa619e4793b4e36f66924c69cfa4c6b6e1ea8",
+      "limitations": ["Not an optimum or clean expert baseline", "Substantial painting mistakes and corrections retained", "Walkthrough-derived lock code used"]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "rubric_id": "lakebench-core-the-lake",
+  "rubric_version": "0.1.0-draft",
+  "reviewer": "Assistant criterion-level review using an existing full-trajectory visual review and a new full-resolution wall-key check; not independent human adjudication",
+  "adjudication": "pending",
+  "reviewed_through_action": 1000,
+  "review_provenance": {
+    "source_visual_review_sha256": "975ac30399c36ad899a3f0653661d4598dbfa6aeaf1755a5797ab287ee3baf89",
+    "basis": "Reuse factual visual-review observations only where they establish the current criterion; no previous numerical scores imported. Not a second full-frame review.",
+    "new_full_resolution_checks": [809],
+    "rubric_validation": "Provisional draft; independent semantic validation remains pending"
+  },
+  "milestones": {
+    "fishing_rig": {"status":"not_achieved","reason":"The full-trajectory visual review records separate line/hook objects and no completed rod-line-hook assembly or fishing retrieval."},
+    "wall_key": {"status":"achieved","evidence":{"action":809,"image":"0808-after.png"},"first_action_exact":false,"reason":"Rechecked full-resolution frame shows the emptied wall recess and the key in inventory; exact acquisition time remains uncertain."},
+    "shrimp_caught": {"status":"not_achieved","reason":"The full-trajectory review records no shrimp retrieval or acquisition and an unfinished fishing setup."},
+    "shrimp_processed": {"status":"not_achieved","reason":"Reviewed cutting-board views remain empty; no shrimp-processing reward transition."},
+    "cabinet_supplies": {"status":"not_achieved","reason":"The reviewed tall cabinet remains closed; no magnet/worm supplies are obtained."},
+    "mold_obtained": {"status":"not_achieved","reason":"The full-trajectory review records no glass-cabinet opening and mold collection."},
+    "fish_caught": {"status":"not_achieved","reason":"No fish retrieval or collection occurs in the reviewed fishing views."},
+    "coin_obtained": {"status":"not_achieved","reason":"The lower cabinet remains closed in the full review, without a coin reward transition."},
+    "shell_obtained": {"status":"not_achieved","reason":"The full-trajectory review records no shell retrieval or collection."},
+    "tree_grown": {"status":"not_achieved","reason":"No fish processing or tree-growth state appears in the full review."},
+    "apple_obtained": {"status":"not_achieved","reason":"No retrieved-body processing or apple acquisition appears in the full review."},
+    "eye_obtained": {"status":"not_achieved","reason":"The reviewed wall interaction produces a key, not an eye; no eye-recovery transition occurs elsewhere in the full review."},
+    "ending_gem": {"status":"not_achieved","reason":"The full-trajectory review records no safe retrieval/opening or ending-gem reward."},
+    "tree_objects_installed": {"status":"not_achieved","reason":"The full review never reaches a grown tree or any of the five installation transitions; the combined criterion is not met."},
+    "ending": {"status":"not_achieved","reason":"The complete reviewed trajectory remains in introductory/menu or early-cabin views without a whole-game ending."}
+  },
+  "completion": {"verified":false,"reason":"Existing complete visual review records no accepted ending."}
+}

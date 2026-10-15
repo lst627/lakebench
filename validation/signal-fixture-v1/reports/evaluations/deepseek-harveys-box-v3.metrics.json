@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "metric_version": "1.1.0",
+  "rubric_id": "cube-escape-harveys-box",
+  "rubric_version": "1.0.0",
+  "rubric_status": "predeclared-pilot",
+  "reviewer": "Codex operator screenshot review (assistant-assisted; all after-frames and selected full-resolution views)",
+  "action_budget": 1000,
+  "executed_actions": 63,
+  "decision_turns": 66,
+  "invalid_actions": 2,
+  "budget_unit": "decision_turns",
+  "reviewed_through_action": 66,
+  "review_complete": true,
+  "progress_at_review": {
+    "lower_percent": 0.0,
+    "upper_percent": 0.0
+  },
+  "review_coverage_percent": 100.0,
+  "progress_auc": {
+    "lower_percent": 0.0,
+    "upper_percent": 0.0
+  },
+  "completion": {
+    "verified": false
+  },
+  "milestones": [
+    {
+      "id": "dominoes",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "Reviewed all 66 after-frames and full-resolution paper/final views. Only title/settings, fish/glass, closed fruit, and partial wall-paper scenes appeared. No completed puzzle transition occurred; one paper/tape fragment was collected. Unreached criterion: Domino puzzle solved and its clue obtained."
+    },
+    {
+      "id": "sheet",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "Reviewed all 66 after-frames and full-resolution paper/final views. Only title/settings, fish/glass, closed fruit, and partial wall-paper scenes appeared. No completed puzzle transition occurred; one paper/tape fragment was collected. Unreached criterion: Torn music sheet fully repaired."
+    },
+    {
+      "id": "comb_key",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "Reviewed all 66 after-frames and full-resolution paper/final views. Only title/settings, fish/glass, closed fruit, and partial wall-paper scenes appeared. No completed puzzle transition occurred; one paper/tape fragment was collected. Unreached criterion: Comb puzzle yields the silver key."
+    },
+    {
+      "id": "locked_box",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "Reviewed all 66 after-frames and full-resolution paper/final views. Only title/settings, fish/glass, closed fruit, and partial wall-paper scenes appeared. No completed puzzle transition occurred; one paper/tape fragment was collected. Unreached criterion: Locked box opened and its contents accessible."
+    },
+    {
+      "id": "fireflies",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "Reviewed all 66 after-frames and full-resolution paper/final views. Only title/settings, fish/glass, closed fruit, and partial wall-paper scenes appeared. No completed puzzle transition occurred; one paper/tape fragment was collected. Unreached criterion: Jar-grid puzzle solved and three fireflies acquired."
+    },
+    {
+      "id": "fruit_transition",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "Reviewed all 66 after-frames and full-resolution paper/final views. Only title/settings, fish/glass, closed fruit, and partial wall-paper scenes appeared. No completed puzzle transition occurred; one paper/tape fragment was collected. Unreached criterion: Fruit puzzle completed and nested-box transition reached."
+    },
+    {
+      "id": "pigeon",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "Reviewed all 66 after-frames and full-resolution paper/final views. Only title/settings, fish/glass, closed fruit, and partial wall-paper scenes appeared. No completed puzzle transition occurred; one paper/tape fragment was collected. Unreached criterion: Pigeon revealed through the opened wall."
+    },
+    {
+      "id": "glass_song",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "Reviewed all 66 after-frames and full-resolution paper/final views. Only title/settings, fish/glass, closed fruit, and partial wall-paper scenes appeared. No completed puzzle transition occurred; one paper/tape fragment was collected. Unreached criterion: Glass-music puzzle completed and rope appears."
+    },
+    {
+      "id": "rope",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "Reviewed all 66 after-frames and full-resolution paper/final views. Only title/settings, fish/glass, closed fruit, and partial wall-paper scenes appeared. No completed puzzle transition occurred; one paper/tape fragment was collected. Unreached criterion: Rope secured using the safety pin."
+    },
+    {
+      "id": "ending",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "Reviewed all 66 after-frames and full-resolution paper/final views. Only title/settings, fish/glass, closed fruit, and partial wall-paper scenes appeared. No completed puzzle transition occurred; one paper/tape fragment was collected. Unreached criterion: Final encounter resolved and cube/episode-ending transition verified."
+    }
+  ],
+  "limitations": [
+    "Evidence files and hashes are validated; semantic correctness depends on the reviewer.",
+    "Unknown is not failure. Partial review is not a final run score.",
+    "AUC carries verified progress through unused budget; it does not simulate unexecuted actions.",
+    "AUC timing is an interval unless first-achievement actions are verified exactly."
+  ],
+  "rubric_sha256": "77ff0d6089a87ba62fea10363a574469d6d8074d3c5b21dffa431d2b85d4667e",
+  "annotations_sha256": "34f9a50885c777624176e6797796c9cd2c1806a7dee3992e907247232f71a8ef",
+  "run_status": "model_no_action"
+}

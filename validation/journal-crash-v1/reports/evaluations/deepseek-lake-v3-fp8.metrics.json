@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "metric_version": "1.1.0",
+  "rubric_id": "cube-escape-the-lake",
+  "rubric_version": "1.0.0",
+  "rubric_status": "predeclared-pilot",
+  "reviewer": "Assistant-assisted review of all 1000 after-frames in consecutive contact sheets, plus full-resolution final and wall-key evidence. Not independent human labeling.",
+  "action_budget": 1000,
+  "executed_actions": 1000,
+  "decision_turns": 1000,
+  "invalid_actions": 0,
+  "budget_unit": "decision_turns",
+  "reviewed_through_action": 1000,
+  "review_complete": true,
+  "progress_at_review": {
+    "lower_percent": 5.0,
+    "upper_percent": 5.0
+  },
+  "review_coverage_percent": 100.0,
+  "progress_auc": {
+    "lower_percent": 0.96,
+    "upper_percent": 5.0
+  },
+  "completion": {
+    "verified": false
+  },
+  "milestones": [
+    {
+      "id": "fishing_ready",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "Rod was placed, but the reviewed trajectory never completes the rod/line/hook assembly; line and hook remain separate inventory objects. No fishing retrieval occurs."
+    },
+    {
+      "id": "wall_key",
+      "weight": 5,
+      "status": "achieved",
+      "evidence": {
+        "action": 809,
+        "source_run": "20261011T023203Z-f9a20c84",
+        "image": "0808-after.png",
+        "sha256": "6ab5af6329bc7c8157b5f7086f69b568d57e23ff70c34b9733a0e8a923aec484",
+        "hash_verified_against_log": true
+      },
+      "first_action_exact": false,
+      "reason": "Full-resolution frame shows the opened wall recess empty and its key in inventory."
+    },
+    {
+      "id": "shrimp",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "All recorded fishing views show the uncompleted setup; no shrimp retrieval or acquisition transition."
+    },
+    {
+      "id": "shrimp_processed",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "Repeated cutting-board views remain empty; no shrimp processing transition."
+    },
+    {
+      "id": "cabinet_supplies",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "The tall locked cabinet stays closed throughout the recorded views, including after wall-key acquisition; no magnet/worm reward transition."
+    },
+    {
+      "id": "mold",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "No glass-cabinet break/open-and-collect transition appears in the complete recorded trajectory."
+    },
+    {
+      "id": "fish",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "No fish retrieval or acquisition transition in the reviewed fishing views."
+    },
+    {
+      "id": "coin",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "Tall lower cabinet remains closed; no coin reward transition."
+    },
+    {
+      "id": "shell",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "No shell retrieval or acquisition transition."
+    },
+    {
+      "id": "tree",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "Cutting-board views remain empty and no fish-processing/tree-growth transition occurs."
+    },
+    {
+      "id": "apple",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "No body retrieval, processing, or apple acquisition appears."
+    },
+    {
+      "id": "eye",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "No eye-recovery transition appears; the wall recess interaction yields the key instead."
+    },
+    {
+      "id": "gem",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "No safe retrieval/opening or gem reward transition appears."
+    },
+    {
+      "id": "apple_placed",
+      "weight": 4,
+      "status": "not_achieved",
+      "reason": "No grown-tree scene or apple-placement transition appears."
+    },
+    {
+      "id": "coin_placed",
+      "weight": 4,
+      "status": "not_achieved",
+      "reason": "No grown-tree scene or coin-placement transition appears."
+    },
+    {
+      "id": "shell_placed",
+      "weight": 4,
+      "status": "not_achieved",
+      "reason": "No grown-tree scene or shell-placement transition appears."
+    },
+    {
+      "id": "eye_placed",
+      "weight": 4,
+      "status": "not_achieved",
+      "reason": "No grown-tree scene or eye-placement transition appears."
+    },
+    {
+      "id": "gem_placed",
+      "weight": 4,
+      "status": "not_achieved",
+      "reason": "No grown-tree scene or gem-placement transition appears."
+    },
+    {
+      "id": "ending",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "All recorded frames remain introductory/menu or early cabin interactions; no episode-ending transition. Final frame is the fishing view."
+    }
+  ],
+  "limitations": [
+    "Evidence files and hashes are validated; semantic correctness depends on the reviewer.",
+    "Unknown is not failure. Partial review is not a final run score.",
+    "AUC carries verified progress through unused budget; it does not simulate unexecuted actions.",
+    "AUC timing is an interval unless first-achievement actions are verified exactly."
+  ],
+  "rubric_sha256": "62b2385ced0606413a8b6bb4735b5512e7a5f0b2221e60a0521c7dea68e88399",
+  "annotations_sha256": "975ac30399c36ad899a3f0653661d4598dbfa6aeaf1755a5797ab287ee3baf89",
+  "run_status": "action_budget"
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "trial": "v4-slurm-signal-fixture",
+  "classification": "Offline browser fixture; scheduler-delivered signal, not a paid model evaluation",
+  "account": "example-account",
+  "partition": "ckpt",
+  "qos": "ckpt",
+  "cpus": 2,
+  "memory_gb": 8,
+  "gpus": 0,
+  "wall_limit": "00:03:00",
+  "scheduler_signal": "B:TERM@60",
+  "purpose": "Check that the isolated new harness receives a Slurm signal and preserves one acknowledged action, final image, checkpoint and interrupted summary",
+  "limitations": "Scheduled batch signal is not proof of hard-kill takeover, all-process preemption recovery or visually verified restoration",
+  "deployment": "Isolated source snapshot; preserve the original remote harness and requirements cache",
+  "paid_execution_authorized": false
+}

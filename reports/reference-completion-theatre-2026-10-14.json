@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "review_kind": "operator_visual_ending_review_and_image_hash_audit",
+  "game": "theatre",
+  "completion_date_local": "2026-10-14",
+  "timezone": "America/Los_Angeles",
+  "reference_type": "AI_operated_walkthrough_assisted_unoptimized",
+  "minimum_solution_length_claimed": false,
+  "completion_visually_verified": true,
+  "ending": "Theatre elevator ascent followed by Rusty Lake end card; subsequent Continue returns to title",
+  "inputs_through_ending": 617,
+  "executed_inputs": 618,
+  "post_ending_inputs": 1,
+  "action_kinds": {
+    "click": 528,
+    "wait": 13,
+    "drag": 77
+  },
+  "verified_before_after_image_hashes": 1236,
+  "image_hash_failures": 0,
+  "benchmark_player_api_calls": 0,
+  "benchmark_player_cost_usd": 0,
+  "raw_evidence_published": false,
+  "browser_version": "153.0.8010.12",
+  "viewport": [
+    1280,
+    900
+  ],
+  "crop": {
+    "x": 240,
+    "y": 229,
+    "width": 800,
+    "height": 480
+  },
+  "settle_ms": 750,
+  "audio_observations": false,
+  "game_url": "https://www.newgrounds.com/portal/view/673777",
+  "swf_sha256": "02af46d0052860af0db01bba01201449ecf495e7ec5f8c52423f37e7a79eed04",
+  "swf_size_bytes": 8148237,
+  "same_swf_verified_across_segments": true,
+  "ending_image": "runs/ref-theatre-resume3-20261014/20261014T072449Z-ae7f54f5/0392-after.png",
+  "ending_sha256": "71f5fa775f39891ecafc5fa12a04a5b13835145ee36ea9abd8084a138735d562",
+  "segments": [
+    {
+      "run": "runs/ref-theatre-20261013/20261014T022840Z-01960e0f",
+      "inputs": 100,
+      "prior_inputs": 0,
+      "checkpoint_inputs": 100,
+      "original_status": "manual_stop",
+      "original_completion_verified": null,
+      "original_play_seconds": 3883.096093504002,
+      "explicit_wait_ms": 6500
+    },
+    {
+      "run": "runs/ref-theatre-resume2-20261013/20261014T061500Z-e8ac2d31",
+      "inputs": 124,
+      "prior_inputs": 100,
+      "checkpoint_inputs": 124,
+      "original_status": "error",
+      "original_completion_verified": null,
+      "original_play_seconds": 2801.2176196360015,
+      "explicit_wait_ms": 0
+    },
+    {
+      "run": "runs/ref-theatre-resume3-20261014/20261014T072449Z-ae7f54f5",
+      "inputs": 394,
+      "prior_inputs": 224,
+      "checkpoint_inputs": 394,
+      "original_status": "manual_stop",
+      "original_completion_verified": null,
+      "original_play_seconds": 8684.760605108997,
+      "explicit_wait_ms": 42000
+    }
+  ],
+  "sum_recorded_segment_play_seconds": 15369.074318249,
+  "timing_scope": "Sum of per-segment measured-session elapsed time, including operator deliberation and idle time; excludes setup/restoration and gaps; not controlled completion time.",
+  "terminal_q_declarations_excluded": 2,
+  "failed_restoration_excluded": "ref-theatre-resume1-20261013/20261014T060738Z-9de8c611",
+  "assistance": [
+    "AI-operated walkthrough reference",
+    "BFS planning on manually transcribed sliding-block boards",
+    "published cabinet and memory-door codes used directly"
+  ],
+  "limitations": [
+    "Unoptimized route; all misses retained",
+    "Restoration replay excluded; historical deliberation omitted and setup settling 1000 ms vs original 750 ms",
+    "Inventory slots compacted after save restoration",
+    "White cube clue panels were bypassed after obtaining the published memory-door code"
+  ]
+}

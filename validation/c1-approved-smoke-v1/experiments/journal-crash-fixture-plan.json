@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "trial": "v4-journal-crash-fixture",
+  "classification": "Offline SDK mock with a deliberately SIGKILLed child; not a paid evaluation",
+  "account": "example-account",
+  "partition": "ckpt",
+  "qos": "ckpt",
+  "cpus": 2,
+  "memory_gb": 8,
+  "gpus": 0,
+  "wall_limit": "00:02:00",
+  "purpose": "Verify raw response journal and simulated ledger settlement survive process death on Cluster shared storage before normalized response logging",
+  "safety": "Only the fixture child kills itself; HTTP transport is mocked and real transport is denied; refuse existing output paths",
+  "limitations": "Does not establish browser-state recovery, power-loss durability, or actual model-call reconciliation",
+  "paid_execution_authorized": false,
+  "execution": {"job_id":"41764650","state":"COMPLETED","elapsed":"00:00:09","exit_code":"0:0","node":"n3012","child_returncode":-9,"passed":true,"live_model_calls":0,"mock_sdk_responses":1,"report":"runs/protocol-v4-preflight/journal-crash-fixture/crash-fixture-result.json"}
+}

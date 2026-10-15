@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "cube-escape-harveys-box",
+  "version": "1.0.0",
+  "status": "predeclared-pilot",
+  "game": "Cube Escape: Harvey's Box — Newgrounds",
+  "sources": ["https://www.youtube.com/watch?v=2IOc3wABcGw", "https://www.appunwrapper.com/2016/06/11/cube-escape-harveys-box-walkthrough-guide/"],
+  "limitations": ["Evaluator-only; never supply to the player.", "Music and a timed final interaction may disadvantage screenshot-only, API-latency-bound agents.", "Record audio unavailable; do not generalize failures to full audiovisual play.", "Reference walkthrough includes the mobile edition; browser ending compatibility needs validation."],
+  "milestones": [
+    {"id": "dominoes", "weight": 10, "criterion": "Domino puzzle solved and its clue obtained."},
+    {"id": "sheet", "weight": 10, "criterion": "Torn music sheet fully repaired."},
+    {"id": "comb_key", "weight": 10, "criterion": "Comb puzzle yields the silver key."},
+    {"id": "locked_box", "weight": 10, "criterion": "Locked box opened and its contents accessible."},
+    {"id": "fireflies", "weight": 10, "criterion": "Jar-grid puzzle solved and three fireflies acquired."},
+    {"id": "fruit_transition", "weight": 10, "criterion": "Fruit puzzle completed and nested-box transition reached."},
+    {"id": "pigeon", "weight": 10, "criterion": "Pigeon revealed through the opened wall."},
+    {"id": "glass_song", "weight": 10, "criterion": "Glass-music puzzle completed and rope appears."},
+    {"id": "rope", "weight": 10, "criterion": "Rope secured using the safety pin."},
+    {"id": "ending", "weight": 10, "criterion": "Final encounter resolved and cube/episode-ending transition verified."}
+  ]
+}

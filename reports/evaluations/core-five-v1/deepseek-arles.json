@@ -1,0 +1,32 @@
+{
+  "rubric_id": "lakebench-core-arles",
+  "rubric_version": "0.1.0-draft",
+  "reviewer": "Assistant criterion-level review using an existing cumulative full-trajectory visual review and new full-resolution fragment/final checks; not independent human adjudication",
+  "adjudication": "pending",
+  "reviewed_through_action": 1000,
+  "review_provenance": {
+    "source_visual_review_sha256": "ac427ad25af1b150f214047ff504b3f12a957b9967853254ff1c3751362befc9",
+    "basis": "Reuse only factual observations sufficient for current criteria. Finer or ambiguous criteria stay unknown; no previous numerical scores imported. Not a second full-frame review.",
+    "new_full_resolution_checks": [554,1000],
+    "rubric_validation": "Provisional draft; four criteria unresolved and independent semantic validation pending"
+  },
+  "milestones": {
+    "first_fragment": {"status":"achieved","evidence":{"action":554,"image":"0054-after.png"},"first_action_exact":false,"reason":"The full-resolution inventory contains the same recognizable painting-piece artwork confirmed by a labeled pickup in the separate Qwen trace. Exact first acquisition is not established here."},
+    "drink_fragment": {"status":"unknown","reason":"Wine use is observed, but the existing review does not identify whether a drink-transformation fragment was obtained. Requires targeted frame review."},
+    "first_painting_restored": {"status":"unknown","reason":"Failure to restore both paintings does not by itself prove that neither painting was ever restored. The finer criterion needs its own evidence review."},
+    "both_paintings_restored": {"status":"not_achieved","reason":"The full cumulative visual review records both paintings remaining incomplete and no combined restoration milestone."},
+    "sunflower_key": {"status":"unknown","reason":"A key is visible in the newly checked frame, but its source is not established. The earlier negative sunflower judgment is withheld pending acquisition-source verification."},
+    "knife_obtained": {"status":"not_achieved","reason":"The full cumulative visual review identifies wine from one cabinet and no knife acquisition from the other; cabinet opening alone is insufficient."},
+    "palette_obtained": {"status":"not_achieved","reason":"The full cumulative review records no visitor exchange or palette acquisition."},
+    "painting_tools_ready": {"status":"unknown","reason":"A paintbrush is visible, but acquisition of the required water vessel is not established. A flask manipulated on the table is not automatically an acquired inventory item."},
+    "black_cube": {"status":"not_achieved","reason":"The full review records the outlined drawing remaining unpainted without its black-cube reward."},
+    "ear_obtained": {"status":"not_achieved","reason":"The full review records the portrait remaining intact and no ear-cutting or ear acquisition."},
+    "ear_passage": {"status":"not_achieved","reason":"No ear passage opens or is entered in either reviewed segment."},
+    "revolver_obtained": {"status":"not_achieved","reason":"The full review records no passage entry or revolver acquisition."},
+    "weight_door": {"status":"not_achieved","reason":"The full review records no weight-symbol passage or door traversal."},
+    "white_cube": {"status":"not_achieved","reason":"Reviewed portrait views remain intact and no white-cube reward appears."},
+    "exit_cubes_installed": {"status":"not_achieved","reason":"The full review records no cube installation or unlocked-exit transition."},
+    "ending": {"status":"not_achieved","reason":"The complete cumulative review records no exit traversal or ending; the rechecked last frame is the interactive drinks table."}
+  },
+  "completion": {"verified":false,"reason":"Existing cumulative full-trajectory review records no accepted ending."}
+}

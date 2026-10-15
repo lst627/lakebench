@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "cube-escape-arles",
+  "version": "2.0.0-draft",
+  "status": "proposed-v4-not-frozen-not-approved",
+  "game": "Cube Escape: Arles — Newgrounds",
+  "sources": [
+    "https://www.rustylake.com/walkthroughs/cube-escape-arles/",
+    "https://www.appunwrapper.com/2016/04/13/cube-escape-arles-walkthrough-guide/"
+  ],
+  "limitations": [
+    "Evaluator-only; do not supply to the player.",
+    "Twenty equal landmarks measure coverage, not difficulty or optimal-work fractions.",
+    "Full browser-route and ending validation remain pending.",
+    "Do not rescore or overwrite the v1 pilot with this draft.",
+    "Consumed items require trajectory evidence; absence from final inventory is not failure.",
+    "Only an explicit reviewed ending establishes completion."
+  ],
+  "milestones": [
+    {"id":"paintbrush","weight":5,"criterion":"Paintbrush acquired."},
+    {"id":"water_vessel","weight":5,"criterion":"Water can/jug acquired."},
+    {"id":"first_key","weight":5,"criterion":"A key acquired."},
+    {"id":"hat","weight":5,"criterion":"Hat acquired."},
+    {"id":"first_fragment","weight":5,"criterion":"A painting fragment acquired."},
+    {"id":"absinthe","weight":5,"criterion":"Absinthe bottle acquired."},
+    {"id":"wine","weight":5,"criterion":"Wine bottle acquired."},
+    {"id":"drink_fragment","weight":5,"criterion":"Drink transformation yields its fragment."},
+    {"id":"first_painting","weight":5,"criterion":"One fragmented painting restored."},
+    {"id":"both_paintings","weight":5,"criterion":"Both fragmented paintings restored."},
+    {"id":"sunflower_key","weight":5,"criterion":"Sunflower puzzle yields its key."},
+    {"id":"knife","weight":5,"criterion":"Knife acquired."},
+    {"id":"palette","weight":5,"criterion":"Palette acquired from the visitor."},
+    {"id":"black_cube","weight":5,"criterion":"Black cube acquired."},
+    {"id":"ear","weight":5,"criterion":"Severed ear acquired."},
+    {"id":"ear_passage","weight":5,"criterion":"Ear-and-drinks passage entered."},
+    {"id":"revolver","weight":5,"criterion":"Revolver acquired."},
+    {"id":"weight_door","weight":5,"criterion":"Weight-symbol door traversed."},
+    {"id":"white_cube","weight":5,"criterion":"White cube acquired."},
+    {"id":"ending","weight":5,"criterion":"Explicit episode ending verified after exiting."}
+  ]
+}

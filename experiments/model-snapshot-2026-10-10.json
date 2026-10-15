@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-10-10T19:19:39.571102+00:00",
+  "source": "https://openrouter.ai/api/v1/models",
+  "pricing_unit": "USD per token; catalogue snapshot, not an invoice or future price guarantee",
+  "models": [
+    {
+      "id": "deepseek/deepseek-v4.1-flash",
+      "returned_model": "deepseek/deepseek-v4.1-flash",
+      "effort": "low",
+      "created": 1789021285,
+      "input_modalities": ["text", "image"],
+      "context_length": 1048576,
+      "pricing": {"prompt": "0.0000003", "completion": "0.0000012", "input_cache_read": "0.000000006"},
+      "advertised_capabilities_used": ["reasoning_effort", "structured_outputs"]
+    },
+    {
+      "id": "qwen/qwen3.8-flash",
+      "returned_model": "qwen/qwen3.8-flash",
+      "effort": null,
+      "created": 1787773060,
+      "input_modalities": ["text", "image", "video"],
+      "context_length": 1000000,
+      "pricing": {"prompt": "0.00000015", "completion": "0.00000047", "input_cache_read": "0.000000016"},
+      "advertised_capabilities_used": ["structured_outputs"],
+      "reasoning_note": "Provider default; reasoning_effort not advertised in this snapshot."
+    }
+  ]
+}

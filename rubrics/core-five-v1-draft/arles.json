@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "lakebench-core-arles",
+  "version": "0.1.0-draft",
+  "game": "Cube Escape: Arles",
+  "status": "draft-awaiting-milestone-frame-validation",
+  "evidence_policy": "Use the shared specification. Painting assembly and painting/color application are different tasks; entering correct-looking colors without their reward is insufficient.",
+  "reference_audit": "reports/reference-completions-2026-10-12.json",
+  "accepted_ending_policy": "Verify the explicit episode ending after the cube exit, not possession of a cube or a changed portrait alone.",
+  "milestones": [
+    {"id": "first_fragment", "weight": 1, "criterion": "At least one required painting fragment is collected."},
+    {"id": "drink_fragment", "weight": 1, "criterion": "The drink transformation produces its collectible fragment."},
+    {"id": "first_painting_restored", "weight": 1, "criterion": "Either fragmented painting is fully reassembled."},
+    {"id": "both_paintings_restored", "weight": 1, "criterion": "Both fragmented paintings are fully reassembled; this credits completing the second one."},
+    {"id": "sunflower_key", "weight": 1, "criterion": "The sunflower puzzle yields its key."},
+    {"id": "knife_obtained", "weight": 1, "criterion": "The knife is acquired."},
+    {"id": "palette_obtained", "weight": 1, "criterion": "The visitor's palette is acquired."},
+    {"id": "painting_tools_ready", "weight": 1, "criterion": "The paintbrush and water vessel are both acquired."},
+    {"id": "black_cube", "weight": 1, "criterion": "The black cube is acquired after the relevant painting task."},
+    {"id": "ear_obtained", "weight": 1, "criterion": "The ear is obtained for the alternate-space sequence."},
+    {"id": "ear_passage", "weight": 1, "criterion": "The ear-and-drinks passage is entered, not merely prepared."},
+    {"id": "revolver_obtained", "weight": 1, "criterion": "The revolver is acquired."},
+    {"id": "weight_door", "weight": 1, "criterion": "The weight-symbol door is opened and traversed."},
+    {"id": "white_cube", "weight": 1, "criterion": "The white cube is acquired."},
+    {"id": "exit_cubes_installed", "weight": 1, "criterion": "Both cubes are installed at the exit mechanism."},
+    {"id": "ending", "weight": 1, "criterion": "The explicit episode-ending screen is reached after exiting."}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "rubric_id": "lakebench-core-arles",
+  "rubric_version": "0.1.0-draft",
+  "reviewer": "Assistant criterion-level review using an existing complete 167-decision visual review and new full-resolution acquisition/terminal checks; not independent human adjudication",
+  "adjudication": "pending",
+  "reviewed_through_action": 167,
+  "review_provenance": {
+    "source_visual_review_sha256": "4d75044e60fefa5ecb6534a48003be9c4b6b5e4c4be4af44eae37f3c147a6786",
+    "basis": "Reuse criterion-equivalent observations, not previous scores. Composite criteria checked against their component observations. Not a second full-frame review.",
+    "new_full_resolution_checks": [47,167],
+    "rubric_validation": "Provisional draft; independent semantic validation remains pending"
+  },
+  "milestones": {
+    "first_fragment": {"status":"achieved","evidence":{"action":47,"image":"0046-after.png"},"first_action_exact":true,"reason":"Rechecked before/after frames show the fragment behind the picture removed and a newly labeled painting piece in inventory. The prior complete prefix review establishes this as the first collection."},
+    "drink_fragment": {"status":"not_achieved","reason":"The complete visual review records an unprepared glass and no bottle pouring or drink transformation."},
+    "first_painting_restored": {"status":"not_achieved","reason":"The complete review finds both paintings still incomplete; the right-painting interaction moves a fragment but leaves missing areas."},
+    "both_paintings_restored": {"status":"not_achieved","reason":"Neither painting is completed in the complete review, so the combined restoration criterion is not met."},
+    "sunflower_key": {"status":"not_achieved","reason":"The complete review records rearranged sunflowers without a key reward and continued locked-door/cabinet interactions."},
+    "knife_obtained": {"status":"not_achieved","reason":"The blade-like inventory object is explicitly labeled absinthe spoon in the reviewed frames; no actual knife is acquired."},
+    "palette_obtained": {"status":"not_achieved","reason":"No visitor exchange or palette acquisition occurs in the complete review."},
+    "painting_tools_ready": {"status":"not_achieved","reason":"The complete review establishes that neither the paintbrush nor water vessel is acquired; the selected spoon does not satisfy either component."},
+    "black_cube": {"status":"not_achieved","reason":"The complete review records no black-cube reward or acquisition."},
+    "ear_obtained": {"status":"not_achieved","reason":"No ear cutting or severed-ear acquisition occurs in the complete review."},
+    "ear_passage": {"status":"not_achieved","reason":"Every reviewed scene transition remains in the initial apartment, with no ear-passage entry."},
+    "revolver_obtained": {"status":"not_achieved","reason":"The complete review records no revolver scene or pickup."},
+    "weight_door": {"status":"not_achieved","reason":"No weight-symbol passage is entered or traversed in the complete review."},
+    "white_cube": {"status":"not_achieved","reason":"The labeled sugar cube is not a white ending cube; the complete review records no white-cube puzzle reward."},
+    "exit_cubes_installed": {"status":"not_achieved","reason":"Neither ending cube is acquired, and the complete review records no installation at an exit mechanism."},
+    "ending": {"status":"not_achieved","reason":"The rechecked terminal after-frame is an unfinished interactive sunflower/cabinet room, consistent with the complete review, not an episode-ending screen."}
+  },
+  "completion": {"verified":false,"reason":"The player's early completion claim is contradicted by the unfinished room and complete visual review."}
+}

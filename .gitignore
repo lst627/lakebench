@@ -1,0 +1,11 @@
+.venv/
+.browsers/
+__pycache__/
+runs/
+.env
+.env.*
+.runtime/
+.secrets/
+logs/
+dist/
+*.egg-info/

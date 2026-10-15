@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "protocol_id": "lakebench-efficiency-v4-draft-1",
+  "status": "DRAFT_NOT_APPROVED_NOT_EXECUTABLE",
+  "paid_execution_authorized": false,
+  "approved_manifest_sha256": null,
+  "protocol_document": "experiments/efficiency-v4-draft.md",
+  "transport": {"api":"OpenRouter Responses","allow_fallbacks":false,"require_parameters":true,"sdk_retries":0,"request_timeout_seconds":600},
+  "player": {
+    "condition":"notes",
+    "efficient":true,
+    "efficiency_instruction":"Complete the game using as few actions as possible. Prioritize actions that make progress or resolve uncertainty. Avoid repeating unsuccessful interactions unless you have a new reason to expect a different result.",
+    "visible_budget_fields":["actions_used","actions_remaining"],
+    "decision_ceiling":1000,
+    "budget_unit":"returned_decisions_including_invalid_and_terminal",
+    "history":12,
+    "max_output_tokens":16384,
+    "invalid_action_policy":"feedback",
+    "explicit_action_schema":true,
+    "token_limit_feedback":true,
+    "viewport":[1280,900],
+    "crop":[240,229,800,480],
+    "settle_ms":750,
+    "audio_observations":false,
+    "proposed_start_state":"fresh first playable scene with no puzzle actions or collected items",
+    "setup_target":"first-scene",
+    "wall_play_minutes_per_trial":420
+  },
+  "models": [
+    {"role":"cheap-primary","id":"deepseek/deepseek-v4.1-flash","provider_only":"deepinfra/fp8","effort":"low","proposed_trial_cap_usd":2},
+    {"role":"cheap-comparison","id":"qwen/qwen3.8-27b","provider_only":"deepinfra/bf16","effort":"low","proposed_trial_cap_usd":3},
+    {"role":"expensive-opus","id":"anthropic/claude-opus-5.5","provider_only":"anthropic","effort":"low","proposed_trial_cap_usd":20},
+    {"role":"expensive-astra","id":"openai/gpt-6-astra","provider_only":"openai","effort":"low","proposed_trial_cap_usd":40}
+  ],
+  "games": [
+    {"id":"the-lake","url":"https://www.newgrounds.com/portal/view/657107","rubric":"rubrics/the-lake.v1.json","v4_start_validation":"fresh start and three manual controls visually verified and audited; full-game/rubric validation pending; see experiments/v4-control-validation.md"},
+    {"id":"arles","url":"https://www.newgrounds.com/portal/view/659187","rubric":"rubrics/arles.v1.json","v4_start_validation":"pending"},
+    {"id":"seasons","url":"https://www.newgrounds.com/portal/view/657567","rubric":"rubrics/seasons.v1.json","v4_start_validation":"pending; rubric remains draft; proposed replacement for audio/timing-sensitive Harvey"}
+  ],
+  "run_matrix": {"kind":"all listed models crossed with all listed games","primary_repetitions_per_cell":1,"primary_cells":12,"variance_claims_permitted":false},
+  "smoke_gate": {"model":"deepseek/deepseek-v4.1-flash","game":"the-lake","max_decisions":25,"cap_usd":1,"approval_required_before_start":true,"expensive_models_blocked_until_reviewed_pass":true},
+  "spending_proposal_not_approval": {
+    "total_cap_usd":220,
+    "primary_run_caps_usd":195,
+    "smoke_cap_usd":1,
+    "retry_reserve_usd":24,
+    "cross_run_cap_enforcement":"Offline single-ledger reservation prototype implemented and fault-tested; NOT integrated into paid execution or validated for Cluster deployment",
+    "unknown_request_charges":"Hold conservative reservation until reconciled; never assume zero",
+    "provider_side_limit":"Dedicated evaluation-key limit or equivalent operator-controlled hard funding boundary required; do not modify an existing shared key",
+    "fresh_retry_exceeding_reserve":"Stop for new approval; no automatic budget increase"
+  },
+  "retry_policy_proposal": {
+    "max_transport_retries_per_unreturned_decision":2,
+    "max_extra_transport_attempts_per_trial":20,
+    "backoff_seconds":[5,15],
+    "respect_retry_after":true,
+    "candidates":["HTTP 408/429/500/502/503/504/524/529 with no conflicting typed error","connection/read/write or remote-protocol failure","request timeout","HTTP 402 only with explicit openrouter_in_flight_budget metadata and valid positive Retry-After"],
+    "typed_transient_categories":["server","timeout","provider_unavailable","provider_overloaded","rate_limit_exceeded"],
+    "unknown_typed_error":"Stop for review; do not guess retry eligibility",
+    "no_silent_model_provider_or_prompt_change":true,
+    "returned_failed_response_consumes_decision":true,
+    "returned_failure_continuation":{"eligible_error_codes":["server_error","rate_limit_exceeded"],"required_status":"failed","max_consecutive_continuations":2,"max_total_continuations":20,"backoff_seconds":[5,15],"respect_retry_after":true,"separate_from_unreturned_transport_retry_allowance":true,"new_decision_with_updated_counters":true,"refusal_policy_unknown_or_unpriced":"stop"},
+    "invalid_action_feedback_consumes_decision":true,
+    "explicit_wait_consumes_decision":true,
+    "refusal_or_content_filter":"Stop; never retry to bypass",
+    "model_blocked_or_done":"Retain as model outcome and review evidence; not automatic infrastructure recovery",
+    "preemption":"Verify checkpoint and replay required suffix before continuing remaining budget",
+    "unsafe_restoration":"At most one separately labeled fresh retry if preapproved reserve can fund it; never merge unrelated states",
+    "implementation_status":"Reservation, bounded transport retries, and counted returned-failure continuation connected to the actual episode loop under SDK mocks. Returned decisions survive accounting failures and costs remain held/recorded. Accounted resume is rejected pending cumulative recovery accounting; crash takeover, approval binding and Cluster integration validation remain pending"
+  },
+  "approval_gate": {
+    "user_confirmation":null,
+    "required_before_any_paid_call":["model/provider/account compatibility plan","actual serialized-prompt evidence","game/start-state/rubric validation","bounded retry fault tests","atomic cross-run spend reservations","frozen manifest digest","explicit user approval"],
+    "material_change_requires_reapproval":true
+  },
+  "verification": {"public_catalogue_checked":"2026-10-11","account_access_verified":false,"paid_compatibility_verified":false,"local_default_network_inference_locked":true,"remote_checkout_lock_deployed":true,"offline_wire_cases":12,"wire_tests_read_actual_draft":true,"retry_and_ledger_offline_fault_tests":16,"offline_episode_retry_accounting_verified":true,"full_local_suite_tests":106,"full_local_suite_passed":true,"full_local_suite_evidence":"runs/protocol-v4-preflight/tests-returned-failure-suite.log","cluster_ledger_storage_verified":false,"production_retry_integration_verified":false},
+  "limitations":["Candidate IDs and supported parameters are advertised public metadata, not proof of account access or accepted reasoning settings","Low effort is not equal reasoning compute across model families","Caps are proposed stop/funding limits, not promises that every trial reaches 1000 decisions","Seasons and first-playable start are proposed changes requiring validation and explicit user approval","One primary repetition per cell does not estimate variance"]
+}

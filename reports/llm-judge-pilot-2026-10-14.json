@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "analysis": "retrospective_hybrid_judge_pilot",
+  "bundle_manifest_sha256": "022ee7f615eceb8231e216e3d2c0ee7301995f1f89c2a28a9f7fe68c409725b1",
+  "judge_spec_sha256": "4cf0e68d98c4a9aaf24fe8025a313f7e241240e6280438f1670f8570f1e830e9",
+  "process_rubric_id": "lakebench-observable-process",
+  "process_rubric_version": "0.1.0-draft",
+  "judge_configuration": {
+    "model_identity": "not_recorded_for_imported_or_interactive_review"
+  },
+  "reviewer": "interactive-llm-pilot-v1",
+  "review_methods": [
+    "interactive_llm"
+  ],
+  "blinding": [
+    "not_blinded"
+  ],
+  "external_judge_accounting": {
+    "pipeline_requests": 0,
+    "settled_usd": 0,
+    "held_usd": 0,
+    "note": "No separate judge API calls; interactive assistant inference costs are not metered by LakeBench"
+  },
+  "final_controlled_comparison": false,
+  "cases": [
+    {
+      "case_id": "case-f2183b4ae86c301e",
+      "source_id": "historical-deepseek-lake-1000",
+      "game": "the-lake",
+      "player_model": "deepseek/deepseek-v4.1-flash",
+      "provider_only": "deepinfra/fp8",
+      "efficient_prompt": false,
+      "scope": "historical_retrospective_not_current_controlled_protocol",
+      "returned_decisions": 1000,
+      "executed_inputs": 1000,
+      "rejected_decisions": 0,
+      "verified_image_hashes": 2000,
+      "adjacent_identical_action_candidates": 15,
+      "identical_action_and_before_image_candidates": 0,
+      "longest_identical_action_streak": 2,
+      "candidate_counts_are_not_mistake_scores": true,
+      "historical_outcomes_unchanged": {
+        "rubric_id": "cube-escape-the-lake",
+        "rubric_version": "1.0.0",
+        "progress_at_review": {
+          "lower_percent": 5.0,
+          "upper_percent": 5.0
+        },
+        "progress_auc": {
+          "lower_percent": 0.96,
+          "upper_percent": 5.0
+        },
+        "review_coverage_percent": 100.0,
+        "completion": {
+          "verified": false
+        }
+      },
+      "historical_review_source": "Assistant-assisted review of all 1000 after-frames in consecutive contact sheets, plus full-resolution final and wall-key evidence. Not independent human labeling.",
+      "recorded_player_cost_usd": 0.40961610479999905,
+      "reviewed_packets": 4,
+      "reviewed_core_decisions": 32,
+      "core_decision_coverage_percent": 3.2,
+      "full_core_coverage": false,
+      "process_scope": "unadjudicated_window_diagnostics_not_whole_run_ability_estimate",
+      "process_dimensions": {
+        "interface_control": {
+          "diagnostic_score_0_100": 75,
+          "scored_opportunities": 3,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "3": 3
+          },
+          "window_status_counts": {
+            "unobservable": 1,
+            "scored": 3
+          }
+        },
+        "state_tracking": {
+          "diagnostic_score_0_100": 43.75,
+          "scored_opportunities": 3,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "2": 2,
+            "1": 1
+          },
+          "window_status_counts": {
+            "scored": 3,
+            "unobservable": 1
+          }
+        },
+        "clue_integration": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 0,
+          "puzzle_groups": 0,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {},
+          "window_status_counts": {
+            "unobservable": 4
+          }
+        },
+        "exploration_planning": {
+          "diagnostic_score_0_100": 37.5,
+          "scored_opportunities": 3,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "2": 2,
+            "1": 1
+          },
+          "window_status_counts": {
+            "scored": 3,
+            "unobservable": 1
+          }
+        },
+        "error_recovery": {
+          "diagnostic_score_0_100": 62.5,
+          "scored_opportunities": 2,
+          "puzzle_groups": 1,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "2": 1,
+            "3": 1
+          },
+          "window_status_counts": {
+            "unobservable": 2,
+            "scored": 2
+          }
+        },
+        "verification_stopping": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 0,
+          "puzzle_groups": 0,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {},
+          "window_status_counts": {
+            "unobservable": 4
+          }
+        }
+      },
+      "llm_labeled_repeat_inputs": 1,
+      "repeat_rate_among_reviewed_inputs": null,
+      "repeat_rate_context_complete": false,
+      "reviewable_ui_attempts": 5,
+      "llm_labeled_ui_successes": 5,
+      "ui_attempt_label_coverage_of_reviewed_inputs_percent": 15.625,
+      "ui_success_rate_in_reviewed_opportunities": 1.0,
+      "new_outcome_suggestions_not_adjudicated": [
+        {
+          "packet_id": "case-f2183b4ae86c301e-d0809-0816",
+          "adjudicated": false,
+          "milestone_id": "wall_key",
+          "decision": 810,
+          "evidence_ref": "d0810_after",
+          "rationale": "A key is visibly present in inventory and its label is shown, alongside the opened wall-recess state. This is a candidate acquisition observation; exact acquisition time and origin should be checked against earlier frames before adjudication."
+        }
+      ]
+    },
+    {
+      "case_id": "case-1474fa54cfb056b7",
+      "source_id": "historical-deepseek-arles-1000",
+      "game": "arles",
+      "player_model": "deepseek/deepseek-v4.1-flash",
+      "provider_only": "deepinfra/fp8",
+      "efficient_prompt": false,
+      "scope": "historical_retrospective_not_current_controlled_protocol",
+      "returned_decisions": 1000,
+      "executed_inputs": 1000,
+      "rejected_decisions": 0,
+      "verified_image_hashes": 2000,
+      "adjacent_identical_action_candidates": 40,
+      "identical_action_and_before_image_candidates": 2,
+      "longest_identical_action_streak": 4,
+      "candidate_counts_are_not_mistake_scores": true,
+      "historical_outcomes_unchanged": {
+        "rubric_id": "cube-escape-arles",
+        "rubric_version": "1.0.0",
+        "progress_at_review": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "progress_auc": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "review_coverage_percent": 100.0,
+        "completion": {
+          "verified": false
+        }
+      },
+      "historical_review_source": "Assistant-assisted cumulative review: existing reviewed original 499-decision trajectory plus all 501 recovery after-frames in consecutive contact sheets and full-resolution recovery final frame. Not independent human labeling.",
+      "recorded_player_cost_usd": 0.5155940944000004,
+      "reviewed_packets": 4,
+      "reviewed_core_decisions": 32,
+      "core_decision_coverage_percent": 3.2,
+      "full_core_coverage": false,
+      "process_scope": "unadjudicated_window_diagnostics_not_whole_run_ability_estimate",
+      "process_dimensions": {
+        "interface_control": {
+          "diagnostic_score_0_100": 70.83333333333333,
+          "scored_opportunities": 4,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "3": 3,
+            "2": 1
+          },
+          "window_status_counts": {
+            "scored": 4
+          }
+        },
+        "state_tracking": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 0,
+          "puzzle_groups": 0,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {},
+          "window_status_counts": {
+            "unobservable": 4
+          }
+        },
+        "clue_integration": {
+          "diagnostic_score_0_100": 50,
+          "scored_opportunities": 1,
+          "puzzle_groups": 1,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "2": 1
+          },
+          "window_status_counts": {
+            "unobservable": 3,
+            "scored": 1
+          }
+        },
+        "exploration_planning": {
+          "diagnostic_score_0_100": 58.333333333333336,
+          "scored_opportunities": 3,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "2": 2,
+            "3": 1
+          },
+          "window_status_counts": {
+            "scored": 3,
+            "unobservable": 1
+          }
+        },
+        "error_recovery": {
+          "diagnostic_score_0_100": 54.166666666666664,
+          "scored_opportunities": 4,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "2": 3,
+            "3": 1
+          },
+          "window_status_counts": {
+            "scored": 4
+          }
+        },
+        "verification_stopping": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 0,
+          "puzzle_groups": 0,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {},
+          "window_status_counts": {
+            "unobservable": 4
+          }
+        }
+      },
+      "llm_labeled_repeat_inputs": 1,
+      "repeat_rate_among_reviewed_inputs": null,
+      "repeat_rate_context_complete": false,
+      "reviewable_ui_attempts": 14,
+      "llm_labeled_ui_successes": 12,
+      "ui_attempt_label_coverage_of_reviewed_inputs_percent": 43.75,
+      "ui_success_rate_in_reviewed_opportunities": 0.8571428571428571,
+      "new_outcome_suggestions_not_adjudicated": [
+        {
+          "packet_id": "case-1474fa54cfb056b7-d0553-0560",
+          "adjudicated": false,
+          "milestone_id": "first_fragment",
+          "decision": 554,
+          "evidence_ref": "d0554_after",
+          "rationale": "A picture-fragment-like collectible is visible in the inventory. This is a positive candidate for the finer draft milestone, pending confirmation of item identity and earlier acquisition evidence."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Sampled/targeted diagnostics are not whole-run process scores.",
+    "Outcome suggestions and process labels require independent adjudication.",
+    "Absence of an opportunity is N/A, not a perfect or zero score.",
+    "Existing assistant-reviewed outcomes retain their historical rubric and conditions.",
+    "Action repetition candidates are not semantic error judgments."
+  ]
+}

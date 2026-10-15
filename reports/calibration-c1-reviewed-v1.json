@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "rows": [
+    {
+      "trial": "c1-qwen-arles-r1",
+      "model": "qwen/qwen3.8-27b",
+      "provider_only": "deepinfra/bf16",
+      "effort": "low",
+      "condition": "notes",
+      "efficient": true,
+      "invalid_action_policy": "feedback",
+      "explicit_action_schema": true,
+      "token_limit_feedback": true,
+      "max_output_tokens": 16384,
+      "declared_budget": 1000,
+      "budget_unit": "decision_turns",
+      "returned_decisions": 167,
+      "executed_actions": 166,
+      "rejected_actions": 0,
+      "stop_reason": "completion_claim_unverified",
+      "terminal_response_status": "completed",
+      "comparison_scope": "early_stop",
+      "recorded_cost_usd": 0.190407225,
+      "play_seconds": 2473.1064204922877,
+      "recovery_segments": 0,
+      "progress_lower_percent": 10.0,
+      "progress_upper_percent": 10.0,
+      "review_coverage_percent": 100.0,
+      "auc_lower_percent": 9.719999999999999,
+      "auc_upper_percent": 9.719999999999999,
+      "completion_verified": false,
+      "rubric_id": "cube-escape-arles",
+      "rubric_version": "2.0.0-draft",
+      "rubric_sha256": "7326aaa18fd2b74b3ecf0ed51a4aae87f6ecc46530a35cfc75a942da3ed4f68a",
+      "annotations_sha256": "4d75044e60fefa5ecb6534a48003be9c4b6b5e4c4be4af44eae37f3c147a6786",
+      "evidence_run_id": "20261012T061959Z-bea6e640",
+      "evaluation_validity": "valid_model_trial"
+    }
+  ],
+  "report_scope": "reviewed_valid_model_trials",
+  "limitations": [
+    "Pilot runs, not statistical significance estimates.",
+    "Operationally invalid or incomplete attempts are audit records, not model scores.",
+    "Recorded API cost is not an invoice total."
+  ]
+}

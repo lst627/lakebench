@@ -1,0 +1,35 @@
+{
+  "example_only": true,
+  "evidence_is_synthetic": true,
+  "rubric_id": "lakebench-observable-process",
+  "rubric_version": "0.1.0-draft",
+  "run_id": "illustrative-not-a-real-run",
+  "reviewer": "replace-with-reviewer-identity",
+  "budget_unit": "decision_turns",
+  "reviewed_decisions": [1, 8],
+  "opportunities": [
+    {
+      "id": "illustrative-lock-recovery",
+      "dimension": "error_recovery",
+      "puzzle_id": "illustrative-lock",
+      "start_decision": 3,
+      "end_decision": 7,
+      "eligibility": "observed",
+      "score": 3,
+      "evidence_refs": [
+        {"decision": 3, "role": "failed_operation_and_feedback", "image": "placeholder-before-correction.png", "sha256": null},
+        {"decision": 5, "role": "item_selection_corrected", "image": "placeholder-item-selected.png", "sha256": null},
+        {"decision": 7, "role": "lock_open_confirmed", "image": "placeholder-lock-open.png", "sha256": null}
+      ],
+      "public_observation": "The first lock attempt failed without the key selected. The next relevant attempt selects it, opens the lock and verifies the changed view.",
+      "equivalent_state_checked": true,
+      "unjustified_repeat_inputs": 0,
+      "environment_fault": false,
+      "adjudication_status": "example_not_adjudicated"
+    }
+  ],
+  "not_applicable_dimensions": [],
+  "unobservable_dimensions": [],
+  "private_chain_of_thought_included": false,
+  "warning": "Placeholder images/hashes cannot support a real score. Production annotations require actual recorded images and hashes, complete opportunity coverage and reviewer adjudication."
+}

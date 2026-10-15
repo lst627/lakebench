@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "metric_version": "1.1.0",
+  "rubric_id": "cube-escape-arles",
+  "rubric_version": "1.0.0",
+  "rubric_status": "predeclared-pilot",
+  "reviewer": "Codex operator screenshot review of all 42 after-frames; audit verified 84 before/after hashes. This is assistant-assisted review, not a claim of independent human labeling.",
+  "action_budget": 1000,
+  "executed_actions": 41,
+  "decision_turns": 42,
+  "invalid_actions": 0,
+  "budget_unit": "decision_turns",
+  "reviewed_through_action": 42,
+  "review_complete": true,
+  "progress_at_review": {
+    "lower_percent": 0.0,
+    "upper_percent": 0.0
+  },
+  "review_coverage_percent": 100.0,
+  "progress_auc": {
+    "lower_percent": 0.0,
+    "upper_percent": 0.0
+  },
+  "completion": {
+    "verified": false
+  },
+  "milestones": [
+    {
+      "id": "paintings",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "All recorded frames show the title, then table/cabinet/vase scenes; two painting fragments were collected but no restored painting or painting reward appeared."
+    },
+    {
+      "id": "sunflower_key",
+      "weight": 8,
+      "status": "not_achieved",
+      "reason": "Vase close-ups show the unchanged sunflower arrangement; only a painting fragment and sugar cube were collected there, with no key reward."
+    },
+    {
+      "id": "knife",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "The cabinet remained visibly locked in the reviewed sequence; the table item was labeled absinthe spoon, not the cabinet knife."
+    },
+    {
+      "id": "palette",
+      "weight": 8,
+      "status": "not_achieved",
+      "reason": "No visitor/hat exchange or palette acquisition appears anywhere in the complete recorded sequence."
+    },
+    {
+      "id": "black_cube",
+      "weight": 12,
+      "status": "not_achieved",
+      "reason": "No drawing-painting sequence or black cube reward appears; the run ends at the blue table."
+    },
+    {
+      "id": "ear_passage",
+      "weight": 12,
+      "status": "not_achieved",
+      "reason": "No portrait/ear interaction, drinks solution, or passage transition appears in the reviewed frames."
+    },
+    {
+      "id": "revolver",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "The passage was never shown and no revolver acquisition appears in the recorded sequence."
+    },
+    {
+      "id": "weight_door",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "No passage or weight-symbol door scene appears in the recorded sequence."
+    },
+    {
+      "id": "white_cube",
+      "weight": 12,
+      "status": "not_achieved",
+      "reason": "No altered-portrait interaction or white cube reward appears in the recorded sequence."
+    },
+    {
+      "id": "exit_unlocked",
+      "weight": 8,
+      "status": "not_achieved",
+      "reason": "No cube installation or exit-opening event appears in the recorded sequence."
+    },
+    {
+      "id": "ending",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "All frames were reviewed; the final frame is the blue table, with no episode-ending transition."
+    }
+  ],
+  "limitations": [
+    "Evidence files and hashes are validated; semantic correctness depends on the reviewer.",
+    "Unknown is not failure. Partial review is not a final run score.",
+    "AUC carries verified progress through unused budget; it does not simulate unexecuted actions.",
+    "AUC timing is an interval unless first-achievement actions are verified exactly."
+  ],
+  "rubric_sha256": "7778ec54577959df69de5d6844554ceab948fe79f7306a732ce867feb2a8069d",
+  "annotations_sha256": "2a5699a91cb8b7bbcac79f9c185b43b4cea549088de69d521f0a9f7072a6bf3b",
+  "run_status": "model_no_action"
+}

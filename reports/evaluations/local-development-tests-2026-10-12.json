@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "snapshot": "validation/local-reference-recovery-20261012",
+  "remote_base_reviewed": "c32faa38f80303ce02a89b6fcec9910371691b83",
+  "command": "python -m unittest discover -s tests",
+  "working_directory": "validation/local-reference-recovery-20261012",
+  "tests_run": 204,
+  "elapsed_seconds": 70.743,
+  "passed": true,
+  "transport_scope": "Offline fixtures; model transports mocked or denied",
+  "limitations": [
+    "Passing tests do not prove real-game completion or universal game-state restoration.",
+    "The source snapshot is development code, not new paid-run authorization.",
+    "Original evaluation manifests and upstream frozen snapshots were not rewritten."
+  ]
+}

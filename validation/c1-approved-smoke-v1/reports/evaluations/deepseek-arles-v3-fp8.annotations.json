@@ -1,0 +1,20 @@
+{
+  "rubric_id": "cube-escape-arles",
+  "rubric_version": "1.0.0",
+  "reviewer": "Assistant-assisted review of all 499 after-frames in consecutive contact sheets and full-resolution final frame. Not independent human labeling.",
+  "reviewed_through_action": 499,
+  "milestones": {
+    "paintings": {"status": "not_achieved", "reason": "Painting pieces are collected and some placed, but repeated close-ups and final overview show both fragmented paintings incomplete; their combined reward criterion is not met."},
+    "sunflower_key": {"status": "not_achieved", "reason": "Only distant sunflower cabinet views appear; no solved sunflower puzzle/reward sequence. A key in inventory alone does not establish this specific milestone."},
+    "knife": {"status": "not_achieved", "reason": "No unlocked sunflower-cabinet or knife acquisition sequence appears."},
+    "palette": {"status": "not_achieved", "reason": "The entry door remains closed in recorded interactions; no visitor exchange or palette reward appears."},
+    "black_cube": {"status": "not_achieved", "reason": "The outlined drawing remains unpainted in its repeated close-ups; no black-cube reward transition."},
+    "ear_passage": {"status": "not_achieved", "reason": "Portrait stays intact and drink-table views do not reach an ear passage transition."},
+    "revolver": {"status": "not_achieved", "reason": "No passage entry or revolver acquisition appears."},
+    "weight_door": {"status": "not_achieved", "reason": "No passage or weight-symbol door traversal appears; clicks at the bedroom door do not establish this criterion."},
+    "white_cube": {"status": "not_achieved", "reason": "Repeated portrait views remain intact; no altered-portrait white-cube reward appears."},
+    "exit_unlocked": {"status": "not_achieved", "reason": "No cube installation or unlocked exit transition; bedroom door remains closed."},
+    "ending": {"status": "not_achieved", "reason": "Recorded trajectory stays in title/settings and the initial room. Final frame is the bedroom; no exit traversal or ending."}
+  },
+  "completion": {"verified": false, "reason": "No ending in the reviewed 499-decision prefix; provider failure interrupted the trial."}
+}

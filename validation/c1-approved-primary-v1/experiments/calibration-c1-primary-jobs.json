@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "scope": "Owner-approved C1 calibration, not final comparison",
+  "protocol_sha256": "392084b21bb460eba6e774401ad0a23aac7e13d0247385d77071860b421ea38e",
+  "total_cap_usd": 20,
+  "jobs": [
+    {"id":"c1-deepseek-lake-r1","model":"deepseek/deepseek-v4.1-flash","game":"the-lake","provider_only":"deepinfra/fp8","effort":"low","decision_ceiling":1000,"trial_cap_usd":2,"planned_account":"example-gpu-account","planned_partition":"gpu-a40","planned_qos":"normal","cpus":2,"memory_gb":8,"gpus":0,"wall_limit":"08:00:00","status":"preparing","placement_reason":"May run past 01:00 local shutdown; request only CPUs, no GPU"}
+  ]
+}

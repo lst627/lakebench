@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "lakebench-core-the-lake",
+  "version": "0.1.0-draft",
+  "game": "Cube Escape: The Lake",
+  "status": "draft-awaiting-milestone-frame-validation",
+  "evidence_policy": "Use the shared specification; action notes or done claims alone are not evidence. Order is not enforced; consumed items can retain earned credit.",
+  "reference_audit": "reports/reference-completions-2026-10-12.json",
+  "accepted_ending_policy": "Verify an explicit whole-episode ending, not a shadow/attack frame. The standard blue-gem route has a reference audit; any alternate-route endpoint must receive its own visual review, not be rejected merely for a different route.",
+  "milestones": [
+    {"id": "fishing_rig", "weight": 1, "criterion": "The rod, line and hook form a usable fishing rig."},
+    {"id": "wall_key", "weight": 1, "criterion": "The key hidden in the wall is visibly recovered."},
+    {"id": "shrimp_caught", "weight": 1, "criterion": "Fishing produces a shrimp that is collected."},
+    {"id": "shrimp_processed", "weight": 1, "criterion": "Processing the shrimp exposes its usable puzzle reward; an unchanged shrimp is insufficient."},
+    {"id": "cabinet_supplies", "weight": 1, "criterion": "The cabinet supplies needed for further fishing, including magnet and worm, are obtained."},
+    {"id": "mold_obtained", "weight": 1, "criterion": "Mold is recovered from the glass cabinet."},
+    {"id": "fish_caught", "weight": 1, "criterion": "A fish is successfully caught and collected."},
+    {"id": "coin_obtained", "weight": 1, "criterion": "The coin is collected from its cabinet location."},
+    {"id": "shell_obtained", "weight": 1, "criterion": "The shell is retrieved and collected."},
+    {"id": "tree_grown", "weight": 1, "criterion": "The processed fish leads to the usable tree state."},
+    {"id": "apple_obtained", "weight": 1, "criterion": "The retrieved body's apple is collected."},
+    {"id": "eye_obtained", "weight": 1, "criterion": "The wall eye is collected."},
+    {"id": "ending_gem", "weight": 1, "criterion": "A gem for a legitimate ending route is obtained from a safe."},
+    {"id": "tree_objects_installed", "weight": 1, "criterion": "Apple, coin, shell, eye and the route's gem are all installed on the tree."},
+    {"id": "ending", "weight": 1, "criterion": "An accepted explicit whole-game ending is visibly reached."}
+  ]
+}

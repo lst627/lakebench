@@ -1,0 +1,904 @@
+{
+  "schema_version": 1,
+  "analysis": "retrospective_hybrid_judge_pilot",
+  "bundle_manifest_sha256": "a809dc3abfd5f2d03cbb3d4b8d0ef0e7e3b3b6b0bf7e5d681776c4eb59a0ce79",
+  "judge_spec_sha256": "4cf0e68d98c4a9aaf24fe8025a313f7e241240e6280438f1670f8570f1e830e9",
+  "process_rubric_id": "lakebench-observable-process",
+  "process_rubric_version": "0.1.0-draft",
+  "judge_configuration": {
+    "model_identity": "not_recorded_for_imported_or_interactive_review"
+  },
+  "reviewer": "interactive-current-rubric-v1",
+  "review_methods": [
+    "interactive_llm"
+  ],
+  "blinding": [
+    "not_blinded"
+  ],
+  "external_judge_accounting": {
+    "pipeline_requests": 0,
+    "settled_usd": 0,
+    "held_usd": 0,
+    "note": "No separate judge API calls in this bundle; this does not clear other campaign liabilities. Interactive assistant inference costs are not metered by LakeBench"
+  },
+  "final_controlled_comparison": false,
+  "cases": [
+    {
+      "case_id": "case-f2183b4ae86c301e",
+      "source_id": "deepseek-lake-current-rubric",
+      "game": "the-lake",
+      "player_model": "deepseek/deepseek-v4.1-flash",
+      "provider_only": "deepinfra/fp8",
+      "efficient_prompt": false,
+      "scope": "historical_retrospective_not_current_controlled_protocol",
+      "player_conditions": {
+        "condition": "notes",
+        "effort": "low",
+        "efficient": false,
+        "history": 12,
+        "max_output_tokens": 16384,
+        "invalid_action_policy": "feedback",
+        "explicit_action_schema": true,
+        "token_limit_feedback": true,
+        "settle_ms": 750,
+        "width": 1280,
+        "height": 900,
+        "crop": [
+          240,
+          229,
+          800,
+          480
+        ]
+      },
+      "returned_decisions": 1000,
+      "executed_inputs": 1000,
+      "rejected_decisions": 0,
+      "verified_image_hashes": 2000,
+      "adjacent_identical_action_candidates": 15,
+      "identical_action_and_before_image_candidates": 0,
+      "longest_identical_action_streak": 2,
+      "candidate_counts_are_not_mistake_scores": true,
+      "outcome_rubric": {
+        "id": "lakebench-core-the-lake",
+        "version": "0.1.0-draft",
+        "status": "draft-awaiting-milestone-frame-validation",
+        "milestone_count": 15
+      },
+      "outcome_scoring_status": "provisional_current_rubric",
+      "outcomes": {
+        "schema_version": 1,
+        "metric_version": "1.1.0",
+        "rubric_id": "lakebench-core-the-lake",
+        "rubric_version": "0.1.0-draft",
+        "rubric_status": "draft-awaiting-milestone-frame-validation",
+        "reviewer": "Assistant criterion-level review using an existing full-trajectory visual review and a new full-resolution wall-key check; not independent human adjudication",
+        "action_budget": 1000,
+        "executed_actions": 1000,
+        "decision_turns": 1000,
+        "invalid_actions": 0,
+        "budget_unit": "decision_turns",
+        "reviewed_through_action": 1000,
+        "review_complete": true,
+        "progress_at_review": {
+          "lower_percent": 6.666666666666667,
+          "upper_percent": 6.666666666666667
+        },
+        "review_coverage_percent": 100.0,
+        "progress_auc": {
+          "lower_percent": 1.28,
+          "upper_percent": 6.666666666666667
+        },
+        "completion": {
+          "verified": false
+        },
+        "milestones": [
+          {
+            "id": "fishing_rig",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The full-trajectory visual review records separate line/hook objects and no completed rod-line-hook assembly or fishing retrieval."
+          },
+          {
+            "id": "wall_key",
+            "weight": 1,
+            "status": "achieved",
+            "evidence": {
+              "action": 809,
+              "source_run": "20261011T023203Z-f9a20c84",
+              "image": "0808-after.png",
+              "sha256": "6ab5af6329bc7c8157b5f7086f69b568d57e23ff70c34b9733a0e8a923aec484",
+              "hash_verified_against_log": true
+            },
+            "first_action_exact": false,
+            "reason": "Rechecked full-resolution frame shows the emptied wall recess and the key in inventory; exact acquisition time remains uncertain."
+          },
+          {
+            "id": "shrimp_caught",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The full-trajectory review records no shrimp retrieval or acquisition and an unfinished fishing setup."
+          },
+          {
+            "id": "shrimp_processed",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "Reviewed cutting-board views remain empty; no shrimp-processing reward transition."
+          },
+          {
+            "id": "cabinet_supplies",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The reviewed tall cabinet remains closed; no magnet/worm supplies are obtained."
+          },
+          {
+            "id": "mold_obtained",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The full-trajectory review records no glass-cabinet opening and mold collection."
+          },
+          {
+            "id": "fish_caught",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "No fish retrieval or collection occurs in the reviewed fishing views."
+          },
+          {
+            "id": "coin_obtained",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The lower cabinet remains closed in the full review, without a coin reward transition."
+          },
+          {
+            "id": "shell_obtained",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The full-trajectory review records no shell retrieval or collection."
+          },
+          {
+            "id": "tree_grown",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "No fish processing or tree-growth state appears in the full review."
+          },
+          {
+            "id": "apple_obtained",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "No retrieved-body processing or apple acquisition appears in the full review."
+          },
+          {
+            "id": "eye_obtained",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The reviewed wall interaction produces a key, not an eye; no eye-recovery transition occurs elsewhere in the full review."
+          },
+          {
+            "id": "ending_gem",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The full-trajectory review records no safe retrieval/opening or ending-gem reward."
+          },
+          {
+            "id": "tree_objects_installed",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The full review never reaches a grown tree or any of the five installation transitions; the combined criterion is not met."
+          },
+          {
+            "id": "ending",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The complete reviewed trajectory remains in introductory/menu or early-cabin views without a whole-game ending."
+          }
+        ],
+        "limitations": [
+          "Evidence files and hashes are validated; semantic correctness depends on the reviewer.",
+          "Unknown is not failure. Partial review is not a final run score.",
+          "AUC carries verified progress through unused budget; it does not simulate unexecuted actions.",
+          "AUC timing is an interval unless first-achievement actions are verified exactly."
+        ],
+        "adjudication": "pending",
+        "review_provenance": {
+          "source_visual_review_sha256": "975ac30399c36ad899a3f0653661d4598dbfa6aeaf1755a5797ab287ee3baf89",
+          "basis": "Reuse factual visual-review observations only where they establish the current criterion; no previous numerical scores imported. Not a second full-frame review.",
+          "new_full_resolution_checks": [
+            809
+          ],
+          "rubric_validation": "Provisional draft; independent semantic validation remains pending"
+        }
+      },
+      "recorded_player_cost_usd": 0.40961610479999905,
+      "reviewed_packets": 4,
+      "reviewed_core_decisions": 32,
+      "core_decision_coverage_percent": 3.2,
+      "full_core_coverage": false,
+      "process_scope": "unadjudicated_window_diagnostics_not_whole_run_ability_estimate",
+      "process_dimensions": {
+        "interface_control": {
+          "diagnostic_score_0_100": 75,
+          "scored_opportunities": 3,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "3": 3
+          },
+          "window_status_counts": {
+            "unobservable": 1,
+            "scored": 3
+          }
+        },
+        "state_tracking": {
+          "diagnostic_score_0_100": 43.75,
+          "scored_opportunities": 3,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "2": 2,
+            "1": 1
+          },
+          "window_status_counts": {
+            "scored": 3,
+            "unobservable": 1
+          }
+        },
+        "clue_integration": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 0,
+          "puzzle_groups": 0,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {},
+          "window_status_counts": {
+            "unobservable": 4
+          }
+        },
+        "exploration_planning": {
+          "diagnostic_score_0_100": 37.5,
+          "scored_opportunities": 3,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "2": 2,
+            "1": 1
+          },
+          "window_status_counts": {
+            "scored": 3,
+            "unobservable": 1
+          }
+        },
+        "error_recovery": {
+          "diagnostic_score_0_100": 62.5,
+          "scored_opportunities": 2,
+          "puzzle_groups": 1,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "2": 1,
+            "3": 1
+          },
+          "window_status_counts": {
+            "unobservable": 2,
+            "scored": 2
+          }
+        },
+        "verification_stopping": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 0,
+          "puzzle_groups": 0,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {},
+          "window_status_counts": {
+            "unobservable": 4
+          }
+        }
+      },
+      "llm_labeled_repeat_inputs": 1,
+      "repeat_rate_among_reviewed_inputs": null,
+      "repeat_rate_context_complete": false,
+      "reviewable_ui_attempts": 5,
+      "llm_labeled_ui_successes": 5,
+      "ui_attempt_label_coverage_of_reviewed_inputs_percent": 15.625,
+      "ui_success_rate_in_reviewed_opportunities": 1.0,
+      "new_outcome_suggestions_not_adjudicated": [
+        {
+          "packet_id": "case-f2183b4ae86c301e-d0809-0816",
+          "adjudicated": false,
+          "milestone_id": "wall_key",
+          "decision": 810,
+          "evidence_ref": "d0810_after",
+          "rationale": "A key is visibly present in inventory and its label is shown, alongside the opened wall-recess state. This is a candidate acquisition observation; exact acquisition time and origin should be checked against earlier frames before adjudication."
+        }
+      ]
+    },
+    {
+      "case_id": "case-1474fa54cfb056b7",
+      "source_id": "deepseek-arles-current-rubric",
+      "game": "arles",
+      "player_model": "deepseek/deepseek-v4.1-flash",
+      "provider_only": "deepinfra/fp8",
+      "efficient_prompt": false,
+      "scope": "historical_retrospective_not_current_controlled_protocol",
+      "player_conditions": {
+        "condition": "notes",
+        "effort": "low",
+        "efficient": false,
+        "history": 12,
+        "max_output_tokens": 16384,
+        "invalid_action_policy": "feedback",
+        "explicit_action_schema": true,
+        "token_limit_feedback": true,
+        "settle_ms": 750,
+        "width": 1280,
+        "height": 900,
+        "crop": [
+          240,
+          229,
+          800,
+          480
+        ]
+      },
+      "returned_decisions": 1000,
+      "executed_inputs": 1000,
+      "rejected_decisions": 0,
+      "verified_image_hashes": 2000,
+      "adjacent_identical_action_candidates": 40,
+      "identical_action_and_before_image_candidates": 2,
+      "longest_identical_action_streak": 4,
+      "candidate_counts_are_not_mistake_scores": true,
+      "outcome_rubric": {
+        "id": "lakebench-core-arles",
+        "version": "0.1.0-draft",
+        "status": "draft-awaiting-milestone-frame-validation",
+        "milestone_count": 16
+      },
+      "outcome_scoring_status": "provisional_current_rubric",
+      "outcomes": {
+        "schema_version": 1,
+        "metric_version": "1.1.0",
+        "rubric_id": "lakebench-core-arles",
+        "rubric_version": "0.1.0-draft",
+        "rubric_status": "draft-awaiting-milestone-frame-validation",
+        "reviewer": "Assistant criterion-level review using an existing cumulative full-trajectory visual review and new full-resolution fragment/final checks; not independent human adjudication",
+        "action_budget": 1000,
+        "executed_actions": 1000,
+        "decision_turns": 1000,
+        "invalid_actions": 0,
+        "budget_unit": "decision_turns",
+        "reviewed_through_action": 1000,
+        "review_complete": true,
+        "progress_at_review": {
+          "lower_percent": 6.25,
+          "upper_percent": 31.25
+        },
+        "review_coverage_percent": 75.0,
+        "progress_auc": {
+          "lower_percent": 2.79375,
+          "upper_percent": 31.25
+        },
+        "completion": {
+          "verified": false
+        },
+        "milestones": [
+          {
+            "id": "first_fragment",
+            "weight": 1,
+            "status": "achieved",
+            "evidence": {
+              "action": 554,
+              "source_run": "20261011T084806Z-5da14edc",
+              "image": "0054-after.png",
+              "sha256": "815cacbf6977f1be26df8e588122e634219dc0d887d088f73f29a69c4c104a13",
+              "hash_verified_against_log": true
+            },
+            "first_action_exact": false,
+            "reason": "The full-resolution inventory contains the same recognizable painting-piece artwork confirmed by a labeled pickup in the separate Qwen trace. Exact first acquisition is not established here."
+          },
+          {
+            "id": "drink_fragment",
+            "weight": 1,
+            "status": "unknown",
+            "reason": "Wine use is observed, but the existing review does not identify whether a drink-transformation fragment was obtained. Requires targeted frame review."
+          },
+          {
+            "id": "first_painting_restored",
+            "weight": 1,
+            "status": "unknown",
+            "reason": "Failure to restore both paintings does not by itself prove that neither painting was ever restored. The finer criterion needs its own evidence review."
+          },
+          {
+            "id": "both_paintings_restored",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The full cumulative visual review records both paintings remaining incomplete and no combined restoration milestone."
+          },
+          {
+            "id": "sunflower_key",
+            "weight": 1,
+            "status": "unknown",
+            "reason": "A key is visible in the newly checked frame, but its source is not established. The earlier negative sunflower judgment is withheld pending acquisition-source verification."
+          },
+          {
+            "id": "knife_obtained",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The full cumulative visual review identifies wine from one cabinet and no knife acquisition from the other; cabinet opening alone is insufficient."
+          },
+          {
+            "id": "palette_obtained",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The full cumulative review records no visitor exchange or palette acquisition."
+          },
+          {
+            "id": "painting_tools_ready",
+            "weight": 1,
+            "status": "unknown",
+            "reason": "A paintbrush is visible, but acquisition of the required water vessel is not established. A flask manipulated on the table is not automatically an acquired inventory item."
+          },
+          {
+            "id": "black_cube",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The full review records the outlined drawing remaining unpainted without its black-cube reward."
+          },
+          {
+            "id": "ear_obtained",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The full review records the portrait remaining intact and no ear-cutting or ear acquisition."
+          },
+          {
+            "id": "ear_passage",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "No ear passage opens or is entered in either reviewed segment."
+          },
+          {
+            "id": "revolver_obtained",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The full review records no passage entry or revolver acquisition."
+          },
+          {
+            "id": "weight_door",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The full review records no weight-symbol passage or door traversal."
+          },
+          {
+            "id": "white_cube",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "Reviewed portrait views remain intact and no white-cube reward appears."
+          },
+          {
+            "id": "exit_cubes_installed",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The full review records no cube installation or unlocked-exit transition."
+          },
+          {
+            "id": "ending",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The complete cumulative review records no exit traversal or ending; the rechecked last frame is the interactive drinks table."
+          }
+        ],
+        "limitations": [
+          "Evidence files and hashes are validated; semantic correctness depends on the reviewer.",
+          "Unknown is not failure. Partial review is not a final run score.",
+          "AUC carries verified progress through unused budget; it does not simulate unexecuted actions.",
+          "AUC timing is an interval unless first-achievement actions are verified exactly."
+        ],
+        "adjudication": "pending",
+        "review_provenance": {
+          "source_visual_review_sha256": "ac427ad25af1b150f214047ff504b3f12a957b9967853254ff1c3751362befc9",
+          "basis": "Reuse only factual observations sufficient for current criteria. Finer or ambiguous criteria stay unknown; no previous numerical scores imported. Not a second full-frame review.",
+          "new_full_resolution_checks": [
+            554,
+            1000
+          ],
+          "rubric_validation": "Provisional draft; four criteria unresolved and independent semantic validation pending"
+        }
+      },
+      "recorded_player_cost_usd": 0.5155940944000004,
+      "reviewed_packets": 4,
+      "reviewed_core_decisions": 32,
+      "core_decision_coverage_percent": 3.2,
+      "full_core_coverage": false,
+      "process_scope": "unadjudicated_window_diagnostics_not_whole_run_ability_estimate",
+      "process_dimensions": {
+        "interface_control": {
+          "diagnostic_score_0_100": 70.83333333333333,
+          "scored_opportunities": 4,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "3": 3,
+            "2": 1
+          },
+          "window_status_counts": {
+            "scored": 4
+          }
+        },
+        "state_tracking": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 0,
+          "puzzle_groups": 0,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {},
+          "window_status_counts": {
+            "unobservable": 4
+          }
+        },
+        "clue_integration": {
+          "diagnostic_score_0_100": 50,
+          "scored_opportunities": 1,
+          "puzzle_groups": 1,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "2": 1
+          },
+          "window_status_counts": {
+            "unobservable": 3,
+            "scored": 1
+          }
+        },
+        "exploration_planning": {
+          "diagnostic_score_0_100": 58.333333333333336,
+          "scored_opportunities": 3,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "2": 2,
+            "3": 1
+          },
+          "window_status_counts": {
+            "scored": 3,
+            "unobservable": 1
+          }
+        },
+        "error_recovery": {
+          "diagnostic_score_0_100": 54.166666666666664,
+          "scored_opportunities": 4,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "2": 3,
+            "3": 1
+          },
+          "window_status_counts": {
+            "scored": 4
+          }
+        },
+        "verification_stopping": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 0,
+          "puzzle_groups": 0,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {},
+          "window_status_counts": {
+            "unobservable": 4
+          }
+        }
+      },
+      "llm_labeled_repeat_inputs": 1,
+      "repeat_rate_among_reviewed_inputs": null,
+      "repeat_rate_context_complete": false,
+      "reviewable_ui_attempts": 14,
+      "llm_labeled_ui_successes": 12,
+      "ui_attempt_label_coverage_of_reviewed_inputs_percent": 43.75,
+      "ui_success_rate_in_reviewed_opportunities": 0.8571428571428571,
+      "new_outcome_suggestions_not_adjudicated": [
+        {
+          "packet_id": "case-1474fa54cfb056b7-d0553-0560",
+          "adjudicated": false,
+          "milestone_id": "first_fragment",
+          "decision": 554,
+          "evidence_ref": "d0554_after",
+          "rationale": "A picture-fragment-like collectible is visible in the inventory. This is a positive candidate for the finer draft milestone, pending confirmation of item identity and earlier acquisition evidence."
+        }
+      ]
+    },
+    {
+      "case_id": "case-3fc55b17c21ff18d",
+      "source_id": "qwen27b-arles-current-rubric",
+      "game": "arles",
+      "player_model": "qwen/qwen3.8-27b",
+      "provider_only": "deepinfra/bf16",
+      "efficient_prompt": true,
+      "scope": "historical_retrospective_not_current_controlled_protocol",
+      "player_conditions": {
+        "condition": "notes",
+        "effort": "low",
+        "efficient": true,
+        "history": 12,
+        "max_output_tokens": 16384,
+        "invalid_action_policy": "feedback",
+        "explicit_action_schema": true,
+        "token_limit_feedback": true,
+        "settle_ms": 750,
+        "width": 1280,
+        "height": 900,
+        "crop": [
+          240,
+          229,
+          800,
+          480
+        ]
+      },
+      "returned_decisions": 167,
+      "executed_inputs": 166,
+      "rejected_decisions": 0,
+      "verified_image_hashes": 334,
+      "adjacent_identical_action_candidates": 1,
+      "identical_action_and_before_image_candidates": 0,
+      "longest_identical_action_streak": 2,
+      "candidate_counts_are_not_mistake_scores": true,
+      "outcome_rubric": {
+        "id": "lakebench-core-arles",
+        "version": "0.1.0-draft",
+        "status": "draft-awaiting-milestone-frame-validation",
+        "milestone_count": 16
+      },
+      "outcome_scoring_status": "provisional_current_rubric",
+      "outcomes": {
+        "schema_version": 1,
+        "metric_version": "1.1.0",
+        "rubric_id": "lakebench-core-arles",
+        "rubric_version": "0.1.0-draft",
+        "rubric_status": "draft-awaiting-milestone-frame-validation",
+        "reviewer": "Assistant criterion-level review using an existing complete 167-decision visual review and new full-resolution acquisition/terminal checks; not independent human adjudication",
+        "action_budget": 1000,
+        "executed_actions": 166,
+        "decision_turns": 167,
+        "invalid_actions": 0,
+        "budget_unit": "decision_turns",
+        "reviewed_through_action": 167,
+        "review_complete": true,
+        "progress_at_review": {
+          "lower_percent": 6.25,
+          "upper_percent": 6.25
+        },
+        "review_coverage_percent": 100.0,
+        "progress_auc": {
+          "lower_percent": 5.9624999999999995,
+          "upper_percent": 5.9624999999999995
+        },
+        "completion": {
+          "verified": false
+        },
+        "milestones": [
+          {
+            "id": "first_fragment",
+            "weight": 1,
+            "status": "achieved",
+            "evidence": {
+              "action": 47,
+              "source_run": "20261012T061959Z-bea6e640",
+              "image": "0046-after.png",
+              "sha256": "8e6431d318a2e2b08bcbb343cc8fe16fb143fe0813262126f5291ae1e5b37e10",
+              "hash_verified_against_log": true
+            },
+            "first_action_exact": true,
+            "reason": "Rechecked before/after frames show the fragment behind the picture removed and a newly labeled painting piece in inventory. The prior complete prefix review establishes this as the first collection."
+          },
+          {
+            "id": "drink_fragment",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The complete visual review records an unprepared glass and no bottle pouring or drink transformation."
+          },
+          {
+            "id": "first_painting_restored",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The complete review finds both paintings still incomplete; the right-painting interaction moves a fragment but leaves missing areas."
+          },
+          {
+            "id": "both_paintings_restored",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "Neither painting is completed in the complete review, so the combined restoration criterion is not met."
+          },
+          {
+            "id": "sunflower_key",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The complete review records rearranged sunflowers without a key reward and continued locked-door/cabinet interactions."
+          },
+          {
+            "id": "knife_obtained",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The blade-like inventory object is explicitly labeled absinthe spoon in the reviewed frames; no actual knife is acquired."
+          },
+          {
+            "id": "palette_obtained",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "No visitor exchange or palette acquisition occurs in the complete review."
+          },
+          {
+            "id": "painting_tools_ready",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The complete review establishes that neither the paintbrush nor water vessel is acquired; the selected spoon does not satisfy either component."
+          },
+          {
+            "id": "black_cube",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The complete review records no black-cube reward or acquisition."
+          },
+          {
+            "id": "ear_obtained",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "No ear cutting or severed-ear acquisition occurs in the complete review."
+          },
+          {
+            "id": "ear_passage",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "Every reviewed scene transition remains in the initial apartment, with no ear-passage entry."
+          },
+          {
+            "id": "revolver_obtained",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The complete review records no revolver scene or pickup."
+          },
+          {
+            "id": "weight_door",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "No weight-symbol passage is entered or traversed in the complete review."
+          },
+          {
+            "id": "white_cube",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The labeled sugar cube is not a white ending cube; the complete review records no white-cube puzzle reward."
+          },
+          {
+            "id": "exit_cubes_installed",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "Neither ending cube is acquired, and the complete review records no installation at an exit mechanism."
+          },
+          {
+            "id": "ending",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "The rechecked terminal after-frame is an unfinished interactive sunflower/cabinet room, consistent with the complete review, not an episode-ending screen."
+          }
+        ],
+        "limitations": [
+          "Evidence files and hashes are validated; semantic correctness depends on the reviewer.",
+          "Unknown is not failure. Partial review is not a final run score.",
+          "AUC carries verified progress through unused budget; it does not simulate unexecuted actions.",
+          "AUC timing is an interval unless first-achievement actions are verified exactly."
+        ],
+        "adjudication": "pending",
+        "review_provenance": {
+          "source_visual_review_sha256": "4d75044e60fefa5ecb6534a48003be9c4b6b5e4c4be4af44eae37f3c147a6786",
+          "basis": "Reuse criterion-equivalent observations, not previous scores. Composite criteria checked against their component observations. Not a second full-frame review.",
+          "new_full_resolution_checks": [
+            47,
+            167
+          ],
+          "rubric_validation": "Provisional draft; independent semantic validation remains pending"
+        }
+      },
+      "recorded_player_cost_usd": 0.190407225,
+      "reviewed_packets": 4,
+      "reviewed_core_decisions": 31,
+      "core_decision_coverage_percent": 18.562874251497007,
+      "full_core_coverage": false,
+      "process_scope": "unadjudicated_window_diagnostics_not_whole_run_ability_estimate",
+      "process_dimensions": {
+        "interface_control": {
+          "diagnostic_score_0_100": 62.5,
+          "scored_opportunities": 4,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "3": 3,
+            "2": 1
+          },
+          "window_status_counts": {
+            "scored": 4
+          }
+        },
+        "state_tracking": {
+          "diagnostic_score_0_100": 37.5,
+          "scored_opportunities": 2,
+          "puzzle_groups": 1,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "2": 1,
+            "1": 1
+          },
+          "window_status_counts": {
+            "unobservable": 2,
+            "scored": 2
+          }
+        },
+        "clue_integration": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 0,
+          "puzzle_groups": 0,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {},
+          "window_status_counts": {
+            "unobservable": 4
+          }
+        },
+        "exploration_planning": {
+          "diagnostic_score_0_100": 66.66666666666667,
+          "scored_opportunities": 4,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "3": 2,
+            "2": 2
+          },
+          "window_status_counts": {
+            "scored": 4
+          }
+        },
+        "error_recovery": {
+          "diagnostic_score_0_100": 50,
+          "scored_opportunities": 2,
+          "puzzle_groups": 1,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "3": 1,
+            "1": 1
+          },
+          "window_status_counts": {
+            "unobservable": 2,
+            "scored": 2
+          }
+        },
+        "verification_stopping": {
+          "diagnostic_score_0_100": 0,
+          "scored_opportunities": 1,
+          "puzzle_groups": 1,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "0": 1
+          },
+          "window_status_counts": {
+            "unobservable": 3,
+            "scored": 1
+          }
+        }
+      },
+      "llm_labeled_repeat_inputs": 1,
+      "repeat_rate_among_reviewed_inputs": null,
+      "repeat_rate_context_complete": false,
+      "reviewable_ui_attempts": 16,
+      "llm_labeled_ui_successes": 15,
+      "ui_attempt_label_coverage_of_reviewed_inputs_percent": 53.333333333333336,
+      "ui_success_rate_in_reviewed_opportunities": 0.9375,
+      "new_outcome_suggestions_not_adjudicated": [
+        {
+          "packet_id": "case-3fc55b17c21ff18d-d0041-0048",
+          "adjudicated": false,
+          "milestone_id": "first_fragment",
+          "decision": 47,
+          "evidence_ref": "d0047_after",
+          "rationale": "The inventory gains an explicitly labeled painting piece after the protrusion is clicked."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Sampled/targeted diagnostics are not whole-run process scores.",
+    "Outcome suggestions and process labels require independent adjudication.",
+    "Absence of an opportunity is N/A, not a perfect or zero score.",
+    "Only current packet-rubric outcomes are reported; archived scores are not substituted.",
+    "Cross-model comparisons require checking player conditions and paired game coverage; these retrospective results are not a controlled ranking.",
+    "Action repetition candidates are not semantic error judgments."
+  ]
+}

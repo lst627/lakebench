@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "compiled_on": "2026-10-11",
+  "provenance": "Resource hashes recorded at original trial launch, not a new resource download",
+  "games": [
+    {
+      "game": "the-lake",
+      "source_run_id": "20261011T023203Z-f9a20c84",
+      "url": "https://www.newgrounds.com/portal/view/657107",
+      "browser_version": "153.0.8010.12",
+      "crop": {
+        "x": 240,
+        "y": 229,
+        "width": 800,
+        "height": 480
+      },
+      "game_resources": [
+        {
+          "url": "https://uploads.ungrounded.net/657000/657107_cube-escape-the-lake.swf",
+          "status": 200,
+          "sha256": "2919f42c4d4c4cf25b2eb2e15880baab9078d2d70f1bfb173b5927cff48abdf7",
+          "size_bytes": 2397345
+        }
+      ]
+    },
+    {
+      "game": "arles",
+      "source_run_id": "20261011T023501Z-f4d795b6",
+      "url": "https://www.newgrounds.com/portal/view/659187",
+      "browser_version": "153.0.8010.12",
+      "crop": {
+        "x": 240,
+        "y": 229,
+        "width": 800,
+        "height": 480
+      },
+      "game_resources": [
+        {
+          "url": "https://uploads.ungrounded.net/659000/659187_cube-escape-arles.swf",
+          "status": 200,
+          "sha256": "4fc8d5516cc44550a23e3ab189faa619e4793b4e36f66924c69cfa4c6b6e1ea8",
+          "size_bytes": 2829325
+        }
+      ]
+    },
+    {
+      "game": "harveys-box",
+      "source_run_id": "20261011T023802Z-d89e9951",
+      "url": "https://www.newgrounds.com/portal/view/660098",
+      "browser_version": "153.0.8010.12",
+      "crop": {
+        "x": 240,
+        "y": 229,
+        "width": 800,
+        "height": 480
+      },
+      "game_resources": [
+        {
+          "url": "https://uploads.ungrounded.net/660000/660098_cube-escape-harveys-box.swf",
+          "status": 200,
+          "sha256": "c97a56ae793438c76dc04c5615f43b4bfc463b6607eae791bb68771a89fd5d2f",
+          "size_bytes": 2406868
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "No game binaries bundled",
+    "Hosted Ruffle/frontend assets are not fully pinned",
+    "Hash equality does not prove all puzzles or endings are compatible"
+  ]
+}

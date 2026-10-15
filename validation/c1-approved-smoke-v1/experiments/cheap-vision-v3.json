@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "cheap-vision-v3-explicit",
+  "status": "predeclared-contract-diagnostic-passed",
+  "condition": "notes",
+  "efficient": false,
+  "action_budget": 1000,
+  "history": 12,
+  "max_output_tokens": 16384,
+  "audio_observations": false,
+  "reported_cost_threshold_usd_per_trial": 8,
+  "policy": "No GPT model calls for additional games; this matrix uses only DeepSeek and Qwen.",
+  "model_catalog_snapshot": "experiments/model-snapshot-2026-10-10.json",
+  "trials": [
+    {
+      "id": "deepseek-lake-v3",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "effort": "low",
+      "game": "the-lake",
+      "url": "https://www.newgrounds.com/portal/view/657107",
+      "rubric": "rubrics/the-lake.v1.json"
+    },
+    {
+      "id": "deepseek-arles-v3",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "effort": "low",
+      "game": "arles",
+      "url": "https://www.newgrounds.com/portal/view/659187",
+      "rubric": "rubrics/arles.v1.json"
+    },
+    {
+      "id": "deepseek-harveys-box-v3",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "effort": "low",
+      "game": "harveys-box",
+      "url": "https://www.newgrounds.com/portal/view/660098",
+      "rubric": "rubrics/harveys-box.v1.json"
+    },
+    {
+      "id": "qwen-lake-v3",
+      "model": "qwen/qwen3.8-flash",
+      "effort": null,
+      "game": "the-lake",
+      "url": "https://www.newgrounds.com/portal/view/657107",
+      "rubric": "rubrics/the-lake.v1.json"
+    }
+  ],
+  "limitations": [
+    "Validate each model's screenshot/schema compatibility and each game's launch before paid measured actions.",
+    "Qwen uses provider-default reasoning because the catalogue does not advertise reasoning_effort for this model; this is not a reasoning-matched comparison.",
+    "Harvey's Box has music and timed interactions; record the screenshot-only limitation and any emulator blockers.",
+    "The cost threshold uses returned usage and can overshoot by one request; unknown cost stops further calls.",
+    "One pilot per model/game is not a variance or significance study.",
+    "V1 strict-interface failures are preserved; v2 adds generic tool-error feedback and counts invalid attempts against the budget.",
+    "V3 changes the generic JSON contract and output allowance together; it is a separate condition, not a causal comparison to v1/v2."
+  ],
+  "invalid_action_policy": "feedback",
+  "budget_unit": "decision_turns",
+  "protocol": "PROTOCOL_V3.md",
+  "explicit_action_schema": true,
+  "token_limit_feedback": true
+}

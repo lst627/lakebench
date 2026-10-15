@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "kind": "judge_transport_smoke_operational_audit_not_model_results",
+  "checked_at_utc": "2026-10-15T05:49:32.469548+00:00",
+  "owner_approved_cap_usd": 2,
+  "model": "google/gemini-3.8-flash",
+  "provider_only": "google-ai-studio",
+  "observed_endpoint_name": "Google AI Studio | google/gemini-3.8-flash-20260902",
+  "immutable_model_version_guaranteed": false,
+  "reasoning_effort": "low",
+  "temperature": 1,
+  "max_output_tokens": 16384,
+  "schema_profile_attempted": "full",
+  "provider_max_price_usd_per_million": {
+    "prompt": 0.75,
+    "completion": 3.75
+  },
+  "planned_unique_packets": 8,
+  "attempted_unique_packets": 1,
+  "http_requests": 2,
+  "manual_diagnostic_retries": 1,
+  "automatic_retries": 0,
+  "valid_judgments": 0,
+  "scored_core_decisions": 0,
+  "player_model_calls": 0,
+  "settled_usd": 0,
+  "held_unresolved_usd": 2,
+  "actual_total_cost_usd": null,
+  "budget_note": "All $2 is reserved as unresolved liability, not reported as $2 charged or $0 actual cost. The original $2 pool was not reused: one $1.10 hold plus a separate $0.90 diagnostic allocation.",
+  "allocations": [
+    {
+      "allocation_id": "judge-retrospective-v1-20261014",
+      "historical_ledger_cap_usd": 2.0,
+      "current_authorized_allocation_usd": 1.1,
+      "request_started_at_utc": "2026-10-15T05:35:13Z",
+      "requests": 1,
+      "settled_usd": 0.0,
+      "held_unresolved_usd": 1.1,
+      "implementation_sha256_used": "b23725d300331b318e9e46065f2c9fcd9a9f45022cc87b9fa656775b3bcc8001",
+      "request_sha256": "312e57d6f037792c3b5fb7562b329bce62d6721a5c7addad74c82413b80bed18",
+      "states": [
+        "unknown"
+      ],
+      "observed_http_status": 400,
+      "transport_error_body_retained": false
+    },
+    {
+      "allocation_id": "judge-retrospective-smoke-diagnostic-v1-20261014",
+      "historical_ledger_cap_usd": 0.9,
+      "current_authorized_allocation_usd": 0.9,
+      "request_started_at_utc": "2026-10-15T05:43:20Z",
+      "requests": 1,
+      "settled_usd": 0.0,
+      "held_unresolved_usd": 0.9,
+      "implementation_sha256_used": "52510c5a0f592844367ec9601d4824df267ff25934dac3584778eb1d13ae248b",
+      "request_sha256": "312e57d6f037792c3b5fb7562b329bce62d6721a5c7addad74c82413b80bed18",
+      "states": [
+        "unknown"
+      ],
+      "observed_http_status": 400,
+      "transport_error_body_retained": true
+    }
+  ],
+  "provider_error": {
+    "http_status": 400,
+    "upstream_status": "INVALID_ARGUMENT",
+    "message": "Request contains an invalid argument.",
+    "exact_rejected_argument_known": false
+  },
+  "reconciliation": {
+    "immediate_key_usage_delta_usd": 0,
+    "later_key_wide_counters_changed": true,
+    "per_request_charge_attribution_available": false,
+    "current_utc_day_activity_api_supported": false,
+    "authenticated_activity_browser_available": false,
+    "holds_released": false,
+    "new_paid_calls_allowed": false
+  },
+  "offline_repairs": {
+    "provider_price_filter": "implemented_and_used",
+    "http_error_capture": "implemented_and_used_on_diagnostic",
+    "gemini_subset_v1_schema_profile": "implemented_and_offline_tested_not_live_validated"
+  },
+  "scores": null,
+  "next_action": "Obtain request-level OpenRouter activity evidence for the two Google AI Studio rejections, reconcile existing holds, then test the disclosed schema adapter within remaining approved funds; no automatic restart"
+}

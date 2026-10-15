@@ -1,0 +1,9 @@
+{
+  "trial": "c1-qwen-arles-r1",
+  "passed": true,
+  "matched_responses": 167,
+  "matched_attempts": 167,
+  "settled_nano_usd": 190407225,
+  "held_nano_usd": 0,
+  "scope": "Terminal cell ledger snapshot matched to all response identities, request hashes and reported costs; other pools remain live"
+}

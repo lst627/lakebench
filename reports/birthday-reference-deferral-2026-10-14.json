@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "game": "birthday",
+  "decision_date_local": "2026-10-14",
+  "timezone": "America/Vancouver",
+  "status": "deferred_from_core_benchmark_development",
+  "reason": "Owner proposed dropping the game when its real-time segment became a development obstacle; prioritize the five completed references",
+  "resume_requires_owner_direction": true,
+  "completion_verified": false,
+  "completion_length_established": false,
+  "executed_inputs": 257,
+  "action_kinds": {"click": 191, "wait": 47, "drag": 17, "key": 2},
+  "verified_before_after_image_hashes": 514,
+  "image_hash_failures": 0,
+  "counted_input_settle_ms": 750,
+  "benchmark_player_api_calls": 0,
+  "benchmark_player_cost_usd": 0,
+  "raw_evidence_published": false,
+  "milestone_change_since_146": "Needle collected and installed in gramophone; poster puzzle remains incomplete",
+  "segments": [
+    {
+      "run": "local-birthday-guided-reference-v1/20261014T065715Z-2a1338ab",
+      "inputs": 146,
+      "checkpoint_inputs": 146,
+      "steps_sha256": "a85cca8a3988b342ea0cb5f26bfb1d322d95b819daaf9206f165b4d831eb5e26",
+      "final_sha256": "9652b0283cf199183205e9dd52ec2c3e324d599a177ca4073a64230d9a304a31"
+    },
+    {
+      "run": "local-birthday-guided-reference-v1-resume1/20261014T185206Z-dbd660c0",
+      "inputs": 111,
+      "checkpoint_inputs": 111,
+      "steps_sha256": "0cb6cbe87869ff9038be65dcac233b373aaf95117540b46c50ec7bb3d6351af2",
+      "final_sha256": "f764f615019f61b3e0820de6e4ec1d384734181f1d63072786dea8bb29801930"
+    }
+  ],
+  "latest_preserved_save": {
+    "run": "local-birthday-guided-reference-v1-resume2/20261015T001820Z-bb95b8f7",
+    "status": "manual_stop",
+    "prior_inputs": 257,
+    "new_inputs": 0,
+    "checkpoint_inputs": 0,
+    "restoration_visually_verified": true,
+    "proposed_settle_ms": 0,
+    "measured_inputs_under_proposed_timing": 0
+  },
+  "assistance": ["AI-operated walkthrough reference", "Local screenshot-only poster controller; its executed clicks and waits are included"],
+  "limitations": ["Partial trace, not a completed solution length", "Controller failures are not evidence of game impossibility or a blind model result", "No real-time evaluation protocol was validated by this attempt"],
+  "core_development_games": ["the-lake", "arles", "the-mill", "theatre", "seasons"]
+}

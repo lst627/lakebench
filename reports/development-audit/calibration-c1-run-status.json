@@ -1,0 +1,149 @@
+{
+  "generated_at_utc": "2026-10-12T23:08:32.436251+00:00",
+  "scope": "Saved artifact snapshot; running labels are not live scheduler status, and completion claims are unverified",
+  "trials": [
+    {
+      "trial": "calibration-c1-smoke",
+      "run_id": "20261012T044041Z-f4605f78",
+      "source": "runs/calibration-c1-smoke/20261012T044041Z-f4605f78/summary.json",
+      "source_sha256": "6011a6fecacc0cdc099e676b28dd2059cf207d5f8d4caea2f92bdaae9053633d",
+      "final_summary_present": true,
+      "record": {
+        "status": "action_budget",
+        "completion_verified": null,
+        "actions_executed": 24,
+        "input_tokens": 45076,
+        "output_tokens": 16832,
+        "total_tokens": 61908,
+        "estimated_cost_usd": 0.010494601599999999,
+        "decisions_received": 25,
+        "invalid_actions": 1,
+        "budget_unit": "decision_turns",
+        "play_seconds": 329.52945704897866
+      }
+    },
+    {
+      "trial": "c1-deepseek-lake-r1",
+      "run_id": "20261012T053724Z-b2fc2a09",
+      "source": "runs/c1-deepseek-lake-r1/20261012T053724Z-b2fc2a09/summary.json",
+      "source_sha256": "9ab4de4bed505c796d045920a18d6ba1da4bc6eb5d9cc4f44498cdd47dcecff1",
+      "final_summary_present": true,
+      "record": {
+        "status": "interrupted",
+        "completion_verified": null,
+        "actions_executed": 935,
+        "input_tokens": 2100187,
+        "output_tokens": 596319,
+        "total_tokens": 2696506,
+        "estimated_cost_usd": 0.44035958399999997,
+        "decisions_received": 994,
+        "invalid_actions": 59,
+        "budget_unit": "decision_turns",
+        "termination_signal": "SIGTERM",
+        "play_seconds": 13862.216021957342
+      }
+    },
+    {
+      "trial": "c1-deepseek-arles-r1",
+      "run_id": "20261012T061701Z-fd0a041f",
+      "source": "runs/c1-deepseek-arles-r1/20261012T061701Z-fd0a041f/summary.json",
+      "source_sha256": "2e611c9c799406acda18c73d67e8f5e5268a33fd8fabe6b44c3b470dab3edf5f",
+      "final_summary_present": true,
+      "record": {
+        "status": "interrupted",
+        "completion_verified": null,
+        "actions_executed": 533,
+        "input_tokens": 1240075,
+        "output_tokens": 759129,
+        "total_tokens": 1999204,
+        "estimated_cost_usd": 0.43219728159999937,
+        "decisions_received": 573,
+        "invalid_actions": 40,
+        "budget_unit": "decision_turns",
+        "termination_signal": "SIGTERM",
+        "play_seconds": 14340.013591874857
+      }
+    },
+    {
+      "trial": "c1-deepseek-case23-r1",
+      "run_id": "20261012T061804Z-5c293f13",
+      "source": "runs/c1-deepseek-case23-r1/20261012T061804Z-5c293f13/summary.json",
+      "source_sha256": "1d047ed2669c43262e40cfb5ab32f00b632d3192906e75af085b2184a3232b93",
+      "final_summary_present": true,
+      "record": {
+        "status": "interrupted",
+        "completion_verified": null,
+        "actions_executed": 737,
+        "input_tokens": 1560063,
+        "output_tokens": 681725,
+        "total_tokens": 2241788,
+        "estimated_cost_usd": 0.42579984160000023,
+        "decisions_received": 752,
+        "invalid_actions": 15,
+        "budget_unit": "decision_turns",
+        "termination_signal": "SIGTERM",
+        "play_seconds": 14274.233025775291
+      }
+    },
+    {
+      "trial": "c1-qwen-lake-r1",
+      "run_id": "20261012T061906Z-e249fffe",
+      "source": "runs/c1-qwen-lake-r1/20261012T061906Z-e249fffe/progress.json",
+      "source_sha256": "40f516ffbbd1c4beddd488c3392a92134e1cc107f19b6123e65fa30fa703edc3",
+      "final_summary_present": false,
+      "record": {
+        "status": "running",
+        "completion_verified": null,
+        "actions_executed": 589,
+        "input_tokens": 1433183,
+        "output_tokens": 493029,
+        "total_tokens": 1926212,
+        "estimated_cost_usd": 1.0875452250000004,
+        "decisions_received": 592,
+        "invalid_actions": 3,
+        "budget_unit": "decision_turns",
+        "play_seconds": 14346.27725629881
+      }
+    },
+    {
+      "trial": "c1-qwen-arles-r1",
+      "run_id": "20261012T061959Z-bea6e640",
+      "source": "runs/c1-qwen-arles-r1/20261012T061959Z-bea6e640/summary.json",
+      "source_sha256": "8c79a908b33ad71a584d0a1944c39f8e8e68c00ef6bda1b47810a8a0b864e259",
+      "final_summary_present": true,
+      "record": {
+        "status": "completion_claim_unverified",
+        "completion_verified": null,
+        "actions_executed": 166,
+        "input_tokens": 378290,
+        "output_tokens": 79143,
+        "total_tokens": 457433,
+        "estimated_cost_usd": 0.190407225,
+        "decisions_received": 167,
+        "invalid_actions": 0,
+        "budget_unit": "decision_turns",
+        "play_seconds": 2473.1064204922877
+      }
+    },
+    {
+      "trial": "c1-qwen-case23-r1",
+      "run_id": "20261012T062059Z-8cbf6a45",
+      "source": "runs/c1-qwen-case23-r1/20261012T062059Z-8cbf6a45/progress.json",
+      "source_sha256": "0124c6c547d25c779d23d22ebbd6073bd3f3266c107bb465c548aeef6518760e",
+      "final_summary_present": false,
+      "record": {
+        "status": "running",
+        "completion_verified": null,
+        "actions_executed": 973,
+        "input_tokens": 2201858,
+        "output_tokens": 427623,
+        "total_tokens": 2629481,
+        "estimated_cost_usd": 1.0459004250000008,
+        "decisions_received": 977,
+        "invalid_actions": 4,
+        "budget_unit": "decision_turns",
+        "play_seconds": 14089.948711706791
+      }
+    }
+  ]
+}

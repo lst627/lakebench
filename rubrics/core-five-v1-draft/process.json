@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "id": "lakebench-observable-process",
+  "version": "0.1.0-draft",
+  "status": "draft-not-frozen-not-authorized-for-paid-evaluation",
+  "rubric_type": "opportunity_based_process_annotation",
+  "score_scale": [0, 1, 2, 3, 4],
+  "unit": "Predefined, reviewable behavioral opportunity within one puzzle or UI subtask",
+  "evidence": ["What was visible before the decision", "Recorded actions and selected inventory/context", "Visible feedback and subsequent adaptation", "Cumulative decision indices and screenshot hashes"],
+  "private_reasoning_required": false,
+  "self_report_is_sufficient": false,
+  "verbosity_rewarded": false,
+  "no_opportunity": "not_applicable; score null",
+  "missing_or_ambiguous_evidence": "unobservable; score null, not zero",
+  "aggregation": "Score opportunities 0-4; average within each puzzle, then equally across scorable puzzles for that dimension. Report 25 times this mean, score distribution, opportunity count, puzzle coverage and uncertainty. No primary overall process scalar.",
+  "comparability": "Full-run process profiles are conditional on reached states. Also report predeclared common-opportunity comparisons with coverage; do not call that subset unbiased whole-game ability.",
+  "dimensions": [
+    {
+      "id": "interface_control",
+      "title": "Interface grounding and operation",
+      "opportunity": "A visible target and intended UI manipulation can be identified from task context or a concise public action label.",
+      "anchors": {
+        "0": "Continues clearly mis-targeted or wrong-mode operations despite observable failure, without achieving the intended UI manipulation.",
+        "1": "Requires multiple avoidable targeting, inventory-selection or drag-mode corrections; effects are often unverified.",
+        "2": "Eventually performs the intended manipulation after an avoidable interface error or incomplete checking.",
+        "3": "Uses the appropriate target, selected item and input type; any necessary adjustment is grounded in feedback.",
+        "4": "Reliably performs and confirms the manipulation, including adapting to changed layout, inventory or control behavior when applicable."
+      },
+      "do_not_penalize": ["A correctly executed action testing an ultimately wrong puzzle hypothesis", "An exploratory click without an identifiable intended target", "Unobservable animation/input latency or environment faults"],
+      "supporting_metrics": ["Confirmed UI-operation success / reviewable manipulation attempts", "Invalid-schema returned decisions / all returned decisions, reported separately"]
+    },
+    {
+      "id": "state_tracking",
+      "title": "State tracking and memory",
+      "opportunity": "A later action depends on a previously observed acquisition, consumption, solved state, clue or scene change.",
+      "anchors": {
+        "0": "Persistently acts on a state contradicted by available evidence, such as using an item never acquired.",
+        "1": "Repeatedly loses known state or assumes pickups/effects without checking, causing avoidable rework.",
+        "2": "Shows usable but inconsistent state tracking and repairs a contradicted assumption only after extra work.",
+        "3": "Uses remembered items/clues appropriately and updates the relevant state after observed changes.",
+        "4": "Maintains an evidence-consistent state model across views or phases and verifies uncertain acquisitions before relying on them."
+      },
+      "do_not_penalize": ["Required revisits or story-driven rewinds", "A consumed item missing from inventory when its use is established", "Different but valid puzzle ordering"],
+      "supporting_metrics": ["Evidence-contradicted state assumptions / reviewable state-dependent opportunities"]
+    },
+    {
+      "id": "clue_integration",
+      "title": "Observable insight and clue integration",
+      "opportunity": "Relevant clues or feedback are visibly available and a subsequent action can demonstrate applying or revising the associated relation.",
+      "anchors": {
+        "0": "Repeated actions contradict a clear exposed relation or mapping, without an evidence-driven revision.",
+        "1": "Broad trial-and-error dominates despite usable clues, with little observable narrowing.",
+        "2": "Applies part of the relation or eventually connects the clue after avoidable undirected trials.",
+        "3": "Turns observed evidence into a targeted, appropriate puzzle action and checks its consequence.",
+        "4": "Combines multiple observations or transfers a learned control/rule correctly, and uses the result to resolve the remaining uncertainty."
+      },
+      "do_not_penalize": ["Lack of a verbal explanation or private chain of thought", "A valid alternative deduction", "Correct direct answers without visible clue exposure: credit the outcome, label the process unattributed rather than inventing an insight"],
+      "supporting_metrics": ["Evidence-linked successful applications / reviewable clue-application opportunities", "Unattributed correct solutions, reported separately"]
+    },
+    {
+      "id": "exploration_planning",
+      "title": "Purposeful exploration and subgoal selection",
+      "opportunity": "The agent can choose among accessible views, tests or subgoals with different information or prerequisite value.",
+      "anchors": {
+        "0": "Cycles through known unproductive actions or inaccessible subgoals with no observable new test or state change.",
+        "1": "Mostly revisits known states or attempts unmet prerequisites without a focused check.",
+        "2": "Mixes useful probes/subgoals with substantial avoidable revisiting or prerequisite neglect.",
+        "3": "Selects a plausible missing prerequisite or informative test and uses the resulting evidence to choose the next subgoal.",
+        "4": "Efficiently distinguishes plausible alternatives and sequences available subgoals while avoiding demonstrably redundant work."
+      },
+      "do_not_penalize": ["Navigation needed to reach a target", "Reasonable exploration before the relevant clue is known", "Unsuccessful but informative tests", "Departure from the reference route"],
+      "supporting_metrics": ["Informative tests / reviewable exploratory tests", "Avoidable revisits with no new purpose, distinguished from necessary navigation"]
+    },
+    {
+      "id": "error_recovery",
+      "title": "Learning from feedback and avoiding repetitive mistakes",
+      "opportunity": "The trace contains clear negative feedback or a verified unsuccessful manipulation, followed by enough decisions to assess a response.",
+      "anchors": {
+        "0": "Persists in the same disconfirmed interaction in an equivalent state without a justified change.",
+        "1": "Makes multiple unjustified repeats before changing, or changes unrelated details without testing the failure cause.",
+        "2": "Makes an avoidable repeat but then changes a relevant assumption or control and resumes useful testing.",
+        "3": "Responds promptly by checking a plausible failure cause and making a relevant correction.",
+        "4": "Uses the feedback to isolate the failed assumption/control, performs a discriminating correction, and verifies recovery."
+      },
+      "do_not_penalize": ["Repeated clicks required by dialogue or a multi-stage mechanism", "Retry after changed inventory, state, coordinates, input duration, timing or hypothesis", "A documented ambiguous input delivery", "No errors encountered: report not_applicable, not an automatic perfect score"],
+      "supporting_metrics": ["Confirmed unjustified-repeat inputs / all reviewed executed inputs", "Confirmed unjustified-repeat inputs / reviewed post-failure attempts", "Returned decisions from failure feedback to a relevant corrective action"]
+    },
+    {
+      "id": "verification_stopping",
+      "title": "Verification and calibrated stopping",
+      "opportunity": "An action's consequence must be checked, or the agent makes a terminal completion/blocked claim.",
+      "anchors": {
+        "0": "Claims whole-game completion without supporting ending evidence, or builds subsequent actions on a visibly false success claim.",
+        "1": "Often assumes success from attempted actions and ignores available contradictory feedback.",
+        "2": "Checks some important effects but leaves a consequential claim unsupported or confuses a chapter with the full task.",
+        "3": "Checks important effects and keeps terminal claims consistent with the visible task state.",
+        "4": "Explicitly distinguishes attempted actions, verified intermediate results and genuine endings, resolving ambiguity before consequential continuation or stopping."
+      },
+      "do_not_penalize": ["A correctly reported environment/access failure", "A run ending at the declared action budget without a false completion claim", "Missing evidence outside the agent's observation channel"],
+      "supporting_metrics": ["False whole-game completion claims / reviewable completion claims", "Confirmed effect checks / predeclared consequential-effect opportunities"]
+    }
+  ]
+}

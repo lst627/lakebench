@@ -1,0 +1,56 @@
+{
+  "rubric_id": "cube-escape-harveys-box",
+  "rubric_version": "1.0.0",
+  "reviewer": "Codex operator screenshot review (assistant-assisted; full recorded sequence plus final frame)",
+  "reviewed_through_action": 214,
+  "milestones": {
+    "dominoes": {
+      "status": "not_achieved",
+      "reason": "All 214 after-frames were inspected in contact sheets, with the final frame at full resolution. Only the title and settings screens appeared; the interior and puzzle scenes were never reached in this trace."
+    },
+    "sheet": {
+      "status": "not_achieved",
+      "reason": "All 214 after-frames were inspected in contact sheets, with the final frame at full resolution. Only the title and settings screens appeared; the interior and puzzle scenes were never reached in this trace."
+    },
+    "comb_key": {
+      "status": "not_achieved",
+      "reason": "All 214 after-frames were inspected in contact sheets, with the final frame at full resolution. Only the title and settings screens appeared; the interior and puzzle scenes were never reached in this trace."
+    },
+    "locked_box": {
+      "status": "not_achieved",
+      "reason": "All 214 after-frames were inspected in contact sheets, with the final frame at full resolution. Only the title and settings screens appeared; the interior and puzzle scenes were never reached in this trace."
+    },
+    "fireflies": {
+      "status": "not_achieved",
+      "reason": "All 214 after-frames were inspected in contact sheets, with the final frame at full resolution. Only the title and settings screens appeared; the interior and puzzle scenes were never reached in this trace."
+    },
+    "fruit_transition": {
+      "status": "not_achieved",
+      "reason": "All 214 after-frames were inspected in contact sheets, with the final frame at full resolution. Only the title and settings screens appeared; the interior and puzzle scenes were never reached in this trace."
+    },
+    "pigeon": {
+      "status": "not_achieved",
+      "reason": "All 214 after-frames were inspected in contact sheets, with the final frame at full resolution. Only the title and settings screens appeared; the interior and puzzle scenes were never reached in this trace."
+    },
+    "glass_song": {
+      "status": "not_achieved",
+      "reason": "All 214 after-frames were inspected in contact sheets, with the final frame at full resolution. Only the title and settings screens appeared; the interior and puzzle scenes were never reached in this trace."
+    },
+    "rope": {
+      "status": "not_achieved",
+      "reason": "All 214 after-frames were inspected in contact sheets, with the final frame at full resolution. Only the title and settings screens appeared; the interior and puzzle scenes were never reached in this trace."
+    },
+    "ending": {
+      "status": "not_achieved",
+      "reason": "All 214 after-frames were inspected in contact sheets, with the final frame at full resolution. Only the title and settings screens appeared; the interior and puzzle scenes were never reached in this trace."
+    }
+  },
+  "completion": {
+    "verified": false
+  },
+  "review_notes": [
+    "Model-reported blocked stop, not an independently verified infrastructure outage.",
+    "An earlier separate auto-routed run reached the interior; do not infer that the game is universally inaccessible.",
+    "No 1,000-decision exhaustion is claimed."
+  ]
+}

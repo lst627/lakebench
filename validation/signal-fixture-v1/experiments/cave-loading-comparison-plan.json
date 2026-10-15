@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "trial": "v4-cave-loading-comparison",
+  "classification": "Model-free environment repair experiment, not an equivalent model-trial retry",
+  "account": "example-account",
+  "partition": "ckpt",
+  "qos": "ckpt",
+  "cpus": 2,
+  "memory_gb": 8,
+  "gpus": 0,
+  "wall_limit": "00:10:00",
+  "conditions": [
+    {"id":"v4-cave-loading-capture","capture_exact_swf_before_delivery":true,"translation_relay":false},
+    {"id":"v4-cave-loading-relay","capture_exact_swf_before_delivery":true,"translation_relay":true}
+  ],
+  "translation_relay_scope": "Only the public cave-translations.xml URL; preserve bytes; add origin permission only for uploads.ungrounded.net; refuse redirects/non-200/HTML",
+  "unchanged": "Browser version, fresh context, viewport, locale, game URL and recorded six-action launch prefix",
+  "interpretation": "A visible repair is candidate environment evidence only. Version and approve it before any paid evaluation. Never retrofit new hashes onto the old run.",
+  "paid_execution_authorized": false,
+  "followup_condition": {"id":"v4-cave-loading-relay-v2","capture_exact_swf_before_delivery":true,"translation_relay":true,"change":"Match cache queries only on the exact SWF origin/path; require observed relay delivery; record XML tag structure without text","resources":"Same 2 CPUs, 8 GB, no GPUs, ten-minute ceiling","not_equivalent_retry":true},
+  "corrected_followup": {"id":"v4-cave-loading-relay-v3","change":"Anchor URL matching at the beginning so embedding wrapper URLs do not match merely by containing the asset URL","otherwise_same_as":"v4-cave-loading-relay-v2","paid_execution_authorized":false}
+}

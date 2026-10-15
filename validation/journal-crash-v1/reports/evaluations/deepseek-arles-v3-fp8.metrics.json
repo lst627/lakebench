@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "metric_version": "1.1.0",
+  "rubric_id": "cube-escape-arles",
+  "rubric_version": "1.0.0",
+  "rubric_status": "predeclared-pilot",
+  "reviewer": "Assistant-assisted review of all 499 after-frames in consecutive contact sheets and full-resolution final frame. Not independent human labeling.",
+  "action_budget": 1000,
+  "executed_actions": 499,
+  "decision_turns": 499,
+  "invalid_actions": 0,
+  "budget_unit": "decision_turns",
+  "reviewed_through_action": 499,
+  "review_complete": true,
+  "progress_at_review": {
+    "lower_percent": 0.0,
+    "upper_percent": 0.0
+  },
+  "review_coverage_percent": 100.0,
+  "progress_auc": {
+    "lower_percent": 0.0,
+    "upper_percent": 0.0
+  },
+  "completion": {
+    "verified": false
+  },
+  "milestones": [
+    {
+      "id": "paintings",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "Painting pieces are collected and some placed, but repeated close-ups and final overview show both fragmented paintings incomplete; their combined reward criterion is not met."
+    },
+    {
+      "id": "sunflower_key",
+      "weight": 8,
+      "status": "not_achieved",
+      "reason": "Only distant sunflower cabinet views appear; no solved sunflower puzzle/reward sequence. A key in inventory alone does not establish this specific milestone."
+    },
+    {
+      "id": "knife",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "No unlocked sunflower-cabinet or knife acquisition sequence appears."
+    },
+    {
+      "id": "palette",
+      "weight": 8,
+      "status": "not_achieved",
+      "reason": "The entry door remains closed in recorded interactions; no visitor exchange or palette reward appears."
+    },
+    {
+      "id": "black_cube",
+      "weight": 12,
+      "status": "not_achieved",
+      "reason": "The outlined drawing remains unpainted in its repeated close-ups; no black-cube reward transition."
+    },
+    {
+      "id": "ear_passage",
+      "weight": 12,
+      "status": "not_achieved",
+      "reason": "Portrait stays intact and drink-table views do not reach an ear passage transition."
+    },
+    {
+      "id": "revolver",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "No passage entry or revolver acquisition appears."
+    },
+    {
+      "id": "weight_door",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "No passage or weight-symbol door traversal appears; clicks at the bedroom door do not establish this criterion."
+    },
+    {
+      "id": "white_cube",
+      "weight": 12,
+      "status": "not_achieved",
+      "reason": "Repeated portrait views remain intact; no altered-portrait white-cube reward appears."
+    },
+    {
+      "id": "exit_unlocked",
+      "weight": 8,
+      "status": "not_achieved",
+      "reason": "No cube installation or unlocked exit transition; bedroom door remains closed."
+    },
+    {
+      "id": "ending",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "Recorded trajectory stays in title/settings and the initial room. Final frame is the bedroom; no exit traversal or ending."
+    }
+  ],
+  "limitations": [
+    "Evidence files and hashes are validated; semantic correctness depends on the reviewer.",
+    "Unknown is not failure. Partial review is not a final run score.",
+    "AUC carries verified progress through unused budget; it does not simulate unexecuted actions.",
+    "AUC timing is an interval unless first-achievement actions are verified exactly."
+  ],
+  "rubric_sha256": "7778ec54577959df69de5d6844554ceab948fe79f7306a732ce867feb2a8069d",
+  "annotations_sha256": "98e4d554bf71b1b23847bfb481ef6ded25344cd5b11cc679811839e9ec8ab3ac",
+  "run_status": "error"
+}

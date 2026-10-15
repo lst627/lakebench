@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "purpose": "Current core-five rubric only; descriptive retrospective comparison of available audited trajectories, not controlled ranking",
+  "player_runs_authorized": false,
+  "judge_api_spending_authorized": false,
+  "target_matrix": {"models":["deepseek/deepseek-v4.1-flash","qwen/qwen3.8-27b"],"games":["the-lake","arles"],"paired_games_required":true},
+  "missing_cells": [{"model":"qwen/qwen3.8-27b","game":"the-lake","status":"not_scored","reason":"Only an infrastructure-interrupted local prefix and older remote status snapshot are available; do not score them as model outcomes or infer server liveness."}],
+  "runs": [
+    {"id":"deepseek-lake-current-rubric","game":"the-lake","run":"runs/cluster-results/pinned-final/deepseek-lake-v3-fp8/20261011T023203Z-f9a20c84","artifact_root":"runs/cluster-results/pinned-final","evaluation_validity":"valid_model_trial","expected_decisions":1000,"declared_budget":1000,"draft_outcome_rubric":"rubrics/core-five-v1-draft/the-lake.json","outcome_annotations":"reports/evaluations/core-five-v1/deepseek-lake.json","diagnostic_anchors":[809]},
+    {"id":"deepseek-arles-current-rubric","game":"arles","run":"runs/cluster-results/pinned-final/deepseek-arles-v3-fp8-recovery1/20261011T084806Z-5da14edc","artifact_root":"runs/cluster-results/pinned-final","evaluation_validity":"valid_model_trial","expected_decisions":1000,"declared_budget":1000,"draft_outcome_rubric":"rubrics/core-five-v1-draft/arles.json","outcome_annotations":"reports/evaluations/core-five-v1/deepseek-arles.json","diagnostic_anchors":[1000]},
+    {"id":"qwen27b-arles-current-rubric","game":"arles","run":"runs/calibration-c1-evidence/c1-qwen-arles-r1/20261012T061959Z-bea6e640","artifact_root":"runs/calibration-c1-evidence","evaluation_validity":"valid_model_trial","expected_decisions":167,"declared_budget":1000,"draft_outcome_rubric":"rubrics/core-five-v1-draft/arles.json","outcome_annotations":"reports/evaluations/core-five-v1/qwen27b-arles.json","diagnostic_anchors":[167]}
+  ],
+  "comparison_limitations": ["DeepSeek efficiency prompt false versus Qwen true; historical cohorts are not controlled counterparts","Provider/precision and output-token/history settings must remain disclosed","Qwen stopped on a false completion claim at 167 decisions; do not pad it with fabricated actions","No cross-game model ranking and no full-matrix average while the Qwen Lake cell is unavailable","The current rubric and assistant annotations remain provisional and unadjudicated","Prior external judge campaign has $2 unresolved holds; this preparation authorizes no paid calls"]
+}

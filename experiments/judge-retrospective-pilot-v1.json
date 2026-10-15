@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "purpose": "Retrospective rubric/judge development on completed historical 1000-decision traces; not final controlled comparison",
+  "source_workspace": "Supply --workspace pointing to the private evidence workspace; raw trajectories are not in GitHub",
+  "player_runs_authorized": false,
+  "judge_api_spending_authorized": false,
+  "runs": [
+    {
+      "id": "historical-deepseek-lake-1000",
+      "game": "the-lake",
+      "run": "runs/cluster-results/pinned-final/deepseek-lake-v3-fp8/20261011T023203Z-f9a20c84",
+      "artifact_root": "runs/cluster-results/pinned-final",
+      "evaluation_validity": "valid_model_trial",
+      "expected_decisions": 1000,
+      "declared_budget": 1000,
+      "historical_rubric": "rubrics/the-lake.v1.json",
+      "historical_annotations": "reports/evaluations/deepseek-lake-v3-fp8.annotations.json",
+      "draft_outcome_rubric": "rubrics/core-five-v1-draft/the-lake.json",
+      "diagnostic_anchors": [809]
+    },
+    {
+      "id": "historical-deepseek-arles-1000",
+      "game": "arles",
+      "run": "runs/cluster-results/pinned-final/deepseek-arles-v3-fp8-recovery1/20261011T084806Z-5da14edc",
+      "artifact_root": "runs/cluster-results/pinned-final",
+      "evaluation_validity": "valid_model_trial",
+      "expected_decisions": 1000,
+      "declared_budget": 1000,
+      "historical_rubric": "rubrics/arles.v1.json",
+      "historical_annotations": "reports/evaluations/deepseek-arles-v3-fp8-recovery1.annotations.json",
+      "draft_outcome_rubric": "rubrics/core-five-v1-draft/arles.json",
+      "diagnostic_anchors": [1000]
+    }
+  ],
+  "limitations": ["Both historical traces lack the later efficiency prompt", "Original outcomes were assistant-reviewed, not independent human gold", "Operationally interrupted prefixes are excluded", "Old rubric scores are preserved, not silently replaced by the new draft"]
+}

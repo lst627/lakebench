@@ -1,0 +1,85 @@
+{
+  "generated_at_utc": "2026-10-12T23:08:32.427921+00:00",
+  "scope": "C1 documentation snapshot; not an execution ledger or invoice reconciliation",
+  "protocol_sha256": "392084b21bb460eba6e774401ad0a23aac7e13d0247385d77071860b421ea38e",
+  "cap_nano_usd": 20000000000,
+  "extra_attempt_limit": 20,
+  "halted": false,
+  "settled_nano_usd": 3632705123,
+  "held_nano_usd": 200000000,
+  "recovery_claim_count": 0,
+  "attempt_states": [
+    {
+      "state": "settled",
+      "attempts": 4080
+    },
+    {
+      "state": "unknown",
+      "attempts": 1
+    }
+  ],
+  "pools": [
+    {
+      "name": "primary:deepseek/deepseek-v4.1-flash:arles:r1",
+      "cap_nano_usd": 2000000000,
+      "attempts": 573,
+      "settled_nano_usd": 432197512,
+      "held_nano_usd": 0
+    },
+    {
+      "name": "primary:deepseek/deepseek-v4.1-flash:case-23:r1",
+      "cap_nano_usd": 2000000000,
+      "attempts": 752,
+      "settled_nano_usd": 425800143,
+      "held_nano_usd": 0
+    },
+    {
+      "name": "primary:deepseek/deepseek-v4.1-flash:the-lake:r1",
+      "cap_nano_usd": 2000000000,
+      "attempts": 994,
+      "settled_nano_usd": 440359982,
+      "held_nano_usd": 0
+    },
+    {
+      "name": "primary:qwen/qwen3.8-27b:arles:r1",
+      "cap_nano_usd": 3000000000,
+      "attempts": 167,
+      "settled_nano_usd": 190407225,
+      "held_nano_usd": 0
+    },
+    {
+      "name": "primary:qwen/qwen3.8-27b:case-23:r1",
+      "cap_nano_usd": 3000000000,
+      "attempts": 978,
+      "settled_nano_usd": 1045900425,
+      "held_nano_usd": 200000000
+    },
+    {
+      "name": "primary:qwen/qwen3.8-27b:the-lake:r1",
+      "cap_nano_usd": 3000000000,
+      "attempts": 592,
+      "settled_nano_usd": 1087545225,
+      "held_nano_usd": 0
+    },
+    {
+      "name": "retry-reserve",
+      "cap_nano_usd": 4000000000,
+      "attempts": 0,
+      "settled_nano_usd": 0,
+      "held_nano_usd": 0
+    },
+    {
+      "name": "smoke",
+      "cap_nano_usd": 1000000000,
+      "attempts": 25,
+      "settled_nano_usd": 10494611,
+      "held_nano_usd": 0
+    }
+  ],
+  "source": "runs/calibration-c1/ledger.sqlite",
+  "limitations": [
+    "Held amounts are not free or reconciled charges.",
+    "Historical pilot charges are outside this C1 snapshot.",
+    "Do not initialize or reset execution accounting from this document."
+  ]
+}

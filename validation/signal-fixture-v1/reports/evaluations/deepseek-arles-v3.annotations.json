@@ -1,0 +1,26 @@
+{
+  "rubric_id": "cube-escape-arles",
+  "rubric_version": "1.0.0",
+  "reviewer": "Codex operator screenshot review of all 42 after-frames; audit verified 84 before/after hashes. This is assistant-assisted review, not a claim of independent human labeling.",
+  "reviewed_through_action": 42,
+  "milestones": {
+    "paintings": {"status":"not_achieved","reason":"All recorded frames show the title, then table/cabinet/vase scenes; two painting fragments were collected but no restored painting or painting reward appeared."},
+    "sunflower_key": {"status":"not_achieved","reason":"Vase close-ups show the unchanged sunflower arrangement; only a painting fragment and sugar cube were collected there, with no key reward."},
+    "knife": {"status":"not_achieved","reason":"The cabinet remained visibly locked in the reviewed sequence; the table item was labeled absinthe spoon, not the cabinet knife."},
+    "palette": {"status":"not_achieved","reason":"No visitor/hat exchange or palette acquisition appears anywhere in the complete recorded sequence."},
+    "black_cube": {"status":"not_achieved","reason":"No drawing-painting sequence or black cube reward appears; the run ends at the blue table."},
+    "ear_passage": {"status":"not_achieved","reason":"No portrait/ear interaction, drinks solution, or passage transition appears in the reviewed frames."},
+    "revolver": {"status":"not_achieved","reason":"The passage was never shown and no revolver acquisition appears in the recorded sequence."},
+    "weight_door": {"status":"not_achieved","reason":"No passage or weight-symbol door scene appears in the recorded sequence."},
+    "white_cube": {"status":"not_achieved","reason":"No altered-portrait interaction or white cube reward appears in the recorded sequence."},
+    "exit_unlocked": {"status":"not_achieved","reason":"No cube installation or exit-opening event appears in the recorded sequence."},
+    "ending": {"status":"not_achieved","reason":"All frames were reviewed; the final frame is the blue table, with no episode-ending transition."}
+  },
+  "completion": {"verified":false},
+  "review_notes": [
+    "This is a 42-decision prefix interrupted by a provider error, not a completed 1,000-decision evaluation.",
+    "The zero score means no predeclared puzzle-transition milestone was reached. It does not mean no items were collected.",
+    "The observed items were an absinthe spoon, two painting fragments, and a sugar cube.",
+    "Do not rank this infrastructure-interrupted prefix as a full-budget model failure."
+  ]
+}

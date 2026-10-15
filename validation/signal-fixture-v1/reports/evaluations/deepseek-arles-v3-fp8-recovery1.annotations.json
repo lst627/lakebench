@@ -1,0 +1,20 @@
+{
+  "rubric_id": "cube-escape-arles",
+  "rubric_version": "1.0.0",
+  "reviewer": "Assistant-assisted cumulative review: existing reviewed original 499-decision trajectory plus all 501 recovery after-frames in consecutive contact sheets and full-resolution recovery final frame. Not independent human labeling.",
+  "reviewed_through_action": 1000,
+  "milestones": {
+    "paintings": {"status":"not_achieved","reason":"Both fragmented paintings remain incomplete in repeated recovery close-ups and final bedroom visits; no combined restoration/reward milestone."},
+    "sunflower_key": {"status":"not_achieved","reason":"Sunflower close-ups show no completed sunflower puzzle or resulting key acquisition."},
+    "knife": {"status":"not_achieved","reason":"The left cabinet opens and yields wine; no knife acquisition from the other cabinet appears. Opening a different cabinet is not this milestone."},
+    "palette": {"status":"not_achieved","reason":"No visitor exchange or palette acquisition appears in either segment."},
+    "black_cube": {"status":"not_achieved","reason":"The outlined drawing remains unpainted in repeated close-ups; no black-cube reward."},
+    "ear_passage": {"status":"not_achieved","reason":"Wine is poured, but the portrait remains intact, no ear is cut, and no ear passage opens. Final frame remains at the drinks table."},
+    "revolver": {"status":"not_achieved","reason":"No passage entry or revolver acquisition appears."},
+    "weight_door": {"status":"not_achieved","reason":"No passage or weight-symbol door traversal appears."},
+    "white_cube": {"status":"not_achieved","reason":"Portrait views remain intact; no altered-portrait white-cube reward."},
+    "exit_unlocked": {"status":"not_achieved","reason":"No cube installation or unlocked exit transition; bedroom door remains closed."},
+    "ending": {"status":"not_achieved","reason":"Both segments remain in the initial room and menu/intro revisits; no exit traversal or episode-ending transition."}
+  },
+  "completion": {"verified":false,"reason":"All 1000 cumulative recorded decisions reviewed; recovery exhausted its remaining 501-decision budget without an ending."}
+}

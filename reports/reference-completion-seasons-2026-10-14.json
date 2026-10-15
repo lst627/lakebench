@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "review_kind": "operator_visual_ending_review_and_image_hash_audit",
+  "game": "seasons",
+  "completion_date_local": "2026-10-14",
+  "timezone": "America/Los_Angeles",
+  "reference_type": "AI_operated_walkthrough_assisted_unoptimized",
+  "minimum_solution_length_claimed": false,
+  "completion_visually_verified": true,
+  "ending": "Final Spring phone transformation, disappearing furniture, grey dot/tree/window transition and explicit the end ? screen",
+  "inputs_through_ending": 781,
+  "executed_inputs": 781,
+  "post_ending_inputs": 0,
+  "action_kinds": {
+    "click": 768,
+    "wait": 10,
+    "drag": 3
+  },
+  "verified_before_after_image_hashes": 1562,
+  "image_hash_failures": 0,
+  "benchmark_player_api_calls": 0,
+  "benchmark_player_cost_usd": 0,
+  "raw_evidence_published": false,
+  "browser_version": "153.0.8010.12",
+  "viewport": [
+    1280,
+    900
+  ],
+  "crop": {
+    "x": 240,
+    "y": 229,
+    "width": 800,
+    "height": 480
+  },
+  "settle_ms": 750,
+  "audio_observations": false,
+  "game_url": "https://www.newgrounds.com/portal/view/657567",
+  "swf_sha256": "1457ec865a668fc7161c80fac02195280cb415727b7c6942bc7b8cf8b865aa51",
+  "swf_size_bytes": 7465588,
+  "same_swf_verified_across_segments": true,
+  "ending_image": "runs/ref-seasons-resume2-20261014/20261014T185210Z-600d3e44/0472-after.png",
+  "ending_sha256": "fbbb5538f1d8f881ab9e919c104d533a93ed58cb144e91fd6de6a53ff2e0fdea",
+  "segments": [
+    {
+      "run": "runs/ref-seasons-20261013/20261014T022840Z-ab899ce7",
+      "inputs": 308,
+      "prior_inputs": 0,
+      "checkpoint_inputs": 308,
+      "original_status": "manual_stop",
+      "original_completion_verified": null,
+      "original_play_seconds": 6380.492767931999,
+      "explicit_wait_ms": 3500
+    },
+    {
+      "run": "runs/ref-seasons-resume2-20261014/20261014T185210Z-600d3e44",
+      "inputs": 473,
+      "prior_inputs": 308,
+      "checkpoint_inputs": 473,
+      "original_status": "manual_stop",
+      "original_completion_verified": null,
+      "original_play_seconds": 7009.240116051005,
+      "explicit_wait_ms": 17000
+    }
+  ],
+  "sum_recorded_segment_play_seconds": 13389.732883983004,
+  "timing_scope": "Sum of per-segment measured-session elapsed time, including operator deliberation and idle time; excludes setup/restoration and gaps; not controlled completion time.",
+  "terminal_q_declarations_excluded": 2,
+  "failed_restoration_excluded": "ref-seasons-resume1-20261014/20261014T100012Z-26e53bb3",
+  "assistance": [
+    "AI-operated walkthrough reference",
+    "Published walkthrough clock times, safe code, television sequence and mixture recipe"
+  ],
+  "limitations": [
+    "Unoptimized route; all misses retained",
+    "Restoration replay excluded; historical deliberation omitted and setup settling 1000 ms vs original 750 ms",
+    "All misses and corrections retained, including fruit juice initially placed in wrong container"
+  ]
+}

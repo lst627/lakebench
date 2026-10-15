@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "cube-escape-case-23",
+  "version": "1.0.0-draft",
+  "status": "draft-awaiting-browser-validation-and-user-approval",
+  "game": "Cube Escape: Case 23 — Newgrounds",
+  "sources": [
+    "https://www.rustylake.com/walkthroughs/cube-escape-case-23/",
+    "https://www.appunwrapper.com/2016/06/12/cube-escape-case-23-walkthrough-guide/",
+    "https://www.appunwrapper.com/2016/06/12/cube-escape-case-23-walkthrough-guide/2/",
+    "https://www.appunwrapper.com/2016/06/12/cube-escape-case-23-walkthrough-guide/3/",
+    "https://www.appunwrapper.com/2016/06/12/cube-escape-case-23-walkthrough-guide/4/"
+  ],
+  "limitations": [
+    "Evaluator-only; never provide milestones or walkthroughs to the player.",
+    "Five landmarks per chapter, each worth five points, are a coverage convention, not measured difficulty or optimal-work fractions.",
+    "Only Chapter 1 start/navigation has local browser evidence; later puzzles, transitions and ending remain unverified.",
+    "Written references concern mobile editions; compatibility with the recorded Newgrounds SWF must be checked.",
+    "The official walkthrough page was inspected, but its embedded video was not reviewed; detailed landmarks use the cited written guide.",
+    "Chapter 4 is described as time-limited; browser timing, pause behavior and inference-latency effects remain unmeasured.",
+    "Audio independence is not established by a text walkthrough.",
+    "Previously achieved landmarks count once across in-game retries; retry decisions still count. This measures attained coverage, not current restored state.",
+    "Do not infer skipped landmarks from reaching a later chapter. Consumed items need earlier trace evidence.",
+    "Verified successful ending is separate from landmark coverage; a chapter transition or bad ending is not game completion."
+  ],
+  "milestones": [
+    {"id":"murder_first_paper","weight":5,"criterion":"A numbered evidence paper acquired in Chapter 1."},
+    {"id":"murder_bug_key","weight":5,"criterion":"Key obtained from the bug interaction."},
+    {"id":"murder_artist_folder","weight":5,"criterion":"Desk folder containing the painting evidence obtained."},
+    {"id":"murder_crossword","weight":5,"criterion":"Completed crossword yields its detachable answer."},
+    {"id":"investigation_reached","weight":5,"criterion":"Chapter 2 playable investigation scene reached."},
+    {"id":"investigation_coffee","weight":5,"criterion":"Prepared coffee obtained."},
+    {"id":"investigation_crow","weight":5,"criterion":"Young crow obtained from the sink transformation."},
+    {"id":"investigation_black_cube","weight":5,"criterion":"Chapter 2 black cube acquired."},
+    {"id":"investigation_white_cube","weight":5,"criterion":"Chapter 2 white cube acquired."},
+    {"id":"chapel_reached","weight":5,"criterion":"Chapter 3 playable chapel scene reached."},
+    {"id":"chapel_black_cube","weight":5,"criterion":"Chapel painting puzzles yield their black cube."},
+    {"id":"chapel_shell","weight":5,"criterion":"Statue sequence yields a shell."},
+    {"id":"chapel_scissors","weight":5,"criterion":"Scissors acquired in the chapel."},
+    {"id":"chapel_candle","weight":5,"criterion":"Candle acquired in the chapel."},
+    {"id":"cabin_reached","weight":5,"criterion":"Chapter 4 playable cabin scene reached."},
+    {"id":"cabin_first_gear","weight":5,"criterion":"At least one cabin gear acquired."},
+    {"id":"cabin_pipes","weight":5,"criterion":"Cabin pipe network visibly connected correctly."},
+    {"id":"cabin_gears","weight":5,"criterion":"Cabin gear mechanism visibly assembled correctly."},
+    {"id":"cabin_elevator_access","weight":5,"criterion":"All obstructing bars removed from the elevator entrance."},
+    {"id":"ending","weight":5,"criterion":"Successful final elevator escape and episode ending visually verified."}
+  ]
+}

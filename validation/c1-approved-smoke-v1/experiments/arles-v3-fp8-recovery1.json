@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "deepseek-arles-v3-fp8-recovery1",
+  "kind": "post-interruption-recovery-not-independent-replicate",
+  "source_experiment": "cheap-vision-v3-fp8.json",
+  "source_trial": "deepseek-arles-v3-fp8",
+  "source_run_id": "20261011T023501Z-f4d795b6",
+  "source_outcome": "provider_http_502",
+  "source_decisions": 499,
+  "remaining_decisions": 501,
+  "cumulative_decision_ceiling": 1000,
+  "model": "deepseek/deepseek-v4.1-flash",
+  "provider_only": "deepinfra/fp8",
+  "effort": "low",
+  "condition": "notes",
+  "efficient": false,
+  "preserve": ["All player prompt and action-policy settings", "History and persistent notes from original trajectory", "Source record, error, and costs without rewriting", "Remaining token, play-time, and returned-cost budgets"],
+  "restoration": "Original saved browser state with exact checkpoint counters; restore camera and inventory scroll without puzzle actions; compare restored screenshot with source final frame before first player request",
+  "comparison_policy": "Report original interrupted prefix and recovered cumulative result separately. Recovery is not a fresh run or an uninterrupted 1000-decision trial.",
+  "limitations": ["Semantic visual restoration does not prove every hidden state bit", "Ambient rendering can differ", "Failed request charges may be absent from returned usage", "CPU checkpoint allocation can be preempted; do not silently restart"]
+}

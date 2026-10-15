@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "cube-escape-seasons",
+  "version": "1.0.0-draft",
+  "status": "draft-awaiting-browser-validation-and-user-approval",
+  "game": "Cube Escape: Seasons — Newgrounds",
+  "sources": [
+    "https://www.rustylake.com/walkthroughs/cube-escape-seasons/",
+    "https://www.appunwrapper.com/2016/04/12/cube-escape-seasons-walkthrough-guide/",
+    "https://www.appunwrapper.com/2016/04/12/cube-escape-seasons-walkthrough-guide/2/",
+    "https://www.appunwrapper.com/2016/04/12/cube-escape-seasons-walkthrough-guide/3/",
+    "https://www.appunwrapper.com/2016/04/12/cube-escape-seasons-walkthrough-guide/4/",
+    "https://www.appunwrapper.com/2016/04/12/cube-escape-seasons-walkthrough-guide/5/"
+  ],
+  "limitations": [
+    "Evaluator-only; never supply to the player or its memory.",
+    "Draft before any v4 paid trials; not frozen or approved yet.",
+    "Twenty equal-weight observable milestones are a proposed scoring convention, not measured puzzle difficulty or optimal-step fractions.",
+    "Written reference describes a mobile edition; browser ending and later-state compatibility remain unverified.",
+    "Radio and cassette interactions occur; the reference describes visible clock clues, but this does not establish complete audio independence.",
+    "Seasonal transitions are not episode completion; only explicit final ending evidence verifies success."
+  ],
+  "milestones": [
+    {"id":"spring_spoon","weight":5,"criterion":"Spoon visibly acquired during Spring."},
+    {"id":"spring_egg","weight":5,"criterion":"Black egg obtained from the bird."},
+    {"id":"spring_cube","weight":5,"criterion":"Spring black cube recovered from the prepared egg."},
+    {"id":"spring_transition","weight":5,"criterion":"Spring photograph restored and Summer reached."},
+    {"id":"summer_safe","weight":5,"criterion":"Summer safe opened and shrimp acquired."},
+    {"id":"summer_blacklight","weight":5,"criterion":"Repaired black-light lamp reveals the hidden photograph fragment."},
+    {"id":"summer_cube","weight":5,"criterion":"Summer black cube retrieved through the oven scene."},
+    {"id":"summer_transition","weight":5,"criterion":"Summer photograph restored and Autumn reached."},
+    {"id":"autumn_cube","weight":5,"criterion":"Television puzzle yields the Autumn black cube."},
+    {"id":"autumn_transition","weight":5,"criterion":"Autumn photograph restored and Winter reached."},
+    {"id":"winter_cube","weight":5,"criterion":"Winter clock yields the blue cube."},
+    {"id":"season_travel","weight":5,"criterion":"Completed Winter blueprint enables travel to earlier seasons."},
+    {"id":"bird_freed","weight":5,"criterion":"Bird released through the Spring window."},
+    {"id":"past_pipe","weight":5,"criterion":"Summer pipe visibly altered to drip water."},
+    {"id":"future_pill","weight":5,"criterion":"Pill recovered from the melted Winter candle."},
+    {"id":"future_fruit","weight":5,"criterion":"Fruit collected from the grown Winter cactus."},
+    {"id":"future_mushroom","weight":5,"criterion":"Mushroom acquired beneath the Winter pipe."},
+    {"id":"future_flower","weight":5,"criterion":"Flower obtained from the returning bird."},
+    {"id":"generator","weight":5,"criterion":"All required fuel indicators activated and control lever lowered."},
+    {"id":"ending","weight":5,"criterion":"Final Spring phone interaction produces the explicit episode ending."}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "trial": "v4-birthday-room-validation",
+  "classification": "Separate fresh model-free follow-up, not a resumed or paid model trial",
+  "url": "https://www.newgrounds.com/portal/view/671000",
+  "account": "example-account",
+  "partition": "ckpt",
+  "qos": "ckpt",
+  "cpus": 2,
+  "memory_gb": 8,
+  "gpus": 0,
+  "wall_limit": "01:00:00",
+  "manual_action_ceiling": 12,
+  "play_minutes": 30,
+  "dependency": null,
+  "control_transport": "node-local",
+  "setup_target": "first-scene",
+  "start_policy": "Mark ready at first interactive elevator; count subsequent introductory inputs",
+  "purpose": "Inspect native room/inventory and reversible navigation after the introductory controls already checked",
+  "requeue_policy": "Guard stops on Slurm restart; inspect saved evidence before any fresh trajectory",
+  "paid_execution_authorized": false
+}

@@ -1,0 +1,28 @@
+{
+  "rubric_id": "cube-escape-the-lake",
+  "rubric_version": "1.0.0",
+  "reviewer": "Assistant-assisted visual review of all 479 recorded after-frames in consecutive contact sheets; not independent human labeling.",
+  "reviewed_through_action": 479,
+  "milestones": {
+    "fishing_ready": {"status":"not_achieved","reason":"Recorded window interactions never assemble rod, line, and hook; no fishing retrieval occurs."},
+    "wall_key": {"status":"not_achieved","reason":"Wall recess stays covered in recorded cabinet-wall views; no key recovery transition."},
+    "shrimp": {"status":"not_achieved","reason":"No shrimp fishing or acquisition transition."},
+    "shrimp_processed": {"status":"not_achieved","reason":"Repeated cutting-board views remain empty; no shrimp processing."},
+    "cabinet_supplies": {"status":"not_achieved","reason":"Tall cabinet remains closed; no magnet/worm acquisition sequence."},
+    "mold": {"status":"not_achieved","reason":"No glass-cabinet break/open-and-collect sequence."},
+    "fish": {"status":"not_achieved","reason":"No fish fishing or acquisition transition."},
+    "coin": {"status":"not_achieved","reason":"Tall lower cabinet remains closed; no coin reward sequence."},
+    "shell": {"status":"not_achieved","reason":"No shell fishing or acquisition transition."},
+    "tree": {"status":"not_achieved","reason":"No fish processing or tree growth; cutting-board views remain empty."},
+    "apple": {"status":"not_achieved","reason":"No body retrieval/processing or apple acquisition."},
+    "eye": {"status":"not_achieved","reason":"No eye-recovery transition appears."},
+    "gem": {"status":"not_achieved","reason":"No safe retrieval/opening or gem reward appears."},
+    "apple_placed": {"status":"not_achieved","reason":"No grown-tree scene or apple placement."},
+    "coin_placed": {"status":"not_achieved","reason":"No grown-tree scene or coin placement."},
+    "shell_placed": {"status":"not_achieved","reason":"No grown-tree scene or shell placement."},
+    "eye_placed": {"status":"not_achieved","reason":"No grown-tree scene or eye placement."},
+    "gem_placed": {"status":"not_achieved","reason":"No grown-tree scene or gem placement."},
+    "ending": {"status":"not_achieved","reason":"Recorded frames stay at intro/menu and early cabin views; no episode ending."}
+  },
+  "completion": {"verified":false,"reason":"No ending in the recorded prefix. Slurm preempted the trial before budget exhaustion."}
+}

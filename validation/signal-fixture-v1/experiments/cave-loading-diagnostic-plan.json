@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "trial": "v4-cave-loading-diagnostic",
+  "classification": "Operator-only environment diagnosis, not a player-model run or equivalent retry",
+  "url": "https://www.newgrounds.com/portal/view/691196",
+  "setup_source": "runs/v4-cave-start-validation/20261012T014948Z-e5882631/setup.jsonl",
+  "setup_prefix_actions": 6,
+  "purpose": "Replay launch-only prefix, inspect loading errors and hash the response actually used by this new browser session",
+  "changed_condition": "Response body hashing deferred until after loading; original run provenance remains unresolved",
+  "account": "example-account",
+  "partition": "ckpt",
+  "qos": "ckpt",
+  "cpus": 2,
+  "memory_gb": 8,
+  "gpus": 0,
+  "wall_limit": "00:10:00",
+  "dependency": null,
+  "paid_execution_authorized": false
+}

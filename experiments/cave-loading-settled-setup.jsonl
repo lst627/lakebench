@@ -1,0 +1,9 @@
+{"action":{"kind":"wait","x":null,"y":null,"end_x":null,"end_y":null,"key":null,"milliseconds":5000,"note":"loading probe","memory":""}}
+{"action":{"kind":"click","x":647,"y":475,"end_x":null,"end_y":null,"key":null,"milliseconds":500,"note":"launcher","memory":""}}
+{"action":{"kind":"wait","x":null,"y":null,"end_x":null,"end_y":null,"key":null,"milliseconds":5000,"note":"loading probe","memory":""}}
+{"action":{"kind":"click","x":996,"y":251,"end_x":null,"end_y":null,"key":null,"milliseconds":500,"note":"dismiss notice","memory":""}}
+{"action":{"kind":"click","x":638,"y":623,"end_x":null,"end_y":null,"key":null,"milliseconds":500,"note":"intro continue","memory":""}}
+{"action":{"kind":"wait","x":null,"y":null,"end_x":null,"end_y":null,"key":null,"milliseconds":5000,"note":"loading probe","memory":""}}
+{"action":{"kind":"wait","x":null,"y":null,"end_x":null,"end_y":null,"key":null,"milliseconds":5000,"note":"allow captured SWF to settle","memory":""}}
+{"action":{"kind":"click","x":638,"y":623,"end_x":null,"end_y":null,"key":null,"milliseconds":500,"note":"intro continue after loading allowance","memory":""}}
+{"action":{"kind":"wait","x":null,"y":null,"end_x":null,"end_y":null,"key":null,"milliseconds":5000,"note":"title settling allowance","memory":""}}

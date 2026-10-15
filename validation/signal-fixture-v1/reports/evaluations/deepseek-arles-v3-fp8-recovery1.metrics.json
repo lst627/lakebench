@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "metric_version": "1.1.0",
+  "rubric_id": "cube-escape-arles",
+  "rubric_version": "1.0.0",
+  "rubric_status": "predeclared-pilot",
+  "reviewer": "Assistant-assisted cumulative review: existing reviewed original 499-decision trajectory plus all 501 recovery after-frames in consecutive contact sheets and full-resolution recovery final frame. Not independent human labeling.",
+  "action_budget": 1000,
+  "executed_actions": 1000,
+  "decision_turns": 1000,
+  "invalid_actions": 0,
+  "budget_unit": "decision_turns",
+  "reviewed_through_action": 1000,
+  "review_complete": true,
+  "progress_at_review": {
+    "lower_percent": 0.0,
+    "upper_percent": 0.0
+  },
+  "review_coverage_percent": 100.0,
+  "progress_auc": {
+    "lower_percent": 0.0,
+    "upper_percent": 0.0
+  },
+  "completion": {
+    "verified": false
+  },
+  "milestones": [
+    {
+      "id": "paintings",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "Both fragmented paintings remain incomplete in repeated recovery close-ups and final bedroom visits; no combined restoration/reward milestone."
+    },
+    {
+      "id": "sunflower_key",
+      "weight": 8,
+      "status": "not_achieved",
+      "reason": "Sunflower close-ups show no completed sunflower puzzle or resulting key acquisition."
+    },
+    {
+      "id": "knife",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "The left cabinet opens and yields wine; no knife acquisition from the other cabinet appears. Opening a different cabinet is not this milestone."
+    },
+    {
+      "id": "palette",
+      "weight": 8,
+      "status": "not_achieved",
+      "reason": "No visitor exchange or palette acquisition appears in either segment."
+    },
+    {
+      "id": "black_cube",
+      "weight": 12,
+      "status": "not_achieved",
+      "reason": "The outlined drawing remains unpainted in repeated close-ups; no black-cube reward."
+    },
+    {
+      "id": "ear_passage",
+      "weight": 12,
+      "status": "not_achieved",
+      "reason": "Wine is poured, but the portrait remains intact, no ear is cut, and no ear passage opens. Final frame remains at the drinks table."
+    },
+    {
+      "id": "revolver",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "No passage entry or revolver acquisition appears."
+    },
+    {
+      "id": "weight_door",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "No passage or weight-symbol door traversal appears."
+    },
+    {
+      "id": "white_cube",
+      "weight": 12,
+      "status": "not_achieved",
+      "reason": "Portrait views remain intact; no altered-portrait white-cube reward."
+    },
+    {
+      "id": "exit_unlocked",
+      "weight": 8,
+      "status": "not_achieved",
+      "reason": "No cube installation or unlocked exit transition; bedroom door remains closed."
+    },
+    {
+      "id": "ending",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "Both segments remain in the initial room and menu/intro revisits; no exit traversal or episode-ending transition."
+    }
+  ],
+  "limitations": [
+    "Evidence files and hashes are validated; semantic correctness depends on the reviewer.",
+    "Unknown is not failure. Partial review is not a final run score.",
+    "AUC carries verified progress through unused budget; it does not simulate unexecuted actions.",
+    "AUC timing is an interval unless first-achievement actions are verified exactly."
+  ],
+  "rubric_sha256": "7778ec54577959df69de5d6844554ceab948fe79f7306a732ce867feb2a8069d",
+  "annotations_sha256": "ac427ad25af1b150f214047ff504b3f12a957b9967853254ff1c3751362befc9",
+  "run_status": "action_budget"
+}

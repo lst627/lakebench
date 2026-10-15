@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "batch_id": "lakebench-calibration-c1",
+  "owner_approved": true,
+  "approved_protocol_sha256": "392084b21bb460eba6e774401ad0a23aac7e13d0247385d77071860b421ea38e",
+  "approval_record": "reports/development-audit/calibration-c1-approval.json",
+  "total_cap_usd": 20,
+  "smoke_cap_usd": 1,
+  "primary_caps_total_usd": 15,
+  "recovery_allowance_usd": 4,
+  "smoke_status": "Preparing approval-bound launch",
+  "primary_status": "Do not start before the smoke is reviewed",
+  "expensive_models_authorized_for_calibration": false,
+  "publication_authorized": false,
+  "note": "The proposal bytes remain frozen for approval binding; this status supersedes its earlier awaiting-approval label without changing execution settings"
+}

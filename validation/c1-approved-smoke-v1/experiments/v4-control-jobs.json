@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "purpose": "model-free validation only",
+  "paid_execution_authorized": false,
+  "jobs": [
+    {
+      "id": "v4-arles-start-validation",
+      "job_id": "41734853",
+      "control_transport": "shared",
+      "last_observed_state": "TIMEOUT",
+      "terminal_elapsed": "01:00:27",
+      "terminal_exit_code": "0:0",
+      "input_delivery": "ENXIO before write; unresolved",
+      "run_id": "20261011T205128Z-74e62e05"
+    },
+    {
+      "id": "v4-arles-start-validation-r2",
+      "job_id": "41735291",
+      "control_transport": "node-local",
+      "last_observed_state": "COMPLETED",
+      "terminal_elapsed": "00:16:37",
+      "terminal_exit_code": "0:0",
+      "node": "n3012",
+      "run_id": "20261011T215308Z-135f5395",
+      "offline_tests_passed": 106,
+      "dependency": "afterany:41734853",
+      "classification": "fresh model-free control with changed input transport; not a paid trial retry",
+      "cpus": 2,
+      "memory_gb": 8,
+      "gpus": 0,
+      "time_limit": "01:00:00",
+      "log": "logs/v4-arles-start-validation-r2-41735291.log"
+    }
+  ]
+}

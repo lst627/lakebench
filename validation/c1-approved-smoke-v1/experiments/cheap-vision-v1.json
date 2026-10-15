@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "cheap-vision-v1",
+  "status": "planned-awaiting-remote-launch-validation",
+  "condition": "notes",
+  "efficient": false,
+  "action_budget": 1000,
+  "history": 12,
+  "max_output_tokens": 4096,
+  "audio_observations": false,
+  "reported_cost_threshold_usd_per_trial": 8,
+  "policy": "No GPT model calls for additional games; this matrix uses only DeepSeek and Qwen.",
+  "model_catalog_snapshot": "runs/cheap-model-preflight/catalog.json",
+  "trials": [
+    {"id": "deepseek-lake-v1", "model": "deepseek/deepseek-v4.1-flash", "effort": "low", "game": "the-lake", "url": "https://www.newgrounds.com/portal/view/657107", "rubric": "rubrics/the-lake.v1.json"},
+    {"id": "deepseek-arles-v1", "model": "deepseek/deepseek-v4.1-flash", "effort": "low", "game": "arles", "url": "https://www.newgrounds.com/portal/view/659187", "rubric": "rubrics/arles.v1.json"},
+    {"id": "deepseek-harveys-box-v1", "model": "deepseek/deepseek-v4.1-flash", "effort": "low", "game": "harveys-box", "url": "https://www.newgrounds.com/portal/view/660098", "rubric": "rubrics/harveys-box.v1.json"},
+    {"id": "qwen-lake-v1", "model": "qwen/qwen3.8-flash", "effort": null, "game": "the-lake", "url": "https://www.newgrounds.com/portal/view/657107", "rubric": "rubrics/the-lake.v1.json"}
+  ],
+  "limitations": [
+    "Validate each model's screenshot/schema compatibility and each game's launch before paid measured actions.",
+    "Qwen uses provider-default reasoning because the catalogue does not advertise reasoning_effort for this model; this is not a reasoning-matched comparison.",
+    "Harvey's Box has music and timed interactions; record the screenshot-only limitation and any emulator blockers.",
+    "The cost threshold uses returned usage and can overshoot by one request; unknown cost stops further calls.",
+    "One pilot per model/game is not a variance or significance study."
+  ]
+}

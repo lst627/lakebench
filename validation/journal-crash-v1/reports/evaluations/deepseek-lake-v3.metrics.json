@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "metric_version": "1.1.0",
+  "rubric_id": "cube-escape-the-lake",
+  "rubric_version": "1.0.0",
+  "rubric_status": "predeclared-pilot",
+  "reviewer": "Assistant-assisted visual review of all 479 recorded after-frames in consecutive contact sheets; not independent human labeling.",
+  "action_budget": 1000,
+  "executed_actions": 465,
+  "decision_turns": 479,
+  "invalid_actions": 14,
+  "budget_unit": "decision_turns",
+  "reviewed_through_action": 479,
+  "review_complete": true,
+  "progress_at_review": {
+    "lower_percent": 0.0,
+    "upper_percent": 0.0
+  },
+  "review_coverage_percent": 100.0,
+  "progress_auc": {
+    "lower_percent": 0.0,
+    "upper_percent": 0.0
+  },
+  "completion": {
+    "verified": false
+  },
+  "milestones": [
+    {
+      "id": "fishing_ready",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "Recorded window interactions never assemble rod, line, and hook; no fishing retrieval occurs."
+    },
+    {
+      "id": "wall_key",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "Wall recess stays covered in recorded cabinet-wall views; no key recovery transition."
+    },
+    {
+      "id": "shrimp",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "No shrimp fishing or acquisition transition."
+    },
+    {
+      "id": "shrimp_processed",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "Repeated cutting-board views remain empty; no shrimp processing."
+    },
+    {
+      "id": "cabinet_supplies",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "Tall cabinet remains closed; no magnet/worm acquisition sequence."
+    },
+    {
+      "id": "mold",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "No glass-cabinet break/open-and-collect sequence."
+    },
+    {
+      "id": "fish",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "No fish fishing or acquisition transition."
+    },
+    {
+      "id": "coin",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "Tall lower cabinet remains closed; no coin reward sequence."
+    },
+    {
+      "id": "shell",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "No shell fishing or acquisition transition."
+    },
+    {
+      "id": "tree",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "No fish processing or tree growth; cutting-board views remain empty."
+    },
+    {
+      "id": "apple",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "No body retrieval/processing or apple acquisition."
+    },
+    {
+      "id": "eye",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "No eye-recovery transition appears."
+    },
+    {
+      "id": "gem",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "No safe retrieval/opening or gem reward appears."
+    },
+    {
+      "id": "apple_placed",
+      "weight": 4,
+      "status": "not_achieved",
+      "reason": "No grown-tree scene or apple placement."
+    },
+    {
+      "id": "coin_placed",
+      "weight": 4,
+      "status": "not_achieved",
+      "reason": "No grown-tree scene or coin placement."
+    },
+    {
+      "id": "shell_placed",
+      "weight": 4,
+      "status": "not_achieved",
+      "reason": "No grown-tree scene or shell placement."
+    },
+    {
+      "id": "eye_placed",
+      "weight": 4,
+      "status": "not_achieved",
+      "reason": "No grown-tree scene or eye placement."
+    },
+    {
+      "id": "gem_placed",
+      "weight": 4,
+      "status": "not_achieved",
+      "reason": "No grown-tree scene or gem placement."
+    },
+    {
+      "id": "ending",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "Recorded frames stay at intro/menu and early cabin views; no episode ending."
+    }
+  ],
+  "limitations": [
+    "Evidence files and hashes are validated; semantic correctness depends on the reviewer.",
+    "Unknown is not failure. Partial review is not a final run score.",
+    "AUC carries verified progress through unused budget; it does not simulate unexecuted actions.",
+    "AUC timing is an interval unless first-achievement actions are verified exactly."
+  ],
+  "rubric_sha256": "62b2385ced0606413a8b6bb4735b5512e7a5f0b2221e60a0521c7dea68e88399",
+  "annotations_sha256": "0c4896cc47c38eab5078c0f069a9c2193517b69f6d535cec07e17b21919b5cdb",
+  "run_status": "scheduler_interrupted"
+}

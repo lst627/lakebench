@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "status": "GAME_SELECTION_APPROVED_EXECUTION_PENDING",
+  "approval_date": "2026-10-11",
+  "approval_scope": "Game selection only; not model settings, spending, publication, or a claim of full-game compatibility",
+  "owner_instruction": "approve the matrix of games planned to test, including games like case 23.",
+  "paid_execution_authorized": false,
+  "games": [
+    {"id":"the-lake","name":"Cube Escape: The Lake","url":"https://www.newgrounds.com/portal/view/657107","basic_start_controls_verified":true,"full_game_validation":"pending"},
+    {"id":"arles","name":"Cube Escape: Arles","url":"https://www.newgrounds.com/portal/view/659187","basic_start_controls_verified":true,"full_game_validation":"pending"},
+    {"id":"seasons","name":"Cube Escape: Seasons","url":"https://www.newgrounds.com/portal/view/657567","basic_start_controls_verified":true,"full_game_validation":"pending"},
+    {"id":"case-23","name":"Cube Escape: Case 23","url":"https://www.newgrounds.com/portal/view/661829","basic_start_controls_verified":true,"full_game_validation":"pending","control_evidence":"runs/protocol-v4-preflight/case23-control-audit.json"},
+    {"id":"the-mill","name":"Cube Escape: The Mill","url":"https://www.newgrounds.com/portal/view/663439","basic_start_controls_verified":true,"checks_verified":["fresh_living_room_start","viewport_crop","right_navigation","left_navigation"],"object_interaction_verified":false,"full_game_validation":"pending","control_evidence":"runs/protocol-v4-preflight/mill-control-audit.json"},
+    {"id":"birthday","name":"Cube Escape: Birthday","url":"https://www.newgrounds.com/portal/view/671000","basic_start_controls_verified":true,"intro_controls_verified":true,"checks_verified":["fresh_elevator_start","viewport_crop","elevator_gate_opening","1939_entry","empty_room_inventory","right_navigation","left_navigation","cake_closeup"],"start_policy":"First interactive elevator; subsequent introductory inputs count as measured actions","full_game_validation":"pending","control_evidence":"runs/protocol-v4-preflight/birthday-room-control-audit.json"},
+    {"id":"theatre","name":"Cube Escape: Theatre","url":"https://www.newgrounds.com/portal/view/673777","basic_start_controls_verified":true,"checks_verified":["fresh_elevator_start","viewport_crop","1971_entry","empty_room_inventory","right_navigation","left_navigation","framed_keyboard_closeup"],"start_policy":"First interactive elevator; subsequent introductory inputs count as measured actions","full_game_validation":"pending","control_evidence":"runs/protocol-v4-preflight/theatre-control-audit.json"},
+    {"id":"the-cave","name":"Cube Escape: The Cave","url":"https://www.newgrounds.com/portal/view/691196","basic_start_controls_verified":true,"checks_verified":["fresh_dog_lectern_room","viewport_crop","empty_inventory","right_navigation","left_navigation","cabinet_closeup"],"observation_fidelity_verified":false,"build_hash_verified":false,"controlled_trial_eligibility":"Held pending blank menu/settings labels and missing SWF hash investigation","full_game_validation":"pending","control_evidence":"runs/protocol-v4-preflight/cave-control-audit.json"}
+  ],
+  "planned_matrix": {
+    "workflow":"Cheap-model calibration first; then a fresh controlled comparison of all selected models under the established frozen protocol",
+    "candidate_model_configuration": "experiments/efficiency-v4-draft.json",
+    "candidate_model_count": 4,
+    "primary_repetitions_per_cell_proposed": 1,
+    "primary_cells_if_all_four_models_retained": 32,
+    "execution_settings_and_development_budget": "must be finalized and separately approved before paid calls",
+    "previous_three_game_budget": "The earlier $220 proposal was unapproved and does not authorize this expanded matrix"
+  },
+  "held_out": [
+    {"id":"harveys-box","name":"Cube Escape: Harvey's Box","reason":"Unresolved audio/timing limitations; not included in the approved eight-game roster"}
+  ],
+  "access_evidence_note": "URLs are recorded developer listings, not renewed claims that every game currently launches or can be completed. Validate each target build and its sensory/timing limitations."
+}

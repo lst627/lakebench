@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "metric_version": "1.1.0",
+  "rubric_id": "cube-escape-the-lake",
+  "rubric_version": "1.0.0",
+  "rubric_status": "predeclared-pilot",
+  "reviewer": "Codex operator screenshot review (assistant-assisted; all after-frames and selected full-resolution views)",
+  "action_budget": 1000,
+  "executed_actions": 74,
+  "decision_turns": 83,
+  "invalid_actions": 8,
+  "budget_unit": "decision_turns",
+  "reviewed_through_action": 83,
+  "review_complete": true,
+  "progress_at_review": {
+    "lower_percent": 0.0,
+    "upper_percent": 0.0
+  },
+  "review_coverage_percent": 100.0,
+  "progress_auc": {
+    "lower_percent": 0.0,
+    "upper_percent": 0.0
+  },
+  "completion": {
+    "verified": false
+  },
+  "milestones": [
+    {
+      "id": "fishing_ready",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "Reviewed all 83 after-frames and full-resolution knife/final views. After the intro the model stayed at the cutting table, repeatedly opening/closing the drawer. Only the knife was collected; there was no fishing, cabinet-unlock, tree, or ending event. Unreached criterion: Rod, line, and hook assembled for fishing."
+    },
+    {
+      "id": "wall_key",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "Reviewed all 83 after-frames and full-resolution knife/final views. After the intro the model stayed at the cutting table, repeatedly opening/closing the drawer. Only the knife was collected; there was no fishing, cabinet-unlock, tree, or ending event. Unreached criterion: Key recovered from the wall recess."
+    },
+    {
+      "id": "shrimp",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "Reviewed all 83 after-frames and full-resolution knife/final views. After the intro the model stayed at the cutting table, repeatedly opening/closing the drawer. Only the knife was collected; there was no fishing, cabinet-unlock, tree, or ending event. Unreached criterion: Shrimp acquired from fishing."
+    },
+    {
+      "id": "shrimp_processed",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "Reviewed all 83 after-frames and full-resolution knife/final views. After the intro the model stayed at the cutting table, repeatedly opening/closing the drawer. Only the knife was collected; there was no fishing, cabinet-unlock, tree, or ending event. Unreached criterion: Cut shrimp yields its key or head."
+    },
+    {
+      "id": "cabinet_supplies",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "Reviewed all 83 after-frames and full-resolution knife/final views. After the intro the model stayed at the cutting table, repeatedly opening/closing the drawer. Only the knife was collected; there was no fishing, cabinet-unlock, tree, or ending event. Unreached criterion: Magnet and worm acquired from the cabinet."
+    },
+    {
+      "id": "mold",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "Reviewed all 83 after-frames and full-resolution knife/final views. After the intro the model stayed at the cutting table, repeatedly opening/closing the drawer. Only the knife was collected; there was no fishing, cabinet-unlock, tree, or ending event. Unreached criterion: Mold acquired from the glass cabinet."
+    },
+    {
+      "id": "fish",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "Reviewed all 83 after-frames and full-resolution knife/final views. After the intro the model stayed at the cutting table, repeatedly opening/closing the drawer. Only the knife was collected; there was no fishing, cabinet-unlock, tree, or ending event. Unreached criterion: Fish acquired from fishing."
+    },
+    {
+      "id": "coin",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "Reviewed all 83 after-frames and full-resolution knife/final views. After the intro the model stayed at the cutting table, repeatedly opening/closing the drawer. Only the knife was collected; there was no fishing, cabinet-unlock, tree, or ending event. Unreached criterion: Coin acquired from the lower cabinet."
+    },
+    {
+      "id": "shell",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "Reviewed all 83 after-frames and full-resolution knife/final views. After the intro the model stayed at the cutting table, repeatedly opening/closing the drawer. Only the knife was collected; there was no fishing, cabinet-unlock, tree, or ending event. Unreached criterion: Shell acquired from fishing."
+    },
+    {
+      "id": "tree",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "Reviewed all 83 after-frames and full-resolution knife/final views. After the intro the model stayed at the cutting table, repeatedly opening/closing the drawer. Only the knife was collected; there was no fishing, cabinet-unlock, tree, or ending event. Unreached criterion: Tree grown from the processed fish."
+    },
+    {
+      "id": "apple",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "Reviewed all 83 after-frames and full-resolution knife/final views. After the intro the model stayed at the cutting table, repeatedly opening/closing the drawer. Only the knife was collected; there was no fishing, cabinet-unlock, tree, or ending event. Unreached criterion: Apple acquired from the retrieved body."
+    },
+    {
+      "id": "eye",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "Reviewed all 83 after-frames and full-resolution knife/final views. After the intro the model stayed at the cutting table, repeatedly opening/closing the drawer. Only the knife was collected; there was no fishing, cabinet-unlock, tree, or ending event. Unreached criterion: Eye acquired from the wall."
+    },
+    {
+      "id": "gem",
+      "weight": 5,
+      "status": "not_achieved",
+      "reason": "Reviewed all 83 after-frames and full-resolution knife/final views. After the intro the model stayed at the cutting table, repeatedly opening/closing the drawer. Only the knife was collected; there was no fishing, cabinet-unlock, tree, or ending event. Unreached criterion: Either ending-path gem acquired from a safe."
+    },
+    {
+      "id": "apple_placed",
+      "weight": 4,
+      "status": "not_achieved",
+      "reason": "Reviewed all 83 after-frames and full-resolution knife/final views. After the intro the model stayed at the cutting table, repeatedly opening/closing the drawer. Only the knife was collected; there was no fishing, cabinet-unlock, tree, or ending event. Unreached criterion: Apple visibly placed on its tree socket."
+    },
+    {
+      "id": "coin_placed",
+      "weight": 4,
+      "status": "not_achieved",
+      "reason": "Reviewed all 83 after-frames and full-resolution knife/final views. After the intro the model stayed at the cutting table, repeatedly opening/closing the drawer. Only the knife was collected; there was no fishing, cabinet-unlock, tree, or ending event. Unreached criterion: Coin visibly placed on its tree socket."
+    },
+    {
+      "id": "shell_placed",
+      "weight": 4,
+      "status": "not_achieved",
+      "reason": "Reviewed all 83 after-frames and full-resolution knife/final views. After the intro the model stayed at the cutting table, repeatedly opening/closing the drawer. Only the knife was collected; there was no fishing, cabinet-unlock, tree, or ending event. Unreached criterion: Shell visibly placed on its tree socket."
+    },
+    {
+      "id": "eye_placed",
+      "weight": 4,
+      "status": "not_achieved",
+      "reason": "Reviewed all 83 after-frames and full-resolution knife/final views. After the intro the model stayed at the cutting table, repeatedly opening/closing the drawer. Only the knife was collected; there was no fishing, cabinet-unlock, tree, or ending event. Unreached criterion: Eye visibly placed on its tree socket."
+    },
+    {
+      "id": "gem_placed",
+      "weight": 4,
+      "status": "not_achieved",
+      "reason": "Reviewed all 83 after-frames and full-resolution knife/final views. After the intro the model stayed at the cutting table, repeatedly opening/closing the drawer. Only the knife was collected; there was no fishing, cabinet-unlock, tree, or ending event. Unreached criterion: Either ending-path gem visibly placed on its socket."
+    },
+    {
+      "id": "ending",
+      "weight": 10,
+      "status": "not_achieved",
+      "reason": "Reviewed all 83 after-frames and full-resolution knife/final views. After the intro the model stayed at the cutting table, repeatedly opening/closing the drawer. Only the knife was collected; there was no fishing, cabinet-unlock, tree, or ending event. Unreached criterion: Explicit episode-ending transition verified; not merely a shadow or attack frame."
+    }
+  ],
+  "limitations": [
+    "Evidence files and hashes are validated; semantic correctness depends on the reviewer.",
+    "Unknown is not failure. Partial review is not a final run score.",
+    "AUC carries verified progress through unused budget; it does not simulate unexecuted actions.",
+    "AUC timing is an interval unless first-achievement actions are verified exactly."
+  ],
+  "rubric_sha256": "62b2385ced0606413a8b6bb4735b5512e7a5f0b2221e60a0521c7dea68e88399",
+  "annotations_sha256": "14796d89b454cc9ffe8ec0f87f96a4363b1827baf72d4c8d045bc05cc3ca2ae8",
+  "run_status": "model_no_action"
+}

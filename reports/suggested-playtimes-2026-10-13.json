@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "checked_date": "2026-10-13",
+  "source": "HowLongToBeat",
+  "category": "Main Story",
+  "verification": "Read directly from live browser-rendered individual-game search cards and their links",
+  "selection_metric": "suggested_human_main_story_playtime",
+  "video_duration_used_for_selection": false,
+  "not_model_runtime_or_action_budget": true,
+  "approved_roster_shortest_first": [
+    {"game":"the-lake","displayed":"15 Mins","estimate_minutes":15,"url":"https://howlongtobeat.com/game/48358"},
+    {"game":"arles","displayed":"27 Mins","estimate_minutes":27,"url":"https://howlongtobeat.com/game/32485"},
+    {"game":"the-mill","displayed":"38 Mins","estimate_minutes":38,"url":"https://howlongtobeat.com/game/32678"},
+    {"game":"birthday","displayed":"42 Mins","estimate_minutes":42,"url":"https://howlongtobeat.com/game/36047"},
+    {"game":"theatre","displayed":"45 Mins","estimate_minutes":45,"url":"https://howlongtobeat.com/game/38900"},
+    {"game":"seasons","displayed":"55 Mins","estimate_minutes":55,"url":"https://howlongtobeat.com/game/32484"},
+    {"game":"case-23","displayed":"1 Hours","estimate_minutes":60,"url":"https://howlongtobeat.com/game/32487"},
+    {"game":"the-cave","displayed":"1½ Hours","estimate_minutes":90,"url":"https://howlongtobeat.com/game/49446"}
+  ],
+  "held_out": [
+    {"game":"harveys-box","displayed":"32 Mins","estimate_minutes":32,"url":"https://howlongtobeat.com/game/32486","reason":"Outside approved eight-game roster; unresolved audio/timing hold"}
+  ],
+  "pipeline_game_count_cap": null,
+  "pipeline_development_games": ["the-lake","arles","the-mill","birthday","theatre","seasons"],
+  "deferred_by_owner": ["case-23"],
+  "acceptance_hold": ["the-cave"],
+  "next_additional_reference": "the-mill",
+  "limitations": ["Community estimates, not controlled blind-agent measurements","Platforms/builds and individual play styles may differ","Rounded estimates can change as reports accumulate"]
+}

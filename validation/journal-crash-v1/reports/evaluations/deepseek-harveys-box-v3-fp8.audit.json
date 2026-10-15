@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run": "20261011T023802Z-d89e9951",
+  "integrity_verified": true,
+  "issues": [],
+  "stop_reason": "blocked",
+  "declared_budget": 1000,
+  "budget_unit": "decision_turns",
+  "recorded_responses": 214,
+  "recorded_steps": 214,
+  "executed_actions": 213,
+  "invalid_actions": 0,
+  "image_hashes_checked": 428,
+  "requests_checked": 214,
+  "recorded_cost_usd": 0.09980843600000001,
+  "limitations": [
+    "Integrity checks do not verify gameplay progress or completion.",
+    "Requests without returned usage may have unreported charges.",
+    "Resume segments are audited individually; combine with ancestry checks for cumulative budgets."
+  ]
+}

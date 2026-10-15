@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "cheap-vision-v3-fp8",
+  "protocol": "PROTOCOL_V3.md",
+  "condition": "notes",
+  "efficient": false,
+  "invalid_action_policy": "feedback",
+  "explicit_action_schema": true,
+  "token_limit_feedback": true,
+  "max_output_tokens": 16384,
+  "action_budget": 1000,
+  "budget_unit": "decision_turns",
+  "provider_only": "deepinfra/fp8",
+  "provider_fallbacks": false,
+  "require_parameters": true,
+  "reported_cost_threshold_usd_per_trial": 8,
+  "trials": [
+    {"id":"deepseek-lake-v3-fp8","model":"deepseek/deepseek-v4.1-flash","effort":"low","game":"the-lake","url":"https://www.newgrounds.com/portal/view/657107","rubric":"rubrics/the-lake.v1.json"},
+    {"id":"deepseek-arles-v3-fp8","model":"deepseek/deepseek-v4.1-flash","effort":"low","game":"arles","url":"https://www.newgrounds.com/portal/view/659187","rubric":"rubrics/arles.v1.json"},
+    {"id":"deepseek-harveys-box-v3-fp8","model":"deepseek/deepseek-v4.1-flash","effort":"low","game":"harveys-box","url":"https://www.newgrounds.com/portal/view/660098","rubric":"rubrics/harveys-box.v1.json"}
+  ],
+  "comparison_reference": {"trial":"qwen-lake-v3","model":"qwen/qwen3.8-flash","routing":"default Alibaba endpoints; not claimed to be FP8-pinned","reasoning":"provider default"},
+  "limitations": [
+    "Transport-qualified fresh runs, not continuations of the auto-routed v3 traces.",
+    "Do not pool auto-routed and pinned DeepSeek outcomes as one condition.",
+    "One successful provider check is not a reliability or model-performance guarantee.",
+    "All prior failures and costs remain reportable. No GPT calls on additional games."
+  ]
+}

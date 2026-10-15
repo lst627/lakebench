@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "trial": "v4-cave-start-validation",
+  "classification": "Fresh model-free start and input check; not a player-model evaluation",
+  "url": "https://www.newgrounds.com/portal/view/691196",
+  "account": "example-account",
+  "partition": "ckpt",
+  "qos": "ckpt",
+  "cpus": 2,
+  "memory_gb": 8,
+  "gpus": 0,
+  "wall_limit": "01:00:00",
+  "manual_action_ceiling": 12,
+  "play_minutes": 30,
+  "dependency": null,
+  "control_transport": "node-local",
+  "setup_target": "first-scene",
+  "start_policy": "First interactive game scene; count any subsequent introductory controls",
+  "purpose": "Inspect fresh start, crop, inventory and reversible navigation without puzzle solutions",
+  "paid_execution_authorized": false
+}

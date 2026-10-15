@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "trial": "v4-slurm-fixture-restore",
+  "classification": "Manual offline cross-job restoration fixture; not an accounted model retry or paid execution path",
+  "source_job_id": "41761538",
+  "source_run": "runs/v4-slurm-signal-fixture/20261012T032550Z-a34c4ade",
+  "account": "example-account",
+  "partition": "ckpt",
+  "qos": "ckpt",
+  "cpus": 2,
+  "memory_gb": 8,
+  "gpus": 0,
+  "wall_limit": "00:10:00",
+  "control_transport": "node-local",
+  "remaining_action_budget": 11,
+  "remaining_play_seconds": 99.55109158530831,
+  "recovery_method": "Replay the recorded fixture prefix into a fresh browser; inspect restored.png against source final.png before explicit continue",
+  "budget_source": "Compute exact remaining actions/time from audited source config and summary; do not reset either",
+  "planned_controls": "After visual confirmation, open the fixture door once, inspect its after-frame, then stop",
+  "paid_execution_authorized": false,
+  "execution": {"job_id":"41763181","state":"COMPLETED","elapsed":"00:04:48","exit_code":"0:0","node":"n3030","run_id":"20261012T033812Z-5b1d64a2","cross_job_manual_restore_verified":true,"cumulative_actions":2,"cumulative_play_seconds":156.7111601945944,"original_play_seconds":180,"audit":"runs/protocol-v4-preflight/slurm-fixture-restore-audit.json","report":"runs/protocol-v4-preflight/signal-cross-job-result.json"}
+}

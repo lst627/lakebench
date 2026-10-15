@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "qwen27b-lake-v3",
+  "protocol": "PROTOCOL_V3.md",
+  "condition": "notes",
+  "efficient": false,
+  "invalid_action_policy": "feedback",
+  "explicit_action_schema": true,
+  "token_limit_feedback": true,
+  "max_output_tokens": 16384,
+  "action_budget": 1000,
+  "budget_unit": "decision_turns",
+  "provider_only": "deepinfra/bf16",
+  "reported_cost_threshold_usd_per_trial": 8,
+  "trials": [
+    {"id":"qwen27b-lake-v3","model":"qwen/qwen3.8-27b","effort":"low","game":"the-lake","url":"https://www.newgrounds.com/portal/view/657107","rubric":"rubrics/the-lake.v1.json"}
+  ],
+  "limitations": [
+    "Separate model and transport condition, not a continuation or relabeling of Qwen Flash.",
+    "Chosen after failed Flash provider responses; preserve all earlier attempts.",
+    "Same v3 decision budget, output allowance, observation and feedback interface; provider precision is explicitly BF16."
+  ]
+}

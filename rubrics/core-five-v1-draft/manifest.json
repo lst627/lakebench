@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "lakebench-core-five-evaluation",
+  "version": "0.1.0-draft",
+  "status": "draft-not-frozen-not-authorized-for-paid-evaluation",
+  "created_date": "2026-10-14",
+  "purpose": "Outcome coverage plus observable process diagnostics for the five completed reference games",
+  "specification": "RUBRICS.md",
+  "detailed_design_notes": "reports/core-evaluation-rubrics-v1-draft.md",
+  "outcome_weighting": "Equal positive milestone weights within each game; scorer normalizes their sum to 100; equal game weights for a fixed five-game macro-average",
+  "process_rubric": "rubrics/core-five-v1-draft/process.json",
+  "outcome_scorer": "lakebench.metrics; existing schema_version 1",
+  "process_scorer_status": "Hybrid LLM-judge evidence packing, verdict validation, diagnostic aggregation and gated API runner implemented; semantic calibration and independent adjudication remain pending",
+  "player_access": "Evaluator-only; do not include game rubrics, reference traces, solutions or annotations in player context",
+  "games": [
+    {"id": "the-lake", "rubric": "rubrics/core-five-v1-draft/the-lake.json", "reference_inputs_through_ending": 206, "audit": "reports/reference-completions-2026-10-12.json"},
+    {"id": "arles", "rubric": "rubrics/core-five-v1-draft/arles.json", "reference_inputs_through_ending": 428, "audit": "reports/reference-completions-2026-10-12.json"},
+    {"id": "the-mill", "rubric": "rubrics/core-five-v1-draft/the-mill.json", "reference_inputs_through_ending": 495, "audit": "reports/reference-completion-mill-2026-10-13.json"},
+    {"id": "theatre", "rubric": "rubrics/core-five-v1-draft/theatre.json", "reference_inputs_through_ending": 617, "audit": "reports/reference-completion-theatre-2026-10-14.json"},
+    {"id": "seasons", "rubric": "rubrics/core-five-v1-draft/seasons.json", "reference_inputs_through_ending": 781, "audit": "reports/reference-completion-seasons-2026-10-14.json"}
+  ],
+  "validation": {
+    "reference_ending_audits_available": true,
+    "per_milestone_frame_annotation_complete": false,
+    "positive_and_negative_examples_adjudicated": false,
+    "process_reviewer_agreement_checked": false,
+    "timing_and_audio_acceptance_complete": false,
+    "final_budgets_approved": false,
+    "frozen": false
+  },
+  "historical_results": "Do not modify C1 manifests, old rubric identities, annotations, or published scores; any later rescore is a separately versioned analysis",
+  "excluded_from_current_core": ["birthday", "case-23", "the-cave", "harveys-box"]
+}

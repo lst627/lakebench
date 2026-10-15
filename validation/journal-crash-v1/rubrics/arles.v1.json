@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "cube-escape-arles",
+  "version": "1.0.0",
+  "status": "predeclared-pilot",
+  "game": "Cube Escape: Arles — Newgrounds",
+  "sources": ["https://www.rustylake.com/walkthroughs/cube-escape-arles/", "https://www.appunwrapper.com/2016/04/13/cube-escape-arles-walkthrough-guide/"],
+  "limitations": ["Evaluator-only; never supply to the player.", "Reference walkthrough includes the mobile edition; browser ending compatibility needs validation."],
+  "milestones": [
+    {"id": "paintings", "weight": 10, "criterion": "Both fragmented paintings restored and their rewards obtained."},
+    {"id": "sunflower_key", "weight": 8, "criterion": "Sunflower puzzle yields its key."},
+    {"id": "knife", "weight": 5, "criterion": "Knife obtained from the unlocked cabinet."},
+    {"id": "palette", "weight": 8, "criterion": "Palette obtained through the visitor interaction."},
+    {"id": "black_cube", "weight": 12, "criterion": "Painted drawing yields the black cube."},
+    {"id": "ear_passage", "weight": 12, "criterion": "Ear-and-drinks puzzle opens the passage; entrance shown."},
+    {"id": "revolver", "weight": 5, "criterion": "Revolver acquired inside the passage."},
+    {"id": "weight_door", "weight": 10, "criterion": "Weight-symbol door solved and traversed."},
+    {"id": "white_cube", "weight": 12, "criterion": "White cube obtained from the altered portrait."},
+    {"id": "exit_unlocked", "weight": 8, "criterion": "Both cubes installed and the exit unlocked."},
+    {"id": "ending", "weight": 10, "criterion": "Exit traversed and explicit episode-ending transition verified."}
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "trial": "v4-lake-guided-reference",
+  "classification": "Operator-guided model-free reference; never a model-evaluation sample",
+  "game": "the-lake",
+  "url": "https://www.newgrounds.com/portal/view/657107",
+  "account": "example-account",
+  "partition": "ckpt",
+  "qos": "ckpt",
+  "cpus": 2,
+  "memory_gb": 8,
+  "gpus": 0,
+  "wall_limit": "03:00:00",
+  "manual_action_ceiling": 300,
+  "play_minutes": 120,
+  "source_tree": "validation/journal-crash-v1",
+  "setup_target": "first-scene",
+  "viewport": [1280,900],
+  "crop": [240,229,800,480],
+  "settle_ms": 750,
+  "ending_target": "Self-contained standard ending; require explicit ending evidence, not merely a shadow/attack frame. Do not require an external Seasons code.",
+  "reference_unit": "All executed primitive inputs after ready, including navigation, inventory selections, drags and explicit waits; report any terminal declaration separately",
+  "sources": [
+    "https://www.rustylake.com/walkthroughs/cube-escape-the-lake/",
+    "https://www.appunwrapper.com/2016/04/12/cube-escape-the-lake-walkthrough-guide/"
+  ],
+  "source_limits": "Official page checked; embedded video fetch throttled, so no official action count or video review is claimed. The written mobile guide is an operator aid; exact browser behavior must be observed.",
+  "interpretation": "A completed recorded route is a demonstrated solution length, not an optimum. Do not normalize scores using an incomplete route or change player budgets after seeing outcomes.",
+  "walkthroughs_visible_to_player": false,
+  "paid_execution_authorized": false
+}

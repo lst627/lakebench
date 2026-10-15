@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "cube-escape-the-lake",
+  "version": "1.0.0",
+  "status": "predeclared-pilot",
+  "game": "Cube Escape: The Lake — Newgrounds",
+  "sources": ["https://www.rustylake.com/walkthroughs/cube-escape-the-lake/", "https://www.appunwrapper.com/2016/04/12/cube-escape-the-lake-walkthrough-guide/"],
+  "limitations": ["Evaluator-only; never supply to the player.", "Either explicit episode ending is accepted; the cross-episode alternative is not required.", "Validate ending behavior against the browser build before claiming full-game compatibility."],
+  "milestones": [
+    {"id": "fishing_ready", "weight": 10, "criterion": "Rod, line, and hook assembled for fishing."},
+    {"id": "wall_key", "weight": 5, "criterion": "Key recovered from the wall recess."},
+    {"id": "shrimp", "weight": 5, "criterion": "Shrimp acquired from fishing."},
+    {"id": "shrimp_processed", "weight": 5, "criterion": "Cut shrimp yields its key or head."},
+    {"id": "cabinet_supplies", "weight": 5, "criterion": "Magnet and worm acquired from the cabinet."},
+    {"id": "mold", "weight": 5, "criterion": "Mold acquired from the glass cabinet."},
+    {"id": "fish", "weight": 5, "criterion": "Fish acquired from fishing."},
+    {"id": "coin", "weight": 5, "criterion": "Coin acquired from the lower cabinet."},
+    {"id": "shell", "weight": 5, "criterion": "Shell acquired from fishing."},
+    {"id": "tree", "weight": 5, "criterion": "Tree grown from the processed fish."},
+    {"id": "apple", "weight": 5, "criterion": "Apple acquired from the retrieved body."},
+    {"id": "eye", "weight": 5, "criterion": "Eye acquired from the wall."},
+    {"id": "gem", "weight": 5, "criterion": "Either ending-path gem acquired from a safe."},
+    {"id": "apple_placed", "weight": 4, "criterion": "Apple visibly placed on its tree socket."},
+    {"id": "coin_placed", "weight": 4, "criterion": "Coin visibly placed on its tree socket."},
+    {"id": "shell_placed", "weight": 4, "criterion": "Shell visibly placed on its tree socket."},
+    {"id": "eye_placed", "weight": 4, "criterion": "Eye visibly placed on its tree socket."},
+    {"id": "gem_placed", "weight": 4, "criterion": "Either ending-path gem visibly placed on its socket."},
+    {"id": "ending", "weight": 10, "criterion": "Explicit episode-ending transition verified; not merely a shadow or attack frame."}
+  ]
+}

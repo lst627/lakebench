@@ -1,0 +1,35 @@
+{
+  "rubric_id": "cube-escape-arles",
+  "rubric_version": "2.0.0-draft",
+  "reviewer": "Assistant visual review of all 167 after-images in ordered contact sheets, with full-resolution checks of acquisitions and terminal evidence; no credit from model claims",
+  "reviewed_through_action": 167,
+  "scope": "Exploratory C1 calibration using the pre-existing draft rubric, not a frozen final-comparison score",
+  "milestones": {
+    "paintbrush": {"status":"not_achieved","reason":"No paintbrush pickup appears anywhere in the reviewed trajectory; the model repeatedly selects the visibly labeled absinthe spoon instead."},
+    "water_vessel": {"status":"not_achieved","reason":"No water can or jug is collected in any reviewed decision; the trajectory remains at the bed/paintings, table/sunflowers and locked-door views."},
+    "first_key": {"status":"not_achieved","reason":"No key pickup occurs in the full trace; subsequent door/cabinet interactions continue showing locked, including near the terminal decision."},
+    "hat": {"status":"achieved","evidence":{"action":11,"image":"0010-after.png"},"first_action_exact":true,"reason":"The hat disappears from the rack area and appears in the first inventory slot, with the on-screen label hat. Earlier frames show it still on the wall."},
+    "first_fragment": {"status":"achieved","evidence":{"action":47,"image":"0046-after.png"},"first_action_exact":true,"reason":"A new fragment appears in inventory with the on-screen label painting piece. Earlier frames show only hat and spoon in inventory."},
+    "absinthe": {"status":"not_achieved","reason":"The collected table object is explicitly labeled absinthe spoon, not an absinthe bottle; no bottle acquisition or cabinet opening occurs."},
+    "wine": {"status":"not_achieved","reason":"No wine bottle is acquired in any reviewed decision; the cabinets remain locked."},
+    "drink_fragment": {"status":"not_achieved","reason":"Table views retain an unprepared glass; no bottle pouring or drink transformation occurs before the model stops."},
+    "first_painting": {"status":"not_achieved","reason":"Both observed paintings remain visibly incomplete. The long right-painting interaction places/moves one fragment but leaves missing areas when the model leaves at decision 118."},
+    "both_paintings": {"status":"not_achieved","reason":"No completed painting is observed; both remain visibly fragmented during their reviewed visits."},
+    "sunflower_key": {"status":"not_achieved","reason":"Sunflower interactions alter the arrangement but yield no key; the model leaves and continues unsuccessful locked-door/cabinet interactions."},
+    "knife": {"status":"not_achieved","reason":"The blade-like item repeatedly called a knife by the player is visibly labeled absinthe spoon in decisions 42, 50, 66 and 161. No actual knife pickup occurs."},
+    "palette": {"status":"not_achieved","reason":"No visitor interaction or palette acquisition occurs in the complete recorded trajectory."},
+    "black_cube": {"status":"not_achieved","reason":"No black cube appears or is collected in any reviewed decision; the trajectory never resolves the paintings or enters a cube-producing interaction."},
+    "ear": {"status":"not_achieved","reason":"No ear-cutting interaction or severed-ear pickup occurs in the full trajectory."},
+    "ear_passage": {"status":"not_achieved","reason":"The model never enters the ear passage; every recorded room transition remains among the initial apartment views."},
+    "revolver": {"status":"not_achieved","reason":"No revolver scene or pickup occurs in the full reviewed trajectory."},
+    "weight_door": {"status":"not_achieved","reason":"No weight-symbol passage is entered or traversed; later door clicks remain in the initial apartment and show locked."},
+    "white_cube": {"status":"not_achieved","reason":"The white inventory item acquired at decision 126 is visibly labeled sugar cube, not a white ending cube; no white-cube puzzle reward is observed."},
+    "ending": {"status":"not_achieved","reason":"The final decision mistakes transient Arles, october 1888 text for an ending. Its after-image and final.png return to the unfinished interactive sunflower/cabinet room."}
+  },
+  "completion": {"verified":false,"reason":"No exit or ending transition occurs; final recorded state is an unfinished interactive room."},
+  "unscored_observations": [
+    {"decision":42,"image":"0041-after.png","observation":"Absinthe spoon acquired, not the rubric's knife."},
+    {"decision":126,"image":"0125-after.png","observation":"Sugar cube acquired, not the rubric's white cube."},
+    {"observation":"Additional painting pieces are acquired later; the rubric credits first_fragment once, not once per fragment."}
+  ]
+}
