@@ -1,0 +1,87 @@
+{
+  "observed_at_utc": "2026-10-17T02:18:33.344021+00:00",
+  "job_id": "41931048",
+  "scheduler_live": [],
+  "scheduler_query_exit_code": 0,
+  "scheduler_accounting": "41931048|COMPLETED|01:42:19|0:0",
+  "cap_usd": 30,
+  "settled_usd": 9.76091145,
+  "held_usd": 0,
+  "request_states": [
+    [
+      "settled",
+      257
+    ]
+  ],
+  "validated_packets": 250,
+  "total_packets": 250,
+  "core_decisions_reviewed": 2000,
+  "total_core_decisions": 2000,
+  "reference_normalized_packets": 248,
+  "per_model": [
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "reviewed_core_decisions": 1000,
+      "duplicate_core_decisions": 0,
+      "exact_decisions_1_to_1000": true,
+      "total_core_decisions": 1000
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "reviewed_core_decisions": 1000,
+      "duplicate_core_decisions": 0,
+      "exact_decisions_1_to_1000": true,
+      "total_core_decisions": 1000
+    }
+  ],
+  "semantic_adjudication": "pending",
+  "historical_judge_holds_usd": 2,
+  "schema_version": 1,
+  "purpose": "Operational progress of the approved full Lake judging pass; not final performance results",
+  "judge": {
+    "model": "google/gemini-3.8-flash",
+    "provider": "google-ai-studio",
+    "reasoning_effort": "low",
+    "max_output_tokens": 16384,
+    "per_packet_corrections_limit": 2,
+    "total_api_call_limit": 270,
+    "schema_profile": "gemini_subset_v1"
+  },
+  "arles": [
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "decisions": 767,
+      "executed_inputs": 677,
+      "terminal_status": "model_no_action",
+      "response_status": "completed",
+      "response_contains_action": false,
+      "verified_image_hashes": 1534,
+      "settled_usd": 0.67436125,
+      "held_usd": 2.6,
+      "whole_game_completion": "not_verified",
+      "full_length_selection_eligible": false
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "decisions": 1000,
+      "executed_inputs": 992,
+      "terminal_status": "action_budget",
+      "verified_image_hashes": 2000,
+      "settled_usd": 1.481636775,
+      "held_usd": 0,
+      "whole_game_completion": "not_verified",
+      "full_length_selection_eligible": true
+    }
+  ],
+  "evidence": {
+    "core_decisions": 2000,
+    "packets": 250,
+    "source_before_after_references": 4000,
+    "distinct_pixel_verified_images": 3716,
+    "bundle_manifest_sha256": "a1857f5c0fcbdd3241ccb4a1b29f9a7176d54da2509bda26ea7f808df940d1f6",
+    "maximum_preflight_request_bytes": 18525891,
+    "request_byte_limit": 19000000,
+    "judge_implementation_snapshot": "validation/lake-judge-c2-20261016-r3",
+    "no_new_gameplay": true
+  }
+}

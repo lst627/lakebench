@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "id": "lakebench-flashadventure-c3-matched-pilot-1000",
+  "primary_only": true,
+  "purpose": "Two-model/two-game FlashAdventure room-escape pilot using the exact C2 player settings; preliminary cross-task difficulty evidence, not reproduction of published COAST scores",
+  "player": {
+    "condition": "notes",
+    "efficient": true,
+    "efficiency_instruction": "Complete the game using as few actions as possible. Prioritize actions that make progress or resolve uncertainty. Avoid repeating unsuccessful interactions unless you have a new reason to expect a different result.",
+    "visible_budget_fields": [
+      "actions_used",
+      "actions_remaining"
+    ],
+    "decision_ceiling": 1000,
+    "budget_unit": "returned_decisions_including_invalid_and_terminal",
+    "history": 12,
+    "max_output_tokens": 16384,
+    "token_budget_per_trial": null,
+    "invalid_action_policy": "feedback",
+    "explicit_action_schema": true,
+    "token_limit_feedback": true,
+    "viewport": [
+      1280,
+      900
+    ],
+    "crop": [
+      240,
+      229,
+      800,
+      480
+    ],
+    "settle_ms": 750,
+    "audio_observations": false,
+    "proposed_start_state": "Fresh first playable scene with empty inventory; launcher-only inputs excluded, no puzzle solving during setup",
+    "setup_target": "first-scene",
+    "wall_play_minutes_per_trial": 20000,
+    "image_detail": "high"
+  },
+  "transport": {
+    "api": "OpenRouter Responses",
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "sdk_retries": 0,
+    "request_timeout_seconds": 600
+  },
+  "models": [
+    {
+      "role": "controlled_input_development",
+      "id": "deepseek/deepseek-v4.1-flash",
+      "provider_only": "deepinfra/fp8",
+      "effort": "low",
+      "proposed_trial_cap_usd": 100
+    },
+    {
+      "role": "controlled_input_development",
+      "id": "qwen/qwen3.8-27b",
+      "provider_only": "deepinfra/bf16",
+      "effort": "low",
+      "proposed_trial_cap_usd": 100
+    }
+  ],
+  "games": [
+    {
+      "id": "computer-office-escape",
+      "name": "Computer Office Escape",
+      "source_benchmark": "FlashAdventure",
+      "url": "https://masasgames.com/computerofficeescape",
+      "accepted_build_sha256": "468fa2018cf131e0d107aa92d63e2cce0c4b7cc0eeb0c09fe52f6f1cefaddc7a",
+      "accepted_bootstrap_resources": [
+        {
+          "url": "https://masasgames.com/computerofficeescape/Build/Build.data.unityweb.br",
+          "sha256": "3d0da9d955be73e900a697c1065c45d9d9f47d8e90eb323df9d38671f9f5b57a",
+          "bytes": 18364355
+        },
+        {
+          "url": "https://masasgames.com/computerofficeescape/Build/Build.json",
+          "sha256": "c4b9a34bef745b00d2bb8f918b768365f1d14d44f1085471e8ec7c8c2806feab",
+          "bytes": 528
+        },
+        {
+          "url": "https://masasgames.com/computerofficeescape/Build/Build.wasm.code.unityweb.br",
+          "sha256": "c6234fa295212f80ab9e52bf6f76290c51b9f710f66db7b7f53b4309d3b3bfd6",
+          "bytes": 18161269
+        },
+        {
+          "url": "https://masasgames.com/computerofficeescape/Build/Build.wasm.framework.unityweb.br",
+          "sha256": "8d3dfb59fe9e5e730a210d277c59987fd48d0445b25bc21454d740ef97ca4bed",
+          "bytes": 523895
+        },
+        {
+          "url": "https://masasgames.com/computerofficeescape/Build/UnityLoader.js",
+          "sha256": "c56752e3952727b1947d9eac7156fc99dc1d504e09bd1f02ffdba4684ee39754",
+          "bytes": 159423
+        },
+        {
+          "url": "https://masasgames.com/computerofficeescape/TemplateData/UnityProgress.js",
+          "sha256": "1e542a888b53f5e811ab967e08e95c629c18a3baa94d46d42fd859bd4dc13777",
+          "bytes": 1212
+        },
+        {
+          "url": "https://masasgames.com/computerofficeescape/TemplateData/progressEmpty.Dark.png",
+          "sha256": "3c901e72986f57b3dd474c5b8db981da26ec1d9ad92af9edc722172678c07d44",
+          "bytes": 155
+        },
+        {
+          "url": "https://masasgames.com/computerofficeescape/TemplateData/progressFull.Dark.png",
+          "sha256": "2832fafec86b420ee29e0e2126b95767a22bff85d30dc90ed8de36246b395fd8",
+          "bytes": 137
+        },
+        {
+          "url": "https://masasgames.com/computerofficeescape/TemplateData/progressLogo.Dark.png",
+          "sha256": "b95da4db2adc10af8bee6bfccb5246cc356b3164ce7caf6c7581c1002d64b71b",
+          "bytes": 2343
+        },
+        {
+          "url": "https://masasgames.com/computerofficeescape/TemplateData/style.css",
+          "sha256": "164c7f8cb3cbbbc7ff04bb9497dbcccaa535c43a46e7178ae53e6b46058bb9b4",
+          "bytes": 1668
+        }
+      ],
+      "build_provenance": "Current official author-hosted build, not a claim of binary identity with the 2025 paper release"
+    },
+    {
+      "id": "geometric-room-escape",
+      "name": "Geometric Room Escape",
+      "source_benchmark": "FlashAdventure",
+      "url": "https://masasgames.com/geometricroomescape",
+      "accepted_build_sha256": "367c9f119b3407175a409a3421f3d6c3587ecc6c140b5d25cb780076fdf2934a",
+      "accepted_bootstrap_resources": [
+        {
+          "url": "https://masasgames.com/geometricroomescape/Build/Build.data.unityweb",
+          "sha256": "b01c9b6a3790db9bb17b6e9f13722d799069ebd5dabbc770ca187f417c7234b7",
+          "bytes": 7908245
+        },
+        {
+          "url": "https://masasgames.com/geometricroomescape/Build/Build.json",
+          "sha256": "dd4de434245f4a016fd89f49a335cd2a5b3ba4af7257a03482821ae47e506c3f",
+          "bytes": 522
+        },
+        {
+          "url": "https://masasgames.com/geometricroomescape/Build/Build.wasm.code.unityweb",
+          "sha256": "393b7d0f3b2f167f264859007d30d83f286815972a6d5640ea3033a3a6ac10d9",
+          "bytes": 4615428
+        },
+        {
+          "url": "https://masasgames.com/geometricroomescape/Build/Build.wasm.framework.unityweb",
+          "sha256": "b00ad04963eccfedcb8136e676a12f1f3eb5ed0931a78d36cd7b22ced5d6dd34",
+          "bytes": 88485
+        },
+        {
+          "url": "https://masasgames.com/geometricroomescape/Build/UnityLoader.js",
+          "sha256": "3c1427188a1089905065b81e6bb0ab04f55ea50f17623e8828ca3e46a7ece73b",
+          "bytes": 159236
+        }
+      ],
+      "build_provenance": "Current official author-hosted build, not a claim of binary identity with the 2025 paper release"
+    }
+  ],
+  "run_matrix": {
+    "kind": "all listed models crossed with all listed games",
+    "primary_repetitions_per_cell": 1,
+    "primary_cells": 4
+  },
+  "smoke_gate": null,
+  "spending_proposal_not_approval": {
+    "total_cap_usd": 400,
+    "primary_run_caps_usd": 400,
+    "smoke_cap_usd": 0,
+    "retry_reserve_usd": 0
+  },
+  "retry_policy_proposal": {
+    "max_transport_retries_per_unreturned_decision": 2,
+    "max_extra_transport_attempts_per_trial": 20,
+    "backoff_seconds": [
+      5,
+      15
+    ],
+    "respect_retry_after": true,
+    "returned_failed_response_consumes_decision": true,
+    "invalid_action_feedback_consumes_decision": true,
+    "explicit_wait_consumes_decision": true,
+    "typed_transient_categories": [
+      "server",
+      "timeout",
+      "provider_unavailable",
+      "provider_overloaded",
+      "rate_limit_exceeded"
+    ],
+    "returned_failure_continuation": {
+      "eligible_error_codes": [
+        "server_error",
+        "rate_limit_exceeded"
+      ],
+      "required_status": "failed",
+      "max_consecutive_continuations": 2,
+      "max_total_continuations": 20,
+      "backoff_seconds": [
+        5,
+        15
+      ],
+      "respect_retry_after": true,
+      "separate_from_unreturned_transport_retry_allowance": true,
+      "new_decision_with_updated_counters": true,
+      "refusal_policy_unknown_or_unpriced": "stop"
+    }
+  },
+  "execution_notes": {
+    "approval": "Latest owner requested testing these models on planned comparison benchmarks, including FlashAdventure; retain the standing maximum of USD 100 per original run. Bind the specific four-cell protocol hash to private approval before inference.",
+    "cost_scope": "Four separate new USD 100 player pools; no resets across continuations and no borrowing from C2 or judge ledgers",
+    "execution_environment": "Cluster Slurm; the local device shutdown does not stop server jobs",
+    "time_guard": "Same 20000-minute compatibility guard as C2; Slurm wall time is operational, not an evaluation outcome",
+    "judging": "No additional paid judging is included. The existing USD 30 judging approval remains scoped to the two Lake trajectories.",
+    "excluded": "No GPT/Opus, no DeepSeek Arles continuation, no additional games/repetitions beyond the four declared cells",
+    "completed_response_stop": "Preserve the C2 empty-action stopping rule; do not resume the sealed DeepSeek Arles episode",
+    "harness_comparison": "Agent, observation size, action schema, prompt, history, notes, provider, reasoning, settling, retry and decision accounting are unchanged; engine/build and game UI are declared environment differences",
+    "selection": "Computer Office and Geometric are official catalog entries with working author embeds; Camping was held out of this paid pilot after a blank zero-size renderer in model-free checks. This is an accessibility pilot, not performance-based selection."
+  },
+  "environment_profile": {
+    "id": "flashadventure-author-embed-c2-observation-v1",
+    "viewport": [
+      1280,
+      900
+    ],
+    "crop": [
+      240,
+      229,
+      800,
+      480
+    ],
+    "game_logic_modified": false,
+    "author_embed_native_aspect_ratio": true,
+    "opaque_letterboxing": true,
+    "player_access": "Screenshot and C2 action interface only; no DOM, state, source or evaluator criteria",
+    "setup": "Launch-only language/New controls, then operator verifies fresh first room and empty inventory before ready",
+    "bootstrap_fingerprint_coverage": "Observed Build and TemplateData resources; retain exact hashes and URLs",
+    "recovery_readiness": "Starting-state storage export checked; advanced save fidelity requires actual visual verification before any recovery"
+  },
+  "implementation_hashes": {
+    "validation/collection-c2-20261015/lakebench/core.py": "45de09e8770c7a59363d055078ecfeec405c9547af4b9215cfe79f39eede4fc4",
+    "validation/collection-c2-20261015/lakebench/feedback.py": "34f64c72ec65f123508163212da541336571e71d58fb524c6f45d6b87ee28c00",
+    "validation/collection-c2-20261015/lakebench/retrying.py": "2bae7312920d15cedd6f7a8e1c95e8385131038918dc22b2c2e8ad7a9f1cb73e",
+    "validation/collection-c2-20261015/lakebench/spending.py": "ce26c5055ebfc6d6ce9fed98e7996acdf136ea6e9a4b078bbcd8919af3043b17",
+    "validation/collection-c2-20261015/lakebench/protocol.py": "79b070b93513f34d4a939d624b5b6b4e743da035dfaa064be390a1f073a36a0a",
+    "validation/collection-c2-20261015/lakebench/journaling.py": "5ed0f09013766e1a7445495dbe763f76b8e2cb7b982e7364db49c251a476d92f",
+    "validation/collection-c2-20261015/lakebench/termination.py": "ac8d61d350d88b1c12a8bcab93f3d5be38213fac524849d197e7c06e2751e2ba",
+    "validation/collection-c2-20261015/lakebench/calibration_smoke.py": "5c1286f6ad69b7fb424cf65605185313cd747b28fc3d4b225517eb4df3eecc1e",
+    "validation/collection-c2-20261015/lakebench/config.py": "9c7fd48ed80ee9c7c98a15d5adbb4b053cea50afe340ea09859b2a9db30ce3fa",
+    "validation/collection-c2-20261015/lakebench/__main__.py": "ce9da1a8b367d3edb611f0d96db576b635b44cac8fc84728cf8e8d9e0a1ac5f1",
+    "validation/flashadventure-c2-environment-v1/lakebench/__init__.py": "ec72b6e2076c569d98d8595911e7ef8da5b6b999f02f8c11ee1df1e6c871f53e",
+    "validation/flashadventure-c2-environment-v1/lakebench/__main__.py": "dc72ab0ce6ddfeb54a4d6d4c7d60f11a5873be4a0c6ea32c87599eca3861d7e3",
+    "scripts/flashadventure_environment.py": "eac9f3d17d14b44121d22bb75266ff373152b1f524ea88dd5a3b650ffa7bb7f6",
+    "scripts/launch_flashadventure.py": "829b5c937017e9280b0a2931c55bfe05cd11c4b4dc2c55f6fdc5ac59ab3eb6a0"
+  },
+  "upstream": {
+    "repository": "https://github.com/ahnjaewoo/FlashAdventure",
+    "commit": "c2a9cdad5dc03df1c901f0f5f872f7e21238e248",
+    "task_catalog": "game_agent/coast/json/game_prompt.json",
+    "official_outcome_criteria": "evaluator/milestone_prompts.json",
+    "framework_not_adopted": "COAST and the authors paid CUA-as-a-Judge are not used for the player runs"
+  },
+  "baseline_protocol_sha256": "6e44c53c3a65db9fa78cb0e97c8b8602524594c7cd66683a6d9df71fd9effa3e",
+  "primary_outcomes": {
+    "budget_unit": "returned_decisions_including_invalid_and_terminal",
+    "success_checkpoints": [
+      100,
+      250,
+      500,
+      1000
+    ],
+    "success_requires": "Independent accepted ending evidence, not self-declared done or API completed",
+    "early_terminals": "Preserve genuine early success/failure; never pad to 1000 or exclude them from a success-rate denominator",
+    "operational_prefixes": "Recover under original settings and budget; do not count infrastructure stops as model failures",
+    "efficiency": "Report decisions and executed inputs through the first verified ending, only for verified completions",
+    "cross_game_progress": "Milestone percentages are game-specific; do not treat them as equal fractions of difficulty",
+    "claim_limit": "Four pilot episodes cannot establish benchmark-wide or universal hardness, and failing at 1000 is not a solution-length measurement"
+  }
+}

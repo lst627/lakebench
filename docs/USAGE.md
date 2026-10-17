@@ -1,0 +1,175 @@
+# LakeBench usage guide
+
+The [README](../README.md) is the public overview. This guide documents the
+current local harness, not a frozen evaluation protocol or permission to spend.
+Use [RUBRICS.md](../RUBRICS.md) for scoring definitions and
+[HANDOFF.md](../HANDOFF.md) for current readiness.
+
+## Install and inspect
+
+Python 3.11+ is required. Run these commands from the repository root:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+PLAYWRIGHT_BROWSERS_PATH="$PWD/.browsers" python -m playwright install chromium
+python -m lakebench --help
+python -m lakebench run --help
+```
+
+Playwright may require additional operating-system browser libraries on Linux.
+Install the documented platform prerequisites if prompted; do not disable
+browser security or bypass site verification. Game files are not bundled.
+
+## Probe the game without a model
+
+```bash
+python -m lakebench run --mode probe
+```
+
+The default URL is The Lake on Newgrounds. Use `--url URL` for another approved
+game/build. Launch the game manually, handle browser verification yourself, and
+wait for the actual player to load before acknowledging the setup prompt.
+Probe mode saves the initial screenshot; it does not prove a game is playable
+or automatically perform launch clicks.
+
+Measure the **game-only** rectangle in that screenshot. The default viewport
+is 1280×900, but the crop must be verified for the current layout. Do not reuse
+coordinates from a differently scrolled/resized page. `--skip-setup` does not
+magically launch the game. A controlled episode needs a declared, visually
+verified starting scene; that protocol is still being validated.
+
+## Verify controls manually
+
+Replace `X Y WIDTH HEIGHT` with the measured crop:
+
+```bash
+python -m lakebench run --mode manual --crop X Y WIDTH HEIGHT --steps 10
+```
+
+At each prompt, enter one action. Coordinates are relative to the cropped
+screenshot, not the surrounding webpage:
+
+```json
+{"kind":"click","x":250,"y":180}
+{"kind":"drag","x":100,"y":100,"end_x":200,"end_y":150,"milliseconds":100}
+{"kind":"key","key":"ArrowLeft"}
+{"kind":"wait","milliseconds":1000}
+```
+
+Enter `q` to stop. The ten-input example is a control smoke test, **not a
+benchmark action budget**. The player action schema also has terminal `done`
+and `blocked` declarations; claiming completion does not verify an ending.
+No audio is delivered to the evaluated model.
+
+New runs create fresh browser contexts. Reloading an existing run is not a
+reset, and fresh browser storage does not guarantee that a remote service has
+forgotten server-side state.
+
+## Paid execution is not a quickstart step
+
+The current [`create_client()`](../lakebench/config.py) uses a deny-by-default
+transport for paid player requests. Supplying `OPENROUTER_API_KEY` does **not**
+unlock it. Paid execution needs a separately reviewed implementation, controlled
+protocol and applicable approval; do not remove the lock just to follow an example.
+
+The retained adapter configuration uses OpenRouter's Responses interface.
+Only the authorized `OPENROUTER_API_KEY` is parsed from an optional `.env` file,
+as data rather than executable shell code. Never commit credentials or paste
+them into reports. External judging is a different adapter with its own approval
+and ledger: see the [judge implementation plan](../reports/llm-judge-plan-v1.md).
+No new paid call is authorized by this guide.
+
+When comparing or restoring runs, retain the recorded model/provider, reasoning
+setting, prompt condition, `--efficient`, history, output-token allowance,
+invalid-action policy, explicit-schema/truncation-feedback settings, viewport,
+crop and settling time. Their availability in the CLI is not evidence that
+different settings are interchangeable. Consult `run --help` and the recorded
+`config.json`, not old README model examples or remembered prices.
+
+## Artifacts and recovery
+
+Run directories may contain configuration/environment metadata, screenshots,
+action logs, summaries, request/response records, and browser-storage checkpoints.
+Treat these as **private evidence**. Publish only reviewed aggregate results and
+approved provenance—not game media, browser storage, credentials, or raw model
+requests/responses/reasoning.
+
+Useful distinctions:
+
+- Returned decisions and executed inputs are different counters. Rejected
+  actions and terminal declarations can consume a decision without a game input.
+- A wall-clock/token check between calls is not a provider-side hard billing
+  limit. Missing usage is unknown liability, not a free request.
+- Saved browser storage is not a complete snapshot of the active game runtime.
+  Timed interactions and replay can diverge.
+- Recovery must verify the actual restored scene and preserve cumulative
+  counts, settings and accounting. Do not replay or start another paid run
+  merely because an observer disconnected.
+- A resumed invocation's `--steps` allowance is additional; it does not reset
+  the original episode budget. Preserve the full ancestry and distinguish
+  restoration inputs from new measured inputs.
+
+Read the [reference/recovery discipline](../.agents/skills/lakebench-reference-discipline/SKILL.md)
+before restoration. The current documentation does not establish that every
+game is safely recoverable unattended.
+
+## Score existing evidence offline
+
+Use only the current game criteria and matching annotation identity. Replace
+the paths and `DECLARED_BUDGET` with values from the recorded episode:
+
+```bash
+python -m lakebench.metrics /path/to/run \
+  --rubric rubrics/core-five-v1-draft/arles.json \
+  --annotations /path/to/current-annotations.json \
+  --budget DECLARED_BUDGET \
+  --output /path/to/new-metrics.json
+```
+
+For relocated recovery ancestry, supply the explicit `--artifact-root` rather
+than rewriting source configs. The scorer validates evidence bindings and
+computes numbers; it does not currently recognize milestones from pixels.
+Do not describe supplied manual/LLM labels as a completed rule-based detector.
+For a resumed trajectory, `--budget` is the original declared cumulative
+episode budget, not the final segment's remaining `--steps` allowance.
+
+To prepare every decision for process review, use `--full`:
+
+```bash
+python -m lakebench.judge prepare \
+  --manifest experiments/current-rubric-comparison-v1.json \
+  --workspace /path/to/private-evidence-workspace \
+  --output /path/to/new-private-judge-bundle \
+  --full
+```
+
+That manifest names private trajectories, which are not distributed in this
+repository. Preparation checks/packs evidence; it **does not perform semantic
+judging or make API calls**. Additional earlier clue/state evidence may be needed
+for long-range judgments. Existing output bundles are not overwritten.
+
+Import evidence-bound reviews and aggregate them using `lakebench.judge
+import-review` and `lakebench.judge report`; their `--help` documents required
+arguments. Keep unobservable opportunities, incomplete coverage and missing
+model/game cells explicit. Only independently validated full-coverage results
+can support final comparisons.
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Browser-integration tests require the browser/runtime prerequisites. A focused
+offline scoring check can be run without starting games or calling a model:
+
+```bash
+python -m unittest discover -s tests -p 'test_metrics.py' -v
+python -m unittest discover -s tests -p 'test_judge.py' -v
+python -m unittest discover -s tests -p 'test_core_rubric_drafts.py' -v
+```
+
+Passing fixture/schema tests is not proof of live provider compatibility,
+game-ending detection, or benchmark validity.

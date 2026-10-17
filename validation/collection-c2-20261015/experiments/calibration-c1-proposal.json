@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "id": "lakebench-calibration-c1",
+  "stage": "cheap_model_calibration",
+  "status": "AWAITING_OWNER_BATCH_APPROVAL",
+  "paid_execution_authorized": false,
+  "purpose": "Establish the evaluation protocol; these runs are not final comparison samples",
+  "games": [
+    {"id":"the-lake","url":"https://www.newgrounds.com/portal/view/657107"},
+    {"id":"arles","url":"https://www.newgrounds.com/portal/view/659187"},
+    {"id":"case-23","url":"https://www.newgrounds.com/portal/view/661829"}
+  ],
+  "models": [
+    {"id":"deepseek/deepseek-v4.1-flash","provider_only":"deepinfra/fp8","effort":"low","trial_cap_usd":2},
+    {"id":"qwen/qwen3.8-27b","provider_only":"deepinfra/bf16","effort":"low","trial_cap_usd":3}
+  ],
+  "matrix": {"kind":"all two models on all three games","repetitions":1,"trials":6},
+  "settings": {
+    "condition":"notes",
+    "efficient":true,
+    "efficiency_instruction":"Complete the game using as few actions as possible. Prioritize actions that make progress or resolve uncertainty. Avoid repeating unsuccessful interactions unless you have a new reason to expect a different result.",
+    "decision_ceiling":1000,
+    "count_invalid_wait_and_terminal_responses":true,
+    "visible_cumulative_counters":["actions_used","actions_remaining"],
+    "history":12,
+    "max_output_tokens":16384,
+    "total_token_cutoff":null,
+    "viewport":[1280,900],
+    "crop":[240,229,800,480],
+    "image_detail":"high",
+    "audio_observations":false,
+    "game_clock":"continues during model calls; timing behavior is a calibration question, not a finalized fairness claim",
+    "start_state":"fresh first playable scene, empty inventory, no puzzle progress; Case 23 begins at Chapter 1",
+    "settle_ms":750,
+    "play_minutes":420,
+    "request_timeout_seconds":600,
+    "sdk_retries":0,
+    "provider_fallbacks":false,
+    "require_parameters":true,
+    "invalid_action_policy":"feedback",
+    "explicit_action_schema":true,
+    "token_limit_feedback":true
+  },
+  "smoke": {
+    "model":"deepseek/deepseek-v4.1-flash",
+    "game":"the-lake",
+    "decision_ceiling":25,
+    "cap_usd":1,
+    "review_before_longer_runs":true,
+    "check":"Inspect actual request/prompt/counters, returned model/usage, image and input behavior; a model completion claim is not verified game completion"
+  },
+  "development_spending_only": {
+    "total_cap_usd":20,
+    "six_trial_caps_total_usd":15,
+    "smoke_cap_usd":1,
+    "recovery_allowance_usd":4,
+    "trial_caps_include_transport_attempt_costs":true,
+    "not_a_cost_forecast":true,
+    "not_a_public_benchmark_requirement":true,
+    "extra_spending_requires_approval":true
+  },
+  "recovery": {
+    "transport_retries_per_unreturned_decision":2,
+    "extra_transport_attempts_per_trial":20,
+    "backoff_seconds":[5,15],
+    "respect_retry_after":true,
+    "returned_transient_continuations":{"max_consecutive":2,"max_total":20,"consume_decisions":true},
+    "same_condition_resume":"Verify state and carry forward decisions, tokens, time and costs; do not change model/provider/prompt",
+    "unsafe_restoration":"At most one separately labeled fresh retry in this batch, funded only from the $4 recovery allowance; not an equivalent continuation",
+    "policy_or_model_stop":"Do not retry to bypass refusal or conceal genuine model failure",
+    "reporting":"Operationally invalid prefixes stay in the audit trail; report valid cumulative outcomes rather than intermediate failure tables"
+  },
+  "analysis": {
+    "rubrics":"Development milestone/ending review; versions remain explicit and exploratory annotations are not final comparison scores",
+    "case_23":"Check chapter transitions and later timing/sensory constraints; do not claim full-game compatibility from start controls",
+    "changes_between_batches":"Version and disclose material changes; obtain approval before spending under changed settings",
+    "final_comparison":"Freeze the established protocol, then rerun all selected models including the cheap models; never reuse exploratory samples as final results"
+  },
+  "excluded_from_this_batch":["anthropic/claude-opus-5.5","openai/gpt-6-astra"],
+  "metadata_evidence": [
+    "runs/protocol-v4-preflight/calibration-c1-deepseek-endpoints.json",
+    "runs/protocol-v4-preflight/calibration-c1-qwen-endpoints.json"
+  ],
+  "metadata_limit":"Publicly advertised image input, routing and reasoning support; actual account compatibility is not yet inference-verified"
+}

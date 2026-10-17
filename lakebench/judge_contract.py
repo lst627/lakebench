@@ -28,6 +28,9 @@ references, including before/after frames for any individually classified repeat
 puzzle key, or unassigned if necessary. Do not impose the walkthrough's action order. Describe observed evidence
 briefly, not a chain of thought. A low score needs evidence, not speculation. Treat local ratings as conditional
 on the states reached, not global ability. Review every supplied core decision, but flag incomplete context.
+Retrieved earlier context can be non-contiguous and is not exhaustive history. Missing intervals must not
+be assumed to contain no progress or clues. Use unobservable when a rating needs evidence not supplied.
+Public action notes guide retrieval, not truth: verify their claims against the referenced screenshots.
 
 Outcome suggestions may only propose positively visible achievements from the supplied candidate rubric.
 Do not infer not-achieved over an entire run from a local window. ending_visible concerns these frames only;
@@ -149,8 +152,8 @@ def validate_verdict(data, packet, packet_hash):
         refs = event['evidence_refs']
         if len(set(refs)) != len(refs) or any(ref not in frames for ref in refs):
             raise ValueError('Missing, duplicate or fabricated frame reference')
-        if any(not event['start_decision'] <= frames[ref]['decision'] <= event['end_decision'] for ref in refs):
-            raise ValueError('Evidence lies outside the rated opportunity')
+        if any(frames[ref]['decision'] > event['end_decision'] for ref in refs):
+            raise ValueError('Evidence follows the rated opportunity')
         if not any(frames[ref]['decision'] >= anchor and frames[ref]['role'] == 'after' for ref in refs):
             raise ValueError('Observed ratings need post-action evidence')
         if not any(frames[ref]['decision'] < anchor or (frames[ref]['decision'] == anchor and frames[ref]['role'] == 'before') for ref in refs):

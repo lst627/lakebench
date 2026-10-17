@@ -1,0 +1,154 @@
+{
+  "created_at": "2026-10-15T20:31:47.175092+00:00",
+  "source_only": true,
+  "files": [
+    {
+      "path": "experiments/calibration-c1-proposal.json",
+      "sha256": "392084b21bb460eba6e774401ad0a23aac7e13d0247385d77071860b421ea38e"
+    },
+    {
+      "path": "experiments/efficiency-v4-draft.json",
+      "sha256": "e89c52e4c24053da6889c501ccaa2d2107f29962c0cb48739e54f305446b1124"
+    },
+    {
+      "path": "experiments/lake-arles-c2-1000.json",
+      "sha256": "6e44c53c3a65db9fa78cb0e97c8b8602524594c7cd66683a6d9df71fd9effa3e"
+    },
+    {
+      "path": "lakebench/__init__.py",
+      "sha256": "f96cfa4889fa5dfdfbe1f3104d0742bdb2d58faa5b047bd670d59760c15c631b"
+    },
+    {
+      "path": "lakebench/__main__.py",
+      "sha256": "ce9da1a8b367d3edb611f0d96db576b635b44cac8fc84728cf8e8d9e0a1ac5f1"
+    },
+    {
+      "path": "lakebench/audit.py",
+      "sha256": "2a2054c949814abdef678866d96b662ecda240e40a3a67ea3df0e6ceecd6ab45"
+    },
+    {
+      "path": "lakebench/calibration.py",
+      "sha256": "4bb48b31c7e0f10bff188cf7f5bd627a07ead89bbd11fede0c9124628899c2a7"
+    },
+    {
+      "path": "lakebench/calibration_recovery.py",
+      "sha256": "982000f31e20fbe3d53b60a8d89e0ca07762a78eb72031283672909a6901ebae"
+    },
+    {
+      "path": "lakebench/calibration_smoke.py",
+      "sha256": "5c1286f6ad69b7fb424cf65605185313cd747b28fc3d4b225517eb4df3eecc1e"
+    },
+    {
+      "path": "lakebench/collection.py",
+      "sha256": "af04c5f4cf08d8178619b4ec2bc648f23cd18b11108802291885a30a2229d6b8"
+    },
+    {
+      "path": "lakebench/config.py",
+      "sha256": "9c7fd48ed80ee9c7c98a15d5adbb4b053cea50afe340ea09859b2a9db30ce3fa"
+    },
+    {
+      "path": "lakebench/contract_check.py",
+      "sha256": "f080667755e303f46a67064c72588cfc45026b8abb49f301c79547a6c16458fd"
+    },
+    {
+      "path": "lakebench/core.py",
+      "sha256": "45de09e8770c7a59363d055078ecfeec405c9547af4b9215cfe79f39eede4fc4"
+    },
+    {
+      "path": "lakebench/episode_recovery.py",
+      "sha256": "e55c48e72e66f6749763aec9d5ca2e38ace314c9dc95eb9c119257ec2f54275c"
+    },
+    {
+      "path": "lakebench/export_video.py",
+      "sha256": "a024c2166839b46a235abeba326f5b3bd3bccc9d100f7b67a2843cec377afe96"
+    },
+    {
+      "path": "lakebench/feedback.py",
+      "sha256": "34f64c72ec65f123508163212da541336571e71d58fb524c6f45d6b87ee28c00"
+    },
+    {
+      "path": "lakebench/journaling.py",
+      "sha256": "5ed0f09013766e1a7445495dbe763f76b8e2cb7b982e7364db49c251a476d92f"
+    },
+    {
+      "path": "lakebench/metrics.py",
+      "sha256": "20b2cabea5f458ffb8834c9116627ce8c45475d3588eba1f23ad2e9b271fd07a"
+    },
+    {
+      "path": "lakebench/modelcheck.py",
+      "sha256": "32e91bff54db192a7dfbeaae60bdc4d77cf694c320c0173680e93d869d751f62"
+    },
+    {
+      "path": "lakebench/protocol.py",
+      "sha256": "79b070b93513f34d4a939d624b5b6b4e743da035dfaa064be390a1f073a36a0a"
+    },
+    {
+      "path": "lakebench/provenance.py",
+      "sha256": "52ff0ead106b204c8b9623b99d05c337874acd786f18e8572548f1505f03e7c6"
+    },
+    {
+      "path": "lakebench/recovery_accounting.py",
+      "sha256": "57ab9ae0569a22114ceacb93156707585611a3c043266a9f38543bb44c02cd98"
+    },
+    {
+      "path": "lakebench/resume.py",
+      "sha256": "583a1ab6fafd57d8a9e308e8270ed42633942a299623421f3a9c60111153127d"
+    },
+    {
+      "path": "lakebench/retrying.py",
+      "sha256": "2bae7312920d15cedd6f7a8e1c95e8385131038918dc22b2c2e8ad7a9f1cb73e"
+    },
+    {
+      "path": "lakebench/slurm_bridge.py",
+      "sha256": "fb3a0996670adb58e52c37431a8fa8ed68801cf3f8ea7037f36b7cb5dd4b54fb"
+    },
+    {
+      "path": "lakebench/slurm_recovery.py",
+      "sha256": "b2a376c16ab33e665a32253c07de063c870ea5da422770022336caea435c7733"
+    },
+    {
+      "path": "lakebench/spending.py",
+      "sha256": "ce26c5055ebfc6d6ce9fed98e7996acdf136ea6e9a4b078bbcd8919af3043b17"
+    },
+    {
+      "path": "lakebench/termination.py",
+      "sha256": "ac8d61d350d88b1c12a8bcab93f3d5be38213fac524849d197e7c06e2751e2ba"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "5c55e1e125546d15847602e39e5dca6acbaa9b14db3bb82b0f45de44691cc95d"
+    },
+    {
+      "path": "tests/fixture.html",
+      "sha256": "f1b0acbb941d307ebeb04cbfb59b97edf6aa6642f77a9462a01c09b3900100f0"
+    },
+    {
+      "path": "tests/test_calibration.py",
+      "sha256": "23df5408df6cbfe5b025a19cc83dc58e8e3733487bc251da36020544de9f8d5a"
+    },
+    {
+      "path": "tests/test_calibration_smoke.py",
+      "sha256": "1e84e7d99597edaceaa7c1bd4af8810431140d1c5ab5f5b70394aced825065a9"
+    },
+    {
+      "path": "tests/test_collection.py",
+      "sha256": "c71c64c90002128e6e08c68dc1a5ea0e43728a08d3e72194ebec4a59d6cdd293"
+    },
+    {
+      "path": "tests/test_feedback.py",
+      "sha256": "f2c8338c7f0330d3b665ef40c7bfe69b7a0d0e9dce68739861f55d19b79be352"
+    },
+    {
+      "path": "tests/test_protocol.py",
+      "sha256": "c7385d07d72deb9652ca47b7a1a914b8cc87451ea7387bffcd5afd9a488d6f07"
+    },
+    {
+      "path": "tests/test_retrying.py",
+      "sha256": "ff98ab4511cbbaa60efa783a533855e460414237a859beca50f031e41cc9797d"
+    },
+    {
+      "path": "tests/test_spending.py",
+      "sha256": "15e0b60771b417844b2a9fe608079a7a88b022da7b201598bc07ccbe60a21941"
+    }
+  ]
+}

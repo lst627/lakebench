@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "purpose": "Live matched-comparator collection audit, not performance results",
+  "observed_at_utc": "2026-10-17T02:21:26.011054+00:00",
+  "scheduler": {
+    "live": {
+      "exit_code": 0,
+      "rows": [
+        "41933976|RUNNING|10:13|g3061",
+        "41933978|RUNNING|10:13|g3061",
+        "41933977|RUNNING|9:35|g3116",
+        "41933979|RUNNING|9:35|g3116"
+      ]
+    },
+    "accounting": {
+      "exit_code": 0,
+      "rows": [
+        "41933976|RUNNING|00:10:13|0:0",
+        "41933977|RUNNING|00:09:35|0:0",
+        "41933978|RUNNING|00:10:13|0:0",
+        "41933979|RUNNING|00:09:35|0:0"
+      ]
+    }
+  },
+  "trials": [
+    {
+      "job_id": "41933976",
+      "cell": "deepseek-computer-office-escape",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "game": "computer-office-escape",
+      "run_id": "20261017T021124Z-ab5a0f16",
+      "terminal_summary_present": false,
+      "counters": {
+        "status": "running",
+        "decisions_received": 45,
+        "actions_executed": 43,
+        "invalid_actions": 2,
+        "estimated_cost_usd": 0.0209480936,
+        "play_seconds": 355.5973623919999
+      },
+      "settings": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "provider_only": "deepinfra/fp8",
+        "effort": "low",
+        "efficient": true,
+        "condition": "notes",
+        "steps": 1000,
+        "history": 12,
+        "settle_ms": 750,
+        "max_output_tokens": 16384,
+        "crop": [
+          240,
+          229,
+          800,
+          480
+        ],
+        "explicit_action_schema": true,
+        "invalid_action_policy": "feedback"
+      },
+      "start": {
+        "method": "operator_ready_after_inspecting_launch_screenshots",
+        "initial_sha256": "29bcdd542abf2a859217b014baa874a6b03331208b4c361488cc97904e3623af",
+        "build_sha256": "468fa2018cf131e0d107aa92d63e2cce0c4b7cc0eeb0c09fe52f6f1cefaddc7a",
+        "slurm_job_id": "41933976"
+      },
+      "first_request": {
+        "system_sha256": "1ec5041478e8065d14c4290fdb391596ab142f55cf9b18998bbe4c1c2e0ade96",
+        "used": 0,
+        "remaining": 1000
+      },
+      "first_response": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "status": "completed",
+        "output_types": [
+          "reasoning",
+          "message"
+        ],
+        "error": null
+      }
+    },
+    {
+      "job_id": "41933977",
+      "cell": "deepseek-geometric-room-escape",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "game": "geometric-room-escape",
+      "run_id": "20261017T021203Z-83d2d6e8",
+      "terminal_summary_present": false,
+      "counters": {
+        "status": "running",
+        "decisions_received": 4,
+        "actions_executed": 4,
+        "invalid_actions": 0,
+        "estimated_cost_usd": 0.0015649424,
+        "play_seconds": 24.796262974006822
+      },
+      "settings": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "provider_only": "deepinfra/fp8",
+        "effort": "low",
+        "efficient": true,
+        "condition": "notes",
+        "steps": 1000,
+        "history": 12,
+        "settle_ms": 750,
+        "max_output_tokens": 16384,
+        "crop": [
+          240,
+          229,
+          800,
+          480
+        ],
+        "explicit_action_schema": true,
+        "invalid_action_policy": "feedback"
+      },
+      "start": {
+        "method": "operator_ready_after_inspecting_launch_screenshots",
+        "initial_sha256": "137d111f132fce850f8ca2154b66259430fca6ef7a38f77b3f8abe28a2877bd1",
+        "build_sha256": "367c9f119b3407175a409a3421f3d6c3587ecc6c140b5d25cb780076fdf2934a",
+        "slurm_job_id": "41933977"
+      },
+      "first_request": {
+        "system_sha256": "1ec5041478e8065d14c4290fdb391596ab142f55cf9b18998bbe4c1c2e0ade96",
+        "used": 0,
+        "remaining": 1000
+      },
+      "first_response": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "status": "completed",
+        "output_types": [
+          "reasoning",
+          "message"
+        ],
+        "error": null
+      }
+    },
+    {
+      "job_id": "41933978",
+      "cell": "qwen-computer-office-escape",
+      "model": "qwen/qwen3.8-27b",
+      "game": "computer-office-escape",
+      "run_id": "20261017T021124Z-9396f32f",
+      "terminal_summary_present": false,
+      "counters": {
+        "status": "running",
+        "decisions_received": 27,
+        "actions_executed": 27,
+        "invalid_actions": 0,
+        "estimated_cost_usd": 0.025324575000000002,
+        "play_seconds": 354.8273097330093
+      },
+      "settings": {
+        "model": "qwen/qwen3.8-27b",
+        "provider_only": "deepinfra/bf16",
+        "effort": "low",
+        "efficient": true,
+        "condition": "notes",
+        "steps": 1000,
+        "history": 12,
+        "settle_ms": 750,
+        "max_output_tokens": 16384,
+        "crop": [
+          240,
+          229,
+          800,
+          480
+        ],
+        "explicit_action_schema": true,
+        "invalid_action_policy": "feedback"
+      },
+      "start": {
+        "method": "operator_ready_after_inspecting_launch_screenshots",
+        "initial_sha256": "29bcdd542abf2a859217b014baa874a6b03331208b4c361488cc97904e3623af",
+        "build_sha256": "468fa2018cf131e0d107aa92d63e2cce0c4b7cc0eeb0c09fe52f6f1cefaddc7a",
+        "slurm_job_id": "41933978"
+      },
+      "first_request": {
+        "system_sha256": "1ec5041478e8065d14c4290fdb391596ab142f55cf9b18998bbe4c1c2e0ade96",
+        "used": 0,
+        "remaining": 1000
+      },
+      "first_response": {
+        "model": "qwen/qwen3.8-27b",
+        "status": "completed",
+        "output_types": [
+          "reasoning",
+          "message"
+        ],
+        "error": null
+      }
+    },
+    {
+      "job_id": "41933979",
+      "cell": "qwen-geometric-room-escape",
+      "model": "qwen/qwen3.8-27b",
+      "game": "geometric-room-escape",
+      "run_id": "20261017T021203Z-5cc0dfa5",
+      "terminal_summary_present": false,
+      "counters": {
+        "status": "running",
+        "decisions_received": 2,
+        "actions_executed": 2,
+        "invalid_actions": 0,
+        "estimated_cost_usd": 0.002058825,
+        "play_seconds": 28.03419202999794
+      },
+      "settings": {
+        "model": "qwen/qwen3.8-27b",
+        "provider_only": "deepinfra/bf16",
+        "effort": "low",
+        "efficient": true,
+        "condition": "notes",
+        "steps": 1000,
+        "history": 12,
+        "settle_ms": 750,
+        "max_output_tokens": 16384,
+        "crop": [
+          240,
+          229,
+          800,
+          480
+        ],
+        "explicit_action_schema": true,
+        "invalid_action_policy": "feedback"
+      },
+      "start": {
+        "method": "operator_ready_after_inspecting_launch_screenshots",
+        "initial_sha256": "137d111f132fce850f8ca2154b66259430fca6ef7a38f77b3f8abe28a2877bd1",
+        "build_sha256": "367c9f119b3407175a409a3421f3d6c3587ecc6c140b5d25cb780076fdf2934a",
+        "slurm_job_id": "41933979"
+      },
+      "first_request": {
+        "system_sha256": "1ec5041478e8065d14c4290fdb391596ab142f55cf9b18998bbe4c1c2e0ade96",
+        "used": 0,
+        "remaining": 1000
+      },
+      "first_response": {
+        "model": "qwen/qwen3.8-27b",
+        "status": "completed",
+        "output_types": [
+          "reasoning",
+          "message"
+        ],
+        "error": null
+      }
+    }
+  ],
+  "accounting": {
+    "protocol_sha256": "a5bda3d4078d938df93399a801235e1925e1c9e4e7eb5e45dc778f357ed84118",
+    "cap_usd": 400.0,
+    "settled_usd": 0.050448481,
+    "held_usd": 0.6,
+    "per_pool_states": [
+      {
+        "pool": "primary:deepseek/deepseek-v4.1-flash:computer-office-escape:r1",
+        "state": "settled",
+        "requests": 46,
+        "actual_usd": 0.021500137
+      },
+      {
+        "pool": "primary:deepseek/deepseek-v4.1-flash:geometric-room-escape:r1",
+        "state": "reserved",
+        "requests": 1,
+        "actual_usd": null
+      },
+      {
+        "pool": "primary:deepseek/deepseek-v4.1-flash:geometric-room-escape:r1",
+        "state": "settled",
+        "requests": 4,
+        "actual_usd": 0.001564944
+      },
+      {
+        "pool": "primary:qwen/qwen3.8-27b:computer-office-escape:r1",
+        "state": "reserved",
+        "requests": 1,
+        "actual_usd": null
+      },
+      {
+        "pool": "primary:qwen/qwen3.8-27b:computer-office-escape:r1",
+        "state": "settled",
+        "requests": 27,
+        "actual_usd": 0.025324575
+      },
+      {
+        "pool": "primary:qwen/qwen3.8-27b:geometric-room-escape:r1",
+        "state": "reserved",
+        "requests": 1,
+        "actual_usd": null
+      },
+      {
+        "pool": "primary:qwen/qwen3.8-27b:geometric-room-escape:r1",
+        "state": "settled",
+        "requests": 2,
+        "actual_usd": 0.002058825
+      }
+    ]
+  },
+  "game_completion": "not_verified",
+  "difficulty_conclusion": "none",
+  "counts_and_ledger_atomic_snapshot": false,
+  "per_original_run_cap_usd": 100,
+  "new_paid_judging_authorized": false,
+  "old_campaign_liabilities_unchanged": true
+}

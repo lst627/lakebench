@@ -1,4 +1,6 @@
+import base64
 import json
+import sqlite3
 from io import BytesIO
 from pathlib import Path
 import struct
@@ -9,9 +11,10 @@ from urllib.error import HTTPError
 import zlib
 
 from lakebench.judge import agreement, judge_spec, report, save_review
-from lakebench.judge_api import build_request, implementation_digest, run_approved
+from lakebench.judge_api import build_request, implementation_digest, normalize_input_references, run_approved
 from lakebench.judge_contract import DIMENSIONS, validate_verdict
-from lakebench.judge_evidence import digest, load_packet, prepare, read_json, select_windows
+from lakebench.judge_evidence import canonical, digest, load_packet, prepare, read_json, select_windows
+from lakebench.judge_policy import revise_implementation_approval
 from lakebench.spending import ReservationExceeded, SpendLedger
 
 
@@ -440,6 +443,245 @@ class JudgeTests(unittest.TestCase):
         accounting = report(self.bundle, 'external')['external_judge_accounting']
         self.assertIsNone(accounting['settled_usd'])
         self.assertIsNone(accounting['held_usd'])
+
+    def test_retrieved_history_is_evidence_only_and_not_future_context(self):
+        for entry, note in zip(self.rows, ['read fish symbol clue', 'unrelated cabinet',
+                                          'apply fish symbol clue', 'apply fish symbol clue']):
+            entry['action']['note'] = note
+        self.save_rows()
+        manifest = prepare(self.manifest_path, self.workspace, self.repository, self.bundle,
+                           judge_spec(self.repository), size=2, context=1, samples=None,
+                           retrieval_context=1)
+        first, _, _ = self.packet(0)
+        second, _, _ = self.packet(1)
+        self.assertEqual(first['retrieved_context']['decisions'], [])
+        self.assertEqual(second['retrieved_context']['decisions'], [1])
+        self.assertFalse(second['retrieved_context']['scored'])
+        self.assertFalse(second['retrieved_context']['exhaustive_history'])
+        self.assertEqual([entry['decision'] for entry in second['untrusted_trajectory_data']], [1, 2, 3, 4])
+        self.assertEqual([(item['core_start'], item['core_end']) for item in manifest['packets']], [(1, 2), (3, 4)])
+        verdict = self.verdict(1)
+        verdict['events'][0]['start_decision'] = 1
+        verdict['events'][0]['evidence_refs'].append('d0001_after')
+        packet, packet_hash, _ = self.packet(1)
+        validate_verdict(verdict, packet, packet_hash)
+        verdict['events'][0]['anchor_decision'] = 1
+        with self.assertRaises(ValueError):
+            validate_verdict(verdict, packet, packet_hash)
+
+    def test_retrieval_respects_the_image_allowance(self):
+        with self.assertRaises(ValueError):
+            prepare(self.manifest_path, self.workspace, self.repository, self.bundle,
+                    judge_spec(self.repository), size=8, context=2, samples=None, retrieval_context=7)
+
+    def test_validation_phase_resumes_without_resetting_approval_or_costs(self):
+        self.prepare()
+        path, approval = self.approval()
+        approval.update(max_calls=2, packet_ids=[packet['packet_id'] for packet in
+                                               read_json(self.bundle / 'manifest.json')['packets']])
+        self.put(path, approval)
+        sender = Mock(side_effect=[self.api_response(verdict=self.verdict(0)),
+                                   self.api_response(verdict=self.verdict(1))])
+        first = run_approved(self.bundle, path, self.root / 'no-env', sender=sender, max_new_calls=1)
+        self.assertEqual(first['completed_new_reviews'], 1)
+        self.assertEqual(sender.call_count, 1)
+        second = run_approved(self.bundle, path, self.root / 'no-env', sender=sender)
+        self.assertEqual(second['completed_new_reviews'], 1)
+        self.assertEqual(second['cached_reviews'], 1)
+        self.assertAlmostEqual(second['settled_usd'], 0.02)
+        self.assertEqual(sender.call_count, 2)
+
+    def test_invalid_judge_text_is_retained_without_private_reasoning(self):
+        self.prepare()
+        path, _ = self.approval()
+        response = self.api_response()
+        response['choices'][0]['message']['content'] = '{}'
+        with self.assertRaises(ValueError):
+            run_approved(self.bundle, path, self.root / 'no-env', sender=Mock(return_value=response))
+        receipt = next((self.bundle / 'api-receipts').glob('*.json')).read_text()
+        self.assertEqual(json.loads(receipt)['unvalidated_verdict_text'], '{}')
+        self.assertNotIn('PROVIDER_PRIVATE_REASONING_DO_NOT_RETAIN', receipt)
+
+    def test_lossless_webp_transport_preserves_source_provenance(self):
+        self.prepare()
+        packet, _, _ = self.packet()
+        frame = packet['frames'][0]
+        data = base64.b64decode('UklGRhoAAABXRUJQVlA4TA4AAAAvAAAAAAeQmf0PRET/Aw==')
+        original_hash = frame['sha256']
+        identity = digest(data)
+        asset = 'assets/' + identity + '.webp'
+        (self.bundle / asset).write_bytes(data)
+        frame.update(sha256=identity, asset=asset, source_png_sha256=original_hash,
+                     width=1, height=1, encoding='webp_lossless_rgba_verified_v1')
+        packet_hash = digest(json.dumps(packet, sort_keys=True, separators=(',', ':'), allow_nan=False).encode())
+        self.put(self.bundle / 'packets' / (packet['packet_id'] + '.json'), packet)
+        manifest = read_json(self.bundle / 'manifest.json')
+        manifest['packets'][0]['sha256'] = packet_hash
+        self.put(self.bundle / 'manifest.json', manifest)
+        _, approval = self.approval()
+        loaded, loaded_hash, spec = self.packet()
+        payload = build_request(self.bundle, loaded, loaded_hash, spec, approval)
+        urls = [item['image_url']['url'] for item in payload['messages'][1]['content'] if item['type'] == 'image_url']
+        self.assertTrue(any(url.startswith('data:image/webp;base64,') for url in urls))
+        self.assertEqual(loaded['frames'][0]['source_png_sha256'], original_hash)
+
+    def test_oversized_request_is_rejected_before_spending(self):
+        self.prepare()
+        path, approval = self.approval()
+        approval['max_request_bytes'] = 1
+        self.put(path, approval)
+        sender = Mock(return_value=self.api_response())
+        with self.assertRaises(ValueError):
+            run_approved(self.bundle, path, self.root / 'no-env', sender=sender)
+        sender.assert_not_called()
+
+    def test_unexpected_judge_identity_stops_with_cost_retained(self):
+        self.prepare()
+        path, approval = self.approval()
+        approval['expected_returned_models'] = ['approved-judge']
+        self.put(path, approval)
+        response = self.api_response()
+        response['model'] = 'different-judge'
+        with self.assertRaises(ValueError):
+            run_approved(self.bundle, path, self.root / 'no-env', sender=Mock(return_value=response))
+        policy = read_json(self.bundle / 'api-policy.json')
+        ledger = SpendLedger(self.bundle / 'judge-ledger.sqlite', policy['policy_sha256']).snapshot()
+        self.assertEqual(ledger['settled_nano_usd'], 10000000)
+
+    def incomplete_reference_verdict(self):
+        verdict = self.verdict()
+        event = verdict['events'][0]
+        event.update(end_decision=2, ui_attempt_decisions=[1, 2], ui_success_decisions=[1, 2],
+                     evidence_refs=['d0001_before', 'd0002_after'])
+        return verdict
+
+    def test_reference_normalization_changes_no_judgment_labels(self):
+        self.prepare()
+        packet, packet_hash, _ = self.packet()
+        original = self.incomplete_reference_verdict()
+        preserved = json.loads(json.dumps(original))
+        normalized, metadata = normalize_input_references(original, packet, packet_hash)
+        self.assertEqual(original, preserved)
+        for field in normalized['events'][0]:
+            if field != 'evidence_refs':
+                self.assertEqual(normalized['events'][0][field], original['events'][0][field])
+        self.assertEqual(set(normalized['events'][0]['evidence_refs']),
+                         {'d0001_before', 'd0001_after', 'd0002_before', 'd0002_after'})
+        self.assertTrue(metadata['scores_labels_and_rationales_unchanged'])
+        packet['frames'] = [frame for frame in packet['frames'] if frame['ref'] != 'd0001_after']
+        with self.assertRaises(ValueError):
+            normalize_input_references(original, packet, packet_hash)
+
+    def test_priced_original_judgment_is_reused_without_resending(self):
+        self.prepare()
+        path, approval = self.approval()
+        packet, packet_hash, spec = self.packet()
+        request_hash = digest(canonical(build_request(self.bundle, packet, packet_hash, spec, approval)))
+        policy_hash = digest(canonical(approval))
+        ledger = SpendLedger.create(self.bundle / 'judge-ledger.sqlite', policy_hash, 1, {'judge': 1}, max_extra_attempts=0)
+        ledger.reserve('judge', packet['packet_id'], 0, request_hash, 0.2)
+        ledger.settle('judge', packet['packet_id'], 0, 0.01, 'original-priced-response')
+        receipts = self.bundle / 'api-receipts'
+        receipts.mkdir()
+        receipt_path = receipts / (packet['packet_id'] + '.json')
+        self.put(receipt_path, {'request_sha256': request_hash, 'finish_reason': 'stop',
+                 'validated_verdict': None,
+                 'validation_error_message': 'Individual input classification needs its before and after evidence',
+                 'unvalidated_verdict_text': json.dumps(self.incomplete_reference_verdict())})
+        original_hash = digest(receipt_path.read_bytes())
+        sender = Mock()
+        result = run_approved(self.bundle, path, self.root / 'no-env', sender=sender)
+        sender.assert_not_called()
+        self.assertEqual(result['cached_reviews'], 1)
+        self.assertEqual(digest(receipt_path.read_bytes()), original_hash)
+        self.assertEqual(ledger.snapshot()['settled_nano_usd'], 10000000)
+        self.assertEqual(report(self.bundle, approval['reviewer_id'])['reference_normalized_packets'], 1)
+
+    def test_implementation_revision_preserves_all_accounting_and_limits(self):
+        self.prepare()
+        previous_path, previous = self.approval()
+        previous['implementation_sha256'] = '0' * 64
+        self.put(previous_path, previous)
+        previous_hash = digest(canonical(previous))
+        ledger = SpendLedger.create(self.bundle / 'judge-ledger.sqlite', previous_hash, 1, {'judge': 1}, max_extra_attempts=0)
+        ledger.reserve('judge', 'original', 0, '0' * 64, 0.2)
+        ledger.settle('judge', 'original', 0, 0.01, 'priced-original')
+        before = ledger.snapshot()
+        with sqlite3.connect(self.bundle / 'judge-ledger.sqlite') as connection:
+            before_limits = connection.execute('SELECT cap,extra_limit FROM policy').fetchone()
+        self.put(self.bundle / 'api-policy.json', {'policy_sha256': previous_hash, 'approval': previous})
+        replacement = {**previous, 'implementation_sha256': implementation_digest(),
+                       'supersedes_policy_sha256': previous_hash, 'previous_approval_path': str(previous_path)}
+        replacement_path = self.root / 'replacement.json'
+        self.put(replacement_path, replacement)
+        terminal = self.root / 'terminal.json'
+        self.put(terminal, {'job_id': 'fixture', 'state': 'FAILED', 'active_rows': []})
+        revise_implementation_approval(self.bundle, previous_path, replacement_path, terminal)
+        after = SpendLedger(self.bundle / 'judge-ledger.sqlite', digest(canonical(replacement))).snapshot()
+        for field in ['attempts', 'cap_nano_usd', 'settled_nano_usd', 'held_nano_usd']:
+            self.assertEqual(before[field], after[field])
+        with sqlite3.connect(self.bundle / 'judge-ledger.sqlite') as connection:
+            self.assertEqual(before_limits, connection.execute('SELECT cap,extra_limit FROM policy').fetchone())
+        replacement['cap_usd'] = 2
+        self.put(replacement_path, replacement)
+        with self.assertRaises(PermissionError):
+            revise_implementation_approval(self.bundle, previous_path, replacement_path, terminal)
+
+    def test_bounded_verdict_correction_preserves_first_charge_and_reuses_success(self):
+        self.prepare()
+        path, approval = self.approval()
+        approval.update(max_calls=2, max_verdict_repairs=1, explicit_validator_contract=True)
+        self.put(path, approval)
+        sender = Mock(side_effect=[self.api_response(verdict=self.verdict(score=9)), self.api_response()])
+        first = run_approved(self.bundle, path, self.root / 'no-env', sender=sender)
+        self.assertEqual(first['new_api_calls'], 2)
+        self.assertEqual(first['completed_new_reviews'], 1)
+        self.assertAlmostEqual(first['settled_usd'], 0.02)
+        second_payload = sender.call_args_list[1].args[0]
+        self.assertIn('validation_error', second_payload['messages'][-1]['content'])
+        self.assertIn('Only interface_control', second_payload['messages'][0]['content'])
+        second = run_approved(self.bundle, path, self.root / 'no-env', sender=sender)
+        self.assertEqual(second['cached_reviews'], 1)
+        self.assertEqual(second['new_api_calls'], 0)
+        self.assertEqual(sender.call_count, 2)
+        policy = read_json(self.bundle / 'api-policy.json')
+        attempts = SpendLedger(self.bundle / 'judge-ledger.sqlite', policy['policy_sha256']).snapshot()['attempts']
+        self.assertEqual(len(attempts), 2)
+        self.assertTrue(all(item['state'] == 'settled' for item in attempts))
+
+    def test_correction_is_budgeted_and_cannot_run_after_unpriced_response(self):
+        self.prepare()
+        path, approval = self.approval()
+        approval.update(cap_usd=0.2, max_calls=2, max_verdict_repairs=1)
+        self.put(path, approval)
+        sender = Mock(return_value=self.api_response(cost=0.15, verdict=self.verdict(score=9)))
+        from lakebench.spending import BudgetExceeded
+        with self.assertRaises(BudgetExceeded):
+            run_approved(self.bundle, path, self.root / 'no-env', sender=sender)
+        sender.assert_called_once()
+
+    def test_supplied_past_clues_are_allowed_but_future_evidence_is_not(self):
+        self.prepare()
+        packet, packet_hash, _ = self.packet(1)
+        verdict = self.verdict(1)
+        verdict['events'][0]['evidence_refs'].append('d0002_after')
+        validate_verdict(verdict, packet, packet_hash)
+        verdict['events'][0]['evidence_refs'].append('d0004_after')
+        with self.assertRaises(ValueError):
+            validate_verdict(verdict, packet, packet_hash)
+
+    def test_core_window_reference_expansion_preserves_ending_observation(self):
+        self.prepare()
+        packet, packet_hash, _ = self.packet()
+        for observation in (False, True):
+            original = self.verdict()
+            original['ending_visible'] = observation
+            normalized, metadata = normalize_input_references(original, packet, packet_hash)
+            self.assertIs(normalized['ending_visible'], observation)
+            self.assertEqual(original['ending_evidence_refs'], [])
+            self.assertEqual(normalized['ending_evidence_refs'], ['d0001_after', 'd0002_after'])
+            self.assertTrue(metadata['scores_labels_and_rationales_unchanged'])
+
 
 
 if __name__ == '__main__':

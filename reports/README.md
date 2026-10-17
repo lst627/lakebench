@@ -1,19 +1,35 @@
 # LakeBench documentation index
 
-Latest status: [October 15 daily progress and full-coverage plan](daily-progress-2026-10-15.md).
-Full process evaluation of all 2,167 available decisions is still unfinished;
-sampled pilot scores must not be presented as the completed comparison.
+**Current work:** four matched FlashAdventure pilot episodes are collecting on
+Cluster with the same C2 players/settings, at 1,000 decisions and at most $100 each.
+See the [pilot report](flashadventure-pilot-2026-10-16.md),
+[aggregate](flashadventure-pilot-2026-10-16.json) and [handoff](../HANDOFF.md).
+At 19:18 PDT October 16, the Lake judge was verified completed: all 2,000 decisions
+reviewed, $9.76091145 settled and no new holds. See the
+[judging report](lake-c2-judging-2026-10-16.md) and
+[audit](lake-c2-judging-2026-10-16.json). Semantic adjudication and accepted
+outcomes remain pending; no final score or difficulty ranking is claimed.
+DeepSeek/Arles ended at 767 decisions/677 inputs with a returned response but no
+action; Qwen/Arles reached 1,000 decisions/992 inputs. Neither ending is verified.
+
+The [Lake selection manifest](../experiments/lake-c2-comparison-v1.json) preserves
+the existing matched full-length pair; it is not a live progress file. Keep the
+historical mixed-condition 2,167-decision corpus and its 95 pilot-reviewed decisions
+separate. Earlier [daily](daily-progress-2026-10-16.md),
+[launch](lake-arles-c2-launch-2026-10-15.md) and
+[continuation](c2-continuation-2026-10-15.md) reports are dated evidence.
 
 Core development now uses **The Lake, Arles, The Mill, Theatre and Seasons**,
 all with completed references. Birthday is deferred at 257 partial inputs;
 see its [deferral audit](birthday-reference-deferral-2026-10-14.json).
 The [suggested-playtime check](game-lengths-2026-10-13.md) remains dated selection
 evidence, not the current work queue. Keep Case 23 deferred at 278 partial inputs
-and retain The Cave's acceptance hold; the eight-game roster remains candidate scope.
+and retain The Cave's acceptance hold. These are preserved historical states,
+not additions to the current five-game public scope.
 
 For resuming the actual benchmark-building task, start with the
 [task handoff](../HANDOFF.md), including exact reference/checkpoint state and
-the uncompleted server transfer.
+the current operational recovery and review work.
 
 For measured completion lengths and exactly how they are counted, see
 [Guided-reference step counts](reference-step-counts.md).
@@ -27,17 +43,17 @@ change frozen C1 player conditions or authorize paid trials.
 
 The [hybrid LLM-judge plan and implementation](llm-judge-plan-v1.md) now supports
 audited evidence packets, LLM process labels/outcome proposals, strict validation,
-diagnostic aggregation and a separately gated API judge. Start with the
-[current new-rubric comparison](current-rubric-comparison-2026-10-14.md) and its
-[aggregate results](current-rubric-comparison-2026-10-14.json): two identified
-models, two games, three eligible cells of a four-cell paired target. Earlier
-score files remain archival only and must not be substituted into current tables.
+diagnostic aggregation and a separately gated API judge. The separate historical
+[current-rubric comparison](current-rubric-comparison-2026-10-14.md) and its
+[aggregate results](current-rubric-comparison-2026-10-14.json) preserve mixed-condition
+retrospective evidence, not the C2 matched full-length matrix. Do not substitute
+those scores or older rubric files into current result tables.
 
 The subsequently approved [external smoke test](external-judge-smoke-2026-10-14.md)
 returned no valid judgments: two provider rejections require request-level billing
 reconciliation before more spending. Its $2 unresolved holds are not model scores
-or confirmed charges. The current comparison uses in-session review without
-additional paid calls and does not release those earlier liabilities.
+or confirmed charges. The completed Lake pass used its separately approved $30
+allowance and does not release those earlier liabilities.
 
 The [October 14 Theatre/Seasons completion report](theatre-seasons-completions-2026-10-14.md)
 adds Theatre (617 inputs through ending; 618 total) and Seasons (781), with
@@ -48,7 +64,7 @@ deferred from the core; do not resume it without renewed owner direction.
 ## Archived development records
 
 These dated records preserve earlier work; their score tables are not current
-benchmark results. Use the current-rubric comparison linked above for results.
+benchmark results. Use the latest daily report for current collection and scoring status.
 
 The dated [benchmark scope and reference update](benchmark-scope-2026-10-13.md)
 clarifies the approved eight-game roster and records completed, unoptimized

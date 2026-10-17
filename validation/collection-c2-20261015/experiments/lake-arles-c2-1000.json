@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "lakebench-lake-arles-c2-1000",
+  "primary_only": true,
+  "purpose": "Four controlled-input development trajectories; final rubric validation and independent adjudication remain unfinished",
+  "player": {
+    "condition": "notes",
+    "efficient": true,
+    "efficiency_instruction": "Complete the game using as few actions as possible. Prioritize actions that make progress or resolve uncertainty. Avoid repeating unsuccessful interactions unless you have a new reason to expect a different result.",
+    "visible_budget_fields": ["actions_used", "actions_remaining"],
+    "decision_ceiling": 1000,
+    "budget_unit": "returned_decisions_including_invalid_and_terminal",
+    "history": 12,
+    "max_output_tokens": 16384,
+    "token_budget_per_trial": null,
+    "invalid_action_policy": "feedback",
+    "explicit_action_schema": true,
+    "token_limit_feedback": true,
+    "viewport": [1280, 900],
+    "crop": [240, 229, 800, 480],
+    "settle_ms": 750,
+    "audio_observations": false,
+    "proposed_start_state": "Fresh first playable scene with empty inventory; launcher-only inputs excluded, no puzzle solving during setup",
+    "setup_target": "first-scene",
+    "wall_play_minutes_per_trial": 20000,
+    "image_detail": "high"
+  },
+  "transport": {
+    "api": "OpenRouter Responses",
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "sdk_retries": 0,
+    "request_timeout_seconds": 600
+  },
+  "models": [
+    {"role": "controlled_input_development", "id": "deepseek/deepseek-v4.1-flash", "provider_only": "deepinfra/fp8", "effort": "low", "proposed_trial_cap_usd": 100},
+    {"role": "controlled_input_development", "id": "qwen/qwen3.8-27b", "provider_only": "deepinfra/bf16", "effort": "low", "proposed_trial_cap_usd": 100}
+  ],
+  "games": [
+    {"id": "the-lake", "url": "https://www.newgrounds.com/portal/view/657107", "swf_sha256": "2919f42c4d4c4cf25b2eb2e15880baab9078d2d70f1bfb173b5927cff48abdf7"},
+    {"id": "arles", "url": "https://www.newgrounds.com/portal/view/659187", "swf_sha256": "4fc8d5516cc44550a23e3ab189faa619e4793b4e36f66924c69cfa4c6b6e1ea8"}
+  ],
+  "run_matrix": {"kind": "all listed models crossed with all listed games", "primary_repetitions_per_cell": 1, "primary_cells": 4},
+  "smoke_gate": null,
+  "spending_proposal_not_approval": {"total_cap_usd": 400, "primary_run_caps_usd": 400, "smoke_cap_usd": 0, "retry_reserve_usd": 0},
+  "retry_policy_proposal": {
+    "max_transport_retries_per_unreturned_decision": 2,
+    "max_extra_transport_attempts_per_trial": 20,
+    "backoff_seconds": [5, 15],
+    "respect_retry_after": true,
+    "returned_failed_response_consumes_decision": true,
+    "invalid_action_feedback_consumes_decision": true,
+    "explicit_wait_consumes_decision": true,
+    "typed_transient_categories": ["server", "timeout", "provider_unavailable", "provider_overloaded", "rate_limit_exceeded"],
+    "returned_failure_continuation": {
+      "eligible_error_codes": ["server_error", "rate_limit_exceeded"],
+      "required_status": "failed",
+      "max_consecutive_continuations": 2,
+      "max_total_continuations": 20,
+      "backoff_seconds": [5, 15],
+      "respect_retry_after": true,
+      "separate_from_unreturned_transport_retry_allowance": true,
+      "new_decision_with_updated_counters": true,
+      "refusal_policy_unknown_or_unpriced": "stop"
+    }
+  },
+  "execution_notes": {
+    "approval": "User authorized the four Lake/Arles runs, each within USD 100; bind this file hash to the separate private approval and ledger before any inference",
+    "cost_scope": "All attempts, retry costs and unresolved reservations remain inside the original cell's USD 100; no additional smoke or retry funding, no replacement cell outside these four pools",
+    "time_guard": "20000 minutes is a finite runner compatibility guard, not an evaluation time limit or ETA; shutdown or infrastructure interruptions require verified cumulative continuation rather than a model-failure score",
+    "device_window": "America/Vancouver: no new requests from 00:40 through 10:00; durable workers must be stopped before the 01:00 shutdown",
+    "legacy_accounting": "C1 and external-judge ledgers and liabilities remain unchanged and separate",
+    "judging": "No paid judge calls included; preserve every decision for current-rubric review",
+    "scope_exclusions": ["the-mill", "theatre", "seasons", "birthday", "case-23", "the-cave", "harveys-box", "FlashAdventure", "Opus", "GPT"],
+    "historical_runs": "Do not pool earlier prompt/settings conditions into this cohort"
+  }
+}

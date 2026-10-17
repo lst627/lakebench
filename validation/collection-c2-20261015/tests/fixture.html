@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>LakeBench test room</title>
+<style>body{margin:0;background:#162333}canvas{position:absolute;left:100px;top:80px}</style>
+<canvas width="600" height="400"></canvas>
+<script>
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
+let opened=localStorage.getItem('opened')==='yes';
+function draw(){ctx.fillStyle=opened?'#348050':'#674b3d';ctx.fillRect(0,0,600,400);
+ctx.fillStyle='white';ctx.font='24px sans-serif';ctx.fillText(opened?'Door opened':'Click the door',50,70);
+ctx.strokeStyle='white';ctx.strokeRect(200,100,100,180);}
+canvas.addEventListener('click',e=>{if(e.offsetX>=200&&e.offsetX<=300&&e.offsetY>=100&&e.offsetY<=280){opened=true;localStorage.setItem('opened','yes');draw();}});
+canvas.addEventListener('pointerdown',()=>canvas.dataset.down='yes');
+canvas.addEventListener('pointerup',()=>canvas.dataset.down='no');
+window.addEventListener('keydown',e=>canvas.dataset.key=e.key);
+draw();
+</script>

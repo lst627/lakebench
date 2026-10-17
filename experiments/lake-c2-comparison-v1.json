@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "evaluation_scope": "c2_lake_matched_full_length_development_comparison",
+  "purpose": "Owner-selected Lake-first paired C2 comparison; reuse the two existing budget-complete trajectories without waiting for Arles",
+  "selection_observed_at_utc": "2026-10-16T21:01:45.208772+00:00",
+  "player_runs_authorized": false,
+  "judge_api_spending_authorized": false,
+  "target_matrix": {
+    "models": [
+      "deepseek/deepseek-v4.1-flash",
+      "qwen/qwen3.8-27b"
+    ],
+    "games": [
+      "the-lake"
+    ],
+    "paired_games_required": true
+  },
+  "missing_cells": [],
+  "declared_budget_unit": "returned_decisions",
+  "protocol_sha256": "6e44c53c3a65db9fa78cb0e97c8b8602524594c7cd66683a6d9df71fd9effa3e",
+  "actual_system_prompt_sha256": "1ec5041478e8065d14c4290fdb391596ab142f55cf9b18998bbe4c1c2e0ade96",
+  "shared_settings_checked": {
+    "effort": "low",
+    "condition": "notes",
+    "efficient": true,
+    "invalid_action_policy": "feedback",
+    "explicit_action_schema": true,
+    "token_limit_feedback": true,
+    "history": 12,
+    "max_output_tokens": 16384,
+    "token_budget": null,
+    "width": 1280,
+    "height": 900,
+    "crop": [
+      240,
+      229,
+      800,
+      480
+    ],
+    "settle_ms": 750,
+    "url": "https://www.newgrounds.com/portal/view/657107",
+    "api_timeout": 600
+  },
+  "runs": [
+    {
+      "id": "c2-deepseek-lake",
+      "game": "the-lake",
+      "run": "runs/lake-arles-c2-20261015/trials/deepseek-lake/20261015T203225Z-b4d0c912",
+      "evaluation_validity": "valid_model_trial",
+      "expected_decisions": 1000,
+      "executed_inputs": 945,
+      "declared_budget": 1000,
+      "draft_outcome_rubric": "rubrics/core-five-v1-draft/the-lake.json",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "provider_only": "deepinfra/fp8",
+      "terminal_status": "action_budget",
+      "verified_request_counters": 1000,
+      "verified_image_hashes": 2000,
+      "source_segments": [
+        {
+          "run_id": "20261015T203225Z-b4d0c912",
+          "decisions": 1000,
+          "steps_sha256": "6f091e4c64a883e006228aa2be07ba8d730a51100be6c5d43cca8a47a49583f1",
+          "config_sha256": "6d34d27e1c7c2884c544002a0f5b73e7e9120e14166749a65d5e765d5e832538",
+          "game_resource_hashes": [
+            "2919f42c4d4c4cf25b2eb2e15880baab9078d2d70f1bfb173b5927cff48abdf7"
+          ]
+        }
+      ],
+      "outcome_annotation_status": "pending",
+      "process_reviewed_decisions": 0
+    },
+    {
+      "id": "c2-qwen-lake",
+      "game": "the-lake",
+      "run": "runs/lake-arles-c2-20261015/resumes/resume1-qwen-lake/20261016T034339Z-95bd9743",
+      "evaluation_validity": "valid_model_trial",
+      "expected_decisions": 1000,
+      "executed_inputs": 996,
+      "declared_budget": 1000,
+      "draft_outcome_rubric": "rubrics/core-five-v1-draft/the-lake.json",
+      "model": "qwen/qwen3.8-27b",
+      "provider_only": "deepinfra/bf16",
+      "terminal_status": "action_budget",
+      "verified_request_counters": 1000,
+      "verified_image_hashes": 2000,
+      "source_segments": [
+        {
+          "run_id": "20261015T203225Z-11161957",
+          "decisions": 696,
+          "steps_sha256": "ac58d93341a571d9c33e95c9784bea5ac5f7137eb0b7d71c3d4362c7c3c40784",
+          "config_sha256": "484d56b41eb26421fb97c6263097878eef47505d2ab658b37942e081c61c0e61",
+          "game_resource_hashes": [
+            "2919f42c4d4c4cf25b2eb2e15880baab9078d2d70f1bfb173b5927cff48abdf7"
+          ]
+        },
+        {
+          "run_id": "20261016T034339Z-95bd9743",
+          "decisions": 304,
+          "steps_sha256": "dbe9b190188a1a52f6cf3c4722eda91eaf1c7834962e5fae6bad3f97cf6b99c9",
+          "config_sha256": "3fd965ba01332c20f16043eacfc6f31f37cb856a2bc51a34fcae6dd3939115ba",
+          "game_resource_hashes": [
+            "2919f42c4d4c4cf25b2eb2e15880baab9078d2d70f1bfb173b5927cff48abdf7"
+          ]
+        }
+      ],
+      "outcome_annotation_status": "pending",
+      "process_reviewed_decisions": 0
+    }
+  ],
+  "scoring_status": "not_yet_semantically_reviewed",
+  "required_process_coverage": "All 2000 decisions in non-overlapping scored ranges, with retrieved earlier clue/state context and applicable opportunity counts",
+  "comparison_limitations": [
+    "One trajectory per model on one game; not a multi-game ranking or repeated-trial estimate",
+    "DeepSeek DeepInfra FP8 and Qwen DeepInfra BF16 are distinct model/provider conditions; identical low-reasoning labels do not establish equal internal compute",
+    "Qwen has an owner-interrupted continuation with recorded visual restoration; observable agreement is not proof of hidden-state-perfect save fidelity",
+    "Current outcome/process rubric remains draft and independent adjudication is pending",
+    "Integrity checks and request-setting checks are not semantic outcome/process scores",
+    "Historical different-prompt or shorter trajectories are excluded, not relabeled",
+    "This selection authorizes no player rerun or additional paid judge call; prior judge liabilities remain unchanged"
+  ]
+}

@@ -122,10 +122,47 @@ def select_windows(total, size, sample_count, seed, anchors=()):
     return [(windows[index][0], windows[index][1], selected[index]) for index in sorted(selected)]
 
 
-def prepare(manifest_path, workspace, repository, output, spec, size=8, context=2, samples=3, seed=20261014):
+def retrieve_context(records, start, end, context, count):
+    if not count:
+        return []
+    stop_words = {'click', 'drag', 'test', 'this', 'that', 'with', 'from', 'into',
+                  'using', 'item', 'screen', 'image', 'try', 'check', 'then', 'again'}
+
+    def words(entry):
+        note = (entry.get('action') or {}).get('note') or ''
+        return set(re.findall(r'[a-z]{4,}', note[:500].lower())) - stop_words
+
+    local_start = max(1, start - context)
+    query_words = set()
+    query_hashes = set()
+    for _, entry in records[local_start - 1:end]:
+        query_words.update(words(entry))
+        query_hashes.update(entry.get(role + '_sha256') for role in ('before', 'after'))
+    ranked = []
+    for decision, (_, entry) in enumerate(records[:local_start - 1], 1):
+        candidate_words = words(entry)
+        overlap = len(query_words & candidate_words) / max(1, len(query_words | candidate_words))
+        frame_match = any(entry.get(role + '_sha256') in query_hashes for role in ('before', 'after'))
+        if overlap or frame_match:
+            ranked.append((overlap + int(frame_match), decision, entry.get('after_sha256')))
+    selected, seen_frames = [], set()
+    for _, decision, frame_hash in sorted(ranked, reverse=True):
+        if frame_hash in seen_frames:
+            continue
+        selected.append(decision)
+        seen_frames.add(frame_hash)
+        if len(selected) == count:
+            break
+    return sorted(selected)
+
+
+def prepare(manifest_path, workspace, repository, output, spec, size=8, context=2, samples=3, seed=20261014,
+            retrieval_context=0):
     manifest = read_json(manifest_path)
     workspace, repository, output = Path(workspace).resolve(), Path(repository).resolve(), Path(output).resolve()
-    if type(context) is not int or not 0 <= context <= 8 or 2 * (size + context) > 32:
+    if (type(context) is not int or not 0 <= context <= 8
+            or type(retrieval_context) is not int or not 0 <= retrieval_context <= 8
+            or 2 * (size + context + retrieval_context) > 32):
         raise ValueError('Context/image allowance is out of range')
     if output.exists():
         raise FileExistsError('Use a new versioned judge bundle; source traces are never overwritten')
@@ -144,6 +181,7 @@ def prepare(manifest_path, workspace, repository, output, spec, size=8, context=
     bundle = {'schema_version': 1, 'kind': 'retrospective_judge_bundle', 'spec_sha256': spec_hash,
               'source_manifest_sha256': digest(Path(manifest_path).read_bytes()),
               'window_size': size, 'context_decisions': context, 'sample_windows': samples,
+              'retrieved_context_decisions_limit': retrieval_context,
               'seed': seed, 'cases': [], 'packets': [], 'player_api_calls': 0,
               'status': 'prepared_without_external_judge_calls'}
     seen_source_folders = set()
@@ -208,7 +246,7 @@ def prepare(manifest_path, workspace, repository, output, spec, size=8, context=
         cost = sum(player_costs) if all(type(value) in (int, float) and math.isfinite(value) for value in player_costs) else None
         case = {'case_id': case_id, 'source_id': item['id'], 'game': item['game'],
                 'sources': sources, 'conditions': {key: configs[0].get(key) for key in fixed_keys},
-                'evaluation_scope': 'historical_retrospective_not_current_controlled_protocol',
+                'evaluation_scope': manifest.get('evaluation_scope', 'historical_retrospective_not_current_controlled_protocol'),
                 'hashes_verified': 2 * len(records), 'stats': stats, 'recorded_player_cost_usd': cost,
                 'outcome_rubric': {'id': rubric['id'], 'version': rubric['version'],
                                   'status': rubric.get('status', 'draft'), 'milestone_count': len(rubric['milestones'])},
@@ -216,13 +254,20 @@ def prepare(manifest_path, workspace, repository, output, spec, size=8, context=
                 'draft_outcome_rubric_sha256': digest(canonical(rubric))}
         for start, end, selection in select_windows(expected, size, samples, seed, item.get('diagnostic_anchors', [])):
             packet_id = f'{case_id}-d{start:04d}-{end:04d}'
+            retrieved = retrieve_context(records, start, end, context, retrieval_context)
+            supplied = sorted(set(retrieved) | set(range(max(1, start - context), end + 1)))
             packet = {'schema_version': 1, 'case_id': case_id, 'packet_id': packet_id,
                       'game': item['game'], 'core_start': start, 'core_end': end,
-                      'context_start': max(1, start - context), 'source_decisions': expected,
+                      'context_start': min(supplied), 'source_decisions': expected,
                       'budget_unit': 'decision_turns', 'spec_sha256': spec_hash,
                       'selection': selection, 'outcome_rubric': rubric,
                       'untrusted_trajectory_data': [], 'frames': []}
-            for decision in range(packet['context_start'], end + 1):
+            if retrieval_context:
+                packet['retrieved_context'] = {
+                    'method': 'public_action_note_overlap_and_exact_frame_hash_v1',
+                    'decisions': retrieved, 'exhaustive_history': False,
+                    'scored': False, 'public_notes_are_not_verified_facts': True}
+            for decision in supplied:
                 source, entry = records[decision - 1]
                 packet['untrusted_trajectory_data'].append({'decision': decision, 'action': action_view(entry, hidden_labels),
                     'executed': entry.get('executed', True), 'rejected': bool(entry.get('action_error'))})
@@ -260,6 +305,11 @@ def load_packet(bundle_path, packet_id):
         raise ValueError('Judge specification changed after preparation')
     for frame in packet['frames']:
         data = safe_file(bundle_path, frame['asset']).read_bytes()
-        if digest(data) != frame['sha256'] or not data.startswith(b'\x89PNG\r\n\x1a\n'):
+        png = data.startswith(b'\x89PNG\r\n\x1a\n')
+        webp = (data[:4] == b'RIFF' and data[8:12] == b'WEBP'
+                and frame.get('encoding') == 'webp_lossless_rgba_verified_v1'
+                and re.fullmatch('[a-f0-9]{64}', frame.get('source_png_sha256', ''))
+                and all(type(frame.get(key)) is int and frame[key] > 0 for key in ('width', 'height')))
+        if digest(data) != frame['sha256'] or not (png or webp):
             raise ValueError('Packet image hash/type mismatch')
     return packet, item['sha256'], spec

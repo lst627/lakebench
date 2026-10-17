@@ -11,7 +11,7 @@ from .judge_evidence import digest, load_packet, prepare, read_json, write_json
 
 def judge_spec(repository):
     rubric = read_json(Path(repository) / 'rubrics/core-five-v1-draft/process.json')
-    return {'version': 'retrospective-judge-0.1.0', 'system_prompt': SYSTEM_PROMPT,
+    return {'version': 'retrospective-judge-0.2.0', 'system_prompt': SYSTEM_PROMPT,
             'process_rubric': rubric, 'verdict_schema': JudgeVerdict.model_json_schema(),
             'no_private_reasoning': True, 'outcomes_require_adjudication': True}
 
@@ -26,7 +26,7 @@ def reviewer_directory(bundle, reviewer):
     return directory
 
 
-def save_review(bundle, data, reviewer, method, blinding):
+def save_review(bundle, data, reviewer, method, blinding, postprocessing=None, api_receipt_id=None):
     if method not in {'interactive_llm', 'api_llm', 'human'} or blinding not in {'identity_masked', 'not_blinded'}:
         raise ValueError('Declare the real reviewer method and blinding limitations')
     packet, packet_hash, _ = load_packet(bundle, data['packet_id'])
@@ -40,6 +40,10 @@ def save_review(bundle, data, reviewer, method, blinding):
             raise ValueError('Use a distinct reviewer identity when method or blinding changes')
     record = {'schema_version': 1, 'reviewer': reviewer, 'method': method, 'blinding': blinding,
               'adjudication': 'pending', 'packet_sha256': packet_hash, 'verdict': verdict}
+    if postprocessing is not None:
+        record['postprocessing'] = postprocessing
+    if api_receipt_id is not None:
+        record['api_receipt_id'] = api_receipt_id
     write_json(directory / (packet['packet_id'] + '.json'), record)
     return record
 
@@ -171,6 +175,7 @@ def report(bundle, reviewer):
             'process_rubric_id': spec['process_rubric']['id'], 'process_rubric_version': spec['process_rubric']['version'],
             'judge_configuration': configuration,
             'reviewer': reviewer, 'review_methods': sorted({record['method'] for record, _ in records}),
+            'reference_normalized_packets': sum(bool(record.get('postprocessing')) for record, _ in records),
             'blinding': sorted({record['blinding'] for record, _ in records}),
             'external_judge_accounting': accounting,
             'final_controlled_comparison': False, 'cases': results,
@@ -218,6 +223,7 @@ def main():
     preparation.add_argument('--output', required=True, type=Path)
     preparation.add_argument('--window-size', type=int, default=8)
     preparation.add_argument('--context', type=int, default=2)
+    preparation.add_argument('--retrieval-context', type=int, default=0)
     preparation.add_argument('--sample-windows', type=int, default=3)
     preparation.add_argument('--full', action='store_true')
     preparation.add_argument('--seed', type=int, default=20261014)
@@ -240,13 +246,15 @@ def main():
     api.add_argument('--bundle', required=True, type=Path)
     api.add_argument('--approval', required=True, type=Path)
     api.add_argument('--env-file', type=Path, default=Path('/dev/null'))
+    api.add_argument('--limit-new-calls', type=int)
     information = commands.add_parser('api-info')
     information.add_argument('--bundle', required=True, type=Path)
     args = parser.parse_args()
     if args.command == 'prepare':
         repository = Path(__file__).resolve().parent.parent
         bundle = prepare(args.manifest, args.workspace, repository, args.output, judge_spec(repository),
-                         args.window_size, args.context, None if args.full else args.sample_windows, args.seed)
+                         args.window_size, args.context, None if args.full else args.sample_windows, args.seed,
+                         args.retrieval_context)
         print(json.dumps({'cases': len(bundle['cases']), 'packets': len(bundle['packets']),
                           'source_decisions': sum(case['stats']['returned_decisions'] for case in bundle['cases']),
                           'judge_api_calls': 0, 'output': str(args.output)}))
@@ -272,7 +280,8 @@ def main():
             'model_provider_cap_and_pricing_review_still_required': True}, indent=2))
     else:
         from .judge_api import run_approved
-        print(json.dumps(run_approved(args.bundle, args.approval, args.env_file)))
+        print(json.dumps(run_approved(args.bundle, args.approval, args.env_file,
+                                      max_new_calls=args.limit_new_calls)))
 
 
 if __name__ == '__main__':
