@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "lakebench-flashadventure-matched-pilot-review-v1",
+  "primary_outcome": "Independently evidenced whole-game ending, not API completion or milestone count",
+  "checkpoints": [100, 250, 500, 1000],
+  "decision_limit": 1000,
+  "early_terminal_policy": "Keep genuine no-action stops in the assigned-episode denominator; do not pad, resume, or replace them",
+  "review_method": "Retrospective assistant visual evidence review plus deterministic integrity and bookkeeping; not independently adjudicated or an automatic outcome detector",
+  "new_player_or_judge_api_calls": false,
+  "cross_game_progress_aggregation": "Prohibited: milestone counts are within-game diagnostic evidence, not equal difficulty units",
+  "cases": [
+    {"id": "lake-deepseek", "benchmark": "LakeBench", "game": "the-lake", "model": "deepseek/deepseek-v4.1-flash", "decisions": 1000, "inputs": 945, "run": "runs/lake-arles-c2-20261015/trials/deepseek-lake/20261015T203225Z-b4d0c912"},
+    {"id": "lake-qwen", "benchmark": "LakeBench", "game": "the-lake", "model": "qwen/qwen3.8-27b", "decisions": 1000, "inputs": 996, "run": "runs/lake-arles-c2-20261015/resumes/resume1-qwen-lake/20261016T034339Z-95bd9743"},
+    {"id": "arles-deepseek", "benchmark": "LakeBench", "game": "arles", "model": "deepseek/deepseek-v4.1-flash", "decisions": 767, "inputs": 677, "run": "runs/lake-arles-c2-20261015/resumes/resume3-deepseek-arles/20261016T205551Z-8b56bb4c"},
+    {"id": "arles-qwen", "benchmark": "LakeBench", "game": "arles", "model": "qwen/qwen3.8-27b", "decisions": 1000, "inputs": 992, "run": "runs/lake-arles-c2-20261015/resumes/resume1-qwen-arles/20261016T034330Z-f76f2764"},
+    {"id": "office-deepseek", "benchmark": "FlashAdventure", "game": "computer-office-escape", "model": "deepseek/deepseek-v4.1-flash", "decisions": 1000, "inputs": 983, "run": "runs/cross-benchmark-review-v1/flashadventure-source/trials/deepseek-computer-office-escape/20261017T021124Z-ab5a0f16"},
+    {"id": "office-qwen", "benchmark": "FlashAdventure", "game": "computer-office-escape", "model": "qwen/qwen3.8-27b", "decisions": 1000, "inputs": 1000, "run": "runs/cross-benchmark-review-v1/flashadventure-source/trials/qwen-computer-office-escape/20261017T021124Z-9396f32f"},
+    {"id": "geometric-deepseek", "benchmark": "FlashAdventure", "game": "geometric-room-escape", "model": "deepseek/deepseek-v4.1-flash", "decisions": 959, "inputs": 908, "run": "runs/cross-benchmark-review-v1/flashadventure-source/trials/deepseek-geometric-room-escape/20261017T021203Z-83d2d6e8"},
+    {"id": "geometric-qwen", "benchmark": "FlashAdventure", "game": "geometric-room-escape", "model": "qwen/qwen3.8-27b", "decisions": 1000, "inputs": 997, "run": "runs/cross-benchmark-review-v1/flashadventure-source/trials/qwen-geometric-room-escape/20261017T021203Z-5cc0dfa5"}
+  ]
+}

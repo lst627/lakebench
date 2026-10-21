@@ -125,6 +125,23 @@ that lets a process score cancel a failed game completion.
 
 ## Supporting outputs — not more rubric dimensions
 
+Evidence-linked amendments to existing process labels use
+[`judge_corrections.py`](lakebench/judge_corrections.py), not a second rubric.
+Original labels are preserved; reviewed annotations are a separate versioned
+overlay. The same formula above is applied only to retained scored opportunities,
+with unassigned groups and missing opportunities disclosed. Code validates hashes,
+references and arithmetic, not the semantic truth of a correction. The current
+[Lake correction pass](reports/lake-c2-corrections-v2-2026-10-20.md) remains provisional
+and is not independent adjudication. Outcome annotations are unchanged by that
+process-only pipeline.
+
+Correction-schema v2 also supports explicit task segments for a mixed source
+event. The parent span must be partitioned without gaps or duplicate credit;
+unobservable/no-opportunity intervals remain recorded and receive no rating.
+This changes reviewed annotation granularity where necessary, not the dimension
+definitions, scale or equal-puzzle formula. Targeted resegmentation alone does
+not establish corpus-wide semantic or granularity consistency.
+
 These explain results or audit the evaluation. They do not add extra points to
 the eight dimensions above.
 
@@ -197,3 +214,20 @@ is unfinished. See [HANDOFF.md](HANDOFF.md) for execution status, not for anothe
 set of rubric definitions. The [detailed design notes](reports/core-evaluation-rubrics-v1-draft.md)
 elaborate this same version; the [judge plan](reports/llm-judge-plan-v1.md)
 describes implementation and rollout. Neither adds another scoring rubric.
+
+## Cross-benchmark application
+
+The [matched pilot comparison](reports/cross-benchmark-pilot-2026-10-17.md) keeps
+these LakeBench outcome criteria and the same six process dimensions. For the
+external games only, the upstream [Office](rubrics/flashadventure-c3/computer-office-escape.json)
+and [Geometric](rubrics/flashadventure-c3/geometric-room-escape.json) inventory
+checklists supply native progress diagnostics. They neither replace LakeBench's
+criteria nor create additional process dimensions. Their terminal-inventory
+fractions are not averaged with LakeBench's retained-achievement fractions.
+
+The pilot's annotations are provisional assistant visual judgments, **not newly
+implemented rule-based outcome detectors**. [Comparison arithmetic](lakebench/comparison.py)
+retains early-terminal episodes, distinguishes unknown from failure, validates
+evidence through the existing metric functions, and reports no cross-game
+milestone average. Mechanical rejected-action and repeat counts remain supporting
+diagnostics, not substitutes for semantic process ratings or proof of difficulty.

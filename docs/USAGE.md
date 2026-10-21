@@ -90,6 +90,46 @@ different settings are interchangeable. Consult `run --help` and the recorded
 
 ## Artifacts and recovery
 
+Saved judge evidence can be inspected without any model calls:
+
+```bash
+python3 -m lakebench.judge_inspection --bundle BUNDLE --reviews REVIEWER_DIRECTORY --output NEW_AUDIT.json
+```
+
+This checks saved verdicts, image hashes, coverage and unassigned puzzle groups.
+It does not assign semantic labels, change scores or launch gameplay. See the
+[Lake inspection](../reports/lake-evidence-inspection-2026-10-20.md) for scope and
+limitations. Use the existing approved Cluster rollout scripts for collection;
+inspection is not authorization to dispatch another episode.
+
+For approved, evidence-linked process corrections, use a separate annotation file
+and derived output; never edit accepted source judgments in place:
+
+```bash
+python3 -m lakebench.judge_corrections --bundle BUNDLE --reviews REVIEWER_DIRECTORY --corrections CORRECTIONS.json --output NEW_REPORT.json
+```
+
+This is also API-free. Each annotation is bound to the original event and cited
+frames. The command checks provenance, applies explicit group/rating changes or
+withdrawals, and runs the existing equal-puzzle aggregation. Unknown groups and
+empty scored dimensions remain null; a withdrawal is not a zero score. It does
+not invent semantic annotations or validate their meaning automatically. See the
+[first correction report](../reports/lake-c2-corrections-2026-10-20.md) for the
+approved Lake application, provisional scope and reproducible inputs.
+
+Schema-v2 annotations can separate a composite source event into explicit task
+segments. Supply the immutable parent set as well:
+
+```bash
+python3 -m lakebench.judge_corrections --bundle BUNDLE --reviews REVIEWER_DIRECTORY --corrections V2.json --parent-corrections V1.json --output NEW_V2_REPORT.json
+```
+
+The implementation enforces an unchanged inherited prefix, source/evidence hashes,
+disjoint complete parent-span coverage and explicit scored/unobservable/no-opportunity
+segments. New semantic annotations are still reviewed input, not generated truth.
+See the [latest Lake v2 result](../reports/lake-c2-corrections-v2-2026-10-20.md).
+This is a correction-format extension, not a different rubric or new rollout.
+
 Run directories may contain configuration/environment metadata, screenshots,
 action logs, summaries, request/response records, and browser-storage checkpoints.
 Treat these as **private evidence**. Publish only reviewed aggregate results and

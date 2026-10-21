@@ -1,0 +1,156 @@
+{
+  "wave_id": "seven-slot-retry-20261019",
+  "array_job": "42066818",
+  "observed_utc": "2026-10-20T07:12:20.758079+00:00",
+  "base_protocol_sha256": "62eb9972ccc9c0c2d349b3b9555824207fc3b88ca869afc9ea7b0f3e4ea12a0c",
+  "retry_authorization_sha256": "9a6739d2a47f2d872f13579d2e531f9a33e99bb128af90107cfceec7a720a13e",
+  "requested_original_slots": 7,
+  "assignment_ids": [
+    "lake-deepseek-execution-r1",
+    "lake-deepseek-reminder-r1",
+    "lake-deepseek-subgoal-r2",
+    "lake-qwen-baseline-r1",
+    "lake-qwen-baseline-r2",
+    "lake-qwen-execution-r1",
+    "lake-qwen-execution-r2"
+  ],
+  "array_indices": [
+    15,
+    20,
+    21,
+    22,
+    23,
+    28,
+    29
+  ],
+  "max_new_setup_attempts_per_slot": 3,
+  "original_limits_unchanged": true,
+  "original_25_terminal_summaries_unchanged": true,
+  "new_passive_settling_overlay_deployed": false,
+  "preflight": {
+    "job": "42066501",
+    "fresh_replays": 2,
+    "passed_immediately": 2,
+    "model_calls": 0,
+    "checkpoint_distances": [
+      0.08445945945945946,
+      0.10923423423423423
+    ],
+    "unchanged_threshold": 0.2,
+    "passive_sampling_changed_scores": false
+  },
+  "live_queue_query_succeeded": true,
+  "live_queue": [
+    {
+      "job": "42066818_23",
+      "state": "PENDING",
+      "reason_or_node": "(JobArrayTaskLimit)"
+    },
+    {
+      "job": "42066818_28",
+      "state": "PENDING",
+      "reason_or_node": "(JobArrayTaskLimit)"
+    },
+    {
+      "job": "42066818_29",
+      "state": "PENDING",
+      "reason_or_node": "(JobArrayTaskLimit)"
+    },
+    {
+      "job": "42066818_22",
+      "state": "RUNNING",
+      "reason_or_node": "g3051"
+    },
+    {
+      "job": "42066818_20",
+      "state": "RUNNING",
+      "reason_or_node": "g3051"
+    },
+    {
+      "job": "42066818_15",
+      "state": "RUNNING",
+      "reason_or_node": "g3051"
+    }
+  ],
+  "rows": [
+    {
+      "assignment": "lake-deepseek-execution-r1",
+      "controller_phase": "queued",
+      "new_setup_attempts": 0,
+      "model_phase": null,
+      "decisions_received": 0,
+      "executed_inputs": 0,
+      "api_attempts": 0,
+      "settled_usd": 0.0
+    },
+    {
+      "assignment": "lake-deepseek-reminder-r1",
+      "controller_phase": "setup_attempts_exhausted",
+      "new_setup_attempts": 3,
+      "model_phase": null,
+      "decisions_received": 0,
+      "executed_inputs": 0,
+      "api_attempts": 0,
+      "settled_usd": 0.0
+    },
+    {
+      "assignment": "lake-deepseek-subgoal-r2",
+      "controller_phase": "queued",
+      "new_setup_attempts": 0,
+      "model_phase": null,
+      "decisions_received": 0,
+      "executed_inputs": 0,
+      "api_attempts": 0,
+      "settled_usd": 0.0
+    },
+    {
+      "assignment": "lake-qwen-baseline-r1",
+      "controller_phase": "running",
+      "new_setup_attempts": 3,
+      "model_phase": "requesting",
+      "decisions_received": 9,
+      "executed_inputs": 9,
+      "api_attempts": 10,
+      "settled_usd": 0.0071502
+    },
+    {
+      "assignment": "lake-qwen-baseline-r2",
+      "controller_phase": "running",
+      "new_setup_attempts": 2,
+      "model_phase": "requesting",
+      "decisions_received": 17,
+      "executed_inputs": 17,
+      "api_attempts": 18,
+      "settled_usd": 0.019088325
+    },
+    {
+      "assignment": "lake-qwen-execution-r1",
+      "controller_phase": "queued",
+      "new_setup_attempts": 0,
+      "model_phase": null,
+      "decisions_received": 0,
+      "executed_inputs": 0,
+      "api_attempts": 0,
+      "settled_usd": 0.0
+    },
+    {
+      "assignment": "lake-qwen-execution-r2",
+      "controller_phase": "running",
+      "new_setup_attempts": 2,
+      "model_phase": "requesting",
+      "decisions_received": 13,
+      "executed_inputs": 13,
+      "api_attempts": 14,
+      "settled_usd": 0.016022925
+    }
+  ],
+  "new_returned_decisions_observed": 39,
+  "new_executed_inputs_observed": 39,
+  "wave_settled_usd": 0.04226145,
+  "campaign_settled_usd": 2.757071314,
+  "campaign_in_flight_usd": 0.6,
+  "campaign_unresolved_usd": 0.0,
+  "snapshot_note": "Live queue, ledger and per-episode files are read separately while workers run; this is not an atomic snapshot.",
+  "controller_unit_tests_passed": 9,
+  "independent_outcome_adjudication_performed": false
+}

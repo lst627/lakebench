@@ -1,16 +1,83 @@
 # LakeBench documentation index
 
-**Current work:** four matched FlashAdventure pilot episodes are collecting on
-Cluster with the same C2 players/settings, at 1,000 decisions and at most $100 each.
-See the [pilot report](flashadventure-pilot-2026-10-16.md),
-[aggregate](flashadventure-pilot-2026-10-16.json) and [handoff](../HANDOFF.md).
-At 19:18 PDT October 16, the Lake judge was verified completed: all 2,000 decisions
-reviewed, $9.76091145 settled and no new holds. See the
-[judging report](lake-c2-judging-2026-10-16.md) and
-[audit](lake-c2-judging-2026-10-16.json). Semantic adjudication and accepted
-outcomes remain pending; no final score or difficulty ranking is claimed.
-DeepSeek/Arles ended at 767 decisions/677 inputs with a returned response but no
-action; Qwen/Arles reached 1,000 decisions/992 inputs. Neither ending is verified.
+**Current Lake evaluation, v2 (October 20):** all 18 pending grouping cases have
+recorded dispositions. Five previously withheld cells now have provisional
+scores; Qwen clue integration remains not scorable. The pass retains explicit
+unobservable segments and does not establish a final ranking. See the
+[v2 results](lake-c2-corrections-v2-2026-10-20.md) and
+[aggregate](lake-c2-corrections-v2-2026-10-20.json). No new model API calls were made.
+
+**Earlier v1 pass (October 20):** the owner-approved offline correction
+pipeline applied **238 evidence-linked changes**, preserving every original.
+Unassigned events decreased from 236 to **18**; 49 unsupported ratings are
+explicitly no-opportunity or unobservable. Available process scores remain
+provisional, with counts and nulls shown in the
+[current results](lake-c2-corrections-2026-10-20.md) and
+[aggregate](lake-c2-corrections-2026-10-20.json). No new model API calls were made.
+The inspection and earlier all-null aggregates below are dated evidence, not the
+latest corrected state. There is no final model or benchmark-difficulty ranking.
+
+**Return check (October 20, 12:17 PDT):** the bounded retry wave has ended with
+**30/32 terminal trajectories**, 2,461 decisions / 2,349 inputs. Two zero-request
+setup slots remain uncollected; no new retry was launched. Pilot cost is
+$3.323774643 settled, with no in-flight or unresolved reservations. Read the
+[reconciliation](diagnostic32-retry-final-2026-10-20.md) and
+[aggregate](diagnostic32-retry-final-2026-10-20.json). The saved Lake inspection
+remains intact; evaluation-method selection is the next step, not another rollout.
+
+**Latest inspection (October 20, 02:13 PDT):** the targeted saved-Lake-evidence
+inspection is complete, with no new API calls or score changes. A deterministic
+audit validates all 250 saved verdicts; 100 group-flagged and 21 additional
+clue/verification packets were visually inspected. See the
+[findings](lake-evidence-inspection-2026-10-20.md) and
+[aggregate](lake-evidence-inspection-2026-10-20.json). The owner elected to decide
+the evaluation method afterward; this is not a completed semantic evaluation.
+
+**Current status (October 20, 01:02 PDT):** **27/32 terminal diagnostic trajectories**
+are collected; three episodes run on Cluster array **42066818**, one task is queued,
+and one remains blocked by zero-call setup failures. Campaign totals are
+**2,337 decisions / 2,226 inputs** including active prefixes. Both newly collected
+terminals are unverified completion claims, not successes. All 27 terminal
+counter/image-hash checks pass; original records, protocol and pools are intact.
+See the [daily report](daily-progress-2026-10-20.md),
+[aggregate](daily-progress-2026-10-20.json) and [handoff](../HANDOFF.md).
+The [retry launch report](diagnostic32-retry-2026-10-20.md) retains its earlier,
+dated snapshot rather than claiming current liveness.
+
+**Before the retry (October 19, 17:19 PDT):** no pilot jobs were active. **25 of
+32 terminal trajectories are collected**, with 2,108 decisions / 2,000 inputs;
+seven Lake slots exhausted zero-call setup retries and remain uncollected. One
+Office local success is visually confirmed for DeepSeek with reminder (46 inputs).
+Pilot cost is $2.714809864 settled, with nothing in flight or unresolved.
+Read the [progress report](diagnostic32-progress-2026-10-19.md),
+[aggregate](diagnostic32-progress-2026-10-19.json), [protocol](diagnostic32-protocol-2026-10-18.md)
+and [handoff](../HANDOFF.md). Setup failures are not model failures, and this
+incomplete small matrix is not a model/condition ranking.
+
+The [01:00 daily report](daily-progress-2026-10-19.md) records the earlier access
+gap; access is now restored. The [October 18 launch snapshot](diagnostic32-launch-2026-10-18.json)
+records earlier running/queued jobs, not current liveness. No genuine terminal
+episode was restarted by this status check.
+
+**Latest evaluation (October 17, evening):** the
+[matched comparison](cross-benchmark-pilot-2026-10-17.md) and
+[aggregate](cross-benchmark-pilot-2026-10-17.json) record a provisional outcome
+assessment of **0/4 completions on each selected benchmark subset**. All 15,452
+image-hash references passed. This floor effect does not establish a difficulty
+ordering or longer solution lengths. Native milestone counts are within-game
+diagnostics; full semantic-process scoring and independent adjudication remain
+unfinished. No new external model calls were made.
+
+**Collection status (October 17, 17:58 PDT):** all four FlashAdventure episodes
+have stopped. Three reached 1,000 decisions; DeepSeek Geometric returned no action
+at decision 959 with API status `completed` and remains sealed. No workers are
+active and no game win is inferred. See the [latest status](flashadventure-status-2026-10-17.md),
+[aggregate](flashadventure-status-2026-10-17.json) and [handoff](../HANDOFF.md).
+The [morning daily report](daily-progress-2026-10-17.md) preserves its dated live
+snapshot and detailed plan. Lake's full 2,000-decision review still requires
+puzzle-group resolution and independent outcome adjudication; its six process
+aggregates remain null. The later comparison adds provisional outcome annotations.
+DeepSeek/Arles also remains owner-sealed at 767 decisions/677 inputs.
 
 The [Lake selection manifest](../experiments/lake-c2-comparison-v1.json) preserves
 the existing matched full-length pair; it is not a live progress file. Keep the

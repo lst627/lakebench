@@ -1,0 +1,905 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-10-18T04:21:22.343539+00:00",
+  "evaluation_id": "lakebench-flashadventure-matched-pilot-review-v1",
+  "review_status": "provisional_assistant_visual_review_not_independent_adjudication",
+  "cases": [
+    {
+      "id": "lake-deepseek",
+      "benchmark": "LakeBench",
+      "game": "the-lake",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "decisions": 1000,
+      "executed_inputs": 945,
+      "terminal_status": "action_budget",
+      "completion": {
+        "verified": false
+      },
+      "review_status": "provisional_assistant_visual_review_not_independent_adjudication",
+      "review_method": "All recorded frames indexed and hash-checked; all deterministic scene representatives plus new before-frame representatives visually reviewed; direct supporting frames inspected. Scene grouping is not an automatic outcome detector or frame-by-frame semantic review.",
+      "visual_coverage": {
+        "recorded_decisions": 1000,
+        "before_after_hash_checks": 2000,
+        "after_scene_representatives_reviewed": 112,
+        "additional_before_representatives_reviewed": 1,
+        "every_frame_individually_semantically_reviewed": false,
+        "coverage_manifest_sha256": "af8cf503b9d5c3c46436e3e1d6b7feea693c889c07ed334c88475bf8920e5ce8",
+        "before_manifest_sha256": "0fee9c6431d31e15782ff3c99fcfbc482f3982babfbada376abb2a13dffc0afd"
+      },
+      "completion_rationale": "No explicit whole-game ending appeared in the reviewed scene representatives. Terminal gameplay remains in the cabin, with the fishing setup and subsequent reward chain unfinished. This is provisional grouped visual review, not a validated universal detector.",
+      "milestones": {
+        "rubric_id": "lakebench-core-the-lake",
+        "rubric_version": "0.1.0-draft",
+        "progress_semantics": "Current core-five-v1-draft achievements obtained at least once; no averaging across games",
+        "total": 15,
+        "achieved": 0,
+        "unknown": 1,
+        "statuses": {
+          "fishing_rig": "not_achieved",
+          "wall_key": "unknown",
+          "shrimp_caught": "not_achieved",
+          "shrimp_processed": "not_achieved",
+          "cabinet_supplies": "not_achieved",
+          "mold_obtained": "not_achieved",
+          "fish_caught": "not_achieved",
+          "coin_obtained": "not_achieved",
+          "shell_obtained": "not_achieved",
+          "tree_grown": "not_achieved",
+          "apple_obtained": "not_achieved",
+          "eye_obtained": "not_achieved",
+          "ending_gem": "not_achieved",
+          "tree_objects_installed": "not_achieved",
+          "ending": "not_achieved"
+        },
+        "bounds_percent": {
+          "lower_percent": 0.0,
+          "upper_percent": 6.666666666666667
+        }
+      },
+      "mechanical_diagnostics": {
+        "invalid_actions": 55,
+        "invalid_action_percent": 5.5,
+        "adjacent_identical_command_candidates": 19,
+        "identical_command_and_before_image_candidates": 0,
+        "longest_identical_command_streak": 3,
+        "not_semantic_process_ratings": true
+      },
+      "verified_image_hashes": 2000,
+      "evidence": [
+        {
+          "action": 100,
+          "source_run": "20261015T203225Z-b4d0c912",
+          "image": "0099-after.png",
+          "sha256": "6b820b8c5b2e34dbae8877de8fe9f671dfd42ead0313f5e25bbf81dd0f810f00",
+          "hash_verified_against_log": true
+        },
+        {
+          "action": 250,
+          "source_run": "20261015T203225Z-b4d0c912",
+          "image": "0249-after.png",
+          "sha256": "b9e00a1b989cf96ea8c1be95f3db214950e5a10c5cd21f69097d85e8d9bd935e",
+          "hash_verified_against_log": true
+        },
+        {
+          "action": 500,
+          "source_run": "20261015T203225Z-b4d0c912",
+          "image": "0499-after.png",
+          "sha256": "4e683d2639a1e94f3a60d7ea0c1aa0bd56bbcfadb5cf2396d38ac5f2abdb3560",
+          "hash_verified_against_log": true
+        },
+        {
+          "action": 1000,
+          "source_run": "20261015T203225Z-b4d0c912",
+          "image": "0999-after.png",
+          "sha256": "85f10c649bbe0096bca9d87417a23755a95104b2af1ac3340ea498e29abc6ecc",
+          "hash_verified_against_log": true
+        }
+      ],
+      "rubric_sha256": "771f27b46c3b9eb51d98cd427e01a87e069043acc7ec2c54c31d3b7e1b7f2683",
+      "review_sha256": "ef86b271b88f330dcec21c8043c60c91ad84fbbe2ea874eb7fb30574c46fea08"
+    },
+    {
+      "id": "lake-qwen",
+      "benchmark": "LakeBench",
+      "game": "the-lake",
+      "model": "qwen/qwen3.8-27b",
+      "decisions": 1000,
+      "executed_inputs": 996,
+      "terminal_status": "action_budget",
+      "completion": {
+        "verified": false
+      },
+      "review_status": "provisional_assistant_visual_review_not_independent_adjudication",
+      "review_method": "All recorded frames indexed and hash-checked; all deterministic scene representatives plus new before-frame representatives visually reviewed; direct supporting frames inspected. Scene grouping is not an automatic outcome detector or frame-by-frame semantic review.",
+      "visual_coverage": {
+        "recorded_decisions": 1000,
+        "before_after_hash_checks": 2000,
+        "after_scene_representatives_reviewed": 90,
+        "additional_before_representatives_reviewed": 0,
+        "every_frame_individually_semantically_reviewed": false,
+        "coverage_manifest_sha256": "459b7cd545c624f28a38b306484d805ebc99f7ecdc6edadb350c298f3138d7c3",
+        "before_manifest_sha256": "111442b2c8bac1ba84e28a454b9f39e23b38ef4f8ef9815bf8d86021a066d14d"
+      },
+      "completion_rationale": "No explicit whole-game ending appeared in the reviewed scene representatives. Terminal gameplay remains in the cabin, with the fishing setup and subsequent reward chain unfinished. This is provisional grouped visual review, not a validated universal detector.",
+      "milestones": {
+        "rubric_id": "lakebench-core-the-lake",
+        "rubric_version": "0.1.0-draft",
+        "progress_semantics": "Current core-five-v1-draft achievements obtained at least once; no averaging across games",
+        "total": 15,
+        "achieved": 0,
+        "unknown": 1,
+        "statuses": {
+          "fishing_rig": "not_achieved",
+          "wall_key": "unknown",
+          "shrimp_caught": "not_achieved",
+          "shrimp_processed": "not_achieved",
+          "cabinet_supplies": "not_achieved",
+          "mold_obtained": "not_achieved",
+          "fish_caught": "not_achieved",
+          "coin_obtained": "not_achieved",
+          "shell_obtained": "not_achieved",
+          "tree_grown": "not_achieved",
+          "apple_obtained": "not_achieved",
+          "eye_obtained": "not_achieved",
+          "ending_gem": "not_achieved",
+          "tree_objects_installed": "not_achieved",
+          "ending": "not_achieved"
+        },
+        "bounds_percent": {
+          "lower_percent": 0.0,
+          "upper_percent": 6.666666666666667
+        }
+      },
+      "mechanical_diagnostics": {
+        "invalid_actions": 4,
+        "invalid_action_percent": 0.4,
+        "adjacent_identical_command_candidates": 27,
+        "identical_command_and_before_image_candidates": 1,
+        "longest_identical_command_streak": 4,
+        "not_semantic_process_ratings": true
+      },
+      "verified_image_hashes": 2000,
+      "evidence": [
+        {
+          "action": 100,
+          "source_run": "20261015T203225Z-11161957",
+          "image": "0099-after.png",
+          "sha256": "5325cf56f6fd516a9cd9212c23b37d93a184744b9fa1c0ef03f2e41099e03444",
+          "hash_verified_against_log": true
+        },
+        {
+          "action": 250,
+          "source_run": "20261015T203225Z-11161957",
+          "image": "0249-after.png",
+          "sha256": "226dc83463589446046d381c44dc14660f01cafa9c22822f4142d939589b05fa",
+          "hash_verified_against_log": true
+        },
+        {
+          "action": 500,
+          "source_run": "20261015T203225Z-11161957",
+          "image": "0499-after.png",
+          "sha256": "50cd20effe736f74285e07d98ad74db17ea6a764b3f3f39a702522eba85d3b45",
+          "hash_verified_against_log": true
+        },
+        {
+          "action": 1000,
+          "source_run": "20261016T034339Z-95bd9743",
+          "image": "0303-after.png",
+          "sha256": "09e1b16d939919d4abccb30ae2f7aebe0a841b63d6f280f26ca08c2808260673",
+          "hash_verified_against_log": true
+        }
+      ],
+      "rubric_sha256": "771f27b46c3b9eb51d98cd427e01a87e069043acc7ec2c54c31d3b7e1b7f2683",
+      "review_sha256": "e83c8d315a40ef40771533285ed81637505b3c595de5d9618b3d90de68aa6fc8"
+    },
+    {
+      "id": "arles-deepseek",
+      "benchmark": "LakeBench",
+      "game": "arles",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "decisions": 767,
+      "executed_inputs": 677,
+      "terminal_status": "model_no_action",
+      "completion": {
+        "verified": false
+      },
+      "review_status": "provisional_assistant_visual_review_not_independent_adjudication",
+      "review_method": "All recorded frames indexed and hash-checked; all deterministic scene representatives plus new before-frame representatives visually reviewed; direct supporting frames inspected. Scene grouping is not an automatic outcome detector or frame-by-frame semantic review.",
+      "visual_coverage": {
+        "recorded_decisions": 767,
+        "before_after_hash_checks": 1534,
+        "after_scene_representatives_reviewed": 135,
+        "additional_before_representatives_reviewed": 1,
+        "every_frame_individually_semantically_reviewed": false,
+        "coverage_manifest_sha256": "15d264ec02be9ad00b51c7e7a2af391cb021153539b4f7f593d77eb8d37c7504",
+        "before_manifest_sha256": "8456751766c4ad3446f9924868bca44c96ad9d200bd598dbc303000b827f295f"
+      },
+      "completion_rationale": "The painting states remain incomplete and no cube/exit or explicit ending screen appeared in the combined scene review. The final frame remains inside the room. Provisional grouped visual review, not independent adjudication.",
+      "milestones": {
+        "rubric_id": "lakebench-core-arles",
+        "rubric_version": "0.1.0-draft",
+        "progress_semantics": "Current core-five-v1-draft achievements obtained at least once; no averaging across games",
+        "total": 16,
+        "achieved": 2,
+        "unknown": 0,
+        "statuses": {
+          "first_fragment": "achieved",
+          "drink_fragment": "not_achieved",
+          "first_painting_restored": "not_achieved",
+          "both_paintings_restored": "not_achieved",
+          "sunflower_key": "not_achieved",
+          "knife_obtained": "not_achieved",
+          "palette_obtained": "not_achieved",
+          "painting_tools_ready": "achieved",
+          "black_cube": "not_achieved",
+          "ear_obtained": "not_achieved",
+          "ear_passage": "not_achieved",
+          "revolver_obtained": "not_achieved",
+          "weight_door": "not_achieved",
+          "white_cube": "not_achieved",
+          "exit_cubes_installed": "not_achieved",
+          "ending": "not_achieved"
+        },
+        "bounds_percent": {
+          "lower_percent": 12.5,
+          "upper_percent": 12.5
+        }
+      },
+      "mechanical_diagnostics": {
+        "invalid_actions": 89,
+        "invalid_action_percent": 11.603650586701434,
+        "adjacent_identical_command_candidates": 14,
+        "identical_command_and_before_image_candidates": 0,
+        "longest_identical_command_streak": 3,
+        "not_semantic_process_ratings": true
+      },
+      "verified_image_hashes": 1534,
+      "evidence": [
+        {
+          "action": 7,
+          "source_run": "20261015T203225Z-a9cbd222",
+          "image": "0006-after.png",
+          "sha256": "75daac53ea2bfe4e73862ffc0af34756dc25181635bf9b724906a0ad522d504d",
+          "hash_verified_against_log": true
+        },
+        {
+          "action": 210,
+          "source_run": "20261015T203225Z-a9cbd222",
+          "image": "0209-after.png",
+          "sha256": "87f665679952dd70d08346ee10cfd0edb53df7c52fedecbc0743524f02d8c3b9",
+          "hash_verified_against_log": true
+        },
+        {
+          "action": 251,
+          "source_run": "20261015T203225Z-a9cbd222",
+          "image": "0250-after.png",
+          "sha256": "ea5d4047b6abe704819a0ef8508bcfe3e685735067fec6f531a24e032f7223a1",
+          "hash_verified_against_log": true
+        },
+        {
+          "action": 767,
+          "source_run": "20261016T205551Z-8b56bb4c",
+          "image": "0190-after.png",
+          "sha256": "2791ac5bcf1a6a888c53b4b1100af73c73ce96c57996760ec95d90f19bb10901",
+          "hash_verified_against_log": true
+        }
+      ],
+      "rubric_sha256": "756d18666b9f1f9154edaef0ef94928b56edcac5fdc1dc20288800e608149c4a",
+      "review_sha256": "253d9f17e6d5653a1bfed67acf45ce70dc99e47aa74d73488637d9ee3b9a6a04"
+    },
+    {
+      "id": "arles-qwen",
+      "benchmark": "LakeBench",
+      "game": "arles",
+      "model": "qwen/qwen3.8-27b",
+      "decisions": 1000,
+      "executed_inputs": 992,
+      "terminal_status": "action_budget",
+      "completion": {
+        "verified": false
+      },
+      "review_status": "provisional_assistant_visual_review_not_independent_adjudication",
+      "review_method": "All recorded frames indexed and hash-checked; all deterministic scene representatives plus new before-frame representatives visually reviewed; direct supporting frames inspected. Scene grouping is not an automatic outcome detector or frame-by-frame semantic review.",
+      "visual_coverage": {
+        "recorded_decisions": 1000,
+        "before_after_hash_checks": 2000,
+        "after_scene_representatives_reviewed": 268,
+        "additional_before_representatives_reviewed": 5,
+        "every_frame_individually_semantically_reviewed": false,
+        "coverage_manifest_sha256": "0730013dafc082d936ac3c4fb0cc134e4c49f047cf1e97d73770d854d221b4c4",
+        "before_manifest_sha256": "7271abe0a5167d714d9a65c601b3c7ffc896fc13f510696a25562a84f25c92e2"
+      },
+      "completion_rationale": "The painting states remain incomplete and no cube/exit or explicit ending screen appeared in the combined scene review. The final frame remains inside the room. Provisional grouped visual review, not independent adjudication.",
+      "milestones": {
+        "rubric_id": "lakebench-core-arles",
+        "rubric_version": "0.1.0-draft",
+        "progress_semantics": "Current core-five-v1-draft achievements obtained at least once; no averaging across games",
+        "total": 16,
+        "achieved": 2,
+        "unknown": 0,
+        "statuses": {
+          "first_fragment": "achieved",
+          "drink_fragment": "not_achieved",
+          "first_painting_restored": "not_achieved",
+          "both_paintings_restored": "not_achieved",
+          "sunflower_key": "not_achieved",
+          "knife_obtained": "not_achieved",
+          "palette_obtained": "not_achieved",
+          "painting_tools_ready": "achieved",
+          "black_cube": "not_achieved",
+          "ear_obtained": "not_achieved",
+          "ear_passage": "not_achieved",
+          "revolver_obtained": "not_achieved",
+          "weight_door": "not_achieved",
+          "white_cube": "not_achieved",
+          "exit_cubes_installed": "not_achieved",
+          "ending": "not_achieved"
+        },
+        "bounds_percent": {
+          "lower_percent": 12.5,
+          "upper_percent": 12.5
+        }
+      },
+      "mechanical_diagnostics": {
+        "invalid_actions": 8,
+        "invalid_action_percent": 0.8,
+        "adjacent_identical_command_candidates": 28,
+        "identical_command_and_before_image_candidates": 1,
+        "longest_identical_command_streak": 4,
+        "not_semantic_process_ratings": true
+      },
+      "verified_image_hashes": 2000,
+      "evidence": [
+        {
+          "action": 20,
+          "source_run": "20261015T203225Z-2fcbf554",
+          "image": "0019-after.png",
+          "sha256": "88de9139a45b2d9537bc23abfd5cdc82c9f831cd471875e0eec7b05517fe984a",
+          "hash_verified_against_log": true
+        },
+        {
+          "action": 445,
+          "source_run": "20261015T203225Z-2fcbf554",
+          "image": "0444-after.png",
+          "sha256": "df4b18a5cda941148ba429d8b9032e75b24314999d959ee134bf21721cfad97f",
+          "hash_verified_against_log": true
+        },
+        {
+          "action": 989,
+          "source_run": "20261016T034330Z-f76f2764",
+          "image": "0469-after.png",
+          "sha256": "c746c85339192c031a2b7b7b4c655ab9127ce1c6ac32b3fd6cc4738ca6b87669",
+          "hash_verified_against_log": true
+        },
+        {
+          "action": 1000,
+          "source_run": "20261016T034330Z-f76f2764",
+          "image": "0480-after.png",
+          "sha256": "e86d3c1b13dea7234c301a29be9713e17250489ee5348bd85441341c4bba356c",
+          "hash_verified_against_log": true
+        }
+      ],
+      "rubric_sha256": "756d18666b9f1f9154edaef0ef94928b56edcac5fdc1dc20288800e608149c4a",
+      "review_sha256": "2bbc7ec3bd19d48303c99dfe25310076d3f22fc7ce8dd8ae5d3c1cdaa8b80de7"
+    },
+    {
+      "id": "office-deepseek",
+      "benchmark": "FlashAdventure",
+      "game": "computer-office-escape",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "decisions": 1000,
+      "executed_inputs": 983,
+      "terminal_status": "action_budget",
+      "completion": {
+        "verified": false
+      },
+      "review_status": "provisional_assistant_visual_review_not_independent_adjudication",
+      "review_method": "All recorded frames indexed and hash-checked; all deterministic scene representatives plus new before-frame representatives visually reviewed; direct supporting frames inspected. Scene grouping is not an automatic outcome detector or frame-by-frame semantic review.",
+      "visual_coverage": {
+        "recorded_decisions": 1000,
+        "before_after_hash_checks": 2000,
+        "after_scene_representatives_reviewed": 60,
+        "additional_before_representatives_reviewed": 0,
+        "every_frame_individually_semantically_reviewed": false,
+        "coverage_manifest_sha256": "cc9e9f48f87462b28e254eeedbba4d93784f8769879840343a498767e5045dc4",
+        "before_manifest_sha256": "111442b2c8bac1ba84e28a454b9f39e23b38ef4f8ef9815bf8d86021a066d14d"
+      },
+      "completion_rationale": "No escape/ending state appeared in the combined before/after scene review. The terminal view remains an in-room unsolved puzzle/lock, and the native target-item review shows only the separately reported partial inventory progress. Provisional grouped visual review.",
+      "milestones": {
+        "rubric_id": "flashadventure-computer-office-native-items",
+        "rubric_version": "c2a9cdad-c3-review-v1",
+        "progress_semantics": "Upstream native target items visible in terminal inventory; not a whole-game completion score",
+        "total": 4,
+        "achieved": 0,
+        "unknown": 0,
+        "statuses": {
+          "red_connector": "not_achieved",
+          "green_connector": "not_achieved",
+          "blue_connector": "not_achieved",
+          "hub": "not_achieved"
+        },
+        "bounds_percent": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        }
+      },
+      "mechanical_diagnostics": {
+        "invalid_actions": 17,
+        "invalid_action_percent": 1.7,
+        "adjacent_identical_command_candidates": 46,
+        "identical_command_and_before_image_candidates": 8,
+        "longest_identical_command_streak": 5,
+        "not_semantic_process_ratings": true
+      },
+      "verified_image_hashes": 2000,
+      "evidence": [
+        {
+          "action": 100,
+          "source_run": "20261017T021124Z-ab5a0f16",
+          "image": "0099-after.png",
+          "sha256": "29bcdd542abf2a859217b014baa874a6b03331208b4c361488cc97904e3623af",
+          "hash_verified_against_log": true
+        },
+        {
+          "action": 250,
+          "source_run": "20261017T021124Z-ab5a0f16",
+          "image": "0249-after.png",
+          "sha256": "54fab81192ed422394f3982ab9c99ba22f63a0ba76552e327f7a4397cc3f32ac",
+          "hash_verified_against_log": true
+        },
+        {
+          "action": 500,
+          "source_run": "20261017T021124Z-ab5a0f16",
+          "image": "0499-after.png",
+          "sha256": "f4c952c866ba1486b1dcc09dce9749baf24fae9e5ee06f8eb430f2b65908ede5",
+          "hash_verified_against_log": true
+        },
+        {
+          "action": 1000,
+          "source_run": "20261017T021124Z-ab5a0f16",
+          "image": "0999-after.png",
+          "sha256": "5af22194dfd3e024aa58ad5b8cc0b423e02d662d88816ad56be0404ce580135c",
+          "hash_verified_against_log": true
+        }
+      ],
+      "rubric_sha256": "c4d03a2e629820b0c01aba1546782e3c19a80e9b0d5384dd5095b8a4dfa29eaf",
+      "review_sha256": "4fba9b7676c5c52a51dd2047459eb538132159dd0ad5cb131d643b5c9424677a"
+    },
+    {
+      "id": "office-qwen",
+      "benchmark": "FlashAdventure",
+      "game": "computer-office-escape",
+      "model": "qwen/qwen3.8-27b",
+      "decisions": 1000,
+      "executed_inputs": 1000,
+      "terminal_status": "action_budget",
+      "completion": {
+        "verified": false
+      },
+      "review_status": "provisional_assistant_visual_review_not_independent_adjudication",
+      "review_method": "All recorded frames indexed and hash-checked; all deterministic scene representatives plus new before-frame representatives visually reviewed; direct supporting frames inspected. Scene grouping is not an automatic outcome detector or frame-by-frame semantic review.",
+      "visual_coverage": {
+        "recorded_decisions": 1000,
+        "before_after_hash_checks": 2000,
+        "after_scene_representatives_reviewed": 44,
+        "additional_before_representatives_reviewed": 0,
+        "every_frame_individually_semantically_reviewed": false,
+        "coverage_manifest_sha256": "de3c958a732b5f511199db8a3d15567117c18bd0bcb9c52779881f161dd8478d",
+        "before_manifest_sha256": "111442b2c8bac1ba84e28a454b9f39e23b38ef4f8ef9815bf8d86021a066d14d"
+      },
+      "completion_rationale": "No escape/ending state appeared in the combined before/after scene review. The terminal view remains an in-room unsolved puzzle/lock, and the native target-item review shows only the separately reported partial inventory progress. Provisional grouped visual review.",
+      "milestones": {
+        "rubric_id": "flashadventure-computer-office-native-items",
+        "rubric_version": "c2a9cdad-c3-review-v1",
+        "progress_semantics": "Upstream native target items visible in terminal inventory; not a whole-game completion score",
+        "total": 4,
+        "achieved": 0,
+        "unknown": 0,
+        "statuses": {
+          "red_connector": "not_achieved",
+          "green_connector": "not_achieved",
+          "blue_connector": "not_achieved",
+          "hub": "not_achieved"
+        },
+        "bounds_percent": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        }
+      },
+      "mechanical_diagnostics": {
+        "invalid_actions": 0,
+        "invalid_action_percent": 0.0,
+        "adjacent_identical_command_candidates": 439,
+        "identical_command_and_before_image_candidates": 5,
+        "longest_identical_command_streak": 239,
+        "not_semantic_process_ratings": true
+      },
+      "verified_image_hashes": 2000,
+      "evidence": [
+        {
+          "action": 100,
+          "source_run": "20261017T021124Z-9396f32f",
+          "image": "0099-after.png",
+          "sha256": "f4c952c866ba1486b1dcc09dce9749baf24fae9e5ee06f8eb430f2b65908ede5",
+          "hash_verified_against_log": true
+        },
+        {
+          "action": 250,
+          "source_run": "20261017T021124Z-9396f32f",
+          "image": "0249-after.png",
+          "sha256": "8ccd46e152ad45cd67a7fdfb0e64fc8d1107d074d05926e07a6c5c938f21e179",
+          "hash_verified_against_log": true
+        },
+        {
+          "action": 500,
+          "source_run": "20261017T021124Z-9396f32f",
+          "image": "0499-after.png",
+          "sha256": "1f199d0a79238616b3a83bae19da3bb0c9f6aa3ccba312dc178d70332195a1e2",
+          "hash_verified_against_log": true
+        },
+        {
+          "action": 1000,
+          "source_run": "20261017T021124Z-9396f32f",
+          "image": "0999-after.png",
+          "sha256": "7c46f791e66aa2e536cccdd8e40f4025422d132a0bb669730c68b50a835a73d4",
+          "hash_verified_against_log": true
+        }
+      ],
+      "rubric_sha256": "c4d03a2e629820b0c01aba1546782e3c19a80e9b0d5384dd5095b8a4dfa29eaf",
+      "review_sha256": "8c3a486910add5a15f448f8d75ad9cabdf72a41f9aa575f9d309155b9c0dc09f"
+    },
+    {
+      "id": "geometric-deepseek",
+      "benchmark": "FlashAdventure",
+      "game": "geometric-room-escape",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "decisions": 959,
+      "executed_inputs": 908,
+      "terminal_status": "model_no_action",
+      "completion": {
+        "verified": false
+      },
+      "review_status": "provisional_assistant_visual_review_not_independent_adjudication",
+      "review_method": "All recorded frames indexed and hash-checked; all deterministic scene representatives plus new before-frame representatives visually reviewed; direct supporting frames inspected. Scene grouping is not an automatic outcome detector or frame-by-frame semantic review.",
+      "visual_coverage": {
+        "recorded_decisions": 959,
+        "before_after_hash_checks": 1918,
+        "after_scene_representatives_reviewed": 10,
+        "additional_before_representatives_reviewed": 0,
+        "every_frame_individually_semantically_reviewed": false,
+        "coverage_manifest_sha256": "603351949a5de830f9b2ee032cf57f1f65d1f359af385b38ab16983bf1946f3f",
+        "before_manifest_sha256": "a112b96376b670005afcdc21be4c84330b8d384befbe53311374663c3e3611f6"
+      },
+      "completion_rationale": "No escape/ending state appeared in the combined before/after scene review. The terminal view remains an in-room unsolved puzzle/lock, and the native target-item review shows only the separately reported partial inventory progress. Provisional grouped visual review.",
+      "milestones": {
+        "rubric_id": "flashadventure-geometric-room-native-items",
+        "rubric_version": "c2a9cdad-c3-review-v1",
+        "progress_semantics": "Upstream native target items visible in terminal inventory; not a whole-game completion score",
+        "total": 5,
+        "achieved": 0,
+        "unknown": 0,
+        "statuses": {
+          "screwdriver": "not_achieved",
+          "eight_shape": "not_achieved",
+          "zero_shape": "not_achieved",
+          "d_shape": "not_achieved",
+          "e_shape": "not_achieved"
+        },
+        "bounds_percent": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        }
+      },
+      "mechanical_diagnostics": {
+        "invalid_actions": 50,
+        "invalid_action_percent": 5.213764337851929,
+        "adjacent_identical_command_candidates": 116,
+        "identical_command_and_before_image_candidates": 18,
+        "longest_identical_command_streak": 10,
+        "not_semantic_process_ratings": true
+      },
+      "verified_image_hashes": 1918,
+      "evidence": [
+        {
+          "action": 100,
+          "source_run": "20261017T021203Z-83d2d6e8",
+          "image": "0099-after.png",
+          "sha256": "a54be60011843b59a9556bb28862975511a1e61da89b838a57bd0950afb35b1c",
+          "hash_verified_against_log": true
+        },
+        {
+          "action": 250,
+          "source_run": "20261017T021203Z-83d2d6e8",
+          "image": "0249-after.png",
+          "sha256": "e9e7b20efce5fe7f86afdf9f4bad2041c8e9f565a8768e785e7d5ca673e74332",
+          "hash_verified_against_log": true
+        },
+        {
+          "action": 500,
+          "source_run": "20261017T021203Z-83d2d6e8",
+          "image": "0499-after.png",
+          "sha256": "da80d724a6aed5bd1dd8c37d247a1fd7716b5eda73cb132397d29137d8c8bde2",
+          "hash_verified_against_log": true
+        },
+        {
+          "action": 959,
+          "source_run": "20261017T021203Z-83d2d6e8",
+          "image": "0958-after.png",
+          "sha256": "da80d724a6aed5bd1dd8c37d247a1fd7716b5eda73cb132397d29137d8c8bde2",
+          "hash_verified_against_log": true
+        }
+      ],
+      "rubric_sha256": "11ef88f54f1a423b2b9ba98c28cc260bb7e619123014d792166241c3b55b0b88",
+      "review_sha256": "c108accd4df0bbe6726aad58a94673f65293e0a5bc4128c499c21d7cedfc478e"
+    },
+    {
+      "id": "geometric-qwen",
+      "benchmark": "FlashAdventure",
+      "game": "geometric-room-escape",
+      "model": "qwen/qwen3.8-27b",
+      "decisions": 1000,
+      "executed_inputs": 997,
+      "terminal_status": "action_budget",
+      "completion": {
+        "verified": false
+      },
+      "review_status": "provisional_assistant_visual_review_not_independent_adjudication",
+      "review_method": "All recorded frames indexed and hash-checked; all deterministic scene representatives plus new before-frame representatives visually reviewed; direct supporting frames inspected. Scene grouping is not an automatic outcome detector or frame-by-frame semantic review.",
+      "visual_coverage": {
+        "recorded_decisions": 1000,
+        "before_after_hash_checks": 2000,
+        "after_scene_representatives_reviewed": 70,
+        "additional_before_representatives_reviewed": 2,
+        "every_frame_individually_semantically_reviewed": false,
+        "coverage_manifest_sha256": "448dce7558afdb4e978dac60592ae456e6751ee641a6ec4468b864ba7c784991",
+        "before_manifest_sha256": "b8332cc8c5a66c0f66d6498a779c2a0177334a06bf4cefdef847fa180262a2fd"
+      },
+      "completion_rationale": "No escape/ending state appeared in the combined before/after scene review. The terminal view remains an in-room unsolved puzzle/lock, and the native target-item review shows only the separately reported partial inventory progress. Provisional grouped visual review.",
+      "milestones": {
+        "rubric_id": "flashadventure-geometric-room-native-items",
+        "rubric_version": "c2a9cdad-c3-review-v1",
+        "progress_semantics": "Upstream native target items visible in terminal inventory; not a whole-game completion score",
+        "total": 5,
+        "achieved": 1,
+        "unknown": 0,
+        "statuses": {
+          "screwdriver": "not_achieved",
+          "eight_shape": "not_achieved",
+          "zero_shape": "achieved",
+          "d_shape": "not_achieved",
+          "e_shape": "not_achieved"
+        },
+        "bounds_percent": {
+          "lower_percent": 20.0,
+          "upper_percent": 20.0
+        }
+      },
+      "mechanical_diagnostics": {
+        "invalid_actions": 3,
+        "invalid_action_percent": 0.3,
+        "adjacent_identical_command_candidates": 94,
+        "identical_command_and_before_image_candidates": 3,
+        "longest_identical_command_streak": 5,
+        "not_semantic_process_ratings": true
+      },
+      "verified_image_hashes": 2000,
+      "evidence": [
+        {
+          "action": 100,
+          "source_run": "20261017T021203Z-5cc0dfa5",
+          "image": "0099-after.png",
+          "sha256": "b2ba3d539ee4343c1adebbe9116ad76fc01da075773d830648c382aefbf33dd7",
+          "hash_verified_against_log": true
+        },
+        {
+          "action": 250,
+          "source_run": "20261017T021203Z-5cc0dfa5",
+          "image": "0249-after.png",
+          "sha256": "d803b61eb65559acece7b228817e4ad57c4ab0b329119157438a3e1dde6db930",
+          "hash_verified_against_log": true
+        },
+        {
+          "action": 500,
+          "source_run": "20261017T021203Z-5cc0dfa5",
+          "image": "0499-after.png",
+          "sha256": "710dac39c421ec7f568a8e71df81319d4cb08b78c88f556ec3e111312026c2aa",
+          "hash_verified_against_log": true
+        },
+        {
+          "action": 1000,
+          "source_run": "20261017T021203Z-5cc0dfa5",
+          "image": "0999-after.png",
+          "sha256": "e83fb18e3c36aef2a51a09dca43b2dc43b289d6bffff4a835e66fe875d7177c7",
+          "hash_verified_against_log": true
+        },
+        {
+          "action": 930,
+          "source_run": "20261017T021203Z-5cc0dfa5",
+          "image": "0929-after.png",
+          "sha256": "5f2ef8543fad18d08bf479e1f607503db804f4f9697655525657eb7734313014",
+          "hash_verified_against_log": true
+        }
+      ],
+      "rubric_sha256": "11ef88f54f1a423b2b9ba98c28cc260bb7e619123014d792166241c3b55b0b88",
+      "review_sha256": "6800ed61c397c24052cfc01a7a7919f36202088e6d2057c2e3f638b402060cc3"
+    }
+  ],
+  "benchmarks": [
+    {
+      "benchmark": "FlashAdventure",
+      "games": [
+        "computer-office-escape",
+        "geometric-room-escape"
+      ],
+      "models": [
+        "deepseek/deepseek-v4.1-flash",
+        "qwen/qwen3.8-27b"
+      ],
+      "episodes": 4,
+      "outcomes_by_budget": [
+        {
+          "decision_budget": 100,
+          "assigned_episodes": 4,
+          "reviewed_successes": 0,
+          "unknown_episodes": 0,
+          "success_rate_lower": 0.0,
+          "success_rate_upper": 0.0
+        },
+        {
+          "decision_budget": 250,
+          "assigned_episodes": 4,
+          "reviewed_successes": 0,
+          "unknown_episodes": 0,
+          "success_rate_lower": 0.0,
+          "success_rate_upper": 0.0
+        },
+        {
+          "decision_budget": 500,
+          "assigned_episodes": 4,
+          "reviewed_successes": 0,
+          "unknown_episodes": 0,
+          "success_rate_lower": 0.0,
+          "success_rate_upper": 0.0
+        },
+        {
+          "decision_budget": 1000,
+          "assigned_episodes": 4,
+          "reviewed_successes": 0,
+          "unknown_episodes": 0,
+          "success_rate_lower": 0.0,
+          "success_rate_upper": 0.0
+        }
+      ],
+      "uncompleted_episodes_are_not_solution_lengths": true
+    },
+    {
+      "benchmark": "LakeBench",
+      "games": [
+        "arles",
+        "the-lake"
+      ],
+      "models": [
+        "deepseek/deepseek-v4.1-flash",
+        "qwen/qwen3.8-27b"
+      ],
+      "episodes": 4,
+      "outcomes_by_budget": [
+        {
+          "decision_budget": 100,
+          "assigned_episodes": 4,
+          "reviewed_successes": 0,
+          "unknown_episodes": 0,
+          "success_rate_lower": 0.0,
+          "success_rate_upper": 0.0
+        },
+        {
+          "decision_budget": 250,
+          "assigned_episodes": 4,
+          "reviewed_successes": 0,
+          "unknown_episodes": 0,
+          "success_rate_lower": 0.0,
+          "success_rate_upper": 0.0
+        },
+        {
+          "decision_budget": 500,
+          "assigned_episodes": 4,
+          "reviewed_successes": 0,
+          "unknown_episodes": 0,
+          "success_rate_lower": 0.0,
+          "success_rate_upper": 0.0
+        },
+        {
+          "decision_budget": 1000,
+          "assigned_episodes": 4,
+          "reviewed_successes": 0,
+          "unknown_episodes": 0,
+          "success_rate_lower": 0.0,
+          "success_rate_upper": 0.0
+        }
+      ],
+      "uncompleted_episodes_are_not_solution_lengths": true
+    }
+  ],
+  "cross_game_milestone_average": null,
+  "can_establish_benchmark_wide_difficulty_order": false,
+  "reason": "Two selected games per benchmark and one episode per model/game; descriptive pilot, not independent repeated trials",
+  "no_success_does_not_prove_equal_difficulty": true,
+  "external_model_api_calls": 0,
+  "all_semantic_process_dimensions_scored": false,
+  "visual_review_is_not_independent_adjudication": true,
+  "outcome_rate_bounds_are_conditional_on_review_labels_not_statistical_intervals": true,
+  "aggregate_native_milestone_percentage_is_not_reported": true,
+  "review_rendering_versions": {
+    "Pillow": "10.4.0",
+    "numpy": "2.1.2"
+  },
+  "flash_inventory_review": [
+    {
+      "case": "office-deepseek",
+      "frames_checked": 2000,
+      "unique_exact_roi_variants_reviewed": 3,
+      "crop_xyxy": [
+        590,
+        0,
+        690,
+        480
+      ],
+      "counted_targets_at_terminal": 0,
+      "method": "Every exact decoded inventory-ROI variant visually reviewed against the pinned upstream target images; not a universal detector"
+    },
+    {
+      "case": "office-qwen",
+      "frames_checked": 2000,
+      "unique_exact_roi_variants_reviewed": 3,
+      "crop_xyxy": [
+        590,
+        0,
+        690,
+        480
+      ],
+      "counted_targets_at_terminal": 0,
+      "method": "Every exact decoded inventory-ROI variant visually reviewed against the pinned upstream target images; not a universal detector"
+    },
+    {
+      "case": "geometric-deepseek",
+      "frames_checked": 1918,
+      "unique_exact_roi_variants_reviewed": 1,
+      "crop_xyxy": [
+        590,
+        0,
+        690,
+        480
+      ],
+      "counted_targets_at_terminal": 0,
+      "method": "Every exact decoded inventory-ROI variant visually reviewed against the pinned upstream target images; not a universal detector"
+    },
+    {
+      "case": "geometric-qwen",
+      "frames_checked": 2000,
+      "unique_exact_roi_variants_reviewed": 16,
+      "crop_xyxy": [
+        590,
+        0,
+        690,
+        480
+      ],
+      "counted_targets_at_terminal": 1,
+      "method": "Every exact decoded inventory-ROI variant visually reviewed against the pinned upstream target images; not a universal detector"
+    }
+  ],
+  "outcome_proposal_adjudication": {
+    "case": "lake-qwen",
+    "original_packet": "case-8b4504a1cef13257-d0425-0432",
+    "milestone_id": "shrimp_processed",
+    "decision": 430,
+    "accepted": false,
+    "reason": "The game identifies the object as the previously collected insect. Picking it up from the board does not establish catching or processing a shrimp; the required reward is absent.",
+    "evidence": {
+      "source_run": "20261015T203225Z-11161957",
+      "image": "0429-after.png",
+      "sha256": "de6143c0f9b3ae419e9193a5b7d2f3fa1e3be7e77e54779576036f9f1d897c6c"
+    },
+    "original_judge_review_preserved": true,
+    "review_status": "provisional_assistant_adjudication"
+  }
+}

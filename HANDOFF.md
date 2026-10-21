@@ -1,33 +1,225 @@
 # LakeBench handoff
 
-Updated **October 16, 2026, 19:21 PDT** (America/Vancouver). Observations below
+Updated **October 20, 2026 — all 18 pending grouping cases reviewed in v2** (America/Vancouver). Observations below
 are dated; verify live scheduler state before calling a job active or stopped.
 See the [judging report](reports/lake-c2-judging-2026-10-16.md) and
 [aggregate](reports/lake-c2-judging-2026-10-16.json).
 
-## Current priority: matched FlashAdventure pilot on Cluster
+## Current priority: evidence-linked offline evaluation, no new API calls
+
+After the saved-evidence inspection, the owner explicitly approved implementing
+the proposed correction pipeline using the existing rubric, preserving originals
+and retaining unsupported cases as unknown. This is now implemented and run:
+`python3 -m lakebench.judge_corrections`. Do not treat the earlier method-selection
+discussion as an outstanding approval gate for this already approved offline work.
+
+Read the [current v2 report](reports/lake-c2-corrections-v2-2026-10-20.md),
+[aggregate](reports/lake-c2-corrections-v2-2026-10-20.json) and
+[versioned corrections](reports/evaluations/lake-c2-offline-v2/corrections.json).
+The owner explicitly authorized resolving the 18 remaining cases. All now have
+dispositions: **14 task-level splits, 2 supported group assignments and 2
+withdrawals as unobservable**. The splits have **34 scored, 18 unobservable and
+2 no-opportunity segments**. No retained scored event has an unassigned group;
+the five formerly grouping-blocked cells now have provisional numbers. Qwen clue
+integration remains not scorable, not zero; DeepSeek's clue score still has only
+two opportunities. This is not a validated overall ability ranking.
+
+V2 preserves all 238 v1 amendments verbatim and appends 18, for **256 parent-event
+amendments and 965 retained scored opportunities**. The original 250 records,
+v1 files, trajectories, outcomes and ledgers remain unchanged. The rubric and
+equal-puzzle formula did not change. V2 is an annotation/schema version, not a
+new rubric. Task partitions preserve the parent core span exactly once and never
+credit earlier context twice. Unknown subsegments remain explicitly reported.
+
+**77 judge-related tests plus 4 documentation tests pass.** The extended code
+reproduces v1 byte-for-byte and repeats v2 identically. New external model API
+calls/cost are **0 / $0**. Private derived reports and review sheets are under
+`runs/lake-offline-review-20261020/`; the latest paired-frame inspection is in
+`remaining18/` (17 packets, 136 core decisions, 272 verified before/after refs).
+This remains targeted, non-blinded assistant review, not independent full-frame
+semantic adjudication of every decision.
+
+**Next:** broaden semantic and annotation-granularity validation before final
+comparison claims. Do not repeat the completed 18-case review or call it pending.
+Further amendments need explicit new provenance; no silent replacement of v1/v2.
+No new paid judge or resumed gameplay is authorized, and completed judges and
+sealed game episodes must not be rerun.
+
+## Diagnostic retry — latest reconciliation and historical snapshots
+
+**Update on return, 12:17 PDT October 20:** the seven-task retry wave has terminal
+Slurm accounting; its last worker ended at **01:59:27 PDT**. **30/32 terminal
+trajectories** are collected, with **2,461 decisions / 2,349 inputs**. The two
+remaining slots, DeepSeek/Lake reminder r1 and subgoal r2, exhausted their bounded
+setup attempts. All 30 terminal count/image checks and all 25 pre-wave summary
+hashes pass. Costs are **$3.323774643 settled / $0 in flight / $0 unresolved**.
+No new retry or inference job was launched. Read the
+[retry reconciliation](reports/diagnostic32-retry-final-2026-10-20.md) and
+[aggregate](reports/diagnostic32-retry-final-2026-10-20.json). The paragraphs below
+retain their earlier dated snapshots; do not present those workers as current.
+
+The owner requested **retry** on October 19. Cluster array **42066818** was submitted
+at 23:58:46 PDT for exactly the seven previously unused Lake slots. At **01:02 PDT
+October 20**, **27/32 terminal trajectories** were collected, three model episodes
+were running, one task was queued, and one slot had exhausted setup attempts with
+zero API calls. The full campaign had **2,337 decisions / 2,226 inputs**, including
+active prefixes. The retry contributed **229/226**. New terminals are Qwen/Lake
+baseline r1 (**36/35**) and DeepSeek/Lake execution r1 (**20/18**), both unverified
+completion claims, not accepted successes. Do not restart either terminal.
+
+Read today's [daily report](reports/daily-progress-2026-10-20.md) and
+[aggregate](reports/daily-progress-2026-10-20.json) for the full condition matrix,
+fresh accounting, process opportunities and next actions. At the live snapshot,
+Qwen baseline r2 was **84/84**, execution r2 **73/73**, and execution r1 **16/16**;
+DeepSeek subgoal r2 was queued. All 27 terminal counter/image-hash checks passed
+at 01:03. The one prior assistant-reviewed Office local success remains the only
+confirmed positive; it is not independent adjudication or a full-game win.
+
+Read the [retry report](reports/diagnostic32-retry-2026-10-20.md) and
+[aggregate](reports/diagnostic32-retry-2026-10-20.json). The private authorization
+is `seven-slot-retry-20261019.json` in the existing campaign; its claims/statuses
+are under `retry-waves/seven-slot-retry-20261019/`. The controller permits at most
+three new zero-request setup attempts per approved slot, preserves every earlier
+prefix, and refuses a fresh restart after any API request. A returned genuine
+terminal is not retried. All 25 earlier terminal-summary hashes were rechecked
+and remain unchanged. No funds, counters, model settings or thresholds were reset.
+
+Two fresh model-free checkpoint replays (job **42066501**) passed the original
+gate immediately; passive sampling did not change their scores. No settling
+modification or relaxed matcher was deployed. The retry controller passed nine
+offline tests and uses the existing frozen player and loading-readiness overlay.
+
+At the snapshot: **$0.398793329** newly settled for the retry, **$3.113603193** total
+pilot settled, **$0.60** reserved in flight and **$0** unresolved, under the same
+guard. These are not final costs. Array throttling starts queued work automatically
+when workers finish; local shutdown does not stop these submitted server jobs.
+
+**Immediate next action:** verify live queue/ledger and the four active or queued
+slots; review newly terminal evidence when available. DeepSeek/Lake reminder r1
+still needs targeted setup investigation after exhausting this wave's attempts.
+It has no model result or API liability. Do not duplicate live assignments or
+restart any of the 27 terminal episodes. No additional blind setup retry is
+scheduled. Further startup repair must preserve
+accepted state and player conditions; no new funding permission is needed merely
+to inspect or repair the already approved scope.
+
+## October 19 collection reconciliation (before this retry)
+
+**25 of 32 terminal diagnostic trajectories were collected; seven Lake slots were
+uncollected and no pilot jobs were running at this dated check.** Live queue, Slurm accounting,
+trajectory journals and the original ledger were checked on October 19 at
+17:13–17:19 PDT. The last worker ended **October 18 at 15:41:36 PDT**. Access is
+restored; the [01:00 report](reports/daily-progress-2026-10-19.md) remains an
+accurate record of its earlier access gap, not current status.
+
+Read the [current progress report](reports/diagnostic32-progress-2026-10-19.md)
+and [aggregate](reports/diagnostic32-progress-2026-10-19.json). The collected
+records contain **2,108 decisions / 2,000 executed inputs**: 16 decision-budget
+terminals, eight unverified model `done` claims, and one local success. All 25
+counter reconciliations and terminal-image hashes passed; full-frame/semantic
+review is not implied. Do not resume genuine terminals or pad exhausted budgets.
+
+**DeepSeek + reminder, Office repetition 2** visibly opened the pattern box at
+46 decisions / 46 inputs. Its terminal image matches the accepted reference
+ending hash. This is assistant-reviewed local-task success, not independent
+adjudication or a full-game win. Other detector-negative/claimed-ending evidence
+still needs review; the incomplete two-repetition matrix supports no ranking.
+
+The seven pending slots are DeepSeek/Lake reminder r1, execution r1 and subgoal r2;
+Qwen/Lake baseline r1/r2 and execution r1/r2. Each exhausted three preserved setup
+attempts with **zero API calls**. Across these 21 attempts: 12 checkpoint
+view/inventory rejections, five missing accepted-SWF checks and four page timeouts.
+These are setup/validation failures, not model failures or Slurm wall-time kills.
+Their missing current trial directories reflect archived failed setup attempts,
+not unsubmitted jobs. Inspect `precall-setups/` as well as current trial folders.
+
+**Next action:** inspect those failed setup frames and loading evidence, validate
+a repair preserving the accepted state and player conditions, and collect only
+those seven unused assignments under the original protocol and pools. Do not
+weaken frozen checks, erase attempts, repeat the 25 terminal model episodes or
+invent a new owner-funding gate for the existing scope. No relaunch was performed
+by this status check. After collection, finish local-outcome adjudication and the
+separate shared-process evaluation plan.
+
+**Pilot cost:** $2.714809864 settled; $0 in flight; $0 unresolved. All 2,108 requests
+are settled within the separate $40 implementation guard. Older campaign holds
+remain separate and were not cleared.
+
+## Frozen protocol and evidence
+
+Campaign: `$LAKEBENCH_PROJECT_DIR/runs/diagnostic-32-v1-20261018`.
+Player source: `validation/diagnostic32-20261018-r2`. Base protocol SHA256:
+`62eb9972ccc9c0c2d349b3b9555824207fc3b88ca869afc9ea7b0f3e4ea12a0c`.
+Read `protocol.json`, `approval.json`, `ledger.sqlite`, `jobs.tsv`, `trials/`,
+`first-request-review.json`, `precall-setups/`, `precall-retries.jsonl` and the
+separate `setup-readiness-amendment.json`. Preserve all frozen versions and costs.
+
+The [protocol](reports/diagnostic32-protocol-2026-10-18.md) has two checkpoints,
+two exact models/providers, four conditions and two repetitions, with **100
+returned decisions per local episode**. Accepted assisted suffixes are Office 8
+inputs and Lake 17, not full-game minima. The four-condition first-request audit
+passed before dispatch; the audit gate is released. The setup-only readiness
+overlay changed page loading before unchanged controls, not player prompts,
+limits, success detectors or funds. The [launch snapshot](reports/diagnostic32-launch-2026-10-18.json)
+preserves the earlier running/queued state; never use it as current liveness.
+
+## Latest result: provisional matched outcome comparison
+
+The outcome/trace-diagnostic pass now covers **all eight assigned episodes**:
+7,726 returned decisions, 7,498 executed inputs, and **15,452 verified image-hash
+references**. The assistant reviewed 798 scene representatives, direct support
+frames, terminal states and all exact FlashAdventure inventory variants. This
+is not independent adjudication, a validated automatic ending detector, or
+frame-by-frame semantic process scoring.
+
+The provisional completion assessment is **0/4 for LakeBench and 0/4 for
+FlashAdventure**, retaining both genuine early no-action stops. This pilot
+therefore **does not establish a harder/easier ordering or longer solution
+lengths**. Game-specific progress: Lake 0 confirmed/1 unresolved of 15 per model;
+Arles 2/16 per model; Office 0/4 per model; Geometric 0/5 DeepSeek and 1/5 Qwen.
+Do not compare or average these native progress fractions across games.
+
+Read the [comparison report](reports/cross-benchmark-pilot-2026-10-17.md),
+[aggregate](reports/cross-benchmark-pilot-2026-10-17.json), and
+[review annotations](reports/evaluations/cross-benchmark-v1/reviews.json).
+The Qwen/Lake shrimp-processing suggestion at decision 430 was rejected as an
+insect interaction; its original judge packet and process scores are preserved.
+No external model API calls or resumed player actions were made for this pass.
+
+Remaining work is independent outcome checking, the unresolved Lake key, and
+full shared-process scoring. Lake's six process aggregates remain null pending
+evidence-based puzzle grouping; do not substitute mechanical error/repetition
+counts for those dimensions. Private review assets/tools are in
+`runs/cross-benchmark-review-v1/` in the local workspace.
+
+## Preserved FlashAdventure collection
 
 The owner requested continuing the comparator plan. Four primary episodes now
 use the same C2 players/settings on two official FlashAdventure room-escape tasks.
 Each original episode has **1,000 returned decisions and at most $100**, including
 retries and held liabilities. No additional paid judging is included.
 
-| Player | Game | Cluster job | Decisions / inputs at 19:21 PDT |
-| --- | --- | --- | ---: |
-| DeepSeek V4.1 Flash | Computer Office Escape | 41933976 | 45 / 43 |
-| Qwen3.8-27B | Computer Office Escape | 41933978 | 27 / 27 |
-| DeepSeek V4.1 Flash | Geometric Room Escape | 41933977 | 4 / 4 |
-| Qwen3.8-27B | Geometric Room Escape | 41933979 | 2 / 2 |
+| Player | Game | Cluster job | Final decisions / inputs | Episode terminal |
+| --- | --- | --- | ---: | --- |
+| DeepSeek V4.1 Flash | Computer Office Escape | 41933976 | 1,000 / 983 | Decision budget |
+| Qwen3.8-27B | Computer Office Escape | 41933978 | 1,000 / 1,000 | Decision budget |
+| DeepSeek V4.1 Flash | Geometric Room Escape | 41933977 | 959 / 908 | `model_no_action`; sealed |
+| Qwen3.8-27B | Geometric Room Escape | 41933979 | 1,000 / 997 | Decision budget |
 
-All four were RUNNING in live and accounting queries, with actual returned
-actions, matching first-request prompt hashes, and zero used/1,000 remaining
-initial counters. Fresh rooms, empty inventories and Geometric's English setting
-were inspected before release. Costs were **$0.050448481 settled / $0.60 in-flight**
-at the ledger read; live counters and costs are not an atomic snapshot. No ending
-or comparative difficulty conclusion is established. See the
-[pilot report](reports/flashadventure-pilot-2026-10-16.md), its
-[aggregate](reports/flashadventure-pilot-2026-10-16.json), and the
-[protocol](experiments/flashadventure-c3-pilot-1000.json).
+At 17:57–17:58 PDT, all four jobs were absent from the live queue and accounting
+reported COMPLETED/0:0. No workers remain active. Summary/checkpoint counters and
+action/response logs agree. These are terminal collection records, not game wins.
+DeepSeek Geometric's final response was `completed`, with no API error/incomplete
+flag and no assistant action/message. Following the owner's instruction, **do
+not continue or pad it**; preserve 41 unused decisions. The three budget-exhausted
+episodes also remain closed. Costs are **$6.162473926 settled, $0 in flight and
+$0.60 unresolved** in the original four pools. See the
+[latest status](reports/flashadventure-status-2026-10-17.md) and
+[aggregate](reports/flashadventure-status-2026-10-17.json). The
+[earlier daily report](reports/daily-progress-2026-10-17.md) retains its dated
+morning snapshot and full Lake scoring plan. The later comparison report adds
+the provisional outcome assessment and completes Geometric image-integrity
+checking. Independent semantic adjudication remains pending.
 
 Under `$LAKEBENCH_PROJECT_DIR`, the campaign is
 `runs/flashadventure-c3-pilot-20261016/` and active source is
@@ -59,9 +251,8 @@ disclosed mechanical reference normalization. Full coverage is not independent
 semantic adjudication; accepted whole-run outcomes also remain pending.
 
 The completed batch used **1 CPU, 4 GiB memory, zero GPUs** and an eight-hour
-Slurm limit. Do not rerun it. The active comparator jobs are independent of the
-local device, but do not promise uninterrupted completion or infer their liveness
-from saved progress files.
+Slurm limit. Do not rerun it. The comparator jobs also stopped normally; do not infer future activity
+from their saved progress files or restart a terminal episode.
 
 Private server paths, under `$LAKEBENCH_PROJECT_DIR`:
 - Evidence, ledger, receipts, progress and final aggregate:
@@ -107,6 +298,11 @@ semantic judge accuracy. Process labels remain provisional. Outcome suggestions
 and local ending observations are not automatically accepted milestones or game
 completion. Validated automatic ending/milestone detectors are still missing.
 Do not publish partial-window means as full-trajectory results or an overall winner.
+The October 17 audit confirms that all six dimension aggregates remain null due
+to unassigned puzzle opportunities; full review coverage is not finished scoring.
+A provisional outcome annotation pass is now recorded in the comparison report.
+This does not resolve process grouping or establish independent semantic accuracy.
+The daily report preserves the earlier opportunity counts and remaining work.
 
 ## Arles trajectories: both stopped
 
@@ -136,13 +332,16 @@ an older different-prompt run. No new player episode is authorized by judging.
 
 ## How to proceed
 
-1. **Monitor the four comparator jobs and receipts.** Reconcile `squeue`, `sacct`,
-   terminal files, counts and each pool's liabilities. Keep genuine early stops;
-   do not pad them. Infrastructure recovery requires a terminal source, verified
-   matching saved scene/build and unchanged remaining decisions/cost allowance.
-   Never fresh-restart an attempted cell through the pilot launcher or duplicate
-   a live worker. The Lake judge is completed, not waiting for recovery.
-2. **Review the completed labels and outcomes.** Report applicable opportunity
+1. **Preserve all four terminal comparator episodes.** No job is running or
+   awaiting continuation. Image integrity has passed. Independently check the
+   new provisional outcome annotations and continue process review. DeepSeek's
+   959-decision no-action terminal is genuine and sealed, not an infrastructure
+   prefix or an invitation to use the remaining budget. Keep all charges/holds.
+2. **Resolve Lake puzzle grouping and review outcomes.** All 2,000 decisions
+   were reviewed, but every process-dimension aggregate is still null because
+   some opportunities have unassigned puzzle groups. Preserve original judgments
+   and record any evidence-based adjudicated mapping separately; do not change
+   the rubric formula or force an unsupported assignment. Report applicable opportunity
    counts, context limitations, correction/reference-normalization provenance,
    unknown outcomes and independent-adjudication status. Validate milestone and
    ending evidence against the existing reference; do not equate hash integrity

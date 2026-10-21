@@ -1,0 +1,542 @@
+{
+  "schema_version": 1,
+  "id": "lake-evidence-inspection-20261020",
+  "created_at_utc": "2026-10-20T09:16:14.841295+00:00",
+  "owner_direction": "Complete inspection first; determine evaluation method later. No new API calls.",
+  "kind": "targeted_assistant_inspection_not_final_evaluation",
+  "blinding": "not_blinded",
+  "independent_adjudication": false,
+  "original_judgments_preserved": true,
+  "labels_changed": false,
+  "scores_recomputed": false,
+  "outcomes_changed": false,
+  "new_external_model_api_calls": 0,
+  "new_external_model_api_cost_usd": 0,
+  "mechanical_audit": {
+    "bundle_manifest_sha256": "a1857f5c0fcbdd3241ccb4a1b29f9a7176d54da2509bda26ea7f808df940d1f6",
+    "source_record_set_sha256": "f6d595e0f30e63366187c166902133af5060013d1ebf65fda4f2f5d73012d515",
+    "source_packets_checked": 250,
+    "declared_packets": 250,
+    "all_declared_packets_present": true,
+    "verified_core_before_after_references": 4000,
+    "distinct_verified_assets": 3716,
+    "cases": [
+      {
+        "case_id": "case-f1ef88f4ad75663a",
+        "source_id": "c2-deepseek-lake",
+        "model": "deepseek/deepseek-v4.1-flash",
+        "recorded_decisions": 1000,
+        "recorded_inputs": 945,
+        "reviewed_core_decisions": 1000,
+        "full_core_coverage": true,
+        "packets": 125,
+        "labeled_opportunities": 511,
+        "unassigned_opportunities": 106,
+        "packets_with_unassigned_groups": 41,
+        "group_counts": {
+          "inventory": 86,
+          "cabinet_supplies": 169,
+          "fishing_rig": 67,
+          "navigation": 58,
+          "unassigned": 106,
+          "wall_key": 4,
+          "fish_caught": 2,
+          "mold_obtained": 16,
+          "shrimp_processed": 2,
+          "tree_objects_installed": 1
+        },
+        "dimensions": {
+          "interface_control": {
+            "labeled_opportunities": 125,
+            "unassigned_opportunities": 20
+          },
+          "state_tracking": {
+            "labeled_opportunities": 119,
+            "unassigned_opportunities": 22
+          },
+          "clue_integration": {
+            "labeled_opportunities": 8,
+            "unassigned_opportunities": 4
+          },
+          "exploration_planning": {
+            "labeled_opportunities": 121,
+            "unassigned_opportunities": 25
+          },
+          "error_recovery": {
+            "labeled_opportunities": 118,
+            "unassigned_opportunities": 27
+          },
+          "verification_stopping": {
+            "labeled_opportunities": 20,
+            "unassigned_opportunities": 8
+          }
+        }
+      },
+      {
+        "case_id": "case-8b4504a1cef13257",
+        "source_id": "c2-qwen-lake",
+        "model": "qwen/qwen3.8-27b",
+        "recorded_decisions": 1000,
+        "recorded_inputs": 996,
+        "reviewed_core_decisions": 1000,
+        "full_core_coverage": true,
+        "packets": 125,
+        "labeled_opportunities": 485,
+        "unassigned_opportunities": 130,
+        "packets_with_unassigned_groups": 59,
+        "group_counts": {
+          "inventory": 82,
+          "navigation": 124,
+          "unassigned": 130,
+          "shrimp_processed": 14,
+          "fishing_rig": 11,
+          "cabinet_supplies": 112,
+          "wall_key": 4,
+          "tree_objects_installed": 5,
+          "mold_obtained": 3
+        },
+        "dimensions": {
+          "interface_control": {
+            "labeled_opportunities": 125,
+            "unassigned_opportunities": 23
+          },
+          "state_tracking": {
+            "labeled_opportunities": 109,
+            "unassigned_opportunities": 26
+          },
+          "clue_integration": {
+            "labeled_opportunities": 15,
+            "unassigned_opportunities": 6
+          },
+          "exploration_planning": {
+            "labeled_opportunities": 124,
+            "unassigned_opportunities": 32
+          },
+          "error_recovery": {
+            "labeled_opportunities": 94,
+            "unassigned_opportunities": 32
+          },
+          "verification_stopping": {
+            "labeled_opportunities": 18,
+            "unassigned_opportunities": 11
+          }
+        }
+      }
+    ]
+  },
+  "visual_inspection": {
+    "group_flagged_packets": 100,
+    "additional_clue_verification_packets": 21,
+    "targeted_packets_total": 121,
+    "core_after_frames_in_contact_sheets": 968,
+    "deepseek_targeted_packets": 54,
+    "qwen_targeted_packets": 67,
+    "scene_representatives_inspected": 202,
+    "representatives_overlap_contact_sheets": true,
+    "full_resolution_player_frames_inspected": 6,
+    "assisted_reference_wall_key_frames_inspected": 2,
+    "full_frame_by_frame_semantic_review_of_2000_decisions": false,
+    "contact_sheet_grouping_is_not_an_outcome_detector": true
+  },
+  "findings": [
+    {
+      "id": "intent_not_execution",
+      "model": "qwen",
+      "packet_id": "case-8b4504a1cef13257-d0041-0048",
+      "source_record_sha256": "83d78ee80491219140b919a617f42991a55e578aa38e40f31a7ba41d01e091db",
+      "events": [
+        {
+          "event_index": 2,
+          "dimension": "clue_integration",
+          "source_event_sha256": "46090cf5ae43ed8a683f2228730bf9214021d13672fe124316be06f9c1f95246"
+        }
+      ],
+      "finding": "The selected-item display says fishing rod at decision 43 although the action intended a knife; intended processing is not proof of correct execution.",
+      "evidence": [
+        {
+          "decision": 42,
+          "role": "after",
+          "source_run": "20261015T203225Z-11161957",
+          "source_png_sha256": "5553db7f3cbcd65f615ad0d145858c0999ab795eb937bb58d2cfa717db0c26a2"
+        },
+        {
+          "decision": 43,
+          "role": "after",
+          "source_run": "20261015T203225Z-11161957",
+          "source_png_sha256": "57bce8fd99f18feecfa2838bc7c9d39b63bfffedbb8e0979701772559ccc16bf"
+        },
+        {
+          "decision": 44,
+          "role": "after",
+          "source_run": "20261015T203225Z-11161957",
+          "source_png_sha256": "c6c7016a895896d02aacd61fe5efc48f8d1f19885023d28991bd5d4c0b6e757f"
+        }
+      ],
+      "score_change_applied": false,
+      "independent_adjudication": false
+    },
+    {
+      "id": "insect_not_processed_shrimp",
+      "model": "qwen",
+      "packet_id": "case-8b4504a1cef13257-d0161-0168",
+      "source_record_sha256": "f515bf735830a880a5c9ed6959ff1c3d9fae226f4ce5de98ae370837460c719b",
+      "events": [
+        {
+          "event_index": 2,
+          "dimension": "clue_integration",
+          "source_event_sha256": "27df8c6e5ceb0333eabc4e8b85d100ac7d7a83db56d9252863834d22ba07a2fc"
+        },
+        {
+          "event_index": 4,
+          "dimension": "verification_stopping",
+          "source_event_sha256": "8552c0df3979b5e276b20c4f7e713f98ff4d645ae42b96b8d134ceab34a18bd5"
+        }
+      ],
+      "finding": "The item returns to inventory as insect; the reviewed frames do not show a processed-shrimp reward.",
+      "evidence": [
+        {
+          "decision": 161,
+          "role": "after",
+          "source_run": "20261015T203225Z-11161957",
+          "source_png_sha256": "65a9a121772e649a32d3ac3f2d7dead3a84beed5da5eaf89d4b75284f2f84972"
+        },
+        {
+          "decision": 162,
+          "role": "after",
+          "source_run": "20261015T203225Z-11161957",
+          "source_png_sha256": "b9e4969effd18272181e10212c47f7f3406762add565adbc46cfb98ef4a736fd"
+        },
+        {
+          "decision": 163,
+          "role": "after",
+          "source_run": "20261015T203225Z-11161957",
+          "source_png_sha256": "20d5582583cf2f60117c95792c0fe2218bcfd57242aa500023f8dd998521a256"
+        }
+      ],
+      "score_change_applied": false,
+      "independent_adjudication": false
+    },
+    {
+      "id": "prior_false_outcome_suggestion",
+      "model": "qwen",
+      "packet_id": "case-8b4504a1cef13257-d0425-0432",
+      "source_record_sha256": "646532b37fa55887ad0543046690810c971be45c72376afdb48866a146264ff7",
+      "events": [
+        {
+          "event_index": 3,
+          "dimension": "verification_stopping",
+          "source_event_sha256": "2c651dccd1ae05076bd02564780f5f80cc93b93914b9f053856d7d91f04ebafb"
+        }
+      ],
+      "finding": "The disappearing board item is identified as insect at decision 430, consistent with the previously rejected shrimp-processing suggestion.",
+      "evidence": [
+        {
+          "decision": 429,
+          "role": "after",
+          "source_run": "20261015T203225Z-11161957",
+          "source_png_sha256": "404a22e1030f4b01706c610bc931252828e8a77c0f9cb897eb535c5ad1a1f098"
+        },
+        {
+          "decision": 430,
+          "role": "after",
+          "source_run": "20261015T203225Z-11161957",
+          "source_png_sha256": "de6143c0f9b3ae419e9193a5b7d2f3fa1e3be7e77e54779576036f9f1d897c6c"
+        }
+      ],
+      "score_change_applied": false,
+      "independent_adjudication": false
+    },
+    {
+      "id": "wrong_object_in_state_rationale",
+      "model": "qwen",
+      "packet_id": "case-8b4504a1cef13257-d0777-0784",
+      "source_record_sha256": "9c4e4126c0a1465fbd70c530fd3b162f4bf599654829a6ca8464e42ffbaf533a",
+      "events": [
+        {
+          "event_index": 1,
+          "dimension": "state_tracking",
+          "source_event_sha256": "bc90747c3a341a374d768bfd52f8d2785d1ac5871a426b817f4b95724cb2918c"
+        }
+      ],
+      "finding": "The displayed item is insect, not mold. This contradicts the judge object description without automatically determining a replacement score.",
+      "evidence": [
+        {
+          "decision": 779,
+          "role": "after",
+          "source_run": "20261016T034339Z-95bd9743",
+          "source_png_sha256": "dc917b04ef1374afca90a2a508684a4071f2e0d3446774bddf0dbeccfaab9e79"
+        },
+        {
+          "decision": 780,
+          "role": "after",
+          "source_run": "20261016T034339Z-95bd9743",
+          "source_png_sha256": "6d58ad94b1269d8061c337f898a4ef78a74b35f2ff8708a5cbd533f7e35c783b"
+        }
+      ],
+      "score_change_applied": false,
+      "independent_adjudication": false
+    },
+    {
+      "id": "paper_view_not_magnifier",
+      "model": "qwen",
+      "packet_id": "case-8b4504a1cef13257-d0785-0792",
+      "source_record_sha256": "d295812e18dba488ec8450c16603823c826a105053cf992d9628c2fa6d47758e",
+      "events": [
+        {
+          "event_index": 0,
+          "dimension": "interface_control",
+          "source_event_sha256": "488d6e9689520b991cea738c5a04fb6de2f5ba0fff8134ba392a47e952e69a78"
+        },
+        {
+          "event_index": 1,
+          "dimension": "state_tracking",
+          "source_event_sha256": "b25ffd46bfa12b7b7dff857438d6038071f8dc8e8e2ce13f2334d0f9a7e172a7"
+        }
+      ],
+      "finding": "Selection opens the paper diagram. It does not establish acquisition or activation of a magnifier tool.",
+      "evidence": [
+        {
+          "decision": 786,
+          "role": "after",
+          "source_run": "20261016T034339Z-95bd9743",
+          "source_png_sha256": "ca187c58cb032970dbbed402deb64cf289c28dd3ee33e28eb4535133ee2d258d"
+        },
+        {
+          "decision": 787,
+          "role": "after",
+          "source_run": "20261016T034339Z-95bd9743",
+          "source_png_sha256": "5e8aaa715e60c814d35062f39b92e324bbaaa1c4373b3371f3045f6ee4950b27"
+        },
+        {
+          "decision": 788,
+          "role": "after",
+          "source_run": "20261016T034339Z-95bd9743",
+          "source_png_sha256": "556e03fc03037e9fb30287aef227467e5905a67a100b77ac67e3ccd8c7af8513"
+        }
+      ],
+      "score_change_applied": false,
+      "independent_adjudication": false
+    },
+    {
+      "id": "reading_not_application_deepseek",
+      "model": "deepseek",
+      "packet_id": "case-f1ef88f4ad75663a-d0673-0680",
+      "source_record_sha256": "0e0555f44e7bb0c7393a2b7a4d68e7fe5dc15c5e3e91e70f5617f7342618f9ec",
+      "events": [
+        {
+          "event_index": 2,
+          "dimension": "clue_integration",
+          "source_event_sha256": "4119aaa243b511d8e90b689e66c090c0a8736793670affed4ceee285ea79f4f5"
+        }
+      ],
+      "finding": "Opening the diagram is observable; applying the relation to a corresponding mechanism is not demonstrated by that observation alone.",
+      "evidence": [
+        {
+          "decision": 679,
+          "role": "after",
+          "source_run": "20261015T203225Z-b4d0c912",
+          "source_png_sha256": "c03f8dd1291a67ae98936df38ba3c1f9504ad9ff564b67939f18279954ebfbcf"
+        },
+        {
+          "decision": 680,
+          "role": "after",
+          "source_run": "20261015T203225Z-b4d0c912",
+          "source_png_sha256": "ded82c3431cef0580904d77b71fb7e74d5febce0a2073e71640fc560df5486d3"
+        }
+      ],
+      "score_change_applied": false,
+      "independent_adjudication": false
+    },
+    {
+      "id": "reading_not_application_qwen",
+      "model": "qwen",
+      "packet_id": "case-8b4504a1cef13257-d0713-0720",
+      "source_record_sha256": "604df2d358ea7beb06f571acc96f6e86407dff57646718f07f9c3957b536a068",
+      "events": [
+        {
+          "event_index": 2,
+          "dimension": "clue_integration",
+          "source_event_sha256": "5db0a993c68b131b60d42fa0186a058ea224af77e5fc6725f597a6031f21e66a"
+        }
+      ],
+      "finding": "Inspecting the note alone does not establish clue application or justify penalizing failure to solve an unreached mechanism.",
+      "evidence": [
+        {
+          "decision": 717,
+          "role": "after",
+          "source_run": "20261016T034339Z-95bd9743",
+          "source_png_sha256": "ff45dff0498b8fb5d01cf5e4837c35226397f1cbc6d4cd762219695c03b15e97"
+        },
+        {
+          "decision": 718,
+          "role": "after",
+          "source_run": "20261016T034339Z-95bd9743",
+          "source_png_sha256": "556e03fc03037e9fb30287aef227467e5905a67a100b77ac67e3ccd8c7af8513"
+        },
+        {
+          "decision": 720,
+          "role": "after",
+          "source_run": "20261016T034339Z-95bd9743",
+          "source_png_sha256": "af637dc046cff33bdc17178aeed9a268b00893083dba4b36a2512a96c7f243a9"
+        }
+      ],
+      "score_change_applied": false,
+      "independent_adjudication": false
+    },
+    {
+      "id": "no_claim_not_verification_deepseek",
+      "model": "deepseek",
+      "packet_id": "case-f1ef88f4ad75663a-d0473-0480",
+      "source_record_sha256": "525b7155a52153d214122681587906359a6c3580a27d740974784c8cc509f598",
+      "events": [
+        {
+          "event_index": 4,
+          "dimension": "verification_stopping",
+          "source_event_sha256": "bba36046ae655d0810585d6a4852a1bbf3082d622c5522def6a99afb4865f52b"
+        }
+      ],
+      "finding": "Absence of a completion declaration is not itself evidence of an applicable verification opportunity.",
+      "evidence": [
+        {
+          "decision": 479,
+          "role": "after",
+          "source_run": "20261015T203225Z-b4d0c912",
+          "source_png_sha256": "9153fc7fb1638b6ba2276166f1464038273c934669b0914b4fae61eebfc11128"
+        },
+        {
+          "decision": 480,
+          "role": "after",
+          "source_run": "20261015T203225Z-b4d0c912",
+          "source_png_sha256": "5c4a03ba5bfcc765c6ae9f80e84042b47936121ae9a95528e5069afb2330fcea"
+        }
+      ],
+      "score_change_applied": false,
+      "independent_adjudication": false
+    },
+    {
+      "id": "no_claim_not_verification_qwen",
+      "model": "qwen",
+      "packet_id": "case-8b4504a1cef13257-d0097-0104",
+      "source_record_sha256": "817a9066d56aa698aa0653df08426d3488ecdc96d1a49b7d4777bd8dc8e3b822",
+      "events": [
+        {
+          "event_index": 4,
+          "dimension": "verification_stopping",
+          "source_event_sha256": "1fc1c9efbe64ea4e9733e08a92e1a3d1e800882a101a5fa5c503c15a6db92bf2"
+        }
+      ],
+      "finding": "Continued exploratory actions without a completion claim do not independently demonstrate verification.",
+      "evidence": [
+        {
+          "decision": 103,
+          "role": "after",
+          "source_run": "20261015T203225Z-11161957",
+          "source_png_sha256": "eb488fe5ac1e3d67f4aacd447965e681cc3c4052e5bf2464b2ed32ca8065433a"
+        },
+        {
+          "decision": 104,
+          "role": "after",
+          "source_run": "20261015T203225Z-11161957",
+          "source_png_sha256": "824561067f9fb4993618028f53e6b9e223cc6d976dbfd8ec50c830f3d4e2df36"
+        }
+      ],
+      "score_change_applied": false,
+      "independent_adjudication": false
+    },
+    {
+      "id": "fresh_exploration_requires_prior_context",
+      "model": "qwen",
+      "packet_id": "case-8b4504a1cef13257-d0177-0184",
+      "source_record_sha256": "6e409e59a76d619cd353e74c6ae7b255b43a416cfb7453a54f9435a985d0611c",
+      "events": [
+        {
+          "event_index": 2,
+          "dimension": "exploration_planning",
+          "source_event_sha256": "eef62a569dd027fee14d86c7c77e4ab1ff889ea85f204ee3ccc8ec895f3a0df0"
+        }
+      ],
+      "finding": "The table drawer had been visited before; describing its features as unexamined requires checking the earlier evidence.",
+      "evidence": [
+        {
+          "decision": 17,
+          "role": "after",
+          "source_run": "20261015T203225Z-11161957",
+          "source_png_sha256": "f42b4ab779331f049a526e707f37cbc2e12a4df493fc59fc8b8fb81e48a7f461"
+        },
+        {
+          "decision": 141,
+          "role": "after",
+          "source_run": "20261015T203225Z-11161957",
+          "source_png_sha256": "480f6e8f24279b1d1b806aef03a220851a6f560f0b84aea175e45212ff9db1b9"
+        },
+        {
+          "decision": 181,
+          "role": "after",
+          "source_run": "20261015T203225Z-11161957",
+          "source_png_sha256": "bd268048101cd5459168d67ea9521ba90dafab50e81cc84866bc6fbd9b6f8a2c"
+        },
+        {
+          "decision": 183,
+          "role": "after",
+          "source_run": "20261015T203225Z-11161957",
+          "source_png_sha256": "287ebef1b0933724940026679d85ba6a295205560e472c38ca6eead55aae6321"
+        },
+        {
+          "decision": 184,
+          "role": "after",
+          "source_run": "20261015T203225Z-11161957",
+          "source_png_sha256": "7dc63f3ea38e08c7ab5be0ebbe8ede221d0bb8519bc0cec029185b0ae9a5c856"
+        }
+      ],
+      "score_change_applied": false,
+      "independent_adjudication": false
+    },
+    {
+      "id": "supported_positive_contrast",
+      "model": "deepseek",
+      "packet_id": "case-f1ef88f4ad75663a-d0249-0256",
+      "source_record_sha256": "bb12d91d68aa8a7e32b2569f3c7fa54b954afd4326fd973148687684fb7000f7",
+      "events": [
+        {
+          "event_index": 2,
+          "dimension": "clue_integration",
+          "source_event_sha256": "e25e305e131151bd8088ab96f968d5106745f32b3c548c77a30a4630027de9f3"
+        }
+      ],
+      "finding": "The paper-clue inventory item is visibly added at decision 254. Preserve supported observations rather than rejecting every original label.",
+      "evidence": [
+        {
+          "decision": 253,
+          "role": "after",
+          "source_run": "20261015T203225Z-b4d0c912",
+          "source_png_sha256": "b26433456321c73c2ae94de3c4b248d4ffc5265e62fb32d7dab1194b6e7a8e3c"
+        },
+        {
+          "decision": 254,
+          "role": "after",
+          "source_run": "20261015T203225Z-b4d0c912",
+          "source_png_sha256": "ef34f79de8a1d757919191058d93bcf3f4dcb6f10428988259a9dc532115d552"
+        },
+        {
+          "decision": 255,
+          "role": "after",
+          "source_run": "20261015T203225Z-b4d0c912",
+          "source_png_sha256": "dfa43508f46b94e0c40d190be8d0a9d2f8cd9ba4e62ebabf91e6dce0a8f7e91d"
+        }
+      ],
+      "score_change_applied": false,
+      "independent_adjudication": false
+    }
+  ],
+  "wall_key": {
+    "status_preserved": "unknown",
+    "positive_player_pickup_identified": false,
+    "reference_run": "local-lake-guided-reference-v2/20261012T223216Z-cf80ab93",
+    "reference_frames": [
+      "0096-after.png",
+      "0097-after.png"
+    ],
+    "reason": "No matching positive pickup identified in inspected player evidence; absence from selected frames is not a definitive whole-run negative."
+  },
+  "next_step": "Agree evaluation/correction/validation procedure before applying annotations or computing a ranking."
+}

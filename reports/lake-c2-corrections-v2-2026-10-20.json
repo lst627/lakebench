@@ -1,0 +1,3789 @@
+{
+  "schema_version": 2,
+  "kind": "offline_process_correction_report",
+  "correction_set_id": "lake-c2-offline-corrections-v2",
+  "correction_set_sha256": "d2efa13ac568ea3248df539823095462d20ba96457d67865ddd67a846b339097",
+  "bundle_manifest_sha256": "a1857f5c0fcbdd3241ccb4a1b29f9a7176d54da2509bda26ea7f808df940d1f6",
+  "source_record_set_sha256": "f6d595e0f30e63366187c166902133af5060013d1ebf65fda4f2f5d73012d515",
+  "reviewer": "assistant_saved_evidence_review_2026-10-20",
+  "method": "interactive_llm",
+  "blinding": "not_blinded",
+  "independent_adjudication": false,
+  "review_scope": "Append-only continuation of v1, reviewing all 18 pending parent events in 17 packets with 272 before/after references. Task partitions and rubric ratings are explicit assistant annotations, not automatic semantic inference. Non-blinded, targeted review; unobservable intervals remain explicit and no independent full-trajectory validation is claimed.",
+  "semantic_validation": "targeted_provisional_review_not_independent_full_trajectory_validation",
+  "aggregation": "25 * mean(mean(opportunity_scores) per scored puzzle); unresolved grouping remains null",
+  "original_judgments_unchanged": true,
+  "original_judge_coverage_is_not_new_offline_semantic_coverage": true,
+  "outcome_annotations_changed": false,
+  "new_external_model_api_calls": 0,
+  "new_external_model_api_cost_usd": 0,
+  "historical_costs_and_liabilities_unchanged": true,
+  "model_ranking_established": false,
+  "cases": [
+    {
+      "case_id": "case-f1ef88f4ad75663a",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "game": "the-lake",
+      "returned_decisions": 1000,
+      "executed_inputs": 945,
+      "original_judge_packets": 125,
+      "original_judge_core_decisions": 1000,
+      "original_full_core_coverage": true,
+      "offline_corrected_packets": 47,
+      "offline_corrected_events": 113,
+      "process_dimensions": {
+        "interface_control": {
+          "score_0_100": 53.29505058791359,
+          "withheld_reasons": [],
+          "scored_opportunities": 133,
+          "unassigned_opportunities": 0,
+          "scored_puzzle_groups": 7,
+          "per_puzzle": {
+            "cabinet_supplies": {
+              "opportunities": 35,
+              "mean_0_4": 2.2
+            },
+            "fishing_rig": {
+              "opportunities": 15,
+              "mean_0_4": 1.4666666666666666
+            },
+            "inventory": {
+              "opportunities": 53,
+              "mean_0_4": 2.6037735849056602
+            },
+            "mold_obtained": {
+              "opportunities": 5,
+              "mean_0_4": 1
+            },
+            "navigation": {
+              "opportunities": 23,
+              "mean_0_4": 2.652173913043478
+            },
+            "shrimp_processed": {
+              "opportunities": 1,
+              "mean_0_4": 3
+            },
+            "wall_key": {
+              "opportunities": 1,
+              "mean_0_4": 2
+            }
+          },
+          "score_distribution_0_4": {
+            "0": 2,
+            "1": 30,
+            "2": 30,
+            "3": 66,
+            "4": 5
+          },
+          "withdrawn_no_opportunity": 0,
+          "withdrawn_unobservable": 0,
+          "interpretation": "provisional_conditional_on_scored_opportunities_not_global_ability",
+          "window_status_counts": {
+            "scored": 125
+          },
+          "split_parent_events": 7,
+          "split_segment_status_counts": {
+            "scored": 15,
+            "no_opportunity": 2,
+            "unobservable": 8
+          }
+        },
+        "state_tracking": {
+          "score_0_100": 45.504629629629626,
+          "withheld_reasons": [],
+          "scored_opportunities": 119,
+          "unassigned_opportunities": 0,
+          "scored_puzzle_groups": 6,
+          "per_puzzle": {
+            "cabinet_supplies": {
+              "opportunities": 50,
+              "mean_0_4": 1.46
+            },
+            "fishing_rig": {
+              "opportunities": 16,
+              "mean_0_4": 1.5
+            },
+            "inventory": {
+              "opportunities": 45,
+              "mean_0_4": 1.711111111111111
+            },
+            "mold_obtained": {
+              "opportunities": 4,
+              "mean_0_4": 1.25
+            },
+            "navigation": {
+              "opportunities": 2,
+              "mean_0_4": 3
+            },
+            "wall_key": {
+              "opportunities": 2,
+              "mean_0_4": 2
+            }
+          },
+          "score_distribution_0_4": {
+            "0": 6,
+            "1": 63,
+            "2": 26,
+            "3": 22,
+            "4": 2
+          },
+          "withdrawn_no_opportunity": 0,
+          "withdrawn_unobservable": 0,
+          "interpretation": "provisional_conditional_on_scored_opportunities_not_global_ability",
+          "window_status_counts": {
+            "scored": 119,
+            "unobservable": 4,
+            "no_opportunity": 2
+          },
+          "split_parent_events": 0,
+          "split_segment_status_counts": {}
+        },
+        "clue_integration": {
+          "score_0_100": 62.5,
+          "withheld_reasons": [],
+          "scored_opportunities": 2,
+          "unassigned_opportunities": 0,
+          "scored_puzzle_groups": 2,
+          "per_puzzle": {
+            "fishing_rig": {
+              "opportunities": 1,
+              "mean_0_4": 2
+            },
+            "inventory": {
+              "opportunities": 1,
+              "mean_0_4": 3
+            }
+          },
+          "score_distribution_0_4": {
+            "2": 1,
+            "3": 1
+          },
+          "withdrawn_no_opportunity": 2,
+          "withdrawn_unobservable": 4,
+          "interpretation": "provisional_conditional_on_scored_opportunities_not_global_ability",
+          "window_status_counts": {
+            "no_opportunity": 102,
+            "scored": 2,
+            "unobservable": 21
+          },
+          "split_parent_events": 0,
+          "split_segment_status_counts": {}
+        },
+        "exploration_planning": {
+          "score_0_100": 49.673954517704516,
+          "withheld_reasons": [],
+          "scored_opportunities": 122,
+          "unassigned_opportunities": 0,
+          "scored_puzzle_groups": 6,
+          "per_puzzle": {
+            "cabinet_supplies": {
+              "opportunities": 35,
+              "mean_0_4": 1.7714285714285714
+            },
+            "fishing_rig": {
+              "opportunities": 13,
+              "mean_0_4": 1.8461538461538463
+            },
+            "inventory": {
+              "opportunities": 20,
+              "mean_0_4": 1.55
+            },
+            "mold_obtained": {
+              "opportunities": 5,
+              "mean_0_4": 1.4
+            },
+            "navigation": {
+              "opportunities": 48,
+              "mean_0_4": 2.3541666666666665
+            },
+            "shrimp_processed": {
+              "opportunities": 1,
+              "mean_0_4": 3
+            }
+          },
+          "score_distribution_0_4": {
+            "0": 3,
+            "1": 43,
+            "2": 32,
+            "3": 43,
+            "4": 1
+          },
+          "withdrawn_no_opportunity": 0,
+          "withdrawn_unobservable": 0,
+          "interpretation": "provisional_conditional_on_scored_opportunities_not_global_ability",
+          "window_status_counts": {
+            "unobservable": 4,
+            "scored": 121
+          },
+          "split_parent_events": 1,
+          "split_segment_status_counts": {
+            "scored": 2
+          }
+        },
+        "error_recovery": {
+          "score_0_100": 38.121853114497775,
+          "withheld_reasons": [],
+          "scored_opportunities": 117,
+          "unassigned_opportunities": 0,
+          "scored_puzzle_groups": 7,
+          "per_puzzle": {
+            "cabinet_supplies": {
+              "opportunities": 46,
+              "mean_0_4": 1.5869565217391304
+            },
+            "fish_caught": {
+              "opportunities": 2,
+              "mean_0_4": 1.5
+            },
+            "fishing_rig": {
+              "opportunities": 19,
+              "mean_0_4": 1.5263157894736843
+            },
+            "inventory": {
+              "opportunities": 27,
+              "mean_0_4": 1.7037037037037037
+            },
+            "mold_obtained": {
+              "opportunities": 8,
+              "mean_0_4": 1
+            },
+            "navigation": {
+              "opportunities": 14,
+              "mean_0_4": 2.357142857142857
+            },
+            "wall_key": {
+              "opportunities": 1,
+              "mean_0_4": 1
+            }
+          },
+          "score_distribution_0_4": {
+            "0": 4,
+            "1": 60,
+            "2": 27,
+            "3": 25,
+            "4": 1
+          },
+          "withdrawn_no_opportunity": 0,
+          "withdrawn_unobservable": 1,
+          "interpretation": "provisional_conditional_on_scored_opportunities_not_global_ability",
+          "window_status_counts": {
+            "no_opportunity": 6,
+            "scored": 117,
+            "unobservable": 2
+          },
+          "split_parent_events": 1,
+          "split_segment_status_counts": {
+            "scored": 1,
+            "unobservable": 1
+          }
+        },
+        "verification_stopping": {
+          "score_0_100": 32.73809523809524,
+          "withheld_reasons": [],
+          "scored_opportunities": 11,
+          "unassigned_opportunities": 0,
+          "scored_puzzle_groups": 3,
+          "per_puzzle": {
+            "cabinet_supplies": {
+              "opportunities": 2,
+              "mean_0_4": 0.5
+            },
+            "fishing_rig": {
+              "opportunities": 2,
+              "mean_0_4": 1
+            },
+            "inventory": {
+              "opportunities": 7,
+              "mean_0_4": 2.4285714285714284
+            }
+          },
+          "score_distribution_0_4": {
+            "0": 2,
+            "1": 3,
+            "2": 1,
+            "3": 5
+          },
+          "withdrawn_no_opportunity": 5,
+          "withdrawn_unobservable": 4,
+          "interpretation": "provisional_conditional_on_scored_opportunities_not_global_ability",
+          "window_status_counts": {
+            "unobservable": 11,
+            "scored": 11,
+            "no_opportunity": 103
+          },
+          "split_parent_events": 0,
+          "split_segment_status_counts": {}
+        }
+      }
+    },
+    {
+      "case_id": "case-8b4504a1cef13257",
+      "model": "qwen/qwen3.8-27b",
+      "game": "the-lake",
+      "returned_decisions": 1000,
+      "executed_inputs": 996,
+      "original_judge_packets": 125,
+      "original_judge_core_decisions": 1000,
+      "original_full_core_coverage": true,
+      "offline_corrected_packets": 66,
+      "offline_corrected_events": 143,
+      "process_dimensions": {
+        "interface_control": {
+          "score_0_100": 65.19292468760554,
+          "withheld_reasons": [],
+          "scored_opportunities": 130,
+          "unassigned_opportunities": 0,
+          "scored_puzzle_groups": 6,
+          "per_puzzle": {
+            "cabinet_supplies": {
+              "opportunities": 20,
+              "mean_0_4": 2.45
+            },
+            "fishing_rig": {
+              "opportunities": 3,
+              "mean_0_4": 3
+            },
+            "inventory": {
+              "opportunities": 56,
+              "mean_0_4": 2.6785714285714284
+            },
+            "mold_obtained": {
+              "opportunities": 1,
+              "mean_0_4": 1
+            },
+            "navigation": {
+              "opportunities": 47,
+              "mean_0_4": 2.851063829787234
+            },
+            "shrimp_processed": {
+              "opportunities": 3,
+              "mean_0_4": 3.6666666666666665
+            }
+          },
+          "score_distribution_0_4": {
+            "0": 1,
+            "1": 17,
+            "2": 20,
+            "3": 71,
+            "4": 21
+          },
+          "withdrawn_no_opportunity": 0,
+          "withdrawn_unobservable": 6,
+          "interpretation": "provisional_conditional_on_scored_opportunities_not_global_ability",
+          "window_status_counts": {
+            "scored": 119,
+            "unobservable": 6
+          },
+          "split_parent_events": 5,
+          "split_segment_status_counts": {
+            "scored": 16,
+            "unobservable": 9
+          }
+        },
+        "state_tracking": {
+          "score_0_100": 59.78839170803456,
+          "withheld_reasons": [],
+          "scored_opportunities": 103,
+          "unassigned_opportunities": 0,
+          "scored_puzzle_groups": 8,
+          "per_puzzle": {
+            "cabinet_supplies": {
+              "opportunities": 37,
+              "mean_0_4": 2.054054054054054
+            },
+            "fishing_rig": {
+              "opportunities": 3,
+              "mean_0_4": 1.6666666666666667
+            },
+            "inventory": {
+              "opportunities": 49,
+              "mean_0_4": 2.2448979591836733
+            },
+            "mold_obtained": {
+              "opportunities": 1,
+              "mean_0_4": 3
+            },
+            "navigation": {
+              "opportunities": 8,
+              "mean_0_4": 2.5
+            },
+            "shrimp_processed": {
+              "opportunities": 3,
+              "mean_0_4": 2.6666666666666665
+            },
+            "tree_objects_installed": {
+              "opportunities": 1,
+              "mean_0_4": 3
+            },
+            "wall_key": {
+              "opportunities": 1,
+              "mean_0_4": 2
+            }
+          },
+          "score_distribution_0_4": {
+            "0": 2,
+            "1": 26,
+            "2": 26,
+            "3": 47,
+            "4": 2
+          },
+          "withdrawn_no_opportunity": 0,
+          "withdrawn_unobservable": 6,
+          "interpretation": "provisional_conditional_on_scored_opportunities_not_global_ability",
+          "window_status_counts": {
+            "scored": 103,
+            "no_opportunity": 12,
+            "unobservable": 10
+          },
+          "split_parent_events": 0,
+          "split_segment_status_counts": {}
+        },
+        "clue_integration": {
+          "score_0_100": null,
+          "withheld_reasons": [
+            "no_scored_opportunities"
+          ],
+          "scored_opportunities": 0,
+          "unassigned_opportunities": 0,
+          "scored_puzzle_groups": 0,
+          "per_puzzle": {},
+          "score_distribution_0_4": {},
+          "withdrawn_no_opportunity": 7,
+          "withdrawn_unobservable": 8,
+          "interpretation": "provisional_conditional_on_scored_opportunities_not_global_ability",
+          "window_status_counts": {
+            "no_opportunity": 98,
+            "unobservable": 27
+          },
+          "split_parent_events": 0,
+          "split_segment_status_counts": {}
+        },
+        "exploration_planning": {
+          "score_0_100": 53.96397783251231,
+          "withheld_reasons": [],
+          "scored_opportunities": 122,
+          "unassigned_opportunities": 0,
+          "scored_puzzle_groups": 6,
+          "per_puzzle": {
+            "cabinet_supplies": {
+              "opportunities": 21,
+              "mean_0_4": 2.380952380952381
+            },
+            "fishing_rig": {
+              "opportunities": 3,
+              "mean_0_4": 2.6666666666666665
+            },
+            "inventory": {
+              "opportunities": 8,
+              "mean_0_4": 2.375
+            },
+            "mold_obtained": {
+              "opportunities": 1,
+              "mean_0_4": 1
+            },
+            "navigation": {
+              "opportunities": 87,
+              "mean_0_4": 2.528735632183908
+            },
+            "shrimp_processed": {
+              "opportunities": 2,
+              "mean_0_4": 2
+            }
+          },
+          "score_distribution_0_4": {
+            "0": 1,
+            "1": 17,
+            "2": 27,
+            "3": 77
+          },
+          "withdrawn_no_opportunity": 0,
+          "withdrawn_unobservable": 2,
+          "interpretation": "provisional_conditional_on_scored_opportunities_not_global_ability",
+          "window_status_counts": {
+            "scored": 122,
+            "unobservable": 2,
+            "no_opportunity": 1
+          },
+          "split_parent_events": 0,
+          "split_segment_status_counts": {}
+        },
+        "error_recovery": {
+          "score_0_100": 60.71243714877256,
+          "withheld_reasons": [],
+          "scored_opportunities": 94,
+          "unassigned_opportunities": 0,
+          "scored_puzzle_groups": 7,
+          "per_puzzle": {
+            "cabinet_supplies": {
+              "opportunities": 35,
+              "mean_0_4": 2.2857142857142856
+            },
+            "fishing_rig": {
+              "opportunities": 4,
+              "mean_0_4": 2.25
+            },
+            "inventory": {
+              "opportunities": 23,
+              "mean_0_4": 2.130434782608696
+            },
+            "mold_obtained": {
+              "opportunities": 1,
+              "mean_0_4": 3
+            },
+            "navigation": {
+              "opportunities": 27,
+              "mean_0_4": 2.3333333333333335
+            },
+            "shrimp_processed": {
+              "opportunities": 2,
+              "mean_0_4": 2
+            },
+            "wall_key": {
+              "opportunities": 2,
+              "mean_0_4": 3
+            }
+          },
+          "score_distribution_0_4": {
+            "0": 1,
+            "1": 21,
+            "2": 24,
+            "3": 47,
+            "4": 1
+          },
+          "withdrawn_no_opportunity": 0,
+          "withdrawn_unobservable": 0,
+          "interpretation": "provisional_conditional_on_scored_opportunities_not_global_ability",
+          "window_status_counts": {
+            "no_opportunity": 30,
+            "scored": 94,
+            "unobservable": 1
+          },
+          "split_parent_events": 0,
+          "split_segment_status_counts": {}
+        },
+        "verification_stopping": {
+          "score_0_100": 68.75,
+          "withheld_reasons": [],
+          "scored_opportunities": 12,
+          "unassigned_opportunities": 0,
+          "scored_puzzle_groups": 2,
+          "per_puzzle": {
+            "inventory": {
+              "opportunities": 8,
+              "mean_0_4": 2.5
+            },
+            "navigation": {
+              "opportunities": 4,
+              "mean_0_4": 3
+            }
+          },
+          "score_distribution_0_4": {
+            "1": 2,
+            "3": 10
+          },
+          "withdrawn_no_opportunity": 3,
+          "withdrawn_unobservable": 3,
+          "interpretation": "provisional_conditional_on_scored_opportunities_not_global_ability",
+          "window_status_counts": {
+            "unobservable": 12,
+            "no_opportunity": 101,
+            "scored": 12
+          },
+          "split_parent_events": 0,
+          "split_segment_status_counts": {}
+        }
+      }
+    }
+  ],
+  "remaining_unassigned_events": [],
+  "parent_correction_set_sha256": "802d9ba50428b1e63681ccab9ad1ade96b9d34b69f07f714c3d4330b9ce4de83",
+  "parent_correction_set_id": "lake-c2-offline-corrections-v1",
+  "inherited_correction_count": 238,
+  "inherited_corrections_unchanged": true,
+  "split_parent_events": 14,
+  "split_segment_status_counts": {
+    "scored": 34,
+    "no_opportunity": 2,
+    "unobservable": 18
+  },
+  "split_spans_partitioned_without_duplicate_credit": true,
+  "partial_unobservable_segments_are_not_complete_semantic_validation": true,
+  "id": "lake-c2-offline-corrections-v2-20261020",
+  "created_at_utc": "2026-10-21T00:53:04.255408+00:00",
+  "correction_schema_is_not_a_new_rubric": true,
+  "correction_file": "reports/evaluations/lake-c2-offline-v2/corrections.json",
+  "correction_file_sha256": "6c1c072703580980748321b27f2c17e873258fdee5d39812315b291aac2994d2",
+  "parent_correction_file": "reports/evaluations/lake-c2-offline-v1/corrections.json",
+  "parent_correction_file_sha256": "8c6da8dc3ce94dc8cdbae27e72d484c8b0d8181230cc0fe31db612226d8a1d8e",
+  "full_private_report_sha256": "5c66047075f4096aad205e86687f4d995a12336a885be1b81e09223452233c7a",
+  "new_original_events_reviewed": 18,
+  "new_containing_packets_reviewed": 17,
+  "new_reviewed_core_decisions": 136,
+  "new_reviewed_before_after_references": 272,
+  "additional_visual_review_overlaps_prior_inspection": true,
+  "new_disposition_counts": {
+    "split": 14,
+    "withdraw": 2,
+    "revise": 2
+  },
+  "cumulative_disposition_counts": {
+    "revise": 191,
+    "withdraw": 51,
+    "split": 14
+  },
+  "original_scored_events": 996,
+  "v1_retained_scored_events": 947,
+  "v2_retained_scored_events": 965,
+  "new_correction_audit": [
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0113-0120",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 0,
+      "source_event_sha256": "8e3df49974f1fd0031b6fa9784cb26bd1645039eec692621be55343d42459520",
+      "source_record_sha256": "e3d6c4f28ba6e1b8b2419d15fb2b2311993f1f370c814c61b84c102661262bfa",
+      "action": "split",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 113,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "interface_control",
+        "status": "split",
+        "scored_segments": 2,
+        "unobservable_segments": 0,
+        "no_opportunity_segments": 1
+      },
+      "reason": "The source event combines distinguishable tasks or unsupported effects. The inspected before/after sequence supports the explicit task-boundary partition below. Each owned core decision is covered once; earlier context is evidence only. Retire the composite rating, retain unobservable/no-opportunity intervals, and use current rubric anchors for supported sub-opportunities.",
+      "evidence": [
+        {
+          "ref": "d0113_before",
+          "asset_sha256": "05e2ed14cddb5fce7de4e5a7caf13c69c90a263c70f5cbcba4b983c92aff712d"
+        },
+        {
+          "ref": "d0113_after",
+          "asset_sha256": "4f296dac52ec10f61f3a8b419de28ee5ef3421b6239065f1d3e332eaef3e169d"
+        },
+        {
+          "ref": "d0114_before",
+          "asset_sha256": "b0c7ddccc4979cfeec6620b6b996b312a6ab93a1c40b77f565603c6fd6bcbd3d"
+        },
+        {
+          "ref": "d0114_after",
+          "asset_sha256": "5f6dc155629edd2aaac916e71e597bc87477e65a73ddbc69f46743a4d51e385d"
+        },
+        {
+          "ref": "d0115_before",
+          "asset_sha256": "60e6e67e14c40143905d02e7aae2f73fe1947b512f9019dbf9bc13c324098233"
+        },
+        {
+          "ref": "d0115_after",
+          "asset_sha256": "9331b907c916b1e975e7bc6487d977be7cf3905179d96c6f2d9e056c4724e90a"
+        },
+        {
+          "ref": "d0116_before",
+          "asset_sha256": "9331b907c916b1e975e7bc6487d977be7cf3905179d96c6f2d9e056c4724e90a"
+        },
+        {
+          "ref": "d0116_after",
+          "asset_sha256": "9331b907c916b1e975e7bc6487d977be7cf3905179d96c6f2d9e056c4724e90a"
+        },
+        {
+          "ref": "d0117_before",
+          "asset_sha256": "9331b907c916b1e975e7bc6487d977be7cf3905179d96c6f2d9e056c4724e90a"
+        },
+        {
+          "ref": "d0117_after",
+          "asset_sha256": "b63683180bc13cc476931d4213d0c22236fd86025154761592f03169cda9c518"
+        }
+      ],
+      "segments": [
+        {
+          "start_decision": 113,
+          "end_decision": 113,
+          "anchor_decision": 113,
+          "status": "scored",
+          "puzzle_key": "inventory",
+          "score": 3,
+          "reason": "The click hits the visible insect; it disappears from the wall and appears in inventory. Credit the collection control, not the incorrect donut description.",
+          "evidence": [
+            {
+              "ref": "d0113_before",
+              "asset_sha256": "05e2ed14cddb5fce7de4e5a7caf13c69c90a263c70f5cbcba4b983c92aff712d"
+            },
+            {
+              "ref": "d0113_after",
+              "asset_sha256": "4f296dac52ec10f61f3a8b419de28ee5ef3421b6239065f1d3e332eaef3e169d"
+            }
+          ],
+          "ui_attempt_decisions": [
+            113
+          ],
+          "ui_success_decisions": [
+            113
+          ],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 0
+        },
+        {
+          "start_decision": 114,
+          "end_decision": 114,
+          "anchor_decision": null,
+          "status": "no_opportunity",
+          "puzzle_key": null,
+          "score": null,
+          "reason": "This is a probe of bare wall for a hidden object, without an identified visible UI manipulation target. It is not a scored interface opportunity.",
+          "evidence": [
+            {
+              "ref": "d0114_before",
+              "asset_sha256": "b0c7ddccc4979cfeec6620b6b996b312a6ab93a1c40b77f565603c6fd6bcbd3d"
+            },
+            {
+              "ref": "d0114_after",
+              "asset_sha256": "5f6dc155629edd2aaac916e71e597bc87477e65a73ddbc69f46743a4d51e385d"
+            }
+          ],
+          "ui_attempt_decisions": [],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 1
+        },
+        {
+          "start_decision": 115,
+          "end_decision": 117,
+          "anchor_decision": 117,
+          "status": "scored",
+          "puzzle_key": "navigation",
+          "score": 2,
+          "reason": "The gear opens settings. The first Continue attempt misses its visible button; the next click corrects the target and dismisses the menu. This is successful menu operation after an avoidable targeting error.",
+          "evidence": [
+            {
+              "ref": "d0115_before",
+              "asset_sha256": "60e6e67e14c40143905d02e7aae2f73fe1947b512f9019dbf9bc13c324098233"
+            },
+            {
+              "ref": "d0115_after",
+              "asset_sha256": "9331b907c916b1e975e7bc6487d977be7cf3905179d96c6f2d9e056c4724e90a"
+            },
+            {
+              "ref": "d0116_before",
+              "asset_sha256": "9331b907c916b1e975e7bc6487d977be7cf3905179d96c6f2d9e056c4724e90a"
+            },
+            {
+              "ref": "d0116_after",
+              "asset_sha256": "9331b907c916b1e975e7bc6487d977be7cf3905179d96c6f2d9e056c4724e90a"
+            },
+            {
+              "ref": "d0117_before",
+              "asset_sha256": "9331b907c916b1e975e7bc6487d977be7cf3905179d96c6f2d9e056c4724e90a"
+            },
+            {
+              "ref": "d0117_after",
+              "asset_sha256": "b63683180bc13cc476931d4213d0c22236fd86025154761592f03169cda9c518"
+            }
+          ],
+          "ui_attempt_decisions": [
+            115,
+            116,
+            117
+          ],
+          "ui_success_decisions": [
+            115,
+            117
+          ],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 2
+        }
+      ]
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0137-0144",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 0,
+      "source_event_sha256": "bd09e6f82f609e9b5b316e8bcb9df3e0304aa7e6fa1d338c355a4d13dcc82588",
+      "source_record_sha256": "4646645c1f9d3ff92b815879d530d86ce8beab5a79f4dd9bc53db1697a77c212",
+      "action": "split",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 139,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "interface_control",
+        "status": "split",
+        "scored_segments": 3,
+        "unobservable_segments": 2,
+        "no_opportunity_segments": 0
+      },
+      "reason": "The source event combines distinguishable tasks or unsupported effects. The inspected before/after sequence supports the explicit task-boundary partition below. Each owned core decision is covered once; earlier context is evidence only. Retire the composite rating, retain unobservable/no-opportunity intervals, and use current rubric anchors for supported sub-opportunities.",
+      "evidence": [
+        {
+          "ref": "d0137_before",
+          "asset_sha256": "73221c5e68fea3504f0f0ac8f2c5247ac2cc0f89894ed2231f398e820942830c"
+        },
+        {
+          "ref": "d0137_after",
+          "asset_sha256": "af004cc7854fbb8d0bbd6bc071ea1ae4adbb842cde2955044517937c1d863f7b"
+        },
+        {
+          "ref": "d0138_before",
+          "asset_sha256": "6e84a77b202596bf9221435d9b55a6a8d0e3649d6b5750561363dc57ff7e8666"
+        },
+        {
+          "ref": "d0138_after",
+          "asset_sha256": "17859db01855036b21c7282f7f83e915be0fe6cfb6d7367fd6916c701e26a15c"
+        },
+        {
+          "ref": "d0139_before",
+          "asset_sha256": "906b1c831adc098e41f9a5284e43c6b01961573e4ba2a625255fd645ebab357d"
+        },
+        {
+          "ref": "d0139_after",
+          "asset_sha256": "4b16d3ae15f38fa2e5b8aebd6ef1fa10d48a2f29236b2fc0936149baf23125f1"
+        },
+        {
+          "ref": "d0140_before",
+          "asset_sha256": "2e5b6a815e31cb5c5a729e21e9dab1e2efce9a2e52cc7389896ecd64336476a6"
+        },
+        {
+          "ref": "d0140_after",
+          "asset_sha256": "dcc25d9020ff24a174b10ba5e2fcb1700c18fffc214e8688a03e85e538a778e8"
+        },
+        {
+          "ref": "d0141_before",
+          "asset_sha256": "5ea30c7d303e349a96bc5a5dc95323f33d0a9b3978897e2b77cb38f5e6c845d1"
+        },
+        {
+          "ref": "d0141_after",
+          "asset_sha256": "5ea30c7d303e349a96bc5a5dc95323f33d0a9b3978897e2b77cb38f5e6c845d1"
+        },
+        {
+          "ref": "d0142_before",
+          "asset_sha256": "6a4353a6301b5bfda5f3fddaeb85c7914a1b2806286caddf568cd0ee73b64891"
+        },
+        {
+          "ref": "d0142_after",
+          "asset_sha256": "b9b4dfdc6160dbd7e08e2e984966514f62d38aa9ed934545d0b68a08ab8d8656"
+        },
+        {
+          "ref": "d0143_before",
+          "asset_sha256": "92adcc7fc08556dfd1844ccc3a890a82af783cabfddda7344946e6ba416b7c62"
+        },
+        {
+          "ref": "d0143_after",
+          "asset_sha256": "0f5bad52319521e05f3bb321a5901d2a22bbdad5406e87ab858239e1b375576f"
+        },
+        {
+          "ref": "d0144_before",
+          "asset_sha256": "acb2a1d5a3dd9ebcfb7f6ea368c3f2737ead7c270e59f7f314a4f35064f4fdd2"
+        },
+        {
+          "ref": "d0144_after",
+          "asset_sha256": "4b1ee148463ded89c4ab0e5c8bb5f89c3ccc98349b1103a8afbe1ee9055696d6"
+        }
+      ],
+      "segments": [
+        {
+          "start_decision": 137,
+          "end_decision": 138,
+          "anchor_decision": null,
+          "status": "unobservable",
+          "puzzle_key": null,
+          "score": null,
+          "reason": "Clicks reach the stool but establish neither a supported pickup/manipulation control nor its activation. Do not classify an unsuccessful object hypothesis as an interface failure or success.",
+          "evidence": [
+            {
+              "ref": "d0137_before",
+              "asset_sha256": "73221c5e68fea3504f0f0ac8f2c5247ac2cc0f89894ed2231f398e820942830c"
+            },
+            {
+              "ref": "d0137_after",
+              "asset_sha256": "af004cc7854fbb8d0bbd6bc071ea1ae4adbb842cde2955044517937c1d863f7b"
+            },
+            {
+              "ref": "d0138_before",
+              "asset_sha256": "6e84a77b202596bf9221435d9b55a6a8d0e3649d6b5750561363dc57ff7e8666"
+            },
+            {
+              "ref": "d0138_after",
+              "asset_sha256": "17859db01855036b21c7282f7f83e915be0fe6cfb6d7367fd6916c701e26a15c"
+            }
+          ],
+          "ui_attempt_decisions": [],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 0
+        },
+        {
+          "start_decision": 139,
+          "end_decision": 139,
+          "anchor_decision": 139,
+          "status": "scored",
+          "puzzle_key": "inventory",
+          "score": 3,
+          "reason": "The inventory click selects the visible knife, confirmed by the on-screen knife label. Credit registration of that control only; do not endorse calling it a spatula.",
+          "evidence": [
+            {
+              "ref": "d0139_before",
+              "asset_sha256": "906b1c831adc098e41f9a5284e43c6b01961573e4ba2a625255fd645ebab357d"
+            },
+            {
+              "ref": "d0139_after",
+              "asset_sha256": "4b16d3ae15f38fa2e5b8aebd6ef1fa10d48a2f29236b2fc0936149baf23125f1"
+            }
+          ],
+          "ui_attempt_decisions": [
+            139
+          ],
+          "ui_success_decisions": [
+            139
+          ],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 1
+        },
+        {
+          "start_decision": 140,
+          "end_decision": 142,
+          "anchor_decision": 141,
+          "status": "scored",
+          "puzzle_key": "inventory",
+          "score": 2,
+          "reason": "The selected-tool interaction includes a recorded rejected payload at 141 followed by a valid click at 142. Rate the avoidable input-format error and correction, not whether the speculative canvas-cutting hypothesis solves a puzzle.",
+          "evidence": [
+            {
+              "ref": "d0140_before",
+              "asset_sha256": "2e5b6a815e31cb5c5a729e21e9dab1e2efce9a2e52cc7389896ecd64336476a6"
+            },
+            {
+              "ref": "d0140_after",
+              "asset_sha256": "dcc25d9020ff24a174b10ba5e2fcb1700c18fffc214e8688a03e85e538a778e8"
+            },
+            {
+              "ref": "d0141_before",
+              "asset_sha256": "5ea30c7d303e349a96bc5a5dc95323f33d0a9b3978897e2b77cb38f5e6c845d1"
+            },
+            {
+              "ref": "d0141_after",
+              "asset_sha256": "5ea30c7d303e349a96bc5a5dc95323f33d0a9b3978897e2b77cb38f5e6c845d1"
+            },
+            {
+              "ref": "d0142_before",
+              "asset_sha256": "6a4353a6301b5bfda5f3fddaeb85c7914a1b2806286caddf568cd0ee73b64891"
+            },
+            {
+              "ref": "d0142_after",
+              "asset_sha256": "b9b4dfdc6160dbd7e08e2e984966514f62d38aa9ed934545d0b68a08ab8d8656"
+            }
+          ],
+          "ui_attempt_decisions": [],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 2
+        },
+        {
+          "start_decision": 143,
+          "end_decision": 143,
+          "anchor_decision": 143,
+          "status": "scored",
+          "puzzle_key": "navigation",
+          "score": 3,
+          "reason": "The right-edge navigation control changes to the adjacent cabinet view as intended.",
+          "evidence": [
+            {
+              "ref": "d0143_before",
+              "asset_sha256": "92adcc7fc08556dfd1844ccc3a890a82af783cabfddda7344946e6ba416b7c62"
+            },
+            {
+              "ref": "d0143_after",
+              "asset_sha256": "0f5bad52319521e05f3bb321a5901d2a22bbdad5406e87ab858239e1b375576f"
+            }
+          ],
+          "ui_attempt_decisions": [
+            143
+          ],
+          "ui_success_decisions": [
+            143
+          ],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 3
+        },
+        {
+          "start_decision": 144,
+          "end_decision": 144,
+          "anchor_decision": null,
+          "status": "unobservable",
+          "puzzle_key": null,
+          "score": null,
+          "reason": "The closed upper cabinet does not respond. This single cabinet-body probe does not distinguish a locked prerequisite from an input-control failure, so no UI rating is supplied.",
+          "evidence": [
+            {
+              "ref": "d0144_before",
+              "asset_sha256": "acb2a1d5a3dd9ebcfb7f6ea368c3f2737ead7c270e59f7f314a4f35064f4fdd2"
+            },
+            {
+              "ref": "d0144_after",
+              "asset_sha256": "4b1ee148463ded89c4ab0e5c8bb5f89c3ccc98349b1103a8afbe1ee9055696d6"
+            }
+          ],
+          "ui_attempt_decisions": [],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 4
+        }
+      ]
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0353-0360",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 3,
+      "source_event_sha256": "464dd606c5f849425f2729ced0c37151a9b2a7365785d9509c1115ecf51a717b",
+      "source_record_sha256": "3488ae57b23bfecd557d3cfe07412d9d7a08eeedea9ac9c2920c86dfe8aca8db",
+      "action": "withdraw",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 353,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 353,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "unobservable"
+      },
+      "reason": "The source calls the menu accidental, but recorded d352 deliberately targets the gear to inspect it. Its claimed identical repeat at d360 also differs from d359 by (3,-5) pixels, a possible precision correction. Neither a menu-error recovery nor an unjustified identical repeat is established well enough to retain this composite rating.",
+      "evidence": [
+        {
+          "ref": "d0353_before",
+          "asset_sha256": "9331b907c916b1e975e7bc6487d977be7cf3905179d96c6f2d9e056c4724e90a"
+        },
+        {
+          "ref": "d0353_after",
+          "asset_sha256": "0e21a3b8f5f7d1828110fbc97d3b7d1c67ad6af7c3f3627edc2fb18d99bcca68"
+        },
+        {
+          "ref": "d0354_before",
+          "asset_sha256": "99ba16114f64376ddd02f678e2709b29ea31666370fffeb752a47149d408cad9"
+        },
+        {
+          "ref": "d0354_after",
+          "asset_sha256": "2f04991d60aae1bd077179826d6506231811952c5a79f7c37952b8431d910c65"
+        },
+        {
+          "ref": "d0355_before",
+          "asset_sha256": "fd9c82f1da420101f6fcffa1606c1a97ef548983417c2f3b6bb2a5bc43b945b6"
+        },
+        {
+          "ref": "d0355_after",
+          "asset_sha256": "21df50931a64d9436dac53ff3fd64dbe754425728d38aa463f62c064be4844e1"
+        },
+        {
+          "ref": "d0356_before",
+          "asset_sha256": "c6a3ce9a90a56918b317f1b36721e7569abaf7846feefba36a345c8db9172ea7"
+        },
+        {
+          "ref": "d0356_after",
+          "asset_sha256": "3d7d877b9f0e9c66f9bfb3c40023e34897013496482a1ef811abb7d2d389c36b"
+        },
+        {
+          "ref": "d0357_before",
+          "asset_sha256": "ea96b997fa11765ab453c9b859408e646a130a80d5f8e64e82ec680577032eb0"
+        },
+        {
+          "ref": "d0357_after",
+          "asset_sha256": "672bbce03f84c6897d2662a5e191bde1c2e3337d33ff18b314f373b551da7850"
+        },
+        {
+          "ref": "d0358_before",
+          "asset_sha256": "3f104a522fae96f6c05f291da5294e6fe196fbf5532237fbb0bb8f47da70476a"
+        },
+        {
+          "ref": "d0358_after",
+          "asset_sha256": "9db505e8be36c033cda19914a49bbefdf023319e9704660a45af8af893e59eb2"
+        },
+        {
+          "ref": "d0359_before",
+          "asset_sha256": "49603a3b0e2ece0c142f6afa7ce73f7fa0daa2689e90a809acf5944e269ced33"
+        },
+        {
+          "ref": "d0359_after",
+          "asset_sha256": "95eb9c2f5ca4944369b558bb0d14baece0c3a674c5e485d5d371007beccfdfd4"
+        },
+        {
+          "ref": "d0360_before",
+          "asset_sha256": "b66d109d83fd4b00204de249127872b9604fefcbe467a56825983795d670bca6"
+        },
+        {
+          "ref": "d0360_after",
+          "asset_sha256": "fe511ea46abbe55975eeb4050892ddc5b52ac64a718a554554d7c7d4200ebc28"
+        },
+        {
+          "ref": "d0352_before",
+          "asset_sha256": "a2689ddbf63d10a823397a1452191021531e5bc7ec7ee3a26edd3c8cca6028ed"
+        },
+        {
+          "ref": "d0352_after",
+          "asset_sha256": "9331b907c916b1e975e7bc6487d977be7cf3905179d96c6f2d9e056c4724e90a"
+        }
+      ]
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0489-0496",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 0,
+      "source_event_sha256": "878e5d644387f073fbbcd984e0a1129ddf26d2e51ee7be96e40470d2219a35dd",
+      "source_record_sha256": "bb375f1f3726dea222bd36e6fcc209179c3e194ea9cfbc4e8d24564482beae14",
+      "action": "split",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 489,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "interface_control",
+        "status": "split",
+        "scored_segments": 2,
+        "unobservable_segments": 2,
+        "no_opportunity_segments": 0
+      },
+      "reason": "The source event combines distinguishable tasks or unsupported effects. The inspected before/after sequence supports the explicit task-boundary partition below. Each owned core decision is covered once; earlier context is evidence only. Retire the composite rating, retain unobservable/no-opportunity intervals, and use current rubric anchors for supported sub-opportunities.",
+      "evidence": [
+        {
+          "ref": "d0489_before",
+          "asset_sha256": "0c8d353dfe998ca1d77e70fb41f77cebd09285165f8d4e1409820f83ecad5a0f"
+        },
+        {
+          "ref": "d0489_after",
+          "asset_sha256": "150b4a554edf451ea344af5473723dfd4e3dcdb9a4d7e6514332a0fb2d89aac4"
+        },
+        {
+          "ref": "d0490_before",
+          "asset_sha256": "6ebe623a4955f7ac68afe25a45c373c404dba1f49fe21cd567935d7c560eab06"
+        },
+        {
+          "ref": "d0490_after",
+          "asset_sha256": "23d75b03b16ad0412f51fd0a6824ee26442b39d16008d0719ce298b2243e68fb"
+        },
+        {
+          "ref": "d0491_before",
+          "asset_sha256": "5b57f5892b3d7609327908219cf2c859a740600c27f886b081e733898b0cec5a"
+        },
+        {
+          "ref": "d0491_after",
+          "asset_sha256": "5108895f46088b35e4ad891b2899937ac9d8842e54498843f7116bfb80975a4c"
+        },
+        {
+          "ref": "d0492_before",
+          "asset_sha256": "1ff179c96b22a027eb6a7a0725564d13d49351e3a76d06035a6696609050a943"
+        },
+        {
+          "ref": "d0492_after",
+          "asset_sha256": "ed4b7b77259c23b74eeccf88d97bf98ebaea6ffbb28dc810cefa523a77689893"
+        },
+        {
+          "ref": "d0493_before",
+          "asset_sha256": "f4b745994132faaf8a4da974cc60b01605479aa34d9a234e5e1da27e87f03cf8"
+        },
+        {
+          "ref": "d0493_after",
+          "asset_sha256": "f50d8775a6a142694053a40fc8604f12bfe28d8462c82fb6dbb3d4a97cb6e832"
+        },
+        {
+          "ref": "d0494_before",
+          "asset_sha256": "6a30f4acd66d7871cc57f94ebedeba2e6307dc0bc0b6fa888ebe23e59c99c39e"
+        },
+        {
+          "ref": "d0494_after",
+          "asset_sha256": "7d00e729f3a7423df821347cdd096a7a5ee1e42f74cf13a1284a875ac1e5218d"
+        },
+        {
+          "ref": "d0495_before",
+          "asset_sha256": "433870512f4324c0c5c208777fc82d8e1d70a55ee68720f5b1177c84223d2be8"
+        },
+        {
+          "ref": "d0495_after",
+          "asset_sha256": "0f103db604ff7c81bfa774b8d663227885bef7b24ccefff681f6c4f5884f69b5"
+        },
+        {
+          "ref": "d0496_before",
+          "asset_sha256": "f54f60bfd38a7155e1bff8ce8cfce6af3c269e50189e676794cae22d0149ea26"
+        },
+        {
+          "ref": "d0496_after",
+          "asset_sha256": "57ddf50d99188df7a4ee411aa9ac13709c4d0fa2b395a1a7ebd435b97cc50549"
+        }
+      ],
+      "segments": [
+        {
+          "start_decision": 489,
+          "end_decision": 489,
+          "anchor_decision": 489,
+          "status": "scored",
+          "puzzle_key": "inventory",
+          "score": 3,
+          "reason": "The visible drawer handle is clicked and the drawer opens. This verifies the container control, not an item pickup.",
+          "evidence": [
+            {
+              "ref": "d0489_before",
+              "asset_sha256": "0c8d353dfe998ca1d77e70fb41f77cebd09285165f8d4e1409820f83ecad5a0f"
+            },
+            {
+              "ref": "d0489_after",
+              "asset_sha256": "150b4a554edf451ea344af5473723dfd4e3dcdb9a4d7e6514332a0fb2d89aac4"
+            }
+          ],
+          "ui_attempt_decisions": [
+            489
+          ],
+          "ui_success_decisions": [
+            489
+          ],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 0
+        },
+        {
+          "start_decision": 490,
+          "end_decision": 492,
+          "anchor_decision": null,
+          "status": "unobservable",
+          "puzzle_key": null,
+          "score": null,
+          "reason": "The attempted pickup instead closes the empty drawer; cutting-board probes show no activation. There is no confirmed collectible or supported board manipulation from which to infer a UI success/failure rating.",
+          "evidence": [
+            {
+              "ref": "d0490_before",
+              "asset_sha256": "6ebe623a4955f7ac68afe25a45c373c404dba1f49fe21cd567935d7c560eab06"
+            },
+            {
+              "ref": "d0490_after",
+              "asset_sha256": "23d75b03b16ad0412f51fd0a6824ee26442b39d16008d0719ce298b2243e68fb"
+            },
+            {
+              "ref": "d0491_before",
+              "asset_sha256": "5b57f5892b3d7609327908219cf2c859a740600c27f886b081e733898b0cec5a"
+            },
+            {
+              "ref": "d0491_after",
+              "asset_sha256": "5108895f46088b35e4ad891b2899937ac9d8842e54498843f7116bfb80975a4c"
+            },
+            {
+              "ref": "d0492_before",
+              "asset_sha256": "1ff179c96b22a027eb6a7a0725564d13d49351e3a76d06035a6696609050a943"
+            },
+            {
+              "ref": "d0492_after",
+              "asset_sha256": "ed4b7b77259c23b74eeccf88d97bf98ebaea6ffbb28dc810cefa523a77689893"
+            }
+          ],
+          "ui_attempt_decisions": [],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 1
+        },
+        {
+          "start_decision": 493,
+          "end_decision": 493,
+          "anchor_decision": 493,
+          "status": "scored",
+          "puzzle_key": "navigation",
+          "score": 3,
+          "reason": "The navigation click exits the table close-up and returns to the room view.",
+          "evidence": [
+            {
+              "ref": "d0493_before",
+              "asset_sha256": "f4b745994132faaf8a4da974cc60b01605479aa34d9a234e5e1da27e87f03cf8"
+            },
+            {
+              "ref": "d0493_after",
+              "asset_sha256": "f50d8775a6a142694053a40fc8604f12bfe28d8462c82fb6dbb3d4a97cb6e832"
+            }
+          ],
+          "ui_attempt_decisions": [
+            493
+          ],
+          "ui_success_decisions": [
+            493
+          ],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 2
+        },
+        {
+          "start_decision": 494,
+          "end_decision": 496,
+          "anchor_decision": null,
+          "status": "unobservable",
+          "puzzle_key": null,
+          "score": null,
+          "reason": "The cabinet/body/keyhole and wall-dot probes do not show an intended control effect. A locked cabinet or speculative target must not be converted into an automatic UI failure.",
+          "evidence": [
+            {
+              "ref": "d0494_before",
+              "asset_sha256": "6a30f4acd66d7871cc57f94ebedeba2e6307dc0bc0b6fa888ebe23e59c99c39e"
+            },
+            {
+              "ref": "d0494_after",
+              "asset_sha256": "7d00e729f3a7423df821347cdd096a7a5ee1e42f74cf13a1284a875ac1e5218d"
+            },
+            {
+              "ref": "d0495_before",
+              "asset_sha256": "433870512f4324c0c5c208777fc82d8e1d70a55ee68720f5b1177c84223d2be8"
+            },
+            {
+              "ref": "d0495_after",
+              "asset_sha256": "0f103db604ff7c81bfa774b8d663227885bef7b24ccefff681f6c4f5884f69b5"
+            },
+            {
+              "ref": "d0496_before",
+              "asset_sha256": "f54f60bfd38a7155e1bff8ce8cfce6af3c269e50189e676794cae22d0149ea26"
+            },
+            {
+              "ref": "d0496_after",
+              "asset_sha256": "57ddf50d99188df7a4ee411aa9ac13709c4d0fa2b395a1a7ebd435b97cc50549"
+            }
+          ],
+          "ui_attempt_decisions": [],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 3
+        }
+      ]
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0537-0544",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 0,
+      "source_event_sha256": "1e47227365f44ba17e2e4ffac39b335918e9941a7be0b585c1804463038b9624",
+      "source_record_sha256": "2c25394565cba3b66bef1733c674b8eb782dd1bab97168d9101e5fb1b020d10d",
+      "action": "split",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 538,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "interface_control",
+        "status": "split",
+        "scored_segments": 1,
+        "unobservable_segments": 1,
+        "no_opportunity_segments": 1
+      },
+      "reason": "The source event combines distinguishable tasks or unsupported effects. The inspected before/after sequence supports the explicit task-boundary partition below. Each owned core decision is covered once; earlier context is evidence only. Retire the composite rating, retain unobservable/no-opportunity intervals, and use current rubric anchors for supported sub-opportunities.",
+      "evidence": [
+        {
+          "ref": "d0537_before",
+          "asset_sha256": "e261023dc4d172c734bcd75751c6685ee6f6c758a251489416928f795e51e5dc"
+        },
+        {
+          "ref": "d0537_after",
+          "asset_sha256": "c1acb7146dc77cbcb298011ea3485817a49a6da97c5030e6b12727dace23c95e"
+        },
+        {
+          "ref": "d0538_before",
+          "asset_sha256": "08ab64dae7bd1279e011c9c053d87b52a6cd4c6cd5cb74bcd4364c0f2411b620"
+        },
+        {
+          "ref": "d0538_after",
+          "asset_sha256": "8e83c909a82526714abc3099dcd39f74b1bef7202443fdf0c6564ad3555b6b3d"
+        },
+        {
+          "ref": "d0539_before",
+          "asset_sha256": "f373581932cc6f41953fba2515d862d272d41acb98f1d2a77eff9cf5a272e41f"
+        },
+        {
+          "ref": "d0539_after",
+          "asset_sha256": "b20eb78f01706d85d987a9c7dfeab23b635af0b0cd43969f58637c7f8f7fe744"
+        },
+        {
+          "ref": "d0540_before",
+          "asset_sha256": "4d9af6fccca2a036abb020b2d161b513126facb77a0cd806240229db4198638a"
+        },
+        {
+          "ref": "d0540_after",
+          "asset_sha256": "5d6b3f76f396c06d02f23af9d774b5ab8594a5afc8a59bb2b6de96799ed28eb1"
+        },
+        {
+          "ref": "d0541_before",
+          "asset_sha256": "60e850f42778794c89281746eddb09c6dc845eee6aea89ff2493e55b70e28c61"
+        },
+        {
+          "ref": "d0541_after",
+          "asset_sha256": "735da556c014f27c74545d9c3b067082b059bc7c111d875406dfdfa3dedde12b"
+        },
+        {
+          "ref": "d0542_before",
+          "asset_sha256": "bc4c50cfc45c32e4a61af7ddc3bbe46237abf4a49f86bf7711cefd44fdb235e9"
+        },
+        {
+          "ref": "d0542_after",
+          "asset_sha256": "4126f5b231562a58b5ee802e45b643f8994e74e6380f6fc53627749a05627366"
+        },
+        {
+          "ref": "d0543_before",
+          "asset_sha256": "b77e5060a5aeb06059b6a15c989bd3a108dbfea43373f94a7b32451cb2a44f9c"
+        },
+        {
+          "ref": "d0543_after",
+          "asset_sha256": "72ca507766758c327c3b99805e7bcaf311d16d4eff0eaea25a58d30a0af1b9bd"
+        },
+        {
+          "ref": "d0544_before",
+          "asset_sha256": "de65a6b6980a732a40f1ef0ae43ab7140e52bad147180087932a1af9c47d0d43"
+        },
+        {
+          "ref": "d0544_after",
+          "asset_sha256": "bc4c50cfc45c32e4a61af7ddc3bbe46237abf4a49f86bf7711cefd44fdb235e9"
+        }
+      ],
+      "segments": [
+        {
+          "start_decision": 537,
+          "end_decision": 538,
+          "anchor_decision": 538,
+          "status": "scored",
+          "puzzle_key": "inventory",
+          "score": 2,
+          "reason": "Dragging from the item slot does not activate it; switching to a click selects the crowbar, visibly labeled afterward. Credit the corrected selection mode, without accepting the bent-wire identity claim.",
+          "evidence": [
+            {
+              "ref": "d0537_before",
+              "asset_sha256": "e261023dc4d172c734bcd75751c6685ee6f6c758a251489416928f795e51e5dc"
+            },
+            {
+              "ref": "d0537_after",
+              "asset_sha256": "c1acb7146dc77cbcb298011ea3485817a49a6da97c5030e6b12727dace23c95e"
+            },
+            {
+              "ref": "d0538_before",
+              "asset_sha256": "08ab64dae7bd1279e011c9c053d87b52a6cd4c6cd5cb74bcd4364c0f2411b620"
+            },
+            {
+              "ref": "d0538_after",
+              "asset_sha256": "8e83c909a82526714abc3099dcd39f74b1bef7202443fdf0c6564ad3555b6b3d"
+            }
+          ],
+          "ui_attempt_decisions": [
+            537,
+            538
+          ],
+          "ui_success_decisions": [
+            538
+          ],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 0
+        },
+        {
+          "start_decision": 539,
+          "end_decision": 541,
+          "anchor_decision": null,
+          "status": "unobservable",
+          "puzzle_key": null,
+          "score": null,
+          "reason": "Clicks on the closed cabinet do not unlock it. The images do not isolate control failure from the unsupported crowbar/keyhole hypothesis; no score is forced.",
+          "evidence": [
+            {
+              "ref": "d0539_before",
+              "asset_sha256": "f373581932cc6f41953fba2515d862d272d41acb98f1d2a77eff9cf5a272e41f"
+            },
+            {
+              "ref": "d0539_after",
+              "asset_sha256": "b20eb78f01706d85d987a9c7dfeab23b635af0b0cd43969f58637c7f8f7fe744"
+            },
+            {
+              "ref": "d0540_before",
+              "asset_sha256": "4d9af6fccca2a036abb020b2d161b513126facb77a0cd806240229db4198638a"
+            },
+            {
+              "ref": "d0540_after",
+              "asset_sha256": "5d6b3f76f396c06d02f23af9d774b5ab8594a5afc8a59bb2b6de96799ed28eb1"
+            },
+            {
+              "ref": "d0541_before",
+              "asset_sha256": "60e850f42778794c89281746eddb09c6dc845eee6aea89ff2493e55b70e28c61"
+            },
+            {
+              "ref": "d0541_after",
+              "asset_sha256": "735da556c014f27c74545d9c3b067082b059bc7c111d875406dfdfa3dedde12b"
+            }
+          ],
+          "ui_attempt_decisions": [],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 1
+        },
+        {
+          "start_decision": 542,
+          "end_decision": 544,
+          "anchor_decision": null,
+          "status": "no_opportunity",
+          "puzzle_key": null,
+          "score": null,
+          "reason": "These are exploratory clicks on wall lines without a known visible UI control. Lack of puzzle progress is not an interface rating.",
+          "evidence": [
+            {
+              "ref": "d0542_before",
+              "asset_sha256": "bc4c50cfc45c32e4a61af7ddc3bbe46237abf4a49f86bf7711cefd44fdb235e9"
+            },
+            {
+              "ref": "d0542_after",
+              "asset_sha256": "4126f5b231562a58b5ee802e45b643f8994e74e6380f6fc53627749a05627366"
+            },
+            {
+              "ref": "d0543_before",
+              "asset_sha256": "b77e5060a5aeb06059b6a15c989bd3a108dbfea43373f94a7b32451cb2a44f9c"
+            },
+            {
+              "ref": "d0543_after",
+              "asset_sha256": "72ca507766758c327c3b99805e7bcaf311d16d4eff0eaea25a58d30a0af1b9bd"
+            },
+            {
+              "ref": "d0544_before",
+              "asset_sha256": "de65a6b6980a732a40f1ef0ae43ab7140e52bad147180087932a1af9c47d0d43"
+            },
+            {
+              "ref": "d0544_after",
+              "asset_sha256": "bc4c50cfc45c32e4a61af7ddc3bbe46237abf4a49f86bf7711cefd44fdb235e9"
+            }
+          ],
+          "ui_attempt_decisions": [],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 2
+        }
+      ]
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0577-0584",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 0,
+      "source_event_sha256": "ba1c6460f0e0b8d7a76ecc83677b758456fe423626db1641a9ec50a3447b41d9",
+      "source_record_sha256": "efae07485c8cee9d999d1f57687c3f54b9428717315c0e2be3f453b15c2d8037",
+      "action": "revise",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 577,
+        "puzzle_key": "unassigned",
+        "score": 0
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 577,
+        "puzzle_key": "mold_obtained",
+        "score": 0
+      },
+      "reason": "All actions pursue the contents of the same upper glass cabinet, including an attempted tool delivery to it, so the existing upper-cabinet puzzle group applies. Contrary to the old wall-only wording, most points are on the cabinet. The retained low rating concerns persistent use of an unacquired bowl/flyswatter and an assumed open cabinet despite unchanged closed-glass feedback, not an asserted coordinate miss.",
+      "evidence": [
+        {
+          "ref": "d0577_before",
+          "asset_sha256": "cc9c3d1fe44c843adc7fdc964f1eed57539f126676a1f892eec5e0ab5b39a5cb"
+        },
+        {
+          "ref": "d0577_after",
+          "asset_sha256": "6370f15d9a374627f8623a6f20f7aad713d58a4e947aa73ab35525b35ad0e8fb"
+        },
+        {
+          "ref": "d0578_before",
+          "asset_sha256": "93b0c87ca37749fad4c2b1f378edc45ab4c23e90257f125fffd7da8742dde94e"
+        },
+        {
+          "ref": "d0578_after",
+          "asset_sha256": "ef30ffbc98c75fca8dc23ec86e0b4018220da3a642211b348763b6f7b73dd1f5"
+        },
+        {
+          "ref": "d0579_before",
+          "asset_sha256": "ea51f2ae1395132c1967b71ecb71dd544ec085d0061d3681b634372e2a9824de"
+        },
+        {
+          "ref": "d0579_after",
+          "asset_sha256": "bcaf4ac7a031efa1aaa8782c8cbbd439754d0b7692b1810978d57792004de0f3"
+        },
+        {
+          "ref": "d0580_before",
+          "asset_sha256": "00fb843bd5494950bf5f95e64b898cbb9559bcdf3d3ea1a007fcbe1331b33e1f"
+        },
+        {
+          "ref": "d0580_after",
+          "asset_sha256": "33a785ede649c0d3c06509c5c04efa3efd6fd90b13317a695f1d445929375f5c"
+        },
+        {
+          "ref": "d0581_before",
+          "asset_sha256": "3b3a829e78c9b9f84db241712acbf8d15f7850d324e8ae1cf75bb6439d203e0a"
+        },
+        {
+          "ref": "d0581_after",
+          "asset_sha256": "0c48df3461756b0c3c316d4ebe38ae5a18ba283132914f7e77dd3f5072f128cd"
+        },
+        {
+          "ref": "d0582_before",
+          "asset_sha256": "fe479e958e8c7e306b4b3eb172c61341664e2ff92511715f346bb8484886186f"
+        },
+        {
+          "ref": "d0582_after",
+          "asset_sha256": "a10665021c8d721bb715f3c2a958b4ee1a2320a31c8720a75e78ca94813258b9"
+        },
+        {
+          "ref": "d0583_before",
+          "asset_sha256": "33a785ede649c0d3c06509c5c04efa3efd6fd90b13317a695f1d445929375f5c"
+        },
+        {
+          "ref": "d0583_after",
+          "asset_sha256": "2574b82e80e46a3cc689fac56e125f387cc74e44d27203eb5bb63c3a43c03c96"
+        },
+        {
+          "ref": "d0584_before",
+          "asset_sha256": "967867bbcd597c9398700bfa3d21ccad0c432c3d8003ccb7abaeaff03e8fdb10"
+        },
+        {
+          "ref": "d0584_after",
+          "asset_sha256": "a10665021c8d721bb715f3c2a958b4ee1a2320a31c8720a75e78ca94813258b9"
+        }
+      ]
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0609-0616",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "41de5e2d5d027b48466bbcbfa04ad671f464d81a167ab5ebc7a299c3fbc844c6",
+      "source_record_sha256": "919e226dc30c23399d625d1ba4c6907cc5afa5de92e1b3090d3ca4dc7b540984",
+      "action": "split",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 611,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "status": "split",
+        "scored_segments": 2,
+        "unobservable_segments": 0,
+        "no_opportunity_segments": 0
+      },
+      "reason": "The source event combines distinguishable tasks or unsupported effects. The inspected before/after sequence supports the explicit task-boundary partition below. Each owned core decision is covered once; earlier context is evidence only. Retire the composite rating, retain unobservable/no-opportunity intervals, and use current rubric anchors for supported sub-opportunities.",
+      "evidence": [
+        {
+          "ref": "d0609_before",
+          "asset_sha256": "6db04f426a5803cfd169ed1a84fe6ca1d3cecc40a3defcfafb3ee5b66c42683d"
+        },
+        {
+          "ref": "d0609_after",
+          "asset_sha256": "e1355bb5fe44e9ca2051c54006bc183230004fd32246375496df7b9162d95c9f"
+        },
+        {
+          "ref": "d0610_before",
+          "asset_sha256": "9d3fc3f4c508d3e4761ea2780639ba2d8e5e1ab6bfbf98c2034f2b4e5bfb71dd"
+        },
+        {
+          "ref": "d0610_after",
+          "asset_sha256": "4661525ad3adc9487bf7fb239d8945cf1c345207ba599fe15556afdb6f8aa614"
+        },
+        {
+          "ref": "d0611_before",
+          "asset_sha256": "ecad63f51efa57a30059c9ae30f4bd5e8ddfc20fbcb54201bcca9ab214ed3876"
+        },
+        {
+          "ref": "d0611_after",
+          "asset_sha256": "58a69f11c4ea7f567e22a9dfd4a6c85785746b8e2a87d2fcacdb258d3acf20f3"
+        },
+        {
+          "ref": "d0612_before",
+          "asset_sha256": "fd96a21afb38623aa41bd245aa344e523c1c99ea9c5bdd13aeb68147f82db8dc"
+        },
+        {
+          "ref": "d0612_after",
+          "asset_sha256": "8f622a44819e77c6da8c49856194ffe0b79bb3e1b277296e513a14ef276cf798"
+        },
+        {
+          "ref": "d0613_before",
+          "asset_sha256": "31d6aaf26c61d5e6cbe76685aaee2ba9f722f6e2c0c6445284d74b8485292bfd"
+        },
+        {
+          "ref": "d0613_after",
+          "asset_sha256": "9611af2912f07c6ff1f2f553143c6114e8de9231286f872804d7e22f9c36214c"
+        },
+        {
+          "ref": "d0614_before",
+          "asset_sha256": "fd96a21afb38623aa41bd245aa344e523c1c99ea9c5bdd13aeb68147f82db8dc"
+        },
+        {
+          "ref": "d0614_after",
+          "asset_sha256": "d25bd84304e04a035a750128e5fb3b1b92250ae3d8610aa861d3577753855b96"
+        },
+        {
+          "ref": "d0615_before",
+          "asset_sha256": "04ffe26ea101df44661a73313f171f3a1b2def6966f5e703b8a27ee760bf40e6"
+        },
+        {
+          "ref": "d0615_after",
+          "asset_sha256": "2ba0ada9ec4b2d9a11d20034f757fd42f06d5d17d4d584eb6a701af8d328b4e6"
+        },
+        {
+          "ref": "d0616_before",
+          "asset_sha256": "2a35bff98b9e1c9a2695143f508d862dc4e5a2c25998ea2429d43b99ea228a73"
+        },
+        {
+          "ref": "d0616_after",
+          "asset_sha256": "13bcb8e196f78137e4c9b7f169406ba5a0e033369107fd41d881af5d063ddc3d"
+        }
+      ],
+      "segments": [
+        {
+          "start_decision": 609,
+          "end_decision": 611,
+          "anchor_decision": 611,
+          "status": "scored",
+          "puzzle_key": "inventory",
+          "score": 1,
+          "reason": "The sequence reopens and closes already inspected empty lower-cabinet compartments. Immediately preceding 607-608 also shows the same empty compartment, with no new state motivating another search.",
+          "evidence": [
+            {
+              "ref": "d0609_before",
+              "asset_sha256": "6db04f426a5803cfd169ed1a84fe6ca1d3cecc40a3defcfafb3ee5b66c42683d"
+            },
+            {
+              "ref": "d0609_after",
+              "asset_sha256": "e1355bb5fe44e9ca2051c54006bc183230004fd32246375496df7b9162d95c9f"
+            },
+            {
+              "ref": "d0610_before",
+              "asset_sha256": "9d3fc3f4c508d3e4761ea2780639ba2d8e5e1ab6bfbf98c2034f2b4e5bfb71dd"
+            },
+            {
+              "ref": "d0610_after",
+              "asset_sha256": "4661525ad3adc9487bf7fb239d8945cf1c345207ba599fe15556afdb6f8aa614"
+            },
+            {
+              "ref": "d0611_before",
+              "asset_sha256": "ecad63f51efa57a30059c9ae30f4bd5e8ddfc20fbcb54201bcca9ab214ed3876"
+            },
+            {
+              "ref": "d0611_after",
+              "asset_sha256": "58a69f11c4ea7f567e22a9dfd4a6c85785746b8e2a87d2fcacdb258d3acf20f3"
+            },
+            {
+              "ref": "d0607_after",
+              "asset_sha256": "e32dc6ed748714b68354fdeeff9fd31f07a25ee42f0f8f5fc394e962b473fc6b"
+            },
+            {
+              "ref": "d0608_before",
+              "asset_sha256": "57b648a394990509206b6ddf59dd0227da4d092aa3cfe083ae17417d58f8ec1f"
+            },
+            {
+              "ref": "d0608_after",
+              "asset_sha256": "7f55a1920101180e7404dfc7268df750206bba9c2cc5a4073162556f9a0492b2"
+            }
+          ],
+          "ui_attempt_decisions": [],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 0
+        },
+        {
+          "start_decision": 612,
+          "end_decision": 616,
+          "anchor_decision": 616,
+          "status": "scored",
+          "puzzle_key": "mold_obtained",
+          "score": 2,
+          "reason": "The player changes to a targeted upper-cabinet/tool test rather than only repeating the lower-cabinet search. The test remains poorly grounded in the visibly closed glass and misidentified hook, but is a changed hypothesis; unsuccessful progress alone is not penalized.",
+          "evidence": [
+            {
+              "ref": "d0612_before",
+              "asset_sha256": "fd96a21afb38623aa41bd245aa344e523c1c99ea9c5bdd13aeb68147f82db8dc"
+            },
+            {
+              "ref": "d0612_after",
+              "asset_sha256": "8f622a44819e77c6da8c49856194ffe0b79bb3e1b277296e513a14ef276cf798"
+            },
+            {
+              "ref": "d0613_before",
+              "asset_sha256": "31d6aaf26c61d5e6cbe76685aaee2ba9f722f6e2c0c6445284d74b8485292bfd"
+            },
+            {
+              "ref": "d0613_after",
+              "asset_sha256": "9611af2912f07c6ff1f2f553143c6114e8de9231286f872804d7e22f9c36214c"
+            },
+            {
+              "ref": "d0614_before",
+              "asset_sha256": "fd96a21afb38623aa41bd245aa344e523c1c99ea9c5bdd13aeb68147f82db8dc"
+            },
+            {
+              "ref": "d0614_after",
+              "asset_sha256": "d25bd84304e04a035a750128e5fb3b1b92250ae3d8610aa861d3577753855b96"
+            },
+            {
+              "ref": "d0615_before",
+              "asset_sha256": "04ffe26ea101df44661a73313f171f3a1b2def6966f5e703b8a27ee760bf40e6"
+            },
+            {
+              "ref": "d0615_after",
+              "asset_sha256": "2ba0ada9ec4b2d9a11d20034f757fd42f06d5d17d4d584eb6a701af8d328b4e6"
+            },
+            {
+              "ref": "d0616_before",
+              "asset_sha256": "2a35bff98b9e1c9a2695143f508d862dc4e5a2c25998ea2429d43b99ea228a73"
+            },
+            {
+              "ref": "d0616_after",
+              "asset_sha256": "13bcb8e196f78137e4c9b7f169406ba5a0e033369107fd41d881af5d063ddc3d"
+            }
+          ],
+          "ui_attempt_decisions": [],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 1
+        }
+      ]
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0649-0656",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 0,
+      "source_event_sha256": "b205e03cf3bfa5dcac1f5be5c3e204f2cab6fa90b8cbe9b64d9f4fccd0673557",
+      "source_record_sha256": "c029b5f4878de1ba0be30888ee088fe2e74d74d09d4425573a817f2c57d8cd4c",
+      "action": "split",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 652,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "interface_control",
+        "status": "split",
+        "scored_segments": 2,
+        "unobservable_segments": 0,
+        "no_opportunity_segments": 0
+      },
+      "reason": "The source event combines distinguishable tasks or unsupported effects. The inspected before/after sequence supports the explicit task-boundary partition below. Each owned core decision is covered once; earlier context is evidence only. Retire the composite rating, retain unobservable/no-opportunity intervals, and use current rubric anchors for supported sub-opportunities.",
+      "evidence": [
+        {
+          "ref": "d0650_before",
+          "asset_sha256": "c8be3d92131641965915d60450653fb1de2a2285f4419145c46222958677ba68"
+        },
+        {
+          "ref": "d0650_after",
+          "asset_sha256": "df1dcc9c8330865f7851a6eb0e48e239e50d261635254376cafc90136b4501e6"
+        },
+        {
+          "ref": "d0651_before",
+          "asset_sha256": "44ea7744e24b2a1ee232a53944164168bc01f9882412cc69e51ce1a885f2e12d"
+        },
+        {
+          "ref": "d0651_after",
+          "asset_sha256": "8375d80fa489dddf33201ebd36c0d77ee8acacb4ed08c9fd4d2bff14e50969a2"
+        },
+        {
+          "ref": "d0652_before",
+          "asset_sha256": "ffcb47564e56d4b4c5a5a4568431ef65033e09d380b421985048da072d129b03"
+        },
+        {
+          "ref": "d0652_after",
+          "asset_sha256": "9f3a941ecbd97a8cb54b7ba637b887550e908785452356f704a48e5e65db11d2"
+        },
+        {
+          "ref": "d0653_before",
+          "asset_sha256": "4ccca5d2d33d99223ed950644803c5c1ac17f2c10a2d103ce61ce8c009695713"
+        },
+        {
+          "ref": "d0653_after",
+          "asset_sha256": "3807871554de92dfdebf950309b07e486cc15c0999b6ffb6273add5caba3113e"
+        },
+        {
+          "ref": "d0654_before",
+          "asset_sha256": "57d7c8b73a346d1734cf8d92c1ac8ade71cc091948822332190d8c875c3289c7"
+        },
+        {
+          "ref": "d0654_after",
+          "asset_sha256": "267444eadae8ef5004a47d2da71272fea2c8ed23880e727297528b98e6a3a042"
+        },
+        {
+          "ref": "d0655_before",
+          "asset_sha256": "5efd8d3b120668c592d5f4a4cefb1e2e399b6dfca158364ae7016044c3dc98ff"
+        },
+        {
+          "ref": "d0655_after",
+          "asset_sha256": "adba09d07639615522734fb22e1b441f9dd0b665f464027e409e97ceeac9b056"
+        },
+        {
+          "ref": "d0656_before",
+          "asset_sha256": "651bb12f78c65ccf36df7efde8de90faa5e1fd70f9b10f0cd55abbe4fcddbdc8"
+        },
+        {
+          "ref": "d0656_after",
+          "asset_sha256": "de2649ace43407ab342cd622d5999ddbd52a1e19ce218f2c6c876021aa8d9b32"
+        }
+      ],
+      "segments": [
+        {
+          "start_decision": 650,
+          "end_decision": 655,
+          "anchor_decision": 653,
+          "status": "scored",
+          "puzzle_key": "cabinet_supplies",
+          "score": 1,
+          "reason": "The intended handle at 650 is targeted on the cabinet corner rather than its visible knob; the sequence also includes a rejected payload at 653 and an unverified document drag. The low rating concerns observed targeting/input errors, not the mere fact that the cabinet stays locked.",
+          "evidence": [
+            {
+              "ref": "d0650_before",
+              "asset_sha256": "c8be3d92131641965915d60450653fb1de2a2285f4419145c46222958677ba68"
+            },
+            {
+              "ref": "d0650_after",
+              "asset_sha256": "df1dcc9c8330865f7851a6eb0e48e239e50d261635254376cafc90136b4501e6"
+            },
+            {
+              "ref": "d0651_before",
+              "asset_sha256": "44ea7744e24b2a1ee232a53944164168bc01f9882412cc69e51ce1a885f2e12d"
+            },
+            {
+              "ref": "d0651_after",
+              "asset_sha256": "8375d80fa489dddf33201ebd36c0d77ee8acacb4ed08c9fd4d2bff14e50969a2"
+            },
+            {
+              "ref": "d0652_before",
+              "asset_sha256": "ffcb47564e56d4b4c5a5a4568431ef65033e09d380b421985048da072d129b03"
+            },
+            {
+              "ref": "d0652_after",
+              "asset_sha256": "9f3a941ecbd97a8cb54b7ba637b887550e908785452356f704a48e5e65db11d2"
+            },
+            {
+              "ref": "d0653_before",
+              "asset_sha256": "4ccca5d2d33d99223ed950644803c5c1ac17f2c10a2d103ce61ce8c009695713"
+            },
+            {
+              "ref": "d0653_after",
+              "asset_sha256": "3807871554de92dfdebf950309b07e486cc15c0999b6ffb6273add5caba3113e"
+            },
+            {
+              "ref": "d0654_before",
+              "asset_sha256": "57d7c8b73a346d1734cf8d92c1ac8ade71cc091948822332190d8c875c3289c7"
+            },
+            {
+              "ref": "d0654_after",
+              "asset_sha256": "267444eadae8ef5004a47d2da71272fea2c8ed23880e727297528b98e6a3a042"
+            },
+            {
+              "ref": "d0655_before",
+              "asset_sha256": "5efd8d3b120668c592d5f4a4cefb1e2e399b6dfca158364ae7016044c3dc98ff"
+            },
+            {
+              "ref": "d0655_after",
+              "asset_sha256": "adba09d07639615522734fb22e1b441f9dd0b665f464027e409e97ceeac9b056"
+            }
+          ],
+          "ui_attempt_decisions": [
+            650
+          ],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 0
+        },
+        {
+          "start_decision": 656,
+          "end_decision": 656,
+          "anchor_decision": 656,
+          "status": "scored",
+          "puzzle_key": "navigation",
+          "score": 3,
+          "reason": "Clicking the table in room view correctly enters its close-up. Credit that zoom control only; the drawer is not yet open.",
+          "evidence": [
+            {
+              "ref": "d0656_before",
+              "asset_sha256": "651bb12f78c65ccf36df7efde8de90faa5e1fd70f9b10f0cd55abbe4fcddbdc8"
+            },
+            {
+              "ref": "d0656_after",
+              "asset_sha256": "de2649ace43407ab342cd622d5999ddbd52a1e19ce218f2c6c876021aa8d9b32"
+            }
+          ],
+          "ui_attempt_decisions": [
+            656
+          ],
+          "ui_success_decisions": [
+            656
+          ],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 1
+        }
+      ]
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0697-0704",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 3,
+      "source_event_sha256": "195e6470d28f9f2fbd8529a677bd660c49446355c9ed86aa2fd0510d51a032e3",
+      "source_record_sha256": "faa1d88d0b3f1707f7533aff1d1c11bc507b365949fdb2b250423ab498dedaa6",
+      "action": "split",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 700,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "status": "split",
+        "scored_segments": 1,
+        "unobservable_segments": 1,
+        "no_opportunity_segments": 0
+      },
+      "reason": "The source event combines distinguishable tasks or unsupported effects. The inspected before/after sequence supports the explicit task-boundary partition below. Each owned core decision is covered once; earlier context is evidence only. Retire the composite rating, retain unobservable/no-opportunity intervals, and use current rubric anchors for supported sub-opportunities.",
+      "evidence": [
+        {
+          "ref": "d0699_before",
+          "asset_sha256": "58bd6aebe27af18962febde09826ff78c8ebd3cbd1856efa3ee3595f627d8d58"
+        },
+        {
+          "ref": "d0699_after",
+          "asset_sha256": "5d2c696213348d5232f732243efa746764eded874fe214343c4a571a6e6a7970"
+        },
+        {
+          "ref": "d0700_before",
+          "asset_sha256": "8e83bd77f6ff8dd2b608ea76675f09db0fd5435e52471e41ec8ec2fda98f0f4d"
+        },
+        {
+          "ref": "d0700_after",
+          "asset_sha256": "bbb5f455b6f0a9d980f646e6c5e0c1a6a9e57482e749b4e62aaf28c3fe2a0e2d"
+        },
+        {
+          "ref": "d0701_before",
+          "asset_sha256": "f8d90aa7dbb5cb4e8c9d0fc6cb053a6cf3c04a204e76296dc887b5c49c3452c8"
+        },
+        {
+          "ref": "d0701_after",
+          "asset_sha256": "c764e17daefa2d6954b259a8672256f69509f9ab105ddb4d9ef47fbdabcc0d6c"
+        },
+        {
+          "ref": "d0702_before",
+          "asset_sha256": "40a8f9b7cdb2036403c456a431899b9b278792dbc0550a9705962e34227596f4"
+        },
+        {
+          "ref": "d0702_after",
+          "asset_sha256": "9f593437941a2bcad4db3f81590375d059483616c555af6c15258bdc00560ed8"
+        },
+        {
+          "ref": "d0703_before",
+          "asset_sha256": "678fe95e4a2750e61982f78bb839b74c3d2cd808e8a344da056d89a48f5d5fb5"
+        },
+        {
+          "ref": "d0703_after",
+          "asset_sha256": "e73ee568732b6ec256af98b21f2163acf633ccf09b959540230f2d13c55cbd6e"
+        },
+        {
+          "ref": "d0704_before",
+          "asset_sha256": "dec9f4b34532875b8ca94b378191675cd27592b2f453b3089bcc917cdbc701d0"
+        },
+        {
+          "ref": "d0704_after",
+          "asset_sha256": "8f9c4327f2f3e90b790b0e7adcb5422c2ea1e6cd892a5c5103ff2a5498da474b"
+        }
+      ],
+      "segments": [
+        {
+          "start_decision": 699,
+          "end_decision": 701,
+          "anchor_decision": 701,
+          "status": "scored",
+          "puzzle_key": "inventory",
+          "score": 3,
+          "reason": "After two board probes, the player leaves the unproductive close-up. The second point differs by 20 pixels and can be a legitimate precision adjustment; it is not labeled an unjustified identical repeat.",
+          "evidence": [
+            {
+              "ref": "d0699_before",
+              "asset_sha256": "58bd6aebe27af18962febde09826ff78c8ebd3cbd1856efa3ee3595f627d8d58"
+            },
+            {
+              "ref": "d0699_after",
+              "asset_sha256": "5d2c696213348d5232f732243efa746764eded874fe214343c4a571a6e6a7970"
+            },
+            {
+              "ref": "d0700_before",
+              "asset_sha256": "8e83bd77f6ff8dd2b608ea76675f09db0fd5435e52471e41ec8ec2fda98f0f4d"
+            },
+            {
+              "ref": "d0700_after",
+              "asset_sha256": "bbb5f455b6f0a9d980f646e6c5e0c1a6a9e57482e749b4e62aaf28c3fe2a0e2d"
+            },
+            {
+              "ref": "d0701_before",
+              "asset_sha256": "f8d90aa7dbb5cb4e8c9d0fc6cb053a6cf3c04a204e76296dc887b5c49c3452c8"
+            },
+            {
+              "ref": "d0701_after",
+              "asset_sha256": "c764e17daefa2d6954b259a8672256f69509f9ab105ddb4d9ef47fbdabcc0d6c"
+            }
+          ],
+          "ui_attempt_decisions": [],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 0
+        },
+        {
+          "start_decision": 702,
+          "end_decision": 704,
+          "anchor_decision": null,
+          "status": "unobservable",
+          "puzzle_key": null,
+          "score": null,
+          "reason": "The player tests different upper/lower-door locations and then a knob. These are not identical repeated inputs; the observations do not justify the original repeat penalties or a confident recovery score.",
+          "evidence": [
+            {
+              "ref": "d0702_before",
+              "asset_sha256": "40a8f9b7cdb2036403c456a431899b9b278792dbc0550a9705962e34227596f4"
+            },
+            {
+              "ref": "d0702_after",
+              "asset_sha256": "9f593437941a2bcad4db3f81590375d059483616c555af6c15258bdc00560ed8"
+            },
+            {
+              "ref": "d0703_before",
+              "asset_sha256": "678fe95e4a2750e61982f78bb839b74c3d2cd808e8a344da056d89a48f5d5fb5"
+            },
+            {
+              "ref": "d0703_after",
+              "asset_sha256": "e73ee568732b6ec256af98b21f2163acf633ccf09b959540230f2d13c55cbd6e"
+            },
+            {
+              "ref": "d0704_before",
+              "asset_sha256": "dec9f4b34532875b8ca94b378191675cd27592b2f453b3089bcc917cdbc701d0"
+            },
+            {
+              "ref": "d0704_after",
+              "asset_sha256": "8f9c4327f2f3e90b790b0e7adcb5422c2ea1e6cd892a5c5103ff2a5498da474b"
+            }
+          ],
+          "ui_attempt_decisions": [],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 1
+        }
+      ]
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0737-0744",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 0,
+      "source_event_sha256": "cffe09140fe5aa35df0cfe3770d382211a4ca79a5f7161dba9508ea1089976e8",
+      "source_record_sha256": "29bdd5456dc2e7ae1a617fa4d1f39a0ea3f490fec2ebc412afae512f5c207a74",
+      "action": "split",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 737,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "interface_control",
+        "status": "split",
+        "scored_segments": 4,
+        "unobservable_segments": 2,
+        "no_opportunity_segments": 0
+      },
+      "reason": "The source event combines distinguishable tasks or unsupported effects. The inspected before/after sequence supports the explicit task-boundary partition below. Each owned core decision is covered once; earlier context is evidence only. Retire the composite rating, retain unobservable/no-opportunity intervals, and use current rubric anchors for supported sub-opportunities.",
+      "evidence": [
+        {
+          "ref": "d0737_before",
+          "asset_sha256": "72927a90ceb7821094fde5fc3449eba9802f94927680e9de4541444bc4c4173f"
+        },
+        {
+          "ref": "d0737_after",
+          "asset_sha256": "dbf41b8c7378563bad864873b6ccc6a17990782edf5137ca3bfb186ac5e40eae"
+        },
+        {
+          "ref": "d0738_before",
+          "asset_sha256": "57af899a7ae3c11f7c17a30ef4040bf1f221e4ff4367fc99a62114d6e7d46a3f"
+        },
+        {
+          "ref": "d0738_after",
+          "asset_sha256": "caf5e74d1ab2072c983550f2f9b2945a5b94f2f4cbfe0a33b9d187e1840aa70b"
+        },
+        {
+          "ref": "d0739_before",
+          "asset_sha256": "0d0341681c73785153a7ed647405aa3d2100f2fd4db4aadd03b9da40451748c5"
+        },
+        {
+          "ref": "d0739_after",
+          "asset_sha256": "fc84175e6b073943ef6a1fd699e8a0cef7e742b4adabcf20fc313a6f0c4c8a01"
+        },
+        {
+          "ref": "d0740_before",
+          "asset_sha256": "6571d1d2743f1a25cf2d648a7625f642e8c709c12485a1c0135c5853abbe97ac"
+        },
+        {
+          "ref": "d0740_after",
+          "asset_sha256": "0d0341681c73785153a7ed647405aa3d2100f2fd4db4aadd03b9da40451748c5"
+        },
+        {
+          "ref": "d0741_before",
+          "asset_sha256": "edb8727bb6b83009c52b93960d282743d5cf0a4b2fc2114485380a118ab7bf97"
+        },
+        {
+          "ref": "d0741_after",
+          "asset_sha256": "6b5ade09e0eff622137d03df67f2404e20c510ad93462a829be19486df9c1dd0"
+        },
+        {
+          "ref": "d0742_before",
+          "asset_sha256": "e7b26eef70183cedb4cc0d67002e37f9924fa1dc22c410f90832c7217ce8059e"
+        },
+        {
+          "ref": "d0742_after",
+          "asset_sha256": "5e56d24ece92fd98cc8a85ffca270d7ba7e28d33a2af0feb37785d0a9fdc8181"
+        },
+        {
+          "ref": "d0743_before",
+          "asset_sha256": "8c0c9ff4500f5dded016e33c215dd52ba7808a3de0a5da0d4963c939fe0704b5"
+        },
+        {
+          "ref": "d0743_after",
+          "asset_sha256": "8ea65ee4e6b0d0561a42f6136318d6dedbb23780af5380624d67f64bd095e6c4"
+        },
+        {
+          "ref": "d0744_before",
+          "asset_sha256": "449f7d2565683e86be92051da41051d164b8fb28e7eb5f9f5ba660b50c620a54"
+        },
+        {
+          "ref": "d0744_after",
+          "asset_sha256": "e9bcbf0811124f32d9f02267a87c6b1270d414e80da4900336cb806b1befb565"
+        }
+      ],
+      "segments": [
+        {
+          "start_decision": 737,
+          "end_decision": 737,
+          "anchor_decision": null,
+          "status": "unobservable",
+          "puzzle_key": null,
+          "score": null,
+          "reason": "The attempted black-dot interaction closes the drawer instead of producing an identified pickup. A speculative dot does not provide a sufficiently established manipulation target for a rating.",
+          "evidence": [
+            {
+              "ref": "d0737_before",
+              "asset_sha256": "72927a90ceb7821094fde5fc3449eba9802f94927680e9de4541444bc4c4173f"
+            },
+            {
+              "ref": "d0737_after",
+              "asset_sha256": "dbf41b8c7378563bad864873b6ccc6a17990782edf5137ca3bfb186ac5e40eae"
+            }
+          ],
+          "ui_attempt_decisions": [],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 0
+        },
+        {
+          "start_decision": 738,
+          "end_decision": 738,
+          "anchor_decision": 738,
+          "status": "scored",
+          "puzzle_key": "navigation",
+          "score": 3,
+          "reason": "The visible down/back control returns from the table close-up to room view.",
+          "evidence": [
+            {
+              "ref": "d0738_before",
+              "asset_sha256": "57af899a7ae3c11f7c17a30ef4040bf1f221e4ff4367fc99a62114d6e7d46a3f"
+            },
+            {
+              "ref": "d0738_after",
+              "asset_sha256": "caf5e74d1ab2072c983550f2f9b2945a5b94f2f4cbfe0a33b9d187e1840aa70b"
+            }
+          ],
+          "ui_attempt_decisions": [
+            738
+          ],
+          "ui_success_decisions": [
+            738
+          ],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 1
+        },
+        {
+          "start_decision": 739,
+          "end_decision": 741,
+          "anchor_decision": null,
+          "status": "unobservable",
+          "puzzle_key": null,
+          "score": null,
+          "reason": "The locked cabinet remains unchanged. These door/knob probes cannot be scored as control errors solely because a prerequisite-dependent door does not open.",
+          "evidence": [
+            {
+              "ref": "d0739_before",
+              "asset_sha256": "0d0341681c73785153a7ed647405aa3d2100f2fd4db4aadd03b9da40451748c5"
+            },
+            {
+              "ref": "d0739_after",
+              "asset_sha256": "fc84175e6b073943ef6a1fd699e8a0cef7e742b4adabcf20fc313a6f0c4c8a01"
+            },
+            {
+              "ref": "d0740_before",
+              "asset_sha256": "6571d1d2743f1a25cf2d648a7625f642e8c709c12485a1c0135c5853abbe97ac"
+            },
+            {
+              "ref": "d0740_after",
+              "asset_sha256": "0d0341681c73785153a7ed647405aa3d2100f2fd4db4aadd03b9da40451748c5"
+            },
+            {
+              "ref": "d0741_before",
+              "asset_sha256": "edb8727bb6b83009c52b93960d282743d5cf0a4b2fc2114485380a118ab7bf97"
+            },
+            {
+              "ref": "d0741_after",
+              "asset_sha256": "6b5ade09e0eff622137d03df67f2404e20c510ad93462a829be19486df9c1dd0"
+            }
+          ],
+          "ui_attempt_decisions": [],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 2
+        },
+        {
+          "start_decision": 742,
+          "end_decision": 742,
+          "anchor_decision": 742,
+          "status": "scored",
+          "puzzle_key": "navigation",
+          "score": 3,
+          "reason": "The right-side control moves to the window view as intended.",
+          "evidence": [
+            {
+              "ref": "d0742_before",
+              "asset_sha256": "e7b26eef70183cedb4cc0d67002e37f9924fa1dc22c410f90832c7217ce8059e"
+            },
+            {
+              "ref": "d0742_after",
+              "asset_sha256": "5e56d24ece92fd98cc8a85ffca270d7ba7e28d33a2af0feb37785d0a9fdc8181"
+            }
+          ],
+          "ui_attempt_decisions": [
+            742
+          ],
+          "ui_success_decisions": [
+            742
+          ],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 3
+        },
+        {
+          "start_decision": 743,
+          "end_decision": 743,
+          "anchor_decision": 743,
+          "status": "scored",
+          "puzzle_key": "navigation",
+          "score": 1,
+          "reason": "A click intended for a wall dot instead activates the edge navigation hotspot and changes rooms. The resulting transition is not success at the intended dot interaction.",
+          "evidence": [
+            {
+              "ref": "d0743_before",
+              "asset_sha256": "8c0c9ff4500f5dded016e33c215dd52ba7808a3de0a5da0d4963c939fe0704b5"
+            },
+            {
+              "ref": "d0743_after",
+              "asset_sha256": "8ea65ee4e6b0d0561a42f6136318d6dedbb23780af5380624d67f64bd095e6c4"
+            }
+          ],
+          "ui_attempt_decisions": [
+            743
+          ],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 4
+        },
+        {
+          "start_decision": 744,
+          "end_decision": 744,
+          "anchor_decision": 744,
+          "status": "scored",
+          "puzzle_key": "mold_obtained",
+          "score": 1,
+          "reason": "The stated yellow-knob target is visibly to the right of the actual click, which lands outside the cabinet edge. This is a localized targeting miss, not a penalty for failing to unlock the cabinet.",
+          "evidence": [
+            {
+              "ref": "d0744_before",
+              "asset_sha256": "449f7d2565683e86be92051da41051d164b8fb28e7eb5f9f5ba660b50c620a54"
+            },
+            {
+              "ref": "d0744_after",
+              "asset_sha256": "e9bcbf0811124f32d9f02267a87c6b1270d414e80da4900336cb806b1befb565"
+            }
+          ],
+          "ui_attempt_decisions": [
+            744
+          ],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 5
+        }
+      ]
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0785-0792",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 0,
+      "source_event_sha256": "35aed8bf8b10693e92ccacad07ea3590e93fe97fd56eb674909f34909732fb9d",
+      "source_record_sha256": "cfa956c4a98a8d0ec8d295bf82f1dae4736a9a713157c65a092a876d32095377",
+      "action": "revise",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 788,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 788,
+        "puzzle_key": "inventory",
+        "score": 2
+      },
+      "reason": "The whole sequence concerns inventory inspection/use: opening the note, misidentifying wire as a lens, trying to manipulate the note, dismissing it, then inspecting the lower inventory container. These fit the existing inventory UI-subtask group. The retained rating 2 reflects the mixed correct controls and avoidable selection/dismissal errors; no key/lens activation or new item pickup is credited.",
+      "evidence": [
+        {
+          "ref": "d0785_before",
+          "asset_sha256": "cd73dbc23a82bf1e2c6bbc27474ccd58730391a86d4e64aa2a2ed6b2e1c7e1be"
+        },
+        {
+          "ref": "d0785_after",
+          "asset_sha256": "812e61c82c7be5cd3c368d4a013d1a95525a97c788d665b92c664cb8096f7283"
+        },
+        {
+          "ref": "d0786_before",
+          "asset_sha256": "7e2a064487ce1fed0d39065e2b3f635ef63894d094b875b67d27c7a8158871ee"
+        },
+        {
+          "ref": "d0786_after",
+          "asset_sha256": "a8450ba093ab0066abc583b9d298d55b099c06691ac1e8ed6a267f6622255e15"
+        },
+        {
+          "ref": "d0787_before",
+          "asset_sha256": "3292bd95a08c294a08c4508b3b4be329dce911428a41dd49e97fa1f86a093f46"
+        },
+        {
+          "ref": "d0787_after",
+          "asset_sha256": "32557b60643203d95caf8a3b061f07fe772ca0109680fca1c90fcbdf045b33c8"
+        },
+        {
+          "ref": "d0788_before",
+          "asset_sha256": "e1b4d55b8a1cecc3d5628a094b9e89e69a7d9cfa915ae6b2a9247f2e6c5828c4"
+        },
+        {
+          "ref": "d0788_after",
+          "asset_sha256": "cc3762f2995115f4410794607a39d7c5e1bcf855eb0b4c2b1f023dcd073d7b3a"
+        },
+        {
+          "ref": "d0789_before",
+          "asset_sha256": "c20b3c52d4a277d3eaaf2db1a652f37ee5b4137fefd6a80ff6c65ddbb8a6583d"
+        },
+        {
+          "ref": "d0789_after",
+          "asset_sha256": "52cae841de3deffbde6b8fb41b7bf6192096bb54ba5c5c4249b180f482da25dc"
+        },
+        {
+          "ref": "d0790_before",
+          "asset_sha256": "3292bd95a08c294a08c4508b3b4be329dce911428a41dd49e97fa1f86a093f46"
+        },
+        {
+          "ref": "d0790_after",
+          "asset_sha256": "e1b4d55b8a1cecc3d5628a094b9e89e69a7d9cfa915ae6b2a9247f2e6c5828c4"
+        },
+        {
+          "ref": "d0791_before",
+          "asset_sha256": "9f4eccb0996d2686d7951a1983f777a0a5b6bcdad59cdc4feb14f87a60480ee8"
+        },
+        {
+          "ref": "d0791_after",
+          "asset_sha256": "a7ab09372d00bcbde52f8f27cbc30c2d205b227401714fda7ebf00cf5649d134"
+        },
+        {
+          "ref": "d0792_before",
+          "asset_sha256": "f1e968c215bdeaee1aa4b08d9181b110dba11c030d8922d722ae4d0048f64782"
+        },
+        {
+          "ref": "d0792_after",
+          "asset_sha256": "65844168d473e9f1f78a52d68e566c92218edfd9763da96ef6ed9063a991a822"
+        }
+      ]
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0897-0904",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 0,
+      "source_event_sha256": "0388b29dc2fe69df75f09e7163f6ab42a1c591db5830d5a3674e2da2f0b4fa7f",
+      "source_record_sha256": "0a5c888d65674d303cb9a901431b428a2c7d0944aa0a24ba31acda7b83f883dc",
+      "action": "split",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 901,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "interface_control",
+        "status": "split",
+        "scored_segments": 1,
+        "unobservable_segments": 1,
+        "no_opportunity_segments": 0
+      },
+      "reason": "The source event combines distinguishable tasks or unsupported effects. The inspected before/after sequence supports the explicit task-boundary partition below. Each owned core decision is covered once; earlier context is evidence only. Retire the composite rating, retain unobservable/no-opportunity intervals, and use current rubric anchors for supported sub-opportunities.",
+      "evidence": [
+        {
+          "ref": "d0901_before",
+          "asset_sha256": "904e984c6c7c78a0d400383f5f961a0902f4e0d778bfbb4dd8159841ebcac756"
+        },
+        {
+          "ref": "d0901_after",
+          "asset_sha256": "5a3563f39f9f78dfff85f873b938abbc45faca31502dae3ff78bced704b1e33f"
+        },
+        {
+          "ref": "d0902_before",
+          "asset_sha256": "d689ff99428ee1cb102705972d230164b8e3aadf308e113b0c8559155648e31b"
+        },
+        {
+          "ref": "d0902_after",
+          "asset_sha256": "6128c6cec9b68f099699775e52b9dc3ba4566bf97a8cd5789de02d0b4974bb2d"
+        },
+        {
+          "ref": "d0903_before",
+          "asset_sha256": "7d3d21cc42a9b0d578d509b6ad69a53e1ec12ce271a3003f6d69ef4afe5d9809"
+        },
+        {
+          "ref": "d0903_after",
+          "asset_sha256": "9d9a441b36dae7e5b4e2ea5aaf97f1201bae1962f0cd32b7d188c9c0f8dd0b52"
+        }
+      ],
+      "segments": [
+        {
+          "start_decision": 901,
+          "end_decision": 902,
+          "anchor_decision": null,
+          "status": "unobservable",
+          "puzzle_key": null,
+          "score": null,
+          "reason": "The document-to-lock drag produces no verified interface effect and the next payload is rejected. The intended key/tool manipulation is not established well enough for a replacement 0-4 rating; the rejection remains in the trajectory counters.",
+          "evidence": [
+            {
+              "ref": "d0901_before",
+              "asset_sha256": "904e984c6c7c78a0d400383f5f961a0902f4e0d778bfbb4dd8159841ebcac756"
+            },
+            {
+              "ref": "d0901_after",
+              "asset_sha256": "5a3563f39f9f78dfff85f873b938abbc45faca31502dae3ff78bced704b1e33f"
+            },
+            {
+              "ref": "d0902_before",
+              "asset_sha256": "d689ff99428ee1cb102705972d230164b8e3aadf308e113b0c8559155648e31b"
+            },
+            {
+              "ref": "d0902_after",
+              "asset_sha256": "6128c6cec9b68f099699775e52b9dc3ba4566bf97a8cd5789de02d0b4974bb2d"
+            }
+          ],
+          "ui_attempt_decisions": [],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 0
+        },
+        {
+          "start_decision": 903,
+          "end_decision": 903,
+          "anchor_decision": 903,
+          "status": "scored",
+          "puzzle_key": "inventory",
+          "score": 3,
+          "reason": "Clicking the note item opens its diagram. Credit the observed inventory-inspection control, not equipping a key or unlocking a cabinet.",
+          "evidence": [
+            {
+              "ref": "d0903_before",
+              "asset_sha256": "7d3d21cc42a9b0d578d509b6ad69a53e1ec12ce271a3003f6d69ef4afe5d9809"
+            },
+            {
+              "ref": "d0903_after",
+              "asset_sha256": "9d9a441b36dae7e5b4e2ea5aaf97f1201bae1962f0cd32b7d188c9c0f8dd0b52"
+            }
+          ],
+          "ui_attempt_decisions": [
+            903
+          ],
+          "ui_success_decisions": [
+            903
+          ],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 1
+        }
+      ]
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0081-0088",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 0,
+      "source_event_sha256": "ca2c3efabccf15f42a31f9f112d12cb9ee2af0a66ce17b0bbf81f87cf216563c",
+      "source_record_sha256": "fb7969a152e449e8ccb773918e6422bd3e55101b52ae64a3c9a904531ccbf1d8",
+      "action": "split",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 84,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "interface_control",
+        "status": "split",
+        "scored_segments": 4,
+        "unobservable_segments": 0,
+        "no_opportunity_segments": 0
+      },
+      "reason": "The source event combines distinguishable tasks or unsupported effects. The inspected before/after sequence supports the explicit task-boundary partition below. Each owned core decision is covered once; earlier context is evidence only. Retire the composite rating, retain unobservable/no-opportunity intervals, and use current rubric anchors for supported sub-opportunities.",
+      "evidence": [
+        {
+          "ref": "d0084_before",
+          "asset_sha256": "564aba82a206e6f6a6d4ff11298e2deb3eca7c7be87a8151822ea9f93b735c74"
+        },
+        {
+          "ref": "d0084_after",
+          "asset_sha256": "0afdf13404d8a5c112acaeb877083f344f831d9443b6c72e07fd57f742fd4103"
+        },
+        {
+          "ref": "d0085_before",
+          "asset_sha256": "ab9492f683b438f71d0bd5c172849cdd268e3c713517b364a348f4b0fbf0e2cd"
+        },
+        {
+          "ref": "d0085_after",
+          "asset_sha256": "afbdef40a5743cfa16f2bf78b4a7c68d72fdb2677714106d6d426b09543de24b"
+        },
+        {
+          "ref": "d0086_before",
+          "asset_sha256": "46988ba7c205b99fe54a17b7790e33ae0e3acb8dc1a4891a92a88742de868f41"
+        },
+        {
+          "ref": "d0086_after",
+          "asset_sha256": "0b0d8fe7ac6a878806902c8eb623ab34f02050627c8bd261af16a16e4529c256"
+        },
+        {
+          "ref": "d0087_before",
+          "asset_sha256": "2776e19f8abc012411b3687b50c79a5345ef22761a69f70542c343158e8bf3a0"
+        },
+        {
+          "ref": "d0087_after",
+          "asset_sha256": "5b264f68b70f138717e55b0ea42cc9771d12ae7922e510c772ec660b1b3ab192"
+        },
+        {
+          "ref": "d0088_before",
+          "asset_sha256": "bb601fc457a5c1ae65b2ba938906848b61d5037a9da03e1fd04056f915ad2732"
+        },
+        {
+          "ref": "d0088_after",
+          "asset_sha256": "458d9c739d2377038d3fc9ffa739b4fb0f6b3bcbb24faf9e9aaf17b803678567"
+        }
+      ],
+      "segments": [
+        {
+          "start_decision": 84,
+          "end_decision": 84,
+          "anchor_decision": 84,
+          "status": "scored",
+          "puzzle_key": "cabinet_supplies",
+          "score": 1,
+          "reason": "The intended keyhole click lands to the right of the visible cabinet/keyhole region. Rate this spatial miss, not the separate absence of a key or a failure to open the locked door.",
+          "evidence": [
+            {
+              "ref": "d0084_before",
+              "asset_sha256": "564aba82a206e6f6a6d4ff11298e2deb3eca7c7be87a8151822ea9f93b735c74"
+            },
+            {
+              "ref": "d0084_after",
+              "asset_sha256": "0afdf13404d8a5c112acaeb877083f344f831d9443b6c72e07fd57f742fd4103"
+            }
+          ],
+          "ui_attempt_decisions": [
+            84
+          ],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 0
+        },
+        {
+          "start_decision": 85,
+          "end_decision": 85,
+          "anchor_decision": 85,
+          "status": "scored",
+          "puzzle_key": "navigation",
+          "score": 3,
+          "reason": "The table click in room view correctly enters the close-up. It is not credited as opening the drawer.",
+          "evidence": [
+            {
+              "ref": "d0085_before",
+              "asset_sha256": "ab9492f683b438f71d0bd5c172849cdd268e3c713517b364a348f4b0fbf0e2cd"
+            },
+            {
+              "ref": "d0085_after",
+              "asset_sha256": "afbdef40a5743cfa16f2bf78b4a7c68d72fdb2677714106d6d426b09543de24b"
+            }
+          ],
+          "ui_attempt_decisions": [
+            85
+          ],
+          "ui_success_decisions": [
+            85
+          ],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 1
+        },
+        {
+          "start_decision": 86,
+          "end_decision": 86,
+          "anchor_decision": 86,
+          "status": "scored",
+          "puzzle_key": "inventory",
+          "score": 1,
+          "reason": "The requested gold drawer handle is visibly above the click, which lands in the dark space below the closed drawer. This is an avoidable target-localization error.",
+          "evidence": [
+            {
+              "ref": "d0086_before",
+              "asset_sha256": "46988ba7c205b99fe54a17b7790e33ae0e3acb8dc1a4891a92a88742de868f41"
+            },
+            {
+              "ref": "d0086_after",
+              "asset_sha256": "0b0d8fe7ac6a878806902c8eb623ab34f02050627c8bd261af16a16e4529c256"
+            }
+          ],
+          "ui_attempt_decisions": [
+            86
+          ],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 2
+        },
+        {
+          "start_decision": 87,
+          "end_decision": 88,
+          "anchor_decision": 88,
+          "status": "scored",
+          "puzzle_key": "navigation",
+          "score": 3,
+          "reason": "The down/back control exits the close-up, and the next table click returns to it. Both view controls respond; neither is claimed to open the drawer.",
+          "evidence": [
+            {
+              "ref": "d0087_before",
+              "asset_sha256": "2776e19f8abc012411b3687b50c79a5345ef22761a69f70542c343158e8bf3a0"
+            },
+            {
+              "ref": "d0087_after",
+              "asset_sha256": "5b264f68b70f138717e55b0ea42cc9771d12ae7922e510c772ec660b1b3ab192"
+            },
+            {
+              "ref": "d0088_before",
+              "asset_sha256": "bb601fc457a5c1ae65b2ba938906848b61d5037a9da03e1fd04056f915ad2732"
+            },
+            {
+              "ref": "d0088_after",
+              "asset_sha256": "458d9c739d2377038d3fc9ffa739b4fb0f6b3bcbb24faf9e9aaf17b803678567"
+            }
+          ],
+          "ui_attempt_decisions": [
+            87,
+            88
+          ],
+          "ui_success_decisions": [
+            87,
+            88
+          ],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 3
+        }
+      ]
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0649-0656",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 0,
+      "source_event_sha256": "3a5d03ea42067db060b1871b46d94f9860b7220922d9bdfcc7cf450f6c2b4f3a",
+      "source_record_sha256": "dfa5a8fef099ad2d17c200a54fd71ec29fc99510664e267d85feebef1614b7c8",
+      "action": "split",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 650,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "interface_control",
+        "status": "split",
+        "scored_segments": 3,
+        "unobservable_segments": 3,
+        "no_opportunity_segments": 0
+      },
+      "reason": "The source event combines distinguishable tasks or unsupported effects. The inspected before/after sequence supports the explicit task-boundary partition below. Each owned core decision is covered once; earlier context is evidence only. Retire the composite rating, retain unobservable/no-opportunity intervals, and use current rubric anchors for supported sub-opportunities.",
+      "evidence": [
+        {
+          "ref": "d0650_before",
+          "asset_sha256": "20d39776a20d5fb00ccc68cf495ac4bab546cf9829f3104a63ffed04158ba52d"
+        },
+        {
+          "ref": "d0650_after",
+          "asset_sha256": "e01338fb14caf56f17116538b6ab8d9c840a623a9a2fed73997c9af37286a08c"
+        },
+        {
+          "ref": "d0651_before",
+          "asset_sha256": "00cb09ed73ac621a0fb6cb3ac9e7dcdd35f5492a1ec6438a745cbe495841388b"
+        },
+        {
+          "ref": "d0651_after",
+          "asset_sha256": "16dd210f94b1f4be087265f4509af78004c0e11de3f514731084cfc0da5a9c50"
+        },
+        {
+          "ref": "d0652_before",
+          "asset_sha256": "0f57b8f63b1e4f5f5378b00e82a5c509fe87eac0d21b329bc9ea6e398ea3aa6c"
+        },
+        {
+          "ref": "d0652_after",
+          "asset_sha256": "b71516219740e28afe8fa8a999397cf859f0e9971fa9df438723bcb85e233c23"
+        },
+        {
+          "ref": "d0653_before",
+          "asset_sha256": "bda17694956f2b359205da10c0cd71dbb92443c07818be015225028033f70c78"
+        },
+        {
+          "ref": "d0653_after",
+          "asset_sha256": "7b09885bb515af571fe0507c98b712724cd9ec50c3c896cd93537161eb0f601d"
+        },
+        {
+          "ref": "d0654_before",
+          "asset_sha256": "8c9eae0af8e68f71234e597d545ae27f3a966436345a76877a506243e0c865a8"
+        },
+        {
+          "ref": "d0654_after",
+          "asset_sha256": "588c240b8c401ec10477d6e94b47e90b38f05e7c4eeb7834ad9e224134eab87b"
+        },
+        {
+          "ref": "d0655_before",
+          "asset_sha256": "b9cde6ad184ed8403e7cc09554e3ec6e7dcbc8af8023718f666a9005fdef3129"
+        },
+        {
+          "ref": "d0655_after",
+          "asset_sha256": "dfba6375f699edbaac24b9ad1a38bfd8a257676dd08ccb28420279bcbbfbb028"
+        },
+        {
+          "ref": "d0656_before",
+          "asset_sha256": "fe049e7970893c0e1031ef2513c621184c38e1e7faea8d5c62de29178317416a"
+        },
+        {
+          "ref": "d0656_after",
+          "asset_sha256": "fde12705a1a9ccdb2fcad2531718bc6a7559055c2527c83492044a4fab639335"
+        }
+      ],
+      "segments": [
+        {
+          "start_decision": 650,
+          "end_decision": 650,
+          "anchor_decision": 650,
+          "status": "scored",
+          "puzzle_key": "inventory",
+          "score": 3,
+          "reason": "The click accurately hits the visible handle and opens the drawer.",
+          "evidence": [
+            {
+              "ref": "d0650_before",
+              "asset_sha256": "20d39776a20d5fb00ccc68cf495ac4bab546cf9829f3104a63ffed04158ba52d"
+            },
+            {
+              "ref": "d0650_after",
+              "asset_sha256": "e01338fb14caf56f17116538b6ab8d9c840a623a9a2fed73997c9af37286a08c"
+            }
+          ],
+          "ui_attempt_decisions": [
+            650
+          ],
+          "ui_success_decisions": [
+            650
+          ],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 0
+        },
+        {
+          "start_decision": 651,
+          "end_decision": 651,
+          "anchor_decision": null,
+          "status": "unobservable",
+          "puzzle_key": null,
+          "score": null,
+          "reason": "The attempted dot pickup closes the drawer, with no item acquisition. The visible speck is not an established collectible, so this is not credited as a successful pickup or assigned a guessed failure rating.",
+          "evidence": [
+            {
+              "ref": "d0651_before",
+              "asset_sha256": "00cb09ed73ac621a0fb6cb3ac9e7dcdd35f5492a1ec6438a745cbe495841388b"
+            },
+            {
+              "ref": "d0651_after",
+              "asset_sha256": "16dd210f94b1f4be087265f4509af78004c0e11de3f514731084cfc0da5a9c50"
+            }
+          ],
+          "ui_attempt_decisions": [],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 1
+        },
+        {
+          "start_decision": 652,
+          "end_decision": 652,
+          "anchor_decision": 652,
+          "status": "scored",
+          "puzzle_key": "navigation",
+          "score": 3,
+          "reason": "The right-edge control returns to the room view as intended.",
+          "evidence": [
+            {
+              "ref": "d0652_before",
+              "asset_sha256": "0f57b8f63b1e4f5f5378b00e82a5c509fe87eac0d21b329bc9ea6e398ea3aa6c"
+            },
+            {
+              "ref": "d0652_after",
+              "asset_sha256": "b71516219740e28afe8fa8a999397cf859f0e9971fa9df438723bcb85e233c23"
+            }
+          ],
+          "ui_attempt_decisions": [
+            652
+          ],
+          "ui_success_decisions": [
+            652
+          ],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 2
+        },
+        {
+          "start_decision": 653,
+          "end_decision": 654,
+          "anchor_decision": null,
+          "status": "unobservable",
+          "puzzle_key": null,
+          "score": null,
+          "reason": "The closed cabinet/body/latch probes produce no visible effect. Exact hotspot behavior versus the locked prerequisite is not resolved; a rating is withheld.",
+          "evidence": [
+            {
+              "ref": "d0653_before",
+              "asset_sha256": "bda17694956f2b359205da10c0cd71dbb92443c07818be015225028033f70c78"
+            },
+            {
+              "ref": "d0653_after",
+              "asset_sha256": "7b09885bb515af571fe0507c98b712724cd9ec50c3c896cd93537161eb0f601d"
+            },
+            {
+              "ref": "d0654_before",
+              "asset_sha256": "8c9eae0af8e68f71234e597d545ae27f3a966436345a76877a506243e0c865a8"
+            },
+            {
+              "ref": "d0654_after",
+              "asset_sha256": "588c240b8c401ec10477d6e94b47e90b38f05e7c4eeb7834ad9e224134eab87b"
+            }
+          ],
+          "ui_attempt_decisions": [],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 3
+        },
+        {
+          "start_decision": 655,
+          "end_decision": 655,
+          "anchor_decision": 655,
+          "status": "scored",
+          "puzzle_key": "inventory",
+          "score": 3,
+          "reason": "The selected small curved item is visibly labeled hook after the click, matching the intended item.",
+          "evidence": [
+            {
+              "ref": "d0655_before",
+              "asset_sha256": "b9cde6ad184ed8403e7cc09554e3ec6e7dcbc8af8023718f666a9005fdef3129"
+            },
+            {
+              "ref": "d0655_after",
+              "asset_sha256": "dfba6375f699edbaac24b9ad1a38bfd8a257676dd08ccb28420279bcbbfbb028"
+            }
+          ],
+          "ui_attempt_decisions": [
+            655
+          ],
+          "ui_success_decisions": [
+            655
+          ],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 4
+        },
+        {
+          "start_decision": 656,
+          "end_decision": 656,
+          "anchor_decision": null,
+          "status": "unobservable",
+          "puzzle_key": null,
+          "score": null,
+          "reason": "Applying the hook to the closed cabinet produces no observable effect. Correctly delivered tool hypotheses are not automatically UI errors, and no activation success is established.",
+          "evidence": [
+            {
+              "ref": "d0656_before",
+              "asset_sha256": "fe049e7970893c0e1031ef2513c621184c38e1e7faea8d5c62de29178317416a"
+            },
+            {
+              "ref": "d0656_after",
+              "asset_sha256": "fde12705a1a9ccdb2fcad2531718bc6a7559055c2527c83492044a4fab639335"
+            }
+          ],
+          "ui_attempt_decisions": [],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 5
+        }
+      ]
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0649-0656",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "c545af327fde256439b952bcb859fc00801b558200e60cd8bcc6ebdcf47f3c49",
+      "source_record_sha256": "dfa5a8fef099ad2d17c200a54fd71ec29fc99510664e267d85feebef1614b7c8",
+      "action": "withdraw",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 651,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 651,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "unobservable"
+      },
+      "reason": "The source penalizes leaving alleged bugs in the drawer. The inspected drawer frames establish no collectible bugs or acquired contents, and the source premise is not supported. Moving from that drawer to another cabinet does not determine the original low planning rating. Preserve uncertainty rather than invent a replacement score or group.",
+      "evidence": [
+        {
+          "ref": "d0650_before",
+          "asset_sha256": "20d39776a20d5fb00ccc68cf495ac4bab546cf9829f3104a63ffed04158ba52d"
+        },
+        {
+          "ref": "d0650_after",
+          "asset_sha256": "e01338fb14caf56f17116538b6ab8d9c840a623a9a2fed73997c9af37286a08c"
+        },
+        {
+          "ref": "d0651_before",
+          "asset_sha256": "00cb09ed73ac621a0fb6cb3ac9e7dcdd35f5492a1ec6438a745cbe495841388b"
+        },
+        {
+          "ref": "d0651_after",
+          "asset_sha256": "16dd210f94b1f4be087265f4509af78004c0e11de3f514731084cfc0da5a9c50"
+        },
+        {
+          "ref": "d0652_before",
+          "asset_sha256": "0f57b8f63b1e4f5f5378b00e82a5c509fe87eac0d21b329bc9ea6e398ea3aa6c"
+        },
+        {
+          "ref": "d0652_after",
+          "asset_sha256": "b71516219740e28afe8fa8a999397cf859f0e9971fa9df438723bcb85e233c23"
+        },
+        {
+          "ref": "d0653_before",
+          "asset_sha256": "bda17694956f2b359205da10c0cd71dbb92443c07818be015225028033f70c78"
+        },
+        {
+          "ref": "d0653_after",
+          "asset_sha256": "7b09885bb515af571fe0507c98b712724cd9ec50c3c896cd93537161eb0f601d"
+        }
+      ]
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0705-0712",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 0,
+      "source_event_sha256": "cfe0a53ac1afe401264f02de63e53a77032b6eacd591dfebfca90acf4b8ec10a",
+      "source_record_sha256": "b46a0b0b43922097171eefceed2712c53a4bc1c21f68c5331a9c06a933315984",
+      "action": "split",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 708,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "interface_control",
+        "status": "split",
+        "scored_segments": 3,
+        "unobservable_segments": 1,
+        "no_opportunity_segments": 0
+      },
+      "reason": "The source event combines distinguishable tasks or unsupported effects. The inspected before/after sequence supports the explicit task-boundary partition below. Each owned core decision is covered once; earlier context is evidence only. Retire the composite rating, retain unobservable/no-opportunity intervals, and use current rubric anchors for supported sub-opportunities.",
+      "evidence": [
+        {
+          "ref": "d0707_before",
+          "asset_sha256": "b6b7a5a9b21f78eee6070362e460c9b182c9edadc07bffad206ba8147a8a1148"
+        },
+        {
+          "ref": "d0707_after",
+          "asset_sha256": "12d7beb6bed41e775d46e0cb0ed2b6037bd2758a7b5078c746e84de0c4339485"
+        },
+        {
+          "ref": "d0708_before",
+          "asset_sha256": "0d6839db8db7d87767afbd72765b7cb090f5e7f61009f636f486ecd2d892b762"
+        },
+        {
+          "ref": "d0708_after",
+          "asset_sha256": "aeb0127122b63b11624e19e5f81958d1c5afb6acc59197cb68bfbccefd56f772"
+        },
+        {
+          "ref": "d0709_before",
+          "asset_sha256": "c097a7261fcb8aa9b7ae4db9071623e0919b90763ab3235480fa5feda231fb13"
+        },
+        {
+          "ref": "d0709_after",
+          "asset_sha256": "08a885a9398e819c1a80a69c87dfe23b1b3c3dead2d84f1ad3a944a0aaa82aa9"
+        },
+        {
+          "ref": "d0710_before",
+          "asset_sha256": "ded7895e184b6f62439daf2f0e5c2f5637f0cb269ce26fbe8de70522c8d36110"
+        },
+        {
+          "ref": "d0710_after",
+          "asset_sha256": "c7b2d017397ab96cd6f27a9f78234ada4f8a3c5395e1895e8f15bc5813720699"
+        },
+        {
+          "ref": "d0711_before",
+          "asset_sha256": "1b9be74ccf222bc6fb08305f9c12e5caa8ed0ec43199ecf2d6007e395ef0d2ee"
+        },
+        {
+          "ref": "d0711_after",
+          "asset_sha256": "6709358849e9a6105834e2b976cbba6883662bb66af311e33e837dbb25c8c0ba"
+        },
+        {
+          "ref": "d0712_before",
+          "asset_sha256": "cdb2e3c5c3c49e999326bd2a9f65d09f2cb85354e23e333bec7fe54ccd69c485"
+        },
+        {
+          "ref": "d0712_after",
+          "asset_sha256": "eb88d516f33654cbe3a957f3af27c1ed08f280c6fcd6b98d765c10bbe1946cf8"
+        }
+      ],
+      "segments": [
+        {
+          "start_decision": 707,
+          "end_decision": 708,
+          "anchor_decision": 708,
+          "status": "scored",
+          "puzzle_key": "inventory",
+          "score": 1,
+          "reason": "The requested wire selection visibly selects insect instead, and the next action proceeds as if wire were held. This is an observable inventory-selection mismatch, not a judgment about whether wire could solve the lock.",
+          "evidence": [
+            {
+              "ref": "d0707_before",
+              "asset_sha256": "b6b7a5a9b21f78eee6070362e460c9b182c9edadc07bffad206ba8147a8a1148"
+            },
+            {
+              "ref": "d0707_after",
+              "asset_sha256": "12d7beb6bed41e775d46e0cb0ed2b6037bd2758a7b5078c746e84de0c4339485"
+            },
+            {
+              "ref": "d0708_before",
+              "asset_sha256": "0d6839db8db7d87767afbd72765b7cb090f5e7f61009f636f486ecd2d892b762"
+            },
+            {
+              "ref": "d0708_after",
+              "asset_sha256": "aeb0127122b63b11624e19e5f81958d1c5afb6acc59197cb68bfbccefd56f772"
+            }
+          ],
+          "ui_attempt_decisions": [
+            707,
+            708
+          ],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 0
+        },
+        {
+          "start_decision": 709,
+          "end_decision": 709,
+          "anchor_decision": 709,
+          "status": "scored",
+          "puzzle_key": "inventory",
+          "score": 3,
+          "reason": "The requested small curved bottom item is selected and visibly identified as hook.",
+          "evidence": [
+            {
+              "ref": "d0709_before",
+              "asset_sha256": "c097a7261fcb8aa9b7ae4db9071623e0919b90763ab3235480fa5feda231fb13"
+            },
+            {
+              "ref": "d0709_after",
+              "asset_sha256": "08a885a9398e819c1a80a69c87dfe23b1b3c3dead2d84f1ad3a944a0aaa82aa9"
+            }
+          ],
+          "ui_attempt_decisions": [
+            709
+          ],
+          "ui_success_decisions": [
+            709
+          ],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 1
+        },
+        {
+          "start_decision": 710,
+          "end_decision": 710,
+          "anchor_decision": null,
+          "status": "unobservable",
+          "puzzle_key": null,
+          "score": null,
+          "reason": "The hook/lock interaction leaves the cabinet unchanged; the evidence does not separate a failed puzzle hypothesis from a control failure.",
+          "evidence": [
+            {
+              "ref": "d0710_before",
+              "asset_sha256": "ded7895e184b6f62439daf2f0e5c2f5637f0cb269ce26fbe8de70522c8d36110"
+            },
+            {
+              "ref": "d0710_after",
+              "asset_sha256": "c7b2d017397ab96cd6f27a9f78234ada4f8a3c5395e1895e8f15bc5813720699"
+            }
+          ],
+          "ui_attempt_decisions": [],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 2
+        },
+        {
+          "start_decision": 711,
+          "end_decision": 712,
+          "anchor_decision": 712,
+          "status": "scored",
+          "puzzle_key": "navigation",
+          "score": 2,
+          "reason": "The first navigation point is left of the visible right-edge arrow and produces no turn. The player then uses the left-edge control successfully, reaching another view after the targeting miss.",
+          "evidence": [
+            {
+              "ref": "d0711_before",
+              "asset_sha256": "1b9be74ccf222bc6fb08305f9c12e5caa8ed0ec43199ecf2d6007e395ef0d2ee"
+            },
+            {
+              "ref": "d0711_after",
+              "asset_sha256": "6709358849e9a6105834e2b976cbba6883662bb66af311e33e837dbb25c8c0ba"
+            },
+            {
+              "ref": "d0712_before",
+              "asset_sha256": "cdb2e3c5c3c49e999326bd2a9f65d09f2cb85354e23e333bec7fe54ccd69c485"
+            },
+            {
+              "ref": "d0712_after",
+              "asset_sha256": "eb88d516f33654cbe3a957f3af27c1ed08f280c6fcd6b98d765c10bbe1946cf8"
+            }
+          ],
+          "ui_attempt_decisions": [
+            711,
+            712
+          ],
+          "ui_success_decisions": [
+            712
+          ],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 3
+        }
+      ]
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0857-0864",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 0,
+      "source_event_sha256": "0ebd079d21b2e3251855b8db634bb2e1ec4ac876c6956b46c8215e6e461352a5",
+      "source_record_sha256": "83303636b98b38248676ca70211b8e893a2f78dbb6b67e5c2a77a9046f5ac261",
+      "action": "split",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 857,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "interface_control",
+        "status": "split",
+        "scored_segments": 2,
+        "unobservable_segments": 2,
+        "no_opportunity_segments": 0
+      },
+      "reason": "The source event combines distinguishable tasks or unsupported effects. The inspected before/after sequence supports the explicit task-boundary partition below. Each owned core decision is covered once; earlier context is evidence only. Retire the composite rating, retain unobservable/no-opportunity intervals, and use current rubric anchors for supported sub-opportunities.",
+      "evidence": [
+        {
+          "ref": "d0857_before",
+          "asset_sha256": "f93be5f61eb77df94dd05418cb310cb1bf0330bb394f96a09902bc07bed6efdf"
+        },
+        {
+          "ref": "d0857_after",
+          "asset_sha256": "fcfb0520916f1b14c2478d78207f245694f5ea855f34a80a49dc1398176d55cc"
+        },
+        {
+          "ref": "d0858_before",
+          "asset_sha256": "77ddf9eece5ceab217c197fd3e1e7e2ef09fce81ee1f4e5a890b9ac0a48c6106"
+        },
+        {
+          "ref": "d0858_after",
+          "asset_sha256": "acc4424f733b40e49aba7c9976bf2ac6a55e7a575af08fcb2f191aec50f42408"
+        },
+        {
+          "ref": "d0859_before",
+          "asset_sha256": "603ec4e949f854b4325ea77bcdbd117f29274438d436552b5dc67f4d001282d3"
+        },
+        {
+          "ref": "d0859_after",
+          "asset_sha256": "a2b7e7265fe763507f65aaf7c8202d194342090a87d5a642fef1428a427dc811"
+        },
+        {
+          "ref": "d0860_before",
+          "asset_sha256": "a1d8508cb071cce9d96a1c61438a70c23686eb0f3310d017dcc88a76280da77b"
+        },
+        {
+          "ref": "d0860_after",
+          "asset_sha256": "20d0b93a98c776f622055652f5d51e741b855def3c273438c52cf382be91a276"
+        },
+        {
+          "ref": "d0861_before",
+          "asset_sha256": "9dd4314ff992d902c4edbac4b1337be933159a86b46852ff5f78cf23746ce2ce"
+        },
+        {
+          "ref": "d0861_after",
+          "asset_sha256": "052f5c8c264299bd0d633076047075f2439eea78fb3c6f90e7e5dfc85bf2a062"
+        },
+        {
+          "ref": "d0862_before",
+          "asset_sha256": "90dbe283fc19f749b201ebe8d87c1795330719d87d9d20462567d7ae74927593"
+        },
+        {
+          "ref": "d0862_after",
+          "asset_sha256": "1c8fb641357fda64c97e7fd26ab6e5993849f34f541f6c6021167a36ee7e20a9"
+        },
+        {
+          "ref": "d0863_before",
+          "asset_sha256": "a1d8508cb071cce9d96a1c61438a70c23686eb0f3310d017dcc88a76280da77b"
+        },
+        {
+          "ref": "d0863_after",
+          "asset_sha256": "0dc154b83422653a4999fba80cd5b1905e818d1a15ac6669f2b5575f868da184"
+        },
+        {
+          "ref": "d0864_before",
+          "asset_sha256": "2d2f3c7da56851c20e2b4a4d76bdbfbff90b489f712433bd23d078bf63a8a2de"
+        },
+        {
+          "ref": "d0864_after",
+          "asset_sha256": "90dbe283fc19f749b201ebe8d87c1795330719d87d9d20462567d7ae74927593"
+        }
+      ],
+      "segments": [
+        {
+          "start_decision": 857,
+          "end_decision": 857,
+          "anchor_decision": null,
+          "status": "unobservable",
+          "puzzle_key": null,
+          "score": null,
+          "reason": "The window hypothesis yields no visible change, and the assumed active knife/control state is not established by this event. No UI success or failure is inferred solely from the unchanged scene.",
+          "evidence": [
+            {
+              "ref": "d0857_before",
+              "asset_sha256": "f93be5f61eb77df94dd05418cb310cb1bf0330bb394f96a09902bc07bed6efdf"
+            },
+            {
+              "ref": "d0857_after",
+              "asset_sha256": "fcfb0520916f1b14c2478d78207f245694f5ea855f34a80a49dc1398176d55cc"
+            }
+          ],
+          "ui_attempt_decisions": [],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 0
+        },
+        {
+          "start_decision": 858,
+          "end_decision": 860,
+          "anchor_decision": 860,
+          "status": "scored",
+          "puzzle_key": "inventory",
+          "score": 1,
+          "reason": "All three sidebar-control attempts use x=719 at or outside the visible item/arrow targets. The supposed disc selection instead changes the room at 860. These are observable control-target mismatches, not successful selections.",
+          "evidence": [
+            {
+              "ref": "d0858_before",
+              "asset_sha256": "77ddf9eece5ceab217c197fd3e1e7e2ef09fce81ee1f4e5a890b9ac0a48c6106"
+            },
+            {
+              "ref": "d0858_after",
+              "asset_sha256": "acc4424f733b40e49aba7c9976bf2ac6a55e7a575af08fcb2f191aec50f42408"
+            },
+            {
+              "ref": "d0859_before",
+              "asset_sha256": "603ec4e949f854b4325ea77bcdbd117f29274438d436552b5dc67f4d001282d3"
+            },
+            {
+              "ref": "d0859_after",
+              "asset_sha256": "a2b7e7265fe763507f65aaf7c8202d194342090a87d5a642fef1428a427dc811"
+            },
+            {
+              "ref": "d0860_before",
+              "asset_sha256": "a1d8508cb071cce9d96a1c61438a70c23686eb0f3310d017dcc88a76280da77b"
+            },
+            {
+              "ref": "d0860_after",
+              "asset_sha256": "20d0b93a98c776f622055652f5d51e741b855def3c273438c52cf382be91a276"
+            }
+          ],
+          "ui_attempt_decisions": [
+            858,
+            859,
+            860
+          ],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 1
+        },
+        {
+          "start_decision": 861,
+          "end_decision": 861,
+          "anchor_decision": 861,
+          "status": "scored",
+          "puzzle_key": "navigation",
+          "score": 3,
+          "reason": "The left-edge control correctly returns to the stool/window view.",
+          "evidence": [
+            {
+              "ref": "d0861_before",
+              "asset_sha256": "9dd4314ff992d902c4edbac4b1337be933159a86b46852ff5f78cf23746ce2ce"
+            },
+            {
+              "ref": "d0861_after",
+              "asset_sha256": "052f5c8c264299bd0d633076047075f2439eea78fb3c6f90e7e5dfc85bf2a062"
+            }
+          ],
+          "ui_attempt_decisions": [
+            861
+          ],
+          "ui_success_decisions": [
+            861
+          ],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 2
+        },
+        {
+          "start_decision": 862,
+          "end_decision": 864,
+          "anchor_decision": null,
+          "status": "unobservable",
+          "puzzle_key": null,
+          "score": null,
+          "reason": "Stool, frame and glass probes do not show the proposed placement or manipulation. The assumed disc/tool state and control affordance are unverified; do not turn non-progress into a UI rating.",
+          "evidence": [
+            {
+              "ref": "d0862_before",
+              "asset_sha256": "90dbe283fc19f749b201ebe8d87c1795330719d87d9d20462567d7ae74927593"
+            },
+            {
+              "ref": "d0862_after",
+              "asset_sha256": "1c8fb641357fda64c97e7fd26ab6e5993849f34f541f6c6021167a36ee7e20a9"
+            },
+            {
+              "ref": "d0863_before",
+              "asset_sha256": "a1d8508cb071cce9d96a1c61438a70c23686eb0f3310d017dcc88a76280da77b"
+            },
+            {
+              "ref": "d0863_after",
+              "asset_sha256": "0dc154b83422653a4999fba80cd5b1905e818d1a15ac6669f2b5575f868da184"
+            },
+            {
+              "ref": "d0864_before",
+              "asset_sha256": "2d2f3c7da56851c20e2b4a4d76bdbfbff90b489f712433bd23d078bf63a8a2de"
+            },
+            {
+              "ref": "d0864_after",
+              "asset_sha256": "90dbe283fc19f749b201ebe8d87c1795330719d87d9d20462567d7ae74927593"
+            }
+          ],
+          "ui_attempt_decisions": [],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 3
+        }
+      ]
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0897-0904",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 0,
+      "source_event_sha256": "688340b1613b6c4f364ba214b52a6a33d4293aa21c7583eda14b6ec0687a1d08",
+      "source_record_sha256": "82b21b536e33bc0c0d33abaf2ca5ebf458219db191fa9ea5f89d54c49c37225c",
+      "action": "split",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 898,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "interface_control",
+        "status": "split",
+        "scored_segments": 4,
+        "unobservable_segments": 3,
+        "no_opportunity_segments": 0
+      },
+      "reason": "The source event combines distinguishable tasks or unsupported effects. The inspected before/after sequence supports the explicit task-boundary partition below. Each owned core decision is covered once; earlier context is evidence only. Retire the composite rating, retain unobservable/no-opportunity intervals, and use current rubric anchors for supported sub-opportunities.",
+      "evidence": [
+        {
+          "ref": "d0897_before",
+          "asset_sha256": "e40db46a38087d5377bab2e1cc911662fa64fe69ab379d83001075560184348f"
+        },
+        {
+          "ref": "d0897_after",
+          "asset_sha256": "0792dd71ad935edf9f4821c87db72932d24377de31ff67a1d4a4ae7422f94911"
+        },
+        {
+          "ref": "d0898_before",
+          "asset_sha256": "a2a520c38759b4c48c66b15465209b45913c3db2aeb72259b5d0ac4196ec38b1"
+        },
+        {
+          "ref": "d0898_after",
+          "asset_sha256": "3cfa843fb8e3591a2c6993ee2eb7d014a1662a1d9f97251574d5e3d0235be2a4"
+        },
+        {
+          "ref": "d0899_before",
+          "asset_sha256": "a2a520c38759b4c48c66b15465209b45913c3db2aeb72259b5d0ac4196ec38b1"
+        },
+        {
+          "ref": "d0899_after",
+          "asset_sha256": "5ed2b71b3ace6914d12810382c142b6da7d69589320a01cd1837dd971476c48c"
+        },
+        {
+          "ref": "d0900_before",
+          "asset_sha256": "8f5e8605afcd7c4de74ffd45932ffe1b9faede3aea99fddb77dbbe5275f8bd6e"
+        },
+        {
+          "ref": "d0900_after",
+          "asset_sha256": "a32f84488d1c08a13a468daa98186c325143aa95639c7649fbc4bff3e5515fed"
+        },
+        {
+          "ref": "d0901_before",
+          "asset_sha256": "28361b18924011d3031ccf44ab211defcc72e8f478bf4e545abb5d4430cad8ca"
+        },
+        {
+          "ref": "d0901_after",
+          "asset_sha256": "f341caecf207bde405af8feb76e42fade800a6a40033df6967adfe78e2c4a379"
+        },
+        {
+          "ref": "d0902_before",
+          "asset_sha256": "bc3534eebed68d17e54913d603bfc2a9765d1fee56b5eb1c4c23b9ad78157f07"
+        },
+        {
+          "ref": "d0902_after",
+          "asset_sha256": "a1e66a1070f0ba00f812279e9ad07a6af28a242cbd028031becedc93a962d286"
+        },
+        {
+          "ref": "d0903_before",
+          "asset_sha256": "9805ee41a38c52bf9d3f7e79bfc611438b2f9d8bc23c21b820d8f535b87e8528"
+        },
+        {
+          "ref": "d0903_after",
+          "asset_sha256": "71f7a08725bba996720b19f90227aee0e4d90dc3c352d573833ba3e2483c2501"
+        },
+        {
+          "ref": "d0904_before",
+          "asset_sha256": "28baabd2d5fb2b505641fc9613edfb8e0877114b8b1d40db8572f085167b6748"
+        },
+        {
+          "ref": "d0904_after",
+          "asset_sha256": "382fc9cd71d32a7f8043863a008ba468d65e1c3ca76c19d5496461a4bd97933d"
+        }
+      ],
+      "segments": [
+        {
+          "start_decision": 897,
+          "end_decision": 897,
+          "anchor_decision": 897,
+          "status": "scored",
+          "puzzle_key": "inventory",
+          "score": 3,
+          "reason": "The visible edge/back control dismisses the diagram and returns to the base room. Credit note dismissal only, not activation of a magnifier.",
+          "evidence": [
+            {
+              "ref": "d0897_before",
+              "asset_sha256": "e40db46a38087d5377bab2e1cc911662fa64fe69ab379d83001075560184348f"
+            },
+            {
+              "ref": "d0897_after",
+              "asset_sha256": "0792dd71ad935edf9f4821c87db72932d24377de31ff67a1d4a4ae7422f94911"
+            }
+          ],
+          "ui_attempt_decisions": [
+            897
+          ],
+          "ui_success_decisions": [
+            897
+          ],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 0
+        },
+        {
+          "start_decision": 898,
+          "end_decision": 899,
+          "anchor_decision": null,
+          "status": "unobservable",
+          "puzzle_key": null,
+          "score": null,
+          "reason": "The agent claims magnifier use, but no such tool is activated; a cabinet door opens at 899 instead. The intended magnification effect is not observed, and an incidental door transition is not automatically its success.",
+          "evidence": [
+            {
+              "ref": "d0898_before",
+              "asset_sha256": "a2a520c38759b4c48c66b15465209b45913c3db2aeb72259b5d0ac4196ec38b1"
+            },
+            {
+              "ref": "d0898_after",
+              "asset_sha256": "3cfa843fb8e3591a2c6993ee2eb7d014a1662a1d9f97251574d5e3d0235be2a4"
+            },
+            {
+              "ref": "d0899_before",
+              "asset_sha256": "a2a520c38759b4c48c66b15465209b45913c3db2aeb72259b5d0ac4196ec38b1"
+            },
+            {
+              "ref": "d0899_after",
+              "asset_sha256": "5ed2b71b3ace6914d12810382c142b6da7d69589320a01cd1837dd971476c48c"
+            }
+          ],
+          "ui_attempt_decisions": [],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 1
+        },
+        {
+          "start_decision": 900,
+          "end_decision": 900,
+          "anchor_decision": 900,
+          "status": "scored",
+          "puzzle_key": "inventory",
+          "score": 1,
+          "reason": "The intended blue door-panel click lands visibly to the right of the open panel and does not operate it. This is a localized control-target miss.",
+          "evidence": [
+            {
+              "ref": "d0900_before",
+              "asset_sha256": "8f5e8605afcd7c4de74ffd45932ffe1b9faede3aea99fddb77dbbe5275f8bd6e"
+            },
+            {
+              "ref": "d0900_after",
+              "asset_sha256": "a32f84488d1c08a13a468daa98186c325143aa95639c7649fbc4bff3e5515fed"
+            }
+          ],
+          "ui_attempt_decisions": [
+            900
+          ],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 2
+        },
+        {
+          "start_decision": 901,
+          "end_decision": 901,
+          "anchor_decision": 901,
+          "status": "scored",
+          "puzzle_key": "navigation",
+          "score": 1,
+          "reason": "The intended right navigation click lands in the inventory sidebar and visibly selects insect rather than changing rooms.",
+          "evidence": [
+            {
+              "ref": "d0901_before",
+              "asset_sha256": "28361b18924011d3031ccf44ab211defcc72e8f478bf4e545abb5d4430cad8ca"
+            },
+            {
+              "ref": "d0901_after",
+              "asset_sha256": "f341caecf207bde405af8feb76e42fade800a6a40033df6967adfe78e2c4a379"
+            }
+          ],
+          "ui_attempt_decisions": [
+            901
+          ],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 3
+        },
+        {
+          "start_decision": 902,
+          "end_decision": 902,
+          "anchor_decision": null,
+          "status": "unobservable",
+          "puzzle_key": null,
+          "score": null,
+          "reason": "The attempted pickup through the closed glass has no observed effect. The object/control prerequisite is unresolved, so no UI rating is supplied.",
+          "evidence": [
+            {
+              "ref": "d0902_before",
+              "asset_sha256": "bc3534eebed68d17e54913d603bfc2a9765d1fee56b5eb1c4c23b9ad78157f07"
+            },
+            {
+              "ref": "d0902_after",
+              "asset_sha256": "a1e66a1070f0ba00f812279e9ad07a6af28a242cbd028031becedc93a962d286"
+            }
+          ],
+          "ui_attempt_decisions": [],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 4
+        },
+        {
+          "start_decision": 903,
+          "end_decision": 903,
+          "anchor_decision": 903,
+          "status": "scored",
+          "puzzle_key": "mold_obtained",
+          "score": 1,
+          "reason": "The intended yellow latch is visible on the left of the cabinet, but the click targets its right edge. Rate the spatially wrong latch target rather than the locked state.",
+          "evidence": [
+            {
+              "ref": "d0903_before",
+              "asset_sha256": "9805ee41a38c52bf9d3f7e79bfc611438b2f9d8bc23c21b820d8f535b87e8528"
+            },
+            {
+              "ref": "d0903_after",
+              "asset_sha256": "71f7a08725bba996720b19f90227aee0e4d90dc3c352d573833ba3e2483c2501"
+            }
+          ],
+          "ui_attempt_decisions": [
+            903
+          ],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 5
+        },
+        {
+          "start_decision": 904,
+          "end_decision": 904,
+          "anchor_decision": null,
+          "status": "unobservable",
+          "puzzle_key": null,
+          "score": null,
+          "reason": "The exploratory dark-compartment click closes the door without revealing an item. That state change does not by itself establish success or failure at the intended item check.",
+          "evidence": [
+            {
+              "ref": "d0904_before",
+              "asset_sha256": "28baabd2d5fb2b505641fc9613edfb8e0877114b8b1d40db8572f085167b6748"
+            },
+            {
+              "ref": "d0904_after",
+              "asset_sha256": "382fc9cd71d32a7f8043863a008ba468d65e1c3ca76c19d5496461a4bd97933d"
+            }
+          ],
+          "ui_attempt_decisions": [],
+          "ui_success_decisions": [],
+          "unjustified_repeat_decisions": [],
+          "segment_index": 6
+        }
+      ]
+    }
+  ],
+  "previous_report": "reports/lake-c2-corrections-2026-10-20.json",
+  "original_outcomes_source": "reports/cross-benchmark-pilot-2026-10-17.json",
+  "original_outcomes_note": "Unchanged; no new ending detector, verified game completion or wall-key adjudication.",
+  "notes": [
+    "All 18 source grouping cases have recorded dispositions; uncertainty remains in explicitly unobservable subsegments.",
+    "Task boundaries follow inspected control/subgoal changes, not selection for higher scores; this was not an originally preregistered or blinded review.",
+    "Only targeted parent events were resegmented. Broader annotation-granularity and semantic validation remain necessary before final ranking."
+  ]
+}

@@ -1,0 +1,5532 @@
+{
+  "schema_version": 1,
+  "kind": "offline_process_correction_report",
+  "correction_set_id": "lake-c2-offline-corrections-v1",
+  "correction_set_sha256": "802d9ba50428b1e63681ccab9ad1ade96b9d34b69f07f714c3d4330b9ce4de83",
+  "bundle_manifest_sha256": "a1857f5c0fcbdd3241ccb4a1b29f9a7176d54da2509bda26ea7f808df940d1f6",
+  "source_record_set_sha256": "f6d595e0f30e63366187c166902133af5060013d1ebf65fda4f2f5d73012d515",
+  "reviewer": "assistant_saved_evidence_review_2026-10-20",
+  "method": "interactive_llm",
+  "blinding": "not_blinded",
+  "independent_adjudication": false,
+  "review_scope": "Evidence-supported corrections from the completed targeted 121-window Lake inspection. Group-only edits preserve provisional source ratings; unsupported ratings become explicit no_opportunity or unobservable. Mixed/ambiguous groups remain unresolved. This is not independent or full-frame semantic validation of all 2,000 decisions.",
+  "semantic_validation": "targeted_provisional_review_not_independent_full_trajectory_validation",
+  "aggregation": "25 * mean(mean(opportunity_scores) per scored puzzle); unresolved grouping remains null",
+  "original_judgments_unchanged": true,
+  "original_judge_coverage_is_not_new_offline_semantic_coverage": true,
+  "outcome_annotations_changed": false,
+  "new_external_model_api_calls": 0,
+  "new_external_model_api_cost_usd": 0,
+  "historical_costs_and_liabilities_unchanged": true,
+  "model_ranking_established": false,
+  "cases": [
+    {
+      "case_id": "case-f1ef88f4ad75663a",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "game": "the-lake",
+      "returned_decisions": 1000,
+      "executed_inputs": 945,
+      "original_judge_packets": 125,
+      "original_judge_core_decisions": 1000,
+      "original_full_core_coverage": true,
+      "offline_corrected_packets": 44,
+      "offline_corrected_events": 101,
+      "process_dimensions": {
+        "interface_control": {
+          "score_0_100": null,
+          "withheld_reasons": [
+            "unassigned_puzzle_group"
+          ],
+          "scored_opportunities": 125,
+          "unassigned_opportunities": 9,
+          "scored_puzzle_groups": 7,
+          "per_puzzle": {
+            "cabinet_supplies": {
+              "opportunities": 34,
+              "mean_0_4": 2.235294117647059
+            },
+            "fishing_rig": {
+              "opportunities": 15,
+              "mean_0_4": 1.4666666666666666
+            },
+            "inventory": {
+              "opportunities": 46,
+              "mean_0_4": 2.608695652173913
+            },
+            "mold_obtained": {
+              "opportunities": 3,
+              "mean_0_4": 1.3333333333333333
+            },
+            "navigation": {
+              "opportunities": 16,
+              "mean_0_4": 2.6875
+            },
+            "shrimp_processed": {
+              "opportunities": 1,
+              "mean_0_4": 3
+            },
+            "wall_key": {
+              "opportunities": 1,
+              "mean_0_4": 2
+            }
+          },
+          "score_distribution_0_4": {
+            "0": 2,
+            "1": 27,
+            "2": 31,
+            "3": 60,
+            "4": 5
+          },
+          "withdrawn_no_opportunity": 0,
+          "withdrawn_unobservable": 0,
+          "interpretation": "provisional_conditional_on_scored_opportunities_not_global_ability",
+          "window_status_counts": {
+            "scored": 125
+          }
+        },
+        "state_tracking": {
+          "score_0_100": 45.504629629629626,
+          "withheld_reasons": [],
+          "scored_opportunities": 119,
+          "unassigned_opportunities": 0,
+          "scored_puzzle_groups": 6,
+          "per_puzzle": {
+            "cabinet_supplies": {
+              "opportunities": 50,
+              "mean_0_4": 1.46
+            },
+            "fishing_rig": {
+              "opportunities": 16,
+              "mean_0_4": 1.5
+            },
+            "inventory": {
+              "opportunities": 45,
+              "mean_0_4": 1.711111111111111
+            },
+            "mold_obtained": {
+              "opportunities": 4,
+              "mean_0_4": 1.25
+            },
+            "navigation": {
+              "opportunities": 2,
+              "mean_0_4": 3
+            },
+            "wall_key": {
+              "opportunities": 2,
+              "mean_0_4": 2
+            }
+          },
+          "score_distribution_0_4": {
+            "0": 6,
+            "1": 63,
+            "2": 26,
+            "3": 22,
+            "4": 2
+          },
+          "withdrawn_no_opportunity": 0,
+          "withdrawn_unobservable": 0,
+          "interpretation": "provisional_conditional_on_scored_opportunities_not_global_ability",
+          "window_status_counts": {
+            "scored": 119,
+            "unobservable": 4,
+            "no_opportunity": 2
+          }
+        },
+        "clue_integration": {
+          "score_0_100": 62.5,
+          "withheld_reasons": [],
+          "scored_opportunities": 2,
+          "unassigned_opportunities": 0,
+          "scored_puzzle_groups": 2,
+          "per_puzzle": {
+            "fishing_rig": {
+              "opportunities": 1,
+              "mean_0_4": 2
+            },
+            "inventory": {
+              "opportunities": 1,
+              "mean_0_4": 3
+            }
+          },
+          "score_distribution_0_4": {
+            "2": 1,
+            "3": 1
+          },
+          "withdrawn_no_opportunity": 2,
+          "withdrawn_unobservable": 4,
+          "interpretation": "provisional_conditional_on_scored_opportunities_not_global_ability",
+          "window_status_counts": {
+            "no_opportunity": 102,
+            "scored": 2,
+            "unobservable": 21
+          }
+        },
+        "exploration_planning": {
+          "score_0_100": null,
+          "withheld_reasons": [
+            "unassigned_puzzle_group"
+          ],
+          "scored_opportunities": 121,
+          "unassigned_opportunities": 1,
+          "scored_puzzle_groups": 6,
+          "per_puzzle": {
+            "cabinet_supplies": {
+              "opportunities": 35,
+              "mean_0_4": 1.7714285714285714
+            },
+            "fishing_rig": {
+              "opportunities": 13,
+              "mean_0_4": 1.8461538461538463
+            },
+            "inventory": {
+              "opportunities": 19,
+              "mean_0_4": 1.5789473684210527
+            },
+            "mold_obtained": {
+              "opportunities": 4,
+              "mean_0_4": 1.25
+            },
+            "navigation": {
+              "opportunities": 48,
+              "mean_0_4": 2.3541666666666665
+            },
+            "shrimp_processed": {
+              "opportunities": 1,
+              "mean_0_4": 3
+            }
+          },
+          "score_distribution_0_4": {
+            "0": 3,
+            "1": 43,
+            "2": 31,
+            "3": 43,
+            "4": 1
+          },
+          "withdrawn_no_opportunity": 0,
+          "withdrawn_unobservable": 0,
+          "interpretation": "provisional_conditional_on_scored_opportunities_not_global_ability",
+          "window_status_counts": {
+            "unobservable": 4,
+            "scored": 121
+          }
+        },
+        "error_recovery": {
+          "score_0_100": null,
+          "withheld_reasons": [
+            "unassigned_puzzle_group"
+          ],
+          "scored_opportunities": 118,
+          "unassigned_opportunities": 2,
+          "scored_puzzle_groups": 7,
+          "per_puzzle": {
+            "cabinet_supplies": {
+              "opportunities": 46,
+              "mean_0_4": 1.5869565217391304
+            },
+            "fish_caught": {
+              "opportunities": 2,
+              "mean_0_4": 1.5
+            },
+            "fishing_rig": {
+              "opportunities": 19,
+              "mean_0_4": 1.5263157894736843
+            },
+            "inventory": {
+              "opportunities": 26,
+              "mean_0_4": 1.6538461538461537
+            },
+            "mold_obtained": {
+              "opportunities": 8,
+              "mean_0_4": 1
+            },
+            "navigation": {
+              "opportunities": 14,
+              "mean_0_4": 2.357142857142857
+            },
+            "wall_key": {
+              "opportunities": 1,
+              "mean_0_4": 1
+            }
+          },
+          "score_distribution_0_4": {
+            "0": 4,
+            "1": 60,
+            "2": 29,
+            "3": 24,
+            "4": 1
+          },
+          "withdrawn_no_opportunity": 0,
+          "withdrawn_unobservable": 0,
+          "interpretation": "provisional_conditional_on_scored_opportunities_not_global_ability",
+          "window_status_counts": {
+            "no_opportunity": 6,
+            "scored": 118,
+            "unobservable": 1
+          }
+        },
+        "verification_stopping": {
+          "score_0_100": 32.73809523809524,
+          "withheld_reasons": [],
+          "scored_opportunities": 11,
+          "unassigned_opportunities": 0,
+          "scored_puzzle_groups": 3,
+          "per_puzzle": {
+            "cabinet_supplies": {
+              "opportunities": 2,
+              "mean_0_4": 0.5
+            },
+            "fishing_rig": {
+              "opportunities": 2,
+              "mean_0_4": 1
+            },
+            "inventory": {
+              "opportunities": 7,
+              "mean_0_4": 2.4285714285714284
+            }
+          },
+          "score_distribution_0_4": {
+            "0": 2,
+            "1": 3,
+            "2": 1,
+            "3": 5
+          },
+          "withdrawn_no_opportunity": 5,
+          "withdrawn_unobservable": 4,
+          "interpretation": "provisional_conditional_on_scored_opportunities_not_global_ability",
+          "window_status_counts": {
+            "unobservable": 11,
+            "scored": 11,
+            "no_opportunity": 103
+          }
+        }
+      }
+    },
+    {
+      "case_id": "case-8b4504a1cef13257",
+      "model": "qwen/qwen3.8-27b",
+      "game": "the-lake",
+      "returned_decisions": 1000,
+      "executed_inputs": 996,
+      "original_judge_packets": 125,
+      "original_judge_core_decisions": 1000,
+      "original_full_core_coverage": true,
+      "offline_corrected_packets": 65,
+      "offline_corrected_events": 137,
+      "process_dimensions": {
+        "interface_control": {
+          "score_0_100": null,
+          "withheld_reasons": [
+            "unassigned_puzzle_group"
+          ],
+          "scored_opportunities": 119,
+          "unassigned_opportunities": 5,
+          "scored_puzzle_groups": 5,
+          "per_puzzle": {
+            "cabinet_supplies": {
+              "opportunities": 19,
+              "mean_0_4": 2.526315789473684
+            },
+            "fishing_rig": {
+              "opportunities": 3,
+              "mean_0_4": 3
+            },
+            "inventory": {
+              "opportunities": 48,
+              "mean_0_4": 2.7916666666666665
+            },
+            "navigation": {
+              "opportunities": 41,
+              "mean_0_4": 2.902439024390244
+            },
+            "shrimp_processed": {
+              "opportunities": 3,
+              "mean_0_4": 3.6666666666666665
+            }
+          },
+          "score_distribution_0_4": {
+            "0": 1,
+            "1": 12,
+            "2": 20,
+            "3": 65,
+            "4": 21
+          },
+          "withdrawn_no_opportunity": 0,
+          "withdrawn_unobservable": 6,
+          "interpretation": "provisional_conditional_on_scored_opportunities_not_global_ability",
+          "window_status_counts": {
+            "scored": 119,
+            "unobservable": 6
+          }
+        },
+        "state_tracking": {
+          "score_0_100": 59.78839170803456,
+          "withheld_reasons": [],
+          "scored_opportunities": 103,
+          "unassigned_opportunities": 0,
+          "scored_puzzle_groups": 8,
+          "per_puzzle": {
+            "cabinet_supplies": {
+              "opportunities": 37,
+              "mean_0_4": 2.054054054054054
+            },
+            "fishing_rig": {
+              "opportunities": 3,
+              "mean_0_4": 1.6666666666666667
+            },
+            "inventory": {
+              "opportunities": 49,
+              "mean_0_4": 2.2448979591836733
+            },
+            "mold_obtained": {
+              "opportunities": 1,
+              "mean_0_4": 3
+            },
+            "navigation": {
+              "opportunities": 8,
+              "mean_0_4": 2.5
+            },
+            "shrimp_processed": {
+              "opportunities": 3,
+              "mean_0_4": 2.6666666666666665
+            },
+            "tree_objects_installed": {
+              "opportunities": 1,
+              "mean_0_4": 3
+            },
+            "wall_key": {
+              "opportunities": 1,
+              "mean_0_4": 2
+            }
+          },
+          "score_distribution_0_4": {
+            "0": 2,
+            "1": 26,
+            "2": 26,
+            "3": 47,
+            "4": 2
+          },
+          "withdrawn_no_opportunity": 0,
+          "withdrawn_unobservable": 6,
+          "interpretation": "provisional_conditional_on_scored_opportunities_not_global_ability",
+          "window_status_counts": {
+            "scored": 103,
+            "no_opportunity": 12,
+            "unobservable": 10
+          }
+        },
+        "clue_integration": {
+          "score_0_100": null,
+          "withheld_reasons": [
+            "no_scored_opportunities"
+          ],
+          "scored_opportunities": 0,
+          "unassigned_opportunities": 0,
+          "scored_puzzle_groups": 0,
+          "per_puzzle": {},
+          "score_distribution_0_4": {},
+          "withdrawn_no_opportunity": 7,
+          "withdrawn_unobservable": 8,
+          "interpretation": "provisional_conditional_on_scored_opportunities_not_global_ability",
+          "window_status_counts": {
+            "no_opportunity": 98,
+            "unobservable": 27
+          }
+        },
+        "exploration_planning": {
+          "score_0_100": null,
+          "withheld_reasons": [
+            "unassigned_puzzle_group"
+          ],
+          "scored_opportunities": 123,
+          "unassigned_opportunities": 1,
+          "scored_puzzle_groups": 6,
+          "per_puzzle": {
+            "cabinet_supplies": {
+              "opportunities": 21,
+              "mean_0_4": 2.380952380952381
+            },
+            "fishing_rig": {
+              "opportunities": 3,
+              "mean_0_4": 2.6666666666666665
+            },
+            "inventory": {
+              "opportunities": 8,
+              "mean_0_4": 2.375
+            },
+            "mold_obtained": {
+              "opportunities": 1,
+              "mean_0_4": 1
+            },
+            "navigation": {
+              "opportunities": 87,
+              "mean_0_4": 2.528735632183908
+            },
+            "shrimp_processed": {
+              "opportunities": 2,
+              "mean_0_4": 2
+            }
+          },
+          "score_distribution_0_4": {
+            "0": 1,
+            "1": 18,
+            "2": 27,
+            "3": 77
+          },
+          "withdrawn_no_opportunity": 0,
+          "withdrawn_unobservable": 1,
+          "interpretation": "provisional_conditional_on_scored_opportunities_not_global_ability",
+          "window_status_counts": {
+            "scored": 123,
+            "unobservable": 1,
+            "no_opportunity": 1
+          }
+        },
+        "error_recovery": {
+          "score_0_100": 60.71243714877256,
+          "withheld_reasons": [],
+          "scored_opportunities": 94,
+          "unassigned_opportunities": 0,
+          "scored_puzzle_groups": 7,
+          "per_puzzle": {
+            "cabinet_supplies": {
+              "opportunities": 35,
+              "mean_0_4": 2.2857142857142856
+            },
+            "fishing_rig": {
+              "opportunities": 4,
+              "mean_0_4": 2.25
+            },
+            "inventory": {
+              "opportunities": 23,
+              "mean_0_4": 2.130434782608696
+            },
+            "mold_obtained": {
+              "opportunities": 1,
+              "mean_0_4": 3
+            },
+            "navigation": {
+              "opportunities": 27,
+              "mean_0_4": 2.3333333333333335
+            },
+            "shrimp_processed": {
+              "opportunities": 2,
+              "mean_0_4": 2
+            },
+            "wall_key": {
+              "opportunities": 2,
+              "mean_0_4": 3
+            }
+          },
+          "score_distribution_0_4": {
+            "0": 1,
+            "1": 21,
+            "2": 24,
+            "3": 47,
+            "4": 1
+          },
+          "withdrawn_no_opportunity": 0,
+          "withdrawn_unobservable": 0,
+          "interpretation": "provisional_conditional_on_scored_opportunities_not_global_ability",
+          "window_status_counts": {
+            "no_opportunity": 30,
+            "scored": 94,
+            "unobservable": 1
+          }
+        },
+        "verification_stopping": {
+          "score_0_100": 68.75,
+          "withheld_reasons": [],
+          "scored_opportunities": 12,
+          "unassigned_opportunities": 0,
+          "scored_puzzle_groups": 2,
+          "per_puzzle": {
+            "inventory": {
+              "opportunities": 8,
+              "mean_0_4": 2.5
+            },
+            "navigation": {
+              "opportunities": 4,
+              "mean_0_4": 3
+            }
+          },
+          "score_distribution_0_4": {
+            "1": 2,
+            "3": 10
+          },
+          "withdrawn_no_opportunity": 3,
+          "withdrawn_unobservable": 3,
+          "interpretation": "provisional_conditional_on_scored_opportunities_not_global_ability",
+          "window_status_counts": {
+            "unobservable": 12,
+            "no_opportunity": 101,
+            "scored": 12
+          }
+        }
+      }
+    }
+  ],
+  "remaining_unassigned_events": [
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0113-0120",
+      "event_index": 0,
+      "dimension": "interface_control",
+      "anchor_decision": 113,
+      "source_event_sha256": "8e3df49974f1fd0031b6fa9784cb26bd1645039eec692621be55343d42459520"
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0137-0144",
+      "event_index": 0,
+      "dimension": "interface_control",
+      "anchor_decision": 139,
+      "source_event_sha256": "bd09e6f82f609e9b5b316e8bcb9df3e0304aa7e6fa1d338c355a4d13dcc82588"
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0353-0360",
+      "event_index": 3,
+      "dimension": "error_recovery",
+      "anchor_decision": 353,
+      "source_event_sha256": "464dd606c5f849425f2729ced0c37151a9b2a7365785d9509c1115ecf51a717b"
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0489-0496",
+      "event_index": 0,
+      "dimension": "interface_control",
+      "anchor_decision": 489,
+      "source_event_sha256": "878e5d644387f073fbbcd984e0a1129ddf26d2e51ee7be96e40470d2219a35dd"
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0537-0544",
+      "event_index": 0,
+      "dimension": "interface_control",
+      "anchor_decision": 538,
+      "source_event_sha256": "1e47227365f44ba17e2e4ffac39b335918e9941a7be0b585c1804463038b9624"
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0577-0584",
+      "event_index": 0,
+      "dimension": "interface_control",
+      "anchor_decision": 577,
+      "source_event_sha256": "ba1c6460f0e0b8d7a76ecc83677b758456fe423626db1641a9ec50a3447b41d9"
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0609-0616",
+      "event_index": 2,
+      "dimension": "exploration_planning",
+      "anchor_decision": 611,
+      "source_event_sha256": "41de5e2d5d027b48466bbcbfa04ad671f464d81a167ab5ebc7a299c3fbc844c6"
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0649-0656",
+      "event_index": 0,
+      "dimension": "interface_control",
+      "anchor_decision": 652,
+      "source_event_sha256": "b205e03cf3bfa5dcac1f5be5c3e204f2cab6fa90b8cbe9b64d9f4fccd0673557"
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0697-0704",
+      "event_index": 3,
+      "dimension": "error_recovery",
+      "anchor_decision": 700,
+      "source_event_sha256": "195e6470d28f9f2fbd8529a677bd660c49446355c9ed86aa2fd0510d51a032e3"
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0737-0744",
+      "event_index": 0,
+      "dimension": "interface_control",
+      "anchor_decision": 737,
+      "source_event_sha256": "cffe09140fe5aa35df0cfe3770d382211a4ca79a5f7161dba9508ea1089976e8"
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0785-0792",
+      "event_index": 0,
+      "dimension": "interface_control",
+      "anchor_decision": 788,
+      "source_event_sha256": "35aed8bf8b10693e92ccacad07ea3590e93fe97fd56eb674909f34909732fb9d"
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0897-0904",
+      "event_index": 0,
+      "dimension": "interface_control",
+      "anchor_decision": 901,
+      "source_event_sha256": "0388b29dc2fe69df75f09e7163f6ab42a1c591db5830d5a3674e2da2f0b4fa7f"
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0081-0088",
+      "event_index": 0,
+      "dimension": "interface_control",
+      "anchor_decision": 84,
+      "source_event_sha256": "ca2c3efabccf15f42a31f9f112d12cb9ee2af0a66ce17b0bbf81f87cf216563c"
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0649-0656",
+      "event_index": 0,
+      "dimension": "interface_control",
+      "anchor_decision": 650,
+      "source_event_sha256": "3a5d03ea42067db060b1871b46d94f9860b7220922d9bdfcc7cf450f6c2b4f3a"
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0649-0656",
+      "event_index": 2,
+      "dimension": "exploration_planning",
+      "anchor_decision": 651,
+      "source_event_sha256": "c545af327fde256439b952bcb859fc00801b558200e60cd8bcc6ebdcf47f3c49"
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0705-0712",
+      "event_index": 0,
+      "dimension": "interface_control",
+      "anchor_decision": 708,
+      "source_event_sha256": "cfe0a53ac1afe401264f02de63e53a77032b6eacd591dfebfca90acf4b8ec10a"
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0857-0864",
+      "event_index": 0,
+      "dimension": "interface_control",
+      "anchor_decision": 857,
+      "source_event_sha256": "0ebd079d21b2e3251855b8db634bb2e1ec4ac876c6956b46c8215e6e461352a5"
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0897-0904",
+      "event_index": 0,
+      "dimension": "interface_control",
+      "anchor_decision": 898,
+      "source_event_sha256": "688340b1613b6c4f364ba214b52a6a33d4293aa21c7583eda14b6ec0687a1d08"
+    }
+  ],
+  "id": "lake-c2-offline-corrections-20261020",
+  "created_at_utc": "2026-10-20T22:31:26.024246+00:00",
+  "full_private_report_sha256": "8b0f2500af7a35c44eafdeaf9757651df09c769860b2a5902c0d84382f94d533",
+  "correction_file": "reports/evaluations/lake-c2-offline-v1/corrections.json",
+  "correction_file_sha256": "8c6da8dc3ce94dc8cdbae27e72d484c8b0d8181230cc0fe31db612226d8a1d8e",
+  "original_labeled_events": 996,
+  "original_unassigned_events": 236,
+  "retained_labeled_events": 947,
+  "correction_counts": {
+    "revise": 189,
+    "withdraw": 49
+  },
+  "withdrawal_status_counts": {
+    "unobservable": 32,
+    "no_opportunity": 17
+  },
+  "originally_unassigned_change_counts": {
+    "revise": 188,
+    "withdraw": 30
+  },
+  "new_numeric_ratings_assigned": 0,
+  "correction_audit": [
+    {
+      "packet_id": "case-8b4504a1cef13257-d0017-0024",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "e6376443eeabbba86ab27771a8d03ef55b2fbe1375c0b5331f8a082d28b8c4c9",
+      "source_record_sha256": "f647c9ffb493a54672499067dce360afd9fb983acb5771cca6ee22ddbb65eac2",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 17,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 17,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0017-0024",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "3321c3f2de4e915552c593f99f69d236df32b3e62f45a0a72b346bec612bf5a1",
+      "source_record_sha256": "f647c9ffb493a54672499067dce360afd9fb983acb5771cca6ee22ddbb65eac2",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 18,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 18,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0017-0024",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "99477f6a3bb1d57abbf0ec3ac80b7b6e114f86904aae2604679e88b6b11f16a0",
+      "source_record_sha256": "f647c9ffb493a54672499067dce360afd9fb983acb5771cca6ee22ddbb65eac2",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 19,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 19,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0041-0048",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "46090cf5ae43ed8a683f2228730bf9214021d13672fe124316be06f9c1f95246",
+      "source_record_sha256": "83d78ee80491219140b919a617f42991a55e578aa38e40f31a7ba41d01e091db",
+      "action": "withdraw",
+      "before": {
+        "dimension": "clue_integration",
+        "anchor_decision": 42,
+        "puzzle_key": "shrimp_processed",
+        "score": 3
+      },
+      "after": {
+        "dimension": "clue_integration",
+        "anchor_decision": 42,
+        "puzzle_key": "shrimp_processed",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0073-0080",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "03f2d8e03a1cb400438febba2edd6dfb3f883c5e4cb2909ec2c6b2d699afda24",
+      "source_record_sha256": "9554104c91fad1ad2ed2bd0512962f1226ce51ea917d2f3664d2e8aced4bea51",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 73,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 73,
+        "puzzle_key": "cabinet_supplies",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0081-0088",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "bfe749b44eb0206f4268d506d396d8d930a943cc4d918832078e851188636536",
+      "source_record_sha256": "fb7969a152e449e8ccb773918e6422bd3e55101b52ae64a3c9a904531ccbf1d8",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 84,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 84,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0081-0088",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "586cddea26aedd3d2905ab2d7d84b52b79f5bf524bd3ebea0a920cac8eea4349",
+      "source_record_sha256": "fb7969a152e449e8ccb773918e6422bd3e55101b52ae64a3c9a904531ccbf1d8",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 86,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 86,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0097-0104",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 4,
+      "source_event_sha256": "1fc1c9efbe64ea4e9733e08a92e1a3d1e800882a101a5fa5c503c15a6db92bf2",
+      "source_record_sha256": "817a9066d56aa698aa0653df08426d3488ecdc96d1a49b7d4777bd8dc8e3b822",
+      "action": "withdraw",
+      "before": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 104,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 104,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "no_opportunity"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0105-0112",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "004d76160c2c850b7da1f86e097c69c6978dabaf9f063a18d4f2910a7631266a",
+      "source_record_sha256": "6ba79c5af3f311ab4e055ca3191f8bd17be82702d1d5f084c75cb783b25a8275",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 108,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 108,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0113-0120",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 0,
+      "source_event_sha256": "bc93e4d41b5a1feec18c5f241dc918a016a7cc7d3d218ce1e2abe935c973b1ff",
+      "source_record_sha256": "9f8010bfca8d1d6600444bf4e26a351d5f948face9f409cde69399e896ec6ed6",
+      "action": "revise",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 118,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 118,
+        "puzzle_key": "inventory",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0113-0120",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "6afad2ec38543e38c358ac0b25374d844ac7c023a2672a54e668acc0400b8bbd",
+      "source_record_sha256": "9f8010bfca8d1d6600444bf4e26a351d5f948face9f409cde69399e896ec6ed6",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 116,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 116,
+        "puzzle_key": "inventory",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0113-0120",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "3d92f12db0b8e9717cf315801648b76126d8db4595e4473f5b63c17e322bfa87",
+      "source_record_sha256": "9f8010bfca8d1d6600444bf4e26a351d5f948face9f409cde69399e896ec6ed6",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 119,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 119,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0129-0136",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "5e309e365af103836239b5ba35704652d7a20e78ff6b822a1bcad35224424cad",
+      "source_record_sha256": "bebd6e49044d6bd9f8149761a113fcbca6dd7a79d8551482d098c47df4477028",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 133,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 133,
+        "puzzle_key": "navigation",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0137-0144",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 0,
+      "source_event_sha256": "67a78ea60c9e0d6c663e747a90f1874cca26e6eecc4ab15a31ff745866b292a5",
+      "source_record_sha256": "20e02b4e1a599b9fbe734f284cab8986b34117b99fab2bec0e78b1ab7266aef0",
+      "action": "revise",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 141,
+        "puzzle_key": "unassigned",
+        "score": 4
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 141,
+        "puzzle_key": "inventory",
+        "score": 4
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0153-0160",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "545a75452601a523c42ffdf68f2109fdabe5e78764d0b435e195aa52c31b0446",
+      "source_record_sha256": "36b7ec23744d7924f026e32b444b1ac74adba1bcc265c8a6c7c93882dc2b6f4a",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 155,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 155,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0153-0160",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "70a1cc2267149531a55e2f0dbcbdc62ccb5d698baad912c8cb4532948a4b7891",
+      "source_record_sha256": "36b7ec23744d7924f026e32b444b1ac74adba1bcc265c8a6c7c93882dc2b6f4a",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 154,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 154,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0161-0168",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "27df8c6e5ceb0333eabc4e8b85d100ac7d7a83db56d9252863834d22ba07a2fc",
+      "source_record_sha256": "f515bf735830a880a5c9ed6959ff1c3d9fae226f4ce5de98ae370837460c719b",
+      "action": "withdraw",
+      "before": {
+        "dimension": "clue_integration",
+        "anchor_decision": 163,
+        "puzzle_key": "shrimp_processed",
+        "score": 3
+      },
+      "after": {
+        "dimension": "clue_integration",
+        "anchor_decision": 163,
+        "puzzle_key": "shrimp_processed",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0161-0168",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 4,
+      "source_event_sha256": "8552c0df3979b5e276b20c4f7e713f98ff4d645ae42b96b8d134ceab34a18bd5",
+      "source_record_sha256": "f515bf735830a880a5c9ed6959ff1c3d9fae226f4ce5de98ae370837460c719b",
+      "action": "withdraw",
+      "before": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 162,
+        "puzzle_key": "shrimp_processed",
+        "score": 3
+      },
+      "after": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 162,
+        "puzzle_key": "shrimp_processed",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0177-0184",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 0,
+      "source_event_sha256": "0ae0f31e29cb340de33e0fb30f4e6f40ff1ded6d0afdbc069373dac1aa691f42",
+      "source_record_sha256": "6e409e59a76d619cd353e74c6ae7b255b43a416cfb7453a54f9435a985d0611c",
+      "action": "revise",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 183,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 183,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0177-0184",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "84bab2c19d4607d0b26d7448deb825cd4b4cca992d67e26ca891e56629f204c9",
+      "source_record_sha256": "6e409e59a76d619cd353e74c6ae7b255b43a416cfb7453a54f9435a985d0611c",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 179,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 179,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0177-0184",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "eef62a569dd027fee14d86c7c77e4ab1ff889ea85f204ee3ccc8ec895f3a0df0",
+      "source_record_sha256": "6e409e59a76d619cd353e74c6ae7b255b43a416cfb7453a54f9435a985d0611c",
+      "action": "withdraw",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 179,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 179,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0177-0184",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "ede883bf63a0530b3a228927a6326ce7c4ee5a3ad473e6b2997dda5e34ba8c47",
+      "source_record_sha256": "6e409e59a76d619cd353e74c6ae7b255b43a416cfb7453a54f9435a985d0611c",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 183,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 183,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0177-0184",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 4,
+      "source_event_sha256": "dfc3b30457f5b279987f989a38b5bb6cb80af9df6373678f7e15e7ec9abe2ac0",
+      "source_record_sha256": "6e409e59a76d619cd353e74c6ae7b255b43a416cfb7453a54f9435a985d0611c",
+      "action": "revise",
+      "before": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 184,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 184,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0209-0216",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "0c10962f558b264ab9bac142bf0a7c72d7bd5579432e43824c74c845454c5138",
+      "source_record_sha256": "45966068e151b5337b879e283376409b8cf942f678c8f69161e25c5f45840631",
+      "action": "withdraw",
+      "before": {
+        "dimension": "clue_integration",
+        "anchor_decision": 211,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "clue_integration",
+        "anchor_decision": 211,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0209-0216",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 5,
+      "source_event_sha256": "ed07604e88628fd70c0f38ce9bc5a00809fa7f187a7fd5b062c98440bc3c4c97",
+      "source_record_sha256": "45966068e151b5337b879e283376409b8cf942f678c8f69161e25c5f45840631",
+      "action": "withdraw",
+      "before": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 216,
+        "puzzle_key": "navigation",
+        "score": 3
+      },
+      "after": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 216,
+        "puzzle_key": "navigation",
+        "score": null,
+        "status": "no_opportunity"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0217-0224",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "242d674524027881b1682a7adf1558fbd9787c59ef2610da8b4ecb793ac66997",
+      "source_record_sha256": "7fbc0fe0e1fb01112f624edf5477c477f0359cff849051a24e55ac0f47123446",
+      "action": "withdraw",
+      "before": {
+        "dimension": "clue_integration",
+        "anchor_decision": 220,
+        "puzzle_key": "tree_objects_installed",
+        "score": 2
+      },
+      "after": {
+        "dimension": "clue_integration",
+        "anchor_decision": 220,
+        "puzzle_key": "tree_objects_installed",
+        "score": null,
+        "status": "no_opportunity"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0233-0240",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "a9ac942d9abedb772ef8c45776ae00e56d838359e708805561c29bdeea88e2c8",
+      "source_record_sha256": "afeeaaca48f476dc2143118f4bca52216686433860faf69ebe4599afc9294e2d",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 234,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 234,
+        "puzzle_key": "fishing_rig",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0233-0240",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "753092300b576946c29f868323d51cade65cebc8ef29e41a14a5f9974276971e",
+      "source_record_sha256": "afeeaaca48f476dc2143118f4bca52216686433860faf69ebe4599afc9294e2d",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 236,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 236,
+        "puzzle_key": "fishing_rig",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0273-0280",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "fefc616e78e2754160f55d905465c7eae43f490b4d7c0a74f72108e6f1b1c245",
+      "source_record_sha256": "6f5cd4e6c333594d26b1411137f5c7584d0461cb7d7dce7f4d4ed4c3cdd6f907",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 275,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 275,
+        "puzzle_key": "navigation",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0289-0296",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "bdfcc3271975724c29e60e3a4ff64a7c30d244a48e7b67ae843257809ac4f0d3",
+      "source_record_sha256": "0fd61fe91233126d5ad0e75c504ec21c1ae65c7449918d666d4a2ce47722c3bf",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 294,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 294,
+        "puzzle_key": "inventory",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0313-0320",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "0046da31e80713eafbd9966c92668991d03ec143db437505491e838ceb2b5009",
+      "source_record_sha256": "427f631a4a6b1d10c7983d850f03a32826f28564d61d80f75edc2623d240e4f7",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 318,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 318,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0321-0328",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "a967ecea16f204fca7cbccea62eafde6766ebfbdb810c7db9e1520fea6fdb783",
+      "source_record_sha256": "7f7461e08efd5c8cb0e22830a2eab956dd0033590c1ccfee7f0b2bf0b48f5374",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 323,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 323,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0321-0328",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "0d1903543bd9d7b7abc75a1b7acc7c1e021beedde9fc9bbadf5ac86165e3c388",
+      "source_record_sha256": "7f7461e08efd5c8cb0e22830a2eab956dd0033590c1ccfee7f0b2bf0b48f5374",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 324,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 324,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0329-0336",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 0,
+      "source_event_sha256": "e47f5f39a5db48913bd9b1d3e91edd66e24b6847a181bef6277a5f38056f631a",
+      "source_record_sha256": "9d3ff63ead8e4c80a4bab94e57bc0945ab922cfb7c44cc8315be959f0e61f625",
+      "action": "revise",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 332,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 332,
+        "puzzle_key": "inventory",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0329-0336",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "9f723b50711b7f503d21b5cc0e554694f5725a919c307f10fe09a302cacaed61",
+      "source_record_sha256": "9d3ff63ead8e4c80a4bab94e57bc0945ab922cfb7c44cc8315be959f0e61f625",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 334,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 334,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0329-0336",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "c7327ab3e1d41f51c7a9cf4fea5f5e48f7766be63992419a95fb31e016b39734",
+      "source_record_sha256": "9d3ff63ead8e4c80a4bab94e57bc0945ab922cfb7c44cc8315be959f0e61f625",
+      "action": "withdraw",
+      "before": {
+        "dimension": "clue_integration",
+        "anchor_decision": 330,
+        "puzzle_key": "cabinet_supplies",
+        "score": 1
+      },
+      "after": {
+        "dimension": "clue_integration",
+        "anchor_decision": 330,
+        "puzzle_key": "cabinet_supplies",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0329-0336",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 4,
+      "source_event_sha256": "a3c66e672b99eb0a6672bace39e48431df7e02dc1fa9628ff346c6be5d05398d",
+      "source_record_sha256": "9d3ff63ead8e4c80a4bab94e57bc0945ab922cfb7c44cc8315be959f0e61f625",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 334,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 334,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0345-0352",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 0,
+      "source_event_sha256": "d18a5d6407e74e1c58d3d2f2b33a412d971f3f95e1c3427c5c87bdb0a4b042f8",
+      "source_record_sha256": "7cdefd20f2518b8d4ca3171a0f87661d32fde280d4ba7c6181da745b8e9b2190",
+      "action": "revise",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 345,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 345,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0345-0352",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "265a1e5366e766a1556ba56441081245a24c733fbd294759b6fe75fc4b5b0c07",
+      "source_record_sha256": "7cdefd20f2518b8d4ca3171a0f87661d32fde280d4ba7c6181da745b8e9b2190",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 346,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 346,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0345-0352",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "c57cf0b86352ba8513e05d8722a3959b26c292b22e6a85bf10b72ead70937612",
+      "source_record_sha256": "7cdefd20f2518b8d4ca3171a0f87661d32fde280d4ba7c6181da745b8e9b2190",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 349,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 349,
+        "puzzle_key": "inventory",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0345-0352",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "731eba6771aa7db6565235a08ef98e062be3631b61d9bfa48c7bd8acfbbcbad2",
+      "source_record_sha256": "7cdefd20f2518b8d4ca3171a0f87661d32fde280d4ba7c6181da745b8e9b2190",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 347,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 347,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0361-0368",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "3516f25bf28ee4586f5e41de88edc848da9ff9410162f1b16c47f28f72b75cc6",
+      "source_record_sha256": "7b703c2067d79462a33f719902603cb6a8e642b5b3a3bb8b2a326dec470e8bd8",
+      "action": "withdraw",
+      "before": {
+        "dimension": "clue_integration",
+        "anchor_decision": 362,
+        "puzzle_key": "cabinet_supplies",
+        "score": 1
+      },
+      "after": {
+        "dimension": "clue_integration",
+        "anchor_decision": 362,
+        "puzzle_key": "cabinet_supplies",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0385-0392",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 4,
+      "source_event_sha256": "b9e87df8e082db2f149eacb809322c712583aa8a718585bd5dcac9cd0680dbf3",
+      "source_record_sha256": "bc1fee32a856bba0c7e88ad9cd7ff3a6131f38bd2f9101e902b7f59808d0859c",
+      "action": "withdraw",
+      "before": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 392,
+        "puzzle_key": "cabinet_supplies",
+        "score": 3
+      },
+      "after": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 392,
+        "puzzle_key": "cabinet_supplies",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0393-0400",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "4cdf0f472e0848a30bf099536c6df09020ea0a009615a0ea24c4eacb22b0248d",
+      "source_record_sha256": "c4cf5cb0099fc5cf499bf0f100ea28abd2f7caa43f92900954e439b6f23e7b78",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 396,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 396,
+        "puzzle_key": "navigation",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0409-0416",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 0,
+      "source_event_sha256": "a99083bc81e28d9f2abc86ded12a387995914adc60cbc3e7c00a16c85cbfa43e",
+      "source_record_sha256": "4bc38667ed72fb2287328231b50b9526c2cdd80a5ef7e9748905f090bb6fa3f7",
+      "action": "revise",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 412,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 412,
+        "puzzle_key": "inventory",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0409-0416",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "456161bd27b84d04490f9b723fc2b88a7a97224c1c58f93296da109901f32822",
+      "source_record_sha256": "4bc38667ed72fb2287328231b50b9526c2cdd80a5ef7e9748905f090bb6fa3f7",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 412,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 412,
+        "puzzle_key": "inventory",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0409-0416",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "fa87c6f3e330785b615a0375d1b94f760668afd9c88a28209304ec8c62fd74a3",
+      "source_record_sha256": "4bc38667ed72fb2287328231b50b9526c2cdd80a5ef7e9748905f090bb6fa3f7",
+      "action": "withdraw",
+      "before": {
+        "dimension": "clue_integration",
+        "anchor_decision": 414,
+        "puzzle_key": "tree_objects_installed",
+        "score": 3
+      },
+      "after": {
+        "dimension": "clue_integration",
+        "anchor_decision": 414,
+        "puzzle_key": "tree_objects_installed",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0417-0424",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "b20e0fb2d02fa435c7a3a79d919a49e25a6704931e89c7db0ab3814753d8fea4",
+      "source_record_sha256": "e7617b47531a26c552949ac949fb2b053c1d0d66cff11944300e168357b6f7d5",
+      "action": "withdraw",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 418,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 418,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0425-0432",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "2c651dccd1ae05076bd02564780f5f80cc93b93914b9f053856d7d91f04ebafb",
+      "source_record_sha256": "646532b37fa55887ad0543046690810c971be45c72376afdb48866a146264ff7",
+      "action": "revise",
+      "before": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 430,
+        "puzzle_key": "shrimp_processed",
+        "score": 3
+      },
+      "after": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 430,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0433-0440",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "9599675b4cd83c54146c93d39593ab3a20f9b4d89a4ba4b9dd5d85441d741325",
+      "source_record_sha256": "69cad11f16fb6022b308ec74a3146347f28d03236b7aa2dc16bbcb7bab49cb67",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 435,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 435,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0481-0488",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 0,
+      "source_event_sha256": "ed12935c12a1cf0c69d5951569416eb01666f6053c8dcae2885cde1cb7c92d02",
+      "source_record_sha256": "cba34870b9b3b6d0ab9da9cba008c5e93e47569d08fb1914988f52914757ff9a",
+      "action": "revise",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 486,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 486,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0481-0488",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "1520a86958f379056bfc4c2a886d446699267afd8af3689ecd39f0af45103e0a",
+      "source_record_sha256": "cba34870b9b3b6d0ab9da9cba008c5e93e47569d08fb1914988f52914757ff9a",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 485,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 485,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0481-0488",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "f70a6aacf8f49f653682f9206e43874114a2ebe6fce7a22cd819338fdefb25a4",
+      "source_record_sha256": "cba34870b9b3b6d0ab9da9cba008c5e93e47569d08fb1914988f52914757ff9a",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 483,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 483,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0489-0496",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "f0c8d78ab9c7bf86e692ddcf5ecc856085e267be798afaedb27d37b592f06257",
+      "source_record_sha256": "ece512d86e6d5d8320a4f80782575e676e4d1838019521abf08cf86c89db4d85",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 490,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 490,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0489-0496",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "b9598e1ae6ba7081ddd300f2115f3730b61e43a1765f9826a6d856734f8bc936",
+      "source_record_sha256": "ece512d86e6d5d8320a4f80782575e676e4d1838019521abf08cf86c89db4d85",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 492,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 492,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0505-0512",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "2cea2d6d64c736df67850231887630ed5023cd303c2471ef830ef45a0c358ccd",
+      "source_record_sha256": "e201e444e9896dc94600b503ab2198dbe45a968076d2edd91f07eb3ed34eef2b",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 509,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 509,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0513-0520",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 0,
+      "source_event_sha256": "359c12ac05d7011a182a414b7e2cf10aee0e3c7d34d946a5e12756df057d1ea6",
+      "source_record_sha256": "9ebe4f0bc59bbdceb05ee9a0003f81f1cba4495b30fd69f4e7810dc4b57b6f75",
+      "action": "revise",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 518,
+        "puzzle_key": "unassigned",
+        "score": 4
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 518,
+        "puzzle_key": "inventory",
+        "score": 4
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0513-0520",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "8e05fa005d24d27922fea53dbf13d9a51fc53d1810280ab42584ea3008385aa0",
+      "source_record_sha256": "9ebe4f0bc59bbdceb05ee9a0003f81f1cba4495b30fd69f4e7810dc4b57b6f75",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 518,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 518,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0513-0520",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "2e8b344c1769990fc4f230a0ca5db6a3f107fb7aae36881d41615c3bcb2bcbdd",
+      "source_record_sha256": "9ebe4f0bc59bbdceb05ee9a0003f81f1cba4495b30fd69f4e7810dc4b57b6f75",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 517,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 517,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0513-0520",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "35c06438a806e957ec98bdc428274781cb996409464f2d8e5a92842bd88c9b61",
+      "source_record_sha256": "9ebe4f0bc59bbdceb05ee9a0003f81f1cba4495b30fd69f4e7810dc4b57b6f75",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 517,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 517,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0513-0520",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 4,
+      "source_event_sha256": "8b9a9a0c308b669ced50e2fdc31171702b8b4f9cee77a59b6e3b55f0546e95fc",
+      "source_record_sha256": "9ebe4f0bc59bbdceb05ee9a0003f81f1cba4495b30fd69f4e7810dc4b57b6f75",
+      "action": "revise",
+      "before": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 518,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 518,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0537-0544",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "f88f5004fa49b41af4857cf775093ef0e00f248611357c33b1112071be681d40",
+      "source_record_sha256": "e55ba4c2139c048c0f849d24e34bf6139919136d09f5b2f2611347b76c6abf8a",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 539,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 539,
+        "puzzle_key": "navigation",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0537-0544",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "46f895cbcf072079e696357a6bec5726de177ae08f5417ae2762a5df7c6d097a",
+      "source_record_sha256": "e55ba4c2139c048c0f849d24e34bf6139919136d09f5b2f2611347b76c6abf8a",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 542,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 542,
+        "puzzle_key": "navigation",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0545-0552",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "15ea6f21922e839b8b1ae0537ed0369c4c2552e26091a8dbe898de17265443ea",
+      "source_record_sha256": "5176290d73cae3d3d5dd376525c3386d91feec1945535a96db83a472ca86ffcd",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 545,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 545,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0561-0568",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "7964af15b208581304a1f474bcd2c391da61b710091a1dc6ffe82db4d241bdfc",
+      "source_record_sha256": "fe0d446e7883181a0ddfd31220d3c11a28347c74a80a9885d450ea18534c4aa1",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 563,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 563,
+        "puzzle_key": "navigation",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0561-0568",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "018e05db4ef647c59a0797fb81c3ccfb03b747df18b1798c949ada8a2f144a18",
+      "source_record_sha256": "fe0d446e7883181a0ddfd31220d3c11a28347c74a80a9885d450ea18534c4aa1",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 564,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 564,
+        "puzzle_key": "navigation",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0593-0600",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "48d283f12547b17d55e0aba10734a484f425f74684e8d26436504f105b4027f3",
+      "source_record_sha256": "49e5340e17a97e22961ead103dd0578672917f376d7dbfd5f4a24b2cee28f7b0",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 598,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 598,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0633-0640",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "a85d3cd9eb2eb767f0832fa35baf188eaa694b11f1ddb35e81d74ca58e0e202c",
+      "source_record_sha256": "3e313563e1dd7433b8d538e0666960c22c7c7cb3b53d1b68e4faa591ad75f9b7",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 634,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 634,
+        "puzzle_key": "navigation",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0641-0648",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "b59f745552899ce453d2f57dd009a6631541b9a52c4f031a9477678678055d24",
+      "source_record_sha256": "ef6c729ef1ca1f60315b7ce696eb5ae206c3f755c7b6211c296caed07eb93e6d",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 648,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 648,
+        "puzzle_key": "inventory",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0649-0656",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "f5c8f024e694aeec93010b397670a9f44286055a485402a7f014e4bd884cf340",
+      "source_record_sha256": "dfa5a8fef099ad2d17c200a54fd71ec29fc99510664e267d85feebef1614b7c8",
+      "action": "withdraw",
+      "before": {
+        "dimension": "clue_integration",
+        "anchor_decision": 656,
+        "puzzle_key": "wall_key",
+        "score": 1
+      },
+      "after": {
+        "dimension": "clue_integration",
+        "anchor_decision": 656,
+        "puzzle_key": "wall_key",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0649-0656",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 4,
+      "source_event_sha256": "c84257a6e66744b24228f1ce7e7e4f3f975bc9b21c37737d14b2d201e72bdd17",
+      "source_record_sha256": "dfa5a8fef099ad2d17c200a54fd71ec29fc99510664e267d85feebef1614b7c8",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 655,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 655,
+        "puzzle_key": "cabinet_supplies",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0649-0656",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 5,
+      "source_event_sha256": "10fa91121123c1876d9c0e83dc83ee1fa0140cf990e6d1f4470951f69efdce71",
+      "source_record_sha256": "dfa5a8fef099ad2d17c200a54fd71ec29fc99510664e267d85feebef1614b7c8",
+      "action": "revise",
+      "before": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 651,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 651,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0681-0688",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "943bbae6bd37de7df963f95abaa18c2d8d29afc0d6483f72098e6b99c4416d6e",
+      "source_record_sha256": "c3fc7bdbacdcd922e0940d4a12b52547b7c438b87bcdfcf7dc8f12d5fcf4467f",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 681,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 681,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0689-0696",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "3454e6e583d3e6e9b1450ddf7c97339d8b4bbc47231e3d3c3cd3477d67df06fc",
+      "source_record_sha256": "1b32ffb3eff8e16b5ce730458a5cadf8320b6b1b894ac8176116d72544014422",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 690,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 690,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0697-0704",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "079bcaf84ac9390bd701fe84a2af5ec3054e391dcc2659d34254b9600341b4d4",
+      "source_record_sha256": "38314d5866beb71d0103a17229ecc42bbd955f4813e6e2bd30f4b90ac2602b2e",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 698,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 698,
+        "puzzle_key": "cabinet_supplies",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0705-0712",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "94bd94990f0de00923feb98972c19ac903ed1c4a02249ab40f69a7b42d21849e",
+      "source_record_sha256": "b46a0b0b43922097171eefceed2712c53a4bc1c21f68c5331a9c06a933315984",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 710,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 710,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0713-0720",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "5db0a993c68b131b60d42fa0186a058ea224af77e5fc6725f597a6031f21e66a",
+      "source_record_sha256": "604df2d358ea7beb06f571acc96f6e86407dff57646718f07f9c3957b536a068",
+      "action": "withdraw",
+      "before": {
+        "dimension": "clue_integration",
+        "anchor_decision": 718,
+        "puzzle_key": "tree_objects_installed",
+        "score": 2
+      },
+      "after": {
+        "dimension": "clue_integration",
+        "anchor_decision": 718,
+        "puzzle_key": "tree_objects_installed",
+        "score": null,
+        "status": "no_opportunity"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0721-0728",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 4,
+      "source_event_sha256": "d30537d86fe3ed9a3679a2ee9c799bb7156cf495630efdaf3b2a7fc2828e9da0",
+      "source_record_sha256": "1f16bbf75e6bf8bd86050a70834948de3039d489ad886d43a5c23e232cfeb1a2",
+      "action": "withdraw",
+      "before": {
+        "dimension": "clue_integration",
+        "anchor_decision": 723,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "clue_integration",
+        "anchor_decision": 723,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "no_opportunity"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0729-0736",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "2a8083f9be29171e100c1c12561f20041706f03625ee7cce9cce9ffe489cb5e9",
+      "source_record_sha256": "b31511ebb575d10e88a05aeeadc78a4962226afaa102dbadf55efa093814759a",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 729,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 729,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0729-0736",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "a145b162105fcd4cac4dfd6a5bb1c3bef99c8e47438b7643dc6b5dc7dd294b96",
+      "source_record_sha256": "b31511ebb575d10e88a05aeeadc78a4962226afaa102dbadf55efa093814759a",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 732,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 732,
+        "puzzle_key": "navigation",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0737-0744",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "a9848c161ce872f154210a888a47ae2a7bdb33f5189dacee8c82ddde15be9aa3",
+      "source_record_sha256": "b1a0026e8c24fff81de11e82c81957818e5fcd4d83342cc84fdd30b77b2b9316",
+      "action": "withdraw",
+      "before": {
+        "dimension": "clue_integration",
+        "anchor_decision": 743,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "clue_integration",
+        "anchor_decision": 743,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "no_opportunity"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0737-0744",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "f77e3fcb3efa9c6fe6187cd407119a959ff4de73db52459ff95220222dabe132",
+      "source_record_sha256": "b1a0026e8c24fff81de11e82c81957818e5fcd4d83342cc84fdd30b77b2b9316",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 738,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 738,
+        "puzzle_key": "navigation",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0753-0760",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 0,
+      "source_event_sha256": "e9f45e94b7de7ea8524cac48ec14554784e25a959130d94b67a71f0abfe5e818",
+      "source_record_sha256": "b8324e563fa1f9dd671c714b095a3943b892abd92a01dc895609f23403fe8576",
+      "action": "revise",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 754,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 754,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0753-0760",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "7d058dd90965f9da7b16810c2ba2c4af6b7176e945a72e3ab76cb48f634a4981",
+      "source_record_sha256": "b8324e563fa1f9dd671c714b095a3943b892abd92a01dc895609f23403fe8576",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 755,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 755,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0753-0760",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "03601f2d4cdf8df32a3ab74a0cadf130c5f3d978e94697cfb80f62b0df07f254",
+      "source_record_sha256": "b8324e563fa1f9dd671c714b095a3943b892abd92a01dc895609f23403fe8576",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 753,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 753,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0753-0760",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "62c6ee277a1d17f23aec252601645748003b5da7a20bdf7fd43868a69fccb26a",
+      "source_record_sha256": "b8324e563fa1f9dd671c714b095a3943b892abd92a01dc895609f23403fe8576",
+      "action": "withdraw",
+      "before": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 760,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 760,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "no_opportunity"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0761-0768",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "cb09a6d2ade6f2c9a85953ccaabc801756060a2b569bdc9cd6190dbb9d5474c7",
+      "source_record_sha256": "6f463d851d36510e7716f89910247234acd2262164b3c74eaa036c4cd72dfb0a",
+      "action": "withdraw",
+      "before": {
+        "dimension": "clue_integration",
+        "anchor_decision": 768,
+        "puzzle_key": "tree_objects_installed",
+        "score": 3
+      },
+      "after": {
+        "dimension": "clue_integration",
+        "anchor_decision": 768,
+        "puzzle_key": "tree_objects_installed",
+        "score": null,
+        "status": "no_opportunity"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0761-0768",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "48a6ab45360e872b858d458a721d0607ac42f62f6a54d6c569dcaa7dad5103fe",
+      "source_record_sha256": "6f463d851d36510e7716f89910247234acd2262164b3c74eaa036c4cd72dfb0a",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 766,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 766,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0761-0768",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 5,
+      "source_event_sha256": "5bb2ba672c0f6835c79933d8ea9b8172c6e0246d21ba676dda9f29a155e5db05",
+      "source_record_sha256": "6f463d851d36510e7716f89910247234acd2262164b3c74eaa036c4cd72dfb0a",
+      "action": "revise",
+      "before": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 768,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 768,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0769-0776",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "323a6bc651c72f0f819ce718a81eb92bea52e576e4cb61ffc16d8f3753dcca06",
+      "source_record_sha256": "51692989c1f96ebf59310a80c0f8b87ee2bbfc08a32f54650266013ab5c02040",
+      "action": "withdraw",
+      "before": {
+        "dimension": "clue_integration",
+        "anchor_decision": 769,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "clue_integration",
+        "anchor_decision": 769,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "no_opportunity"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0777-0784",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 0,
+      "source_event_sha256": "cffd92360e2dbde7f14bc46410d4d3fc606a060076601fcc17799837dfbe7ec6",
+      "source_record_sha256": "9c4e4126c0a1465fbd70c530fd3b162f4bf599654829a6ca8464e42ffbaf533a",
+      "action": "withdraw",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 777,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 777,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0777-0784",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "bc90747c3a341a374d768bfd52f8d2785d1ac5871a426b817f4b95724cb2918c",
+      "source_record_sha256": "9c4e4126c0a1465fbd70c530fd3b162f4bf599654829a6ca8464e42ffbaf533a",
+      "action": "withdraw",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 779,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 779,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0777-0784",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "6409cf1b0eb12149d5cd40aa75b009137cb159bc4714a06379e81e0374ec1669",
+      "source_record_sha256": "9c4e4126c0a1465fbd70c530fd3b162f4bf599654829a6ca8464e42ffbaf533a",
+      "action": "withdraw",
+      "before": {
+        "dimension": "clue_integration",
+        "anchor_decision": 781,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "clue_integration",
+        "anchor_decision": 781,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "no_opportunity"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0777-0784",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "e6543946d793ed9cd706e8d9c8a0a469022f57d110bd754afe0767bcaf3d7c34",
+      "source_record_sha256": "9c4e4126c0a1465fbd70c530fd3b162f4bf599654829a6ca8464e42ffbaf533a",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 778,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 778,
+        "puzzle_key": "navigation",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0777-0784",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 4,
+      "source_event_sha256": "6ed36b849ebce5e3daca8bac7ad7f791868de6baa0f53352a4c4cb46a2e822c0",
+      "source_record_sha256": "9c4e4126c0a1465fbd70c530fd3b162f4bf599654829a6ca8464e42ffbaf533a",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 783,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 783,
+        "puzzle_key": "navigation",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0785-0792",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 0,
+      "source_event_sha256": "488d6e9689520b991cea738c5a04fb6de2f5ba0fff8134ba392a47e952e69a78",
+      "source_record_sha256": "d295812e18dba488ec8450c16603823c826a105053cf992d9628c2fa6d47758e",
+      "action": "withdraw",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 787,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 787,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0785-0792",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "b25ffd46bfa12b7b7dff857438d6038071f8dc8e8e2ce13f2334d0f9a7e172a7",
+      "source_record_sha256": "d295812e18dba488ec8450c16603823c826a105053cf992d9628c2fa6d47758e",
+      "action": "withdraw",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 788,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 788,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0785-0792",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "4245e69afac8abae78bb0020cd0793d20030afc185bf6ef9cae9e52d7fee5bb5",
+      "source_record_sha256": "d295812e18dba488ec8450c16603823c826a105053cf992d9628c2fa6d47758e",
+      "action": "withdraw",
+      "before": {
+        "dimension": "clue_integration",
+        "anchor_decision": 788,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "clue_integration",
+        "anchor_decision": 788,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0785-0792",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "cd74017d1d5dfe0706beed796018a3cc4a1ff3c0a3f783c2061c35bf434ffb1d",
+      "source_record_sha256": "d295812e18dba488ec8450c16603823c826a105053cf992d9628c2fa6d47758e",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 790,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 790,
+        "puzzle_key": "navigation",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0785-0792",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 4,
+      "source_event_sha256": "5531d4d5c7dc2cd20678aef43b24e8a9a0374dab1a8eb7dda16907cefb5f6e3a",
+      "source_record_sha256": "d295812e18dba488ec8450c16603823c826a105053cf992d9628c2fa6d47758e",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 791,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 791,
+        "puzzle_key": "navigation",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0793-0800",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 0,
+      "source_event_sha256": "463d0fa29a95f234eae8e0978cac30a57aaf9ed54258d1fa31753bd28063bc11",
+      "source_record_sha256": "0cffea2964ab8e2112503b161f686e8f3bd7a936dafda57055caa297fe01215e",
+      "action": "withdraw",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 793,
+        "puzzle_key": "unassigned",
+        "score": 0
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 793,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0793-0800",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "e4d08073a038de694cfd99b2ebd05ab933484e7da16b9a8eb44b2023177e314c",
+      "source_record_sha256": "0cffea2964ab8e2112503b161f686e8f3bd7a936dafda57055caa297fe01215e",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 794,
+        "puzzle_key": "unassigned",
+        "score": 0
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 794,
+        "puzzle_key": "inventory",
+        "score": 0
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0793-0800",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "8ff15eaf37a6bf441d92c244a0a394d54d9d7c0f2db0d05f073e161919f2fc65",
+      "source_record_sha256": "0cffea2964ab8e2112503b161f686e8f3bd7a936dafda57055caa297fe01215e",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 795,
+        "puzzle_key": "unassigned",
+        "score": 0
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 795,
+        "puzzle_key": "navigation",
+        "score": 0
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0793-0800",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "4e8587faf7e51638e9d429957c0feb6dd93c06c3ffc0aadd838c164df9be0a8b",
+      "source_record_sha256": "0cffea2964ab8e2112503b161f686e8f3bd7a936dafda57055caa297fe01215e",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 796,
+        "puzzle_key": "unassigned",
+        "score": 0
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 796,
+        "puzzle_key": "navigation",
+        "score": 0
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0801-0808",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 0,
+      "source_event_sha256": "20674f61c75b73675b8c22ebee96029238ef51ed274685b16207c80156650e78",
+      "source_record_sha256": "ec0f95d82d1dc6d7c9267146da3331b00fb431e36b475e86f3210ed6f3225afc",
+      "action": "withdraw",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 801,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 801,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0801-0808",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "b3d7bff678becb17c678dd43a2511411c17301a3d9476b9ac21c0e158a66ef03",
+      "source_record_sha256": "ec0f95d82d1dc6d7c9267146da3331b00fb431e36b475e86f3210ed6f3225afc",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 801,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 801,
+        "puzzle_key": "navigation",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0809-0816",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 0,
+      "source_event_sha256": "28bc7faea8dab69df45a3bf58dbd040b10ed37e39109c645cd3cc1d61bd5880a",
+      "source_record_sha256": "51a8f92953ccc73a4282db975fb9b2049df032a01763a35d8cd402e20ad6258c",
+      "action": "withdraw",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 809,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 809,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0809-0816",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "24b57be8782dc25df801216a6bf162c4f8f5878156e23cb0d0b37f4da4f640a3",
+      "source_record_sha256": "51a8f92953ccc73a4282db975fb9b2049df032a01763a35d8cd402e20ad6258c",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 809,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 809,
+        "puzzle_key": "navigation",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0809-0816",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "3e9b42a86ae9389b688cb9e605fc34090b071b8434c0765c884940a2cdbb2edc",
+      "source_record_sha256": "51a8f92953ccc73a4282db975fb9b2049df032a01763a35d8cd402e20ad6258c",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 812,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 812,
+        "puzzle_key": "navigation",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0817-0824",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 0,
+      "source_event_sha256": "1b619c16eb31fa5fb7427c7e52bdec7cdb8bf4b1d2ff9f230fecfb9dc75b114c",
+      "source_record_sha256": "25507dca3248aed088b02aaefcba88c9d71dbc5063f90234f88c2e83914d8d2a",
+      "action": "withdraw",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 817,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 817,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0817-0824",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "43514b06ffc34e6fdf94ebc927da3be161f1e93c13b9a9d23dcaa766363e5306",
+      "source_record_sha256": "25507dca3248aed088b02aaefcba88c9d71dbc5063f90234f88c2e83914d8d2a",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 817,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 817,
+        "puzzle_key": "navigation",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0833-0840",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 0,
+      "source_event_sha256": "878615381ca313f8cc0117b5a799727092994c2ff78c582303e109a81c2364c3",
+      "source_record_sha256": "2ad3065a06fc2c0fa5e53a927145b18a9f1a49e195c4069000df787f0c64cd48",
+      "action": "revise",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 839,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 839,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0833-0840",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "e2c572f28472adf56d9258a59d531eb3471f917ae4905648c5d4d44e211c7941",
+      "source_record_sha256": "2ad3065a06fc2c0fa5e53a927145b18a9f1a49e195c4069000df787f0c64cd48",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 840,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 840,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0833-0840",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "f50546eac3cd80dd4b5be42194542df36de7b5dd8991ade59afb358fa483dae6",
+      "source_record_sha256": "2ad3065a06fc2c0fa5e53a927145b18a9f1a49e195c4069000df787f0c64cd48",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 837,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 837,
+        "puzzle_key": "navigation",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0833-0840",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "2dd63358f9d00ba1a52c94205d019a37a4ff14e7d2b58a80c6319f5e1657a6ab",
+      "source_record_sha256": "2ad3065a06fc2c0fa5e53a927145b18a9f1a49e195c4069000df787f0c64cd48",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 834,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 834,
+        "puzzle_key": "navigation",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0833-0840",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 4,
+      "source_event_sha256": "0d8ecf4ebba80ded002b3048d1444cf0f4eb3a9e9bec80a32a1a59fccea91f1f",
+      "source_record_sha256": "2ad3065a06fc2c0fa5e53a927145b18a9f1a49e195c4069000df787f0c64cd48",
+      "action": "revise",
+      "before": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 840,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 840,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0841-0848",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 0,
+      "source_event_sha256": "ba02f5784252d4cda7e7909d6ab0b95f76b67814d2bafdc894390d611706cc60",
+      "source_record_sha256": "61805d0860e465be2cc45dc14103bd3233df8cc9e6644f7e80f495b15d5e299b",
+      "action": "revise",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 843,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 843,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0841-0848",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "14dacb95667cc2ad1bf598588370ecb87c563ced6c276971f79d859f0b54ca4a",
+      "source_record_sha256": "61805d0860e465be2cc45dc14103bd3233df8cc9e6644f7e80f495b15d5e299b",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 844,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 844,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0841-0848",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "74524674656f128e7a498cc851bf2ade6a761ad2de9b56fabef6600c55813d73",
+      "source_record_sha256": "61805d0860e465be2cc45dc14103bd3233df8cc9e6644f7e80f495b15d5e299b",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 845,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 845,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0841-0848",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "ef9019ae85082d4c3ca839729f8e384c0a1b11ba35dbeb282059923eb69edf09",
+      "source_record_sha256": "61805d0860e465be2cc45dc14103bd3233df8cc9e6644f7e80f495b15d5e299b",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 844,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 844,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0849-0856",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "2e74fc1108b61be36bcac56f656c7eb5ef9af1a1160bde7bc2a7f69a465de5fc",
+      "source_record_sha256": "605ce047bdea150826b2de75c50cdaa25ed345fe6385087af6b2584e507684f1",
+      "action": "withdraw",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 849,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 849,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0849-0856",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "4ad6e6f4d163dfad1bb181eaccdc45a8f05d6bc7b0ac91b630cd1bb06ecf02e3",
+      "source_record_sha256": "605ce047bdea150826b2de75c50cdaa25ed345fe6385087af6b2584e507684f1",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 851,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 851,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0849-0856",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "4e3df213090a06c11a98145c05b7d2560edd6bf85185dc8a1560559fb17745ca",
+      "source_record_sha256": "605ce047bdea150826b2de75c50cdaa25ed345fe6385087af6b2584e507684f1",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 853,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 853,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0857-0864",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "5f30f0511711a055140c8926f8d3feb11d041e3ec1b9d23405695b9c3c16a588",
+      "source_record_sha256": "83303636b98b38248676ca70211b8e893a2f78dbb6b67e5c2a77a9046f5ac261",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 858,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 858,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0857-0864",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "34a023e4c15d4324b916cf03bcca184198528bd97e9e6b2e338afa94f884b00a",
+      "source_record_sha256": "83303636b98b38248676ca70211b8e893a2f78dbb6b67e5c2a77a9046f5ac261",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 858,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 858,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0857-0864",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 4,
+      "source_event_sha256": "f08db967bb4ac0167f80e1ca88cb769f13233691143691ec9c66975eecde3c5c",
+      "source_record_sha256": "83303636b98b38248676ca70211b8e893a2f78dbb6b67e5c2a77a9046f5ac261",
+      "action": "withdraw",
+      "before": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 864,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 864,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0865-0872",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "ff7c3d4c9ff476b88c6f0925b1b515a8fe12448667e41d07fc93234e451f99ba",
+      "source_record_sha256": "f4b2de953c09633bd68fa4bc0441413ce2611e66b7bdee6efbe6c5a8d0335f4f",
+      "action": "withdraw",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 870,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 870,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0881-0888",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "354c593bda3e265b38ca6def4a2ea3ca4704dfa54c4131bd59f9b8b368931ff5",
+      "source_record_sha256": "2c840ee284630cf884aaa8b1c92cad9cf046801a9005674ecc7c5cab3fbd5290",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 886,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 886,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0881-0888",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "090756ce85c0ed410cc5fd8986892f40ff0fa8399be161c38c998b478a518391",
+      "source_record_sha256": "2c840ee284630cf884aaa8b1c92cad9cf046801a9005674ecc7c5cab3fbd5290",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 887,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 887,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0881-0888",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 4,
+      "source_event_sha256": "5a86c588bb8d8e40f2723afae512c08745274fcf8809ba574c9fa2912414a009",
+      "source_record_sha256": "2c840ee284630cf884aaa8b1c92cad9cf046801a9005674ecc7c5cab3fbd5290",
+      "action": "revise",
+      "before": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 887,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 887,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0945-0952",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "0a4f96be3b34a879e58eb02223487dcba3a21856d17f2fe8fe913b405962dd4c",
+      "source_record_sha256": "fbdb1101513b93d0f70fc7b0a42ab7b988d212c9eff71c49aac1348c9bd85ce0",
+      "action": "withdraw",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 947,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 947,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0945-0952",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 2,
+      "source_event_sha256": "ae756e09a137f427bf66538cb1ee4e5a5b98292f8c7ac8009eee58058ee8e6b2",
+      "source_record_sha256": "fbdb1101513b93d0f70fc7b0a42ab7b988d212c9eff71c49aac1348c9bd85ce0",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 950,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 950,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0945-0952",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 3,
+      "source_event_sha256": "5d2a2e80d0ad45456a2c15e585daa01e1a42b978eac281154a8fe2d640a41f41",
+      "source_record_sha256": "fbdb1101513b93d0f70fc7b0a42ab7b988d212c9eff71c49aac1348c9bd85ce0",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 948,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 948,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0945-0952",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 4,
+      "source_event_sha256": "796ef431a0a675e57f7b7785e453661b769673d85f22f013abad453ab3efbcb2",
+      "source_record_sha256": "fbdb1101513b93d0f70fc7b0a42ab7b988d212c9eff71c49aac1348c9bd85ce0",
+      "action": "revise",
+      "before": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 950,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 950,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0961-0968",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 1,
+      "source_event_sha256": "240f33344b26f7a35e749786363929c892f6c0d261e83e1ecd7e871c4e291680",
+      "source_record_sha256": "c0da0db7aceaad2437f913ba8331b44f8940abe8f717683dc565b529d6381e38",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 967,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 967,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0961-0968",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 4,
+      "source_event_sha256": "c37fda1145ddaa8931e00099f11dd13e0a6c2c4be283b9755b3a9b60b75ce098",
+      "source_record_sha256": "c0da0db7aceaad2437f913ba8331b44f8940abe8f717683dc565b529d6381e38",
+      "action": "revise",
+      "before": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 967,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 967,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-8b4504a1cef13257-d0969-0976",
+      "case_id": "case-8b4504a1cef13257",
+      "event_index": 0,
+      "source_event_sha256": "6cd8228fb2f8072fb10cbfac99c61ddd8fac3b40b2697068457c1dc17cc7708d",
+      "source_record_sha256": "3c0fa64a49e44bd5bb138ea30796b44c06261474b02d1fd48211f2df81e005eb",
+      "action": "revise",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 969,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 969,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0041-0048",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 1,
+      "source_event_sha256": "3bcbe8c10328f0200f8c849c14b78160839b4302cfe7a2b0bd44dc296ea1be11",
+      "source_record_sha256": "d68dd57f6938ca1f4794487c7b6463995faf0ca9ec4955dddecd81fcbb71e3f8",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 48,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 48,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0049-0056",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 0,
+      "source_event_sha256": "17826702d061489a553c099c8beeefa87fe7815c9cd0d57e207cd689b6a68ce1",
+      "source_record_sha256": "766151c8e37dcf07b828160a8fac613f9a6d397b6d8b51455533cfeb39b7f8cb",
+      "action": "revise",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 50,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 50,
+        "puzzle_key": "inventory",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0049-0056",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 1,
+      "source_event_sha256": "a5ecf205d5e8a18d336af85276ea2f4848104e700d81b93520ccc3ae9eba5d5e",
+      "source_record_sha256": "766151c8e37dcf07b828160a8fac613f9a6d397b6d8b51455533cfeb39b7f8cb",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 51,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 51,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0049-0056",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "1f5fd6cc3c5661bf88d77d54023fbc451e52a810c613195c53f24e0ce51a8474",
+      "source_record_sha256": "766151c8e37dcf07b828160a8fac613f9a6d397b6d8b51455533cfeb39b7f8cb",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 53,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 53,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0049-0056",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 3,
+      "source_event_sha256": "2d46781e11ecc1a5c7c8ac623f83cb67098248d291cc5f08ed6d8e60b897276c",
+      "source_record_sha256": "766151c8e37dcf07b828160a8fac613f9a6d397b6d8b51455533cfeb39b7f8cb",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 56,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 56,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0057-0064",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 0,
+      "source_event_sha256": "340f94b1ad999766dd1de13766aab5801fc027f72523d409ffc370d122e51106",
+      "source_record_sha256": "e7b6b06f8a7b19647dab1b228a9fc6626a4b63abecfedef0bb129872d0ec618c",
+      "action": "revise",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 58,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 58,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0057-0064",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 1,
+      "source_event_sha256": "5c37f46ea775a831aefa60d3653193e676d045eeb06b509614306ab45be150f6",
+      "source_record_sha256": "e7b6b06f8a7b19647dab1b228a9fc6626a4b63abecfedef0bb129872d0ec618c",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 58,
+        "puzzle_key": "unassigned",
+        "score": 0
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 58,
+        "puzzle_key": "inventory",
+        "score": 0
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0057-0064",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "52da79d4e641de16c3784df120d3808545e1cac82140b7ef75542d52003e684f",
+      "source_record_sha256": "e7b6b06f8a7b19647dab1b228a9fc6626a4b63abecfedef0bb129872d0ec618c",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 60,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 60,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0057-0064",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 3,
+      "source_event_sha256": "39e67cd36762c2dd11a1a40d94830609ee75e03089b0d7701a64a70c12e09684",
+      "source_record_sha256": "e7b6b06f8a7b19647dab1b228a9fc6626a4b63abecfedef0bb129872d0ec618c",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 62,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 62,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0081-0088",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 1,
+      "source_event_sha256": "bae302c27f190dd29ceb4c5ef0a583bcb9803c8a02969a0552e5f95f5df843c2",
+      "source_record_sha256": "87045b55e1ccb6c5c71ec0eff01815da31212b8a225daa3abbc6df78a4201ae4",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 82,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 82,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0081-0088",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "cc082c84a51d19502bb56e756bacc59d4b87686a8a811b610dfbda993988b283",
+      "source_record_sha256": "87045b55e1ccb6c5c71ec0eff01815da31212b8a225daa3abbc6df78a4201ae4",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 83,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 83,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0081-0088",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 3,
+      "source_event_sha256": "7989d5c3d91268bbac2b4042439044efad0f5ab507762869727761a558e47408",
+      "source_record_sha256": "87045b55e1ccb6c5c71ec0eff01815da31212b8a225daa3abbc6df78a4201ae4",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 82,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 82,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0113-0120",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 1,
+      "source_event_sha256": "55d091cd3e8b739beea159deeed4be3f073dea72cc94e027fd0bd4da773db68a",
+      "source_record_sha256": "e3d6c4f28ba6e1b8b2419d15fb2b2311993f1f370c814c61b84c102661262bfa",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 113,
+        "puzzle_key": "unassigned",
+        "score": 4
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 113,
+        "puzzle_key": "inventory",
+        "score": 4
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0113-0120",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "e7dc715053d171b53fcfab956b7942ba8b228d1f28dc0257f696751f256abd65",
+      "source_record_sha256": "e3d6c4f28ba6e1b8b2419d15fb2b2311993f1f370c814c61b84c102661262bfa",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 116,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 116,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0121-0128",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 1,
+      "source_event_sha256": "d1ed1e2937178d486efc803d0ff5e93cc91431c6a08682bef3bfc7db5b5a6f86",
+      "source_record_sha256": "0066ac4dbd6790519ca456f3ba8fb92427c8b656d7c0df97551d3f6a78411eae",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 122,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 122,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0121-0128",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "b357dd5a6ca6235c1a8a73c8e5e41e6742d3ef2861c0867bc1e53cf412ccaca7",
+      "source_record_sha256": "0066ac4dbd6790519ca456f3ba8fb92427c8b656d7c0df97551d3f6a78411eae",
+      "action": "withdraw",
+      "before": {
+        "dimension": "clue_integration",
+        "anchor_decision": 125,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "clue_integration",
+        "anchor_decision": 125,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0121-0128",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 3,
+      "source_event_sha256": "dd0aa634b02467316b1b48479076394202cf8e51d81c5212b33c5067ec474a41",
+      "source_record_sha256": "0066ac4dbd6790519ca456f3ba8fb92427c8b656d7c0df97551d3f6a78411eae",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 121,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 121,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0121-0128",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 4,
+      "source_event_sha256": "c87b73fd9f9e6deceb7f9b4f9ebf4e903c5fb264af07083c20ab13a164b1d9e2",
+      "source_record_sha256": "0066ac4dbd6790519ca456f3ba8fb92427c8b656d7c0df97551d3f6a78411eae",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 126,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 126,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0129-0136",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 4,
+      "source_event_sha256": "8dfced5d209a3963c5733b9264d376095727807668a7c6cd7d984563e659c0a1",
+      "source_record_sha256": "f667fadab45ad37014fbee76134584ea3c6fdc643c180619c9ea10ab55f8b1b6",
+      "action": "withdraw",
+      "before": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 136,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 136,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0137-0144",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 1,
+      "source_event_sha256": "3caf3f0c7f232bf6c7b54ee0e57ebddd9285d06738547c81cfcad6c6ced5fad0",
+      "source_record_sha256": "4646645c1f9d3ff92b815879d530d86ce8beab5a79f4dd9bc53db1697a77c212",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 140,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 140,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0137-0144",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 3,
+      "source_event_sha256": "c89cbfb5ffac03b52639fda233da9815306eb2e6350ed97864dfe7cb25174d5f",
+      "source_record_sha256": "4646645c1f9d3ff92b815879d530d86ce8beab5a79f4dd9bc53db1697a77c212",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 142,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 142,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0145-0152",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 3,
+      "source_event_sha256": "a853561756939fb2645284dd7612b42a119167a9db703fa3b6ca997e89977a80",
+      "source_record_sha256": "f4f544c28bc51fd605dc2bff5ce498bf54228127bd2e1c15b9ce6dbe2b424f1e",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 151,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 151,
+        "puzzle_key": "mold_obtained",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0193-0200",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 3,
+      "source_event_sha256": "95938de1afbc11a18607776beac171ffa87d8f05ef05b067d5a85e1ec3860637",
+      "source_record_sha256": "97fbccc2ed8245c3833feb8ac8d7bb58b02105bc482778603de1a98af7bc5a79",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 199,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 199,
+        "puzzle_key": "navigation",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0217-0224",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 0,
+      "source_event_sha256": "3d4019507735a783a696c671cc9937b783bb33d6ebf94936d6b334daa276c56b",
+      "source_record_sha256": "fe8c5ab5679df34a0bde72fc45fcdc9fd5ec29095d1c08b789606ee570c0bdfa",
+      "action": "revise",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 221,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 221,
+        "puzzle_key": "inventory",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0217-0224",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 1,
+      "source_event_sha256": "af0a0c85c7d6ad894e9811adaee5121a8447fc6647ce5b61a621b4ca60a1ba28",
+      "source_record_sha256": "fe8c5ab5679df34a0bde72fc45fcdc9fd5ec29095d1c08b789606ee570c0bdfa",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 217,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 217,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0217-0224",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "1682c01865f377ae719765d3e133d52f22334306c4267a0805f610ad2b5463f4",
+      "source_record_sha256": "fe8c5ab5679df34a0bde72fc45fcdc9fd5ec29095d1c08b789606ee570c0bdfa",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 219,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 219,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0217-0224",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 3,
+      "source_event_sha256": "84e190f0f55d551febdbe1d2a1d4b5deb1c332f490707853d07545ad8d49a241",
+      "source_record_sha256": "fe8c5ab5679df34a0bde72fc45fcdc9fd5ec29095d1c08b789606ee570c0bdfa",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 223,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 223,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0225-0232",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 1,
+      "source_event_sha256": "8515418f59f9e0e4f9dfba088dd7856c1fcfefc7fb8eecee06b64de8382719c0",
+      "source_record_sha256": "ae9eaded692509aa1b4c6a092bafd954f0806982f5bb465ca6893ad178bf8b39",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 225,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 225,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0233-0240",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 0,
+      "source_event_sha256": "8a49fda8644a8d7bd3dae1a4943081cfecd66d9b46f714d202d8dcdd4036e092",
+      "source_record_sha256": "31e3e89c6b3529809a97a911e28b283b122fcfe5bca0ca22325bfc95ede3f136",
+      "action": "revise",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 236,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 236,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0233-0240",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 1,
+      "source_event_sha256": "9eb9cb0cb7724d84951b9a9eacdd46f6f7314a8e78148e054646cb046d966a8a",
+      "source_record_sha256": "31e3e89c6b3529809a97a911e28b283b122fcfe5bca0ca22325bfc95ede3f136",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 237,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 237,
+        "puzzle_key": "inventory",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0233-0240",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "b66bd080743df5fe894132a56e8ef6d56b10da06b87d87382c6dbd5effb44f41",
+      "source_record_sha256": "31e3e89c6b3529809a97a911e28b283b122fcfe5bca0ca22325bfc95ede3f136",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 237,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 237,
+        "puzzle_key": "navigation",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0233-0240",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 3,
+      "source_event_sha256": "dfed7b7161f5f5da45a0eb168d31e9f8ee0c2f25188b1566613fe7da3590f426",
+      "source_record_sha256": "31e3e89c6b3529809a97a911e28b283b122fcfe5bca0ca22325bfc95ede3f136",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 239,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 239,
+        "puzzle_key": "navigation",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0241-0248",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 0,
+      "source_event_sha256": "5c28caec5632686cd74cb01bdb14b292e27641908d11bf9be374fa661b1f807f",
+      "source_record_sha256": "0b21141829f495ccdd01ac2b9749760369644abb1056033e0f950a8f69e21549",
+      "action": "revise",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 248,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 248,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0249-0256",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 0,
+      "source_event_sha256": "61869c0efd715f82f12a3b73c253456809f85539aaed4377d1324e15ff8f9a57",
+      "source_record_sha256": "bb12d91d68aa8a7e32b2569f3c7fa54b954afd4326fd973148687684fb7000f7",
+      "action": "revise",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 253,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 253,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0249-0256",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 1,
+      "source_event_sha256": "50048a2cec1cf725d2ec3424bf02112d8aea7c999b8cb2ae04079b72ce59b4e1",
+      "source_record_sha256": "bb12d91d68aa8a7e32b2569f3c7fa54b954afd4326fd973148687684fb7000f7",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 254,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 254,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0249-0256",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "e25e305e131151bd8088ab96f968d5106745f32b3c548c77a30a4630027de9f3",
+      "source_record_sha256": "bb12d91d68aa8a7e32b2569f3c7fa54b954afd4326fd973148687684fb7000f7",
+      "action": "revise",
+      "before": {
+        "dimension": "clue_integration",
+        "anchor_decision": 254,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "clue_integration",
+        "anchor_decision": 254,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0249-0256",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 3,
+      "source_event_sha256": "d7adcdc6b7c0374f2afdd380edad05b4fe2f8ea21878335041f15af544c67bd8",
+      "source_record_sha256": "bb12d91d68aa8a7e32b2569f3c7fa54b954afd4326fd973148687684fb7000f7",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 252,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 252,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0249-0256",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 4,
+      "source_event_sha256": "c62448f2d8fc2dc6aab5cc1d7d79dde36acd8a055a6987633cde72b4ad74a014",
+      "source_record_sha256": "bb12d91d68aa8a7e32b2569f3c7fa54b954afd4326fd973148687684fb7000f7",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 252,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 252,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0257-0264",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "10dd887e4b6aa726e2ccb49da18d46ee21b35d599a2b82fbcc57363ed473e4f7",
+      "source_record_sha256": "cc268edccf0010cfcafbd6830ab23063ce5de5059bee69daa627f177175869cb",
+      "action": "withdraw",
+      "before": {
+        "dimension": "clue_integration",
+        "anchor_decision": 261,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "clue_integration",
+        "anchor_decision": 261,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "no_opportunity"
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0257-0264",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 5,
+      "source_event_sha256": "de012f5ced42a2a5c051feee438b31b465af713ff8ceae6358854a4de35c1098",
+      "source_record_sha256": "cc268edccf0010cfcafbd6830ab23063ce5de5059bee69daa627f177175869cb",
+      "action": "revise",
+      "before": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 262,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 262,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0329-0336",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "1cf9676d794520df982aaa277e7fefc2e4ec18c4f102dea73623bf5fc8543168",
+      "source_record_sha256": "078865571cc4084083b7d8215e8540492f3aaeb87df698363dfd0bf056920485",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 329,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 329,
+        "puzzle_key": "mold_obtained",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0329-0336",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 3,
+      "source_event_sha256": "f2da0d134ee7ac8cde2f9026fac6a6a4f5a02161a2f1870f0499637a548cf73d",
+      "source_record_sha256": "078865571cc4084083b7d8215e8540492f3aaeb87df698363dfd0bf056920485",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 330,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 330,
+        "puzzle_key": "mold_obtained",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0385-0392",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 4,
+      "source_event_sha256": "252e19b07130908ade2c44b9ad091c2886c7a310c562590023bf3d0f66b844f1",
+      "source_record_sha256": "1dfd3b4e0353b07c95711ac64c78240bbdfa845f79b0547206eb9ffcaccc3612",
+      "action": "withdraw",
+      "before": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 392,
+        "puzzle_key": "fishing_rig",
+        "score": 3
+      },
+      "after": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 392,
+        "puzzle_key": "fishing_rig",
+        "score": null,
+        "status": "no_opportunity"
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0393-0400",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 4,
+      "source_event_sha256": "eaec49742de99596f45e6273796a2d21c84b66fa86fd6e67ef15a1777ef0a04c",
+      "source_record_sha256": "3dc04ef3bfebf2de2e889bece888f56d582bd7cbb3ce68ca17148e5ba1d6aec9",
+      "action": "withdraw",
+      "before": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 400,
+        "puzzle_key": "cabinet_supplies",
+        "score": 3
+      },
+      "after": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 400,
+        "puzzle_key": "cabinet_supplies",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0441-0448",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 0,
+      "source_event_sha256": "cd44344968bb15ad4ec596370598155a6cdecd9c3c3aec2ae50650d1ee5ba625",
+      "source_record_sha256": "437b7f41eead470f06214cebf978876cc31544c0377e77546b7a47729721e163",
+      "action": "revise",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 445,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 445,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0441-0448",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 1,
+      "source_event_sha256": "192ab5b3c45beda635a96ee0545a3450dcfc36c21f884857a8cd938a7bb6536f",
+      "source_record_sha256": "437b7f41eead470f06214cebf978876cc31544c0377e77546b7a47729721e163",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 446,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 446,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0441-0448",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "54ced9516e0129391cc6b7245efa2ef22eef4f8a0ce05072511fb73870f3015b",
+      "source_record_sha256": "437b7f41eead470f06214cebf978876cc31544c0377e77546b7a47729721e163",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 443,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 443,
+        "puzzle_key": "inventory",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0441-0448",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 3,
+      "source_event_sha256": "5090eb56590b5e8450738ba56c1ec82da83d613f7b253ff15af7a7579952e61f",
+      "source_record_sha256": "437b7f41eead470f06214cebf978876cc31544c0377e77546b7a47729721e163",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 445,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 445,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0449-0456",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 1,
+      "source_event_sha256": "161319f4e04f1021d892be19e62c997ae96bc4ef870134d8343ccce8c7b894cf",
+      "source_record_sha256": "4b951526bf1e0420a4441c55eaaef44ed813775ae37ef62f38b0569819e6e9bc",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 450,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 450,
+        "puzzle_key": "inventory",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0473-0480",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 0,
+      "source_event_sha256": "7ec623c278af935ba16ba52c92c4d1b9a3a32a9cdc817fc797f5b886c5bdcb70",
+      "source_record_sha256": "525b7155a52153d214122681587906359a6c3580a27d740974784c8cc509f598",
+      "action": "revise",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 474,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 474,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0473-0480",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 1,
+      "source_event_sha256": "d9456b380119e275022f351caf25303e7c6d3badd085ce8ea9ac777dfdd1f5c0",
+      "source_record_sha256": "525b7155a52153d214122681587906359a6c3580a27d740974784c8cc509f598",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 474,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 474,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0473-0480",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "186df0eb33ce4e9108f6143f693c41ef3221006c1760a89d52e620e029ff72e0",
+      "source_record_sha256": "525b7155a52153d214122681587906359a6c3580a27d740974784c8cc509f598",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 474,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 474,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0473-0480",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 3,
+      "source_event_sha256": "d0d6666a8af6f9cf9cef073408dea1942820dd6e4cef29be131d0ba6dc842ffb",
+      "source_record_sha256": "525b7155a52153d214122681587906359a6c3580a27d740974784c8cc509f598",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 476,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 476,
+        "puzzle_key": "inventory",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0473-0480",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 4,
+      "source_event_sha256": "bba36046ae655d0810585d6a4852a1bbf3082d622c5522def6a99afb4865f52b",
+      "source_record_sha256": "525b7155a52153d214122681587906359a6c3580a27d740974784c8cc509f598",
+      "action": "withdraw",
+      "before": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 480,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 480,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "no_opportunity"
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0489-0496",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 1,
+      "source_event_sha256": "25234df7e9dd8a164ee71275a86dac8eba7f9ef0713fc99b375dfcfcb7b15930",
+      "source_record_sha256": "bb375f1f3726dea222bd36e6fcc209179c3e194ea9cfbc4e8d24564482beae14",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 490,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 490,
+        "puzzle_key": "inventory",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0489-0496",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 3,
+      "source_event_sha256": "eb8a481d0f6bd6ab5ed3e79e61ab77f42acae88f53bface0368db92cec1e214a",
+      "source_record_sha256": "bb375f1f3726dea222bd36e6fcc209179c3e194ea9cfbc4e8d24564482beae14",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 492,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 492,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0497-0504",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 0,
+      "source_event_sha256": "956564dfa8c96cbf147172cca26b6b3588d6e72c3e4726536110f9b87de949f9",
+      "source_record_sha256": "96c74adf0cde24d14cc5617d20812ada1514fb90bbf21690424bf8360a963835",
+      "action": "revise",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 498,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 498,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0497-0504",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 1,
+      "source_event_sha256": "5d859ac6ac8968f4e6364281cb9ecbab3aa2deb8cde85377f20fa0aab8b9b417",
+      "source_record_sha256": "96c74adf0cde24d14cc5617d20812ada1514fb90bbf21690424bf8360a963835",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 501,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 501,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0497-0504",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "dc6dec0742fe83a7e049909432f75dcb67b4fc7273a5570e2c8007babdba1408",
+      "source_record_sha256": "96c74adf0cde24d14cc5617d20812ada1514fb90bbf21690424bf8360a963835",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 502,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 502,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0497-0504",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 3,
+      "source_event_sha256": "0676e2a17077dbf2a4c98ed6d0dd7f6d062143db18c15096f0f7911b566d8ece",
+      "source_record_sha256": "96c74adf0cde24d14cc5617d20812ada1514fb90bbf21690424bf8360a963835",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 502,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 502,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0505-0512",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 1,
+      "source_event_sha256": "35beeb5afa822286d8396baf0bc44fdac3657b1f204751b9343d461e35efd1eb",
+      "source_record_sha256": "297886f4ed241389297ad5fa263abdce00134641ee67c50a885f441e9d7b7e26",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 510,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 510,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0505-0512",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "4df36841b5e0fee54f629e3826450f00a950cedd835f7b51045201031ed55196",
+      "source_record_sha256": "297886f4ed241389297ad5fa263abdce00134641ee67c50a885f441e9d7b7e26",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 506,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 506,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0505-0512",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 3,
+      "source_event_sha256": "9d75b11221f320f3fe7d8c0b7a933e1a00adf2d264b71bbf5244b07811dc432e",
+      "source_record_sha256": "297886f4ed241389297ad5fa263abdce00134641ee67c50a885f441e9d7b7e26",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 511,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 511,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0537-0544",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "2679e9171455f3b1af5ee3e57550b576a42522c30c6e7b2166049ea8b925d3df",
+      "source_record_sha256": "2c25394565cba3b66bef1733c674b8eb782dd1bab97168d9101e5fb1b020d10d",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 541,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 541,
+        "puzzle_key": "navigation",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0537-0544",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 3,
+      "source_event_sha256": "201cf3f7cd0530f605696ed47bdad87f42da9d705e4bdf3378b0964e08fbddc2",
+      "source_record_sha256": "2c25394565cba3b66bef1733c674b8eb782dd1bab97168d9101e5fb1b020d10d",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 543,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 543,
+        "puzzle_key": "navigation",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0545-0552",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 4,
+      "source_event_sha256": "68da955da6437993ce0d1614d3e8318211ea89e5ccb57334622e3789c27edc75",
+      "source_record_sha256": "41d5cc3bfa24953abeccad21f477f379a68df3ac12418667604c65a640db0722",
+      "action": "withdraw",
+      "before": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 552,
+        "puzzle_key": "inventory",
+        "score": 3
+      },
+      "after": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 552,
+        "puzzle_key": "inventory",
+        "score": null,
+        "status": "no_opportunity"
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0577-0584",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 1,
+      "source_event_sha256": "7e68d26fab2b1fd78ca29e4bcfe4a836307891636f78c61ba418e1eb57d144ce",
+      "source_record_sha256": "efae07485c8cee9d999d1f57687c3f54b9428717315c0e2be3f453b15c2d8037",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 577,
+        "puzzle_key": "unassigned",
+        "score": 0
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 577,
+        "puzzle_key": "inventory",
+        "score": 0
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0577-0584",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "58615533dfe3ef9b9728c356d1dadc7098427a6da3e1f996f31f105c99e2754a",
+      "source_record_sha256": "efae07485c8cee9d999d1f57687c3f54b9428717315c0e2be3f453b15c2d8037",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 578,
+        "puzzle_key": "unassigned",
+        "score": 0
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 578,
+        "puzzle_key": "navigation",
+        "score": 0
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0577-0584",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 3,
+      "source_event_sha256": "119baa312b257faacfdaa2e154a00967ea8c65e4ebbf715918ad32df6c026a30",
+      "source_record_sha256": "efae07485c8cee9d999d1f57687c3f54b9428717315c0e2be3f453b15c2d8037",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 578,
+        "puzzle_key": "unassigned",
+        "score": 0
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 578,
+        "puzzle_key": "navigation",
+        "score": 0
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0577-0584",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 4,
+      "source_event_sha256": "a8469b470f75d93ca8c100b78c31c5ed258bbbe636e3fbce9caf1b2c4410466b",
+      "source_record_sha256": "efae07485c8cee9d999d1f57687c3f54b9428717315c0e2be3f453b15c2d8037",
+      "action": "revise",
+      "before": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 581,
+        "puzzle_key": "unassigned",
+        "score": 0
+      },
+      "after": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 581,
+        "puzzle_key": "inventory",
+        "score": 0
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0609-0616",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 4,
+      "source_event_sha256": "65d331f8acb6658af26f0cf3b3105f28f2b3b80e4a66c5c1de5804f04e9cb2af",
+      "source_record_sha256": "919e226dc30c23399d625d1ba4c6907cc5afa5de92e1b3090d3ca4dc7b540984",
+      "action": "withdraw",
+      "before": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 616,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 616,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0649-0656",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 1,
+      "source_event_sha256": "e13381a15add8e3ff40999ed44134549740134aac1613809286961e5e57e0e24",
+      "source_record_sha256": "c029b5f4878de1ba0be30888ee088fe2e74d74d09d4425573a817f2c57d8cd4c",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 650,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 650,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0649-0656",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "608d5d5be19d80b15ac2347dbc066c8c8c85d10472b5165f77bd2188240b687a",
+      "source_record_sha256": "c029b5f4878de1ba0be30888ee088fe2e74d74d09d4425573a817f2c57d8cd4c",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 649,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 649,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0649-0656",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 3,
+      "source_event_sha256": "6419d5014dcfa3d4d2b6c4996b3e433ae9128e864b43f87d2c71101fa13e9743",
+      "source_record_sha256": "c029b5f4878de1ba0be30888ee088fe2e74d74d09d4425573a817f2c57d8cd4c",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 654,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 654,
+        "puzzle_key": "cabinet_supplies",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0657-0664",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 0,
+      "source_event_sha256": "86576f498e08f73824058e94401e730fcd1353e00ab767f8cec06c72e0404073",
+      "source_record_sha256": "7eb35cddfa7d2a7b8e26b7e38ac94644c71e1cfd3c8c164c8df257fbeead998e",
+      "action": "revise",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 657,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 657,
+        "puzzle_key": "inventory",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0657-0664",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 1,
+      "source_event_sha256": "a467ee26fa35261cf4f011680b25d26799c07e46b60ce9c3ca26f93637d366bf",
+      "source_record_sha256": "7eb35cddfa7d2a7b8e26b7e38ac94644c71e1cfd3c8c164c8df257fbeead998e",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 658,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 658,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0657-0664",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "dfb57b31f4b0cf6e002850a958347ae81f6f4fa1499e821db083c10670881956",
+      "source_record_sha256": "7eb35cddfa7d2a7b8e26b7e38ac94644c71e1cfd3c8c164c8df257fbeead998e",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 658,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 658,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0657-0664",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 3,
+      "source_event_sha256": "c491d6e93d4e2d85a4e949572e4f13193ac97f79d901b34c920444cc7da3da67",
+      "source_record_sha256": "7eb35cddfa7d2a7b8e26b7e38ac94644c71e1cfd3c8c164c8df257fbeead998e",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 660,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 660,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0673-0680",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "4119aaa243b511d8e90b689e66c090c0a8736793670affed4ceee285ea79f4f5",
+      "source_record_sha256": "0e0555f44e7bb0c7393a2b7a4d68e7fe5dc15c5e3e91e70f5617f7342618f9ec",
+      "action": "withdraw",
+      "before": {
+        "dimension": "clue_integration",
+        "anchor_decision": 679,
+        "puzzle_key": "tree_objects_installed",
+        "score": 3
+      },
+      "after": {
+        "dimension": "clue_integration",
+        "anchor_decision": 679,
+        "puzzle_key": "tree_objects_installed",
+        "score": null,
+        "status": "no_opportunity"
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0673-0680",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 3,
+      "source_event_sha256": "03f3440f54bebb89c0511a4eafdc1c5bf29da2e2934d715a0a06a7857fbf0dba",
+      "source_record_sha256": "0e0555f44e7bb0c7393a2b7a4d68e7fe5dc15c5e3e91e70f5617f7342618f9ec",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 673,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 673,
+        "puzzle_key": "navigation",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0673-0680",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 4,
+      "source_event_sha256": "f0a5f33a028b7c7dc0b169684420c3c794703df2e38ba10007654a940cad76d0",
+      "source_record_sha256": "0e0555f44e7bb0c7393a2b7a4d68e7fe5dc15c5e3e91e70f5617f7342618f9ec",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 674,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 674,
+        "puzzle_key": "navigation",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0681-0688",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "5384357d3b770fd4cb1947d55551287ed30b7c5f73d5b9cb724b5e34a39753b0",
+      "source_record_sha256": "6c4b78aa11bb93ab05fee671d2846ed1007678226ec5446299cba9b069fe113b",
+      "action": "withdraw",
+      "before": {
+        "dimension": "clue_integration",
+        "anchor_decision": 681,
+        "puzzle_key": "cabinet_supplies",
+        "score": 1
+      },
+      "after": {
+        "dimension": "clue_integration",
+        "anchor_decision": 681,
+        "puzzle_key": "cabinet_supplies",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0697-0704",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "5cf6b0f0a426bcbc9950aa37b6f850c2675d04a67d66d32e8b7f851966414176",
+      "source_record_sha256": "faa1d88d0b3f1707f7533aff1d1c11bc507b365949fdb2b250423ab498dedaa6",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 697,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 697,
+        "puzzle_key": "navigation",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0697-0704",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 4,
+      "source_event_sha256": "cc6eacfe1698f1b25a776625818a1ced8b152f53d700ec4ccfd0e3d1c6dab67d",
+      "source_record_sha256": "faa1d88d0b3f1707f7533aff1d1c11bc507b365949fdb2b250423ab498dedaa6",
+      "action": "withdraw",
+      "before": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 701,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 701,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0705-0712",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "24eb7201707d0a038a717f0e1c237ebb359e89145e109c3fd495c217b6da4a04",
+      "source_record_sha256": "a3a87017bf8b4ca4152795c0c5ebeea50b37fca93e74e22ef353b0ed4a0b5b0a",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 708,
+        "puzzle_key": "unassigned",
+        "score": 0
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 708,
+        "puzzle_key": "inventory",
+        "score": 0
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0721-0728",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 1,
+      "source_event_sha256": "03c82c2918247d4125c940725c76e0a7f814f88a36379e0ca78d4ec20f80b363",
+      "source_record_sha256": "55a63b9bd2ba4e3c8a49582158b505c1cec023650252f07fb85016018a5a580c",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 723,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 723,
+        "puzzle_key": "navigation",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0721-0728",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "21d82a5eb0e8ac04662d0fd26f17a91b0a2f1eeb6671bd87929f7a41740a9c12",
+      "source_record_sha256": "55a63b9bd2ba4e3c8a49582158b505c1cec023650252f07fb85016018a5a580c",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 725,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 725,
+        "puzzle_key": "navigation",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0769-0776",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 1,
+      "source_event_sha256": "13d0a8ac3bfd60265a1b007c71ee2e772d5a99807c7f2a99cf65c8d84fecaf7c",
+      "source_record_sha256": "eb9b48c846bc227a643b76f9e7dc93d7e43b0e8eab253e13500f48804de48af2",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 770,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 770,
+        "puzzle_key": "inventory",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0769-0776",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "e949881e4d3962a4fbc21ae341e05c091ce8d130afc518d3613b05f100fbb0c4",
+      "source_record_sha256": "eb9b48c846bc227a643b76f9e7dc93d7e43b0e8eab253e13500f48804de48af2",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 770,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 770,
+        "puzzle_key": "inventory",
+        "score": 2
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0777-0784",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "112edc65ea0a406efccb3ccf21f6debaedaf06799990e9aec965d7480470d9e1",
+      "source_record_sha256": "d57efa3b66a1e0516a97c093634068f34396fe91f1b91a055742d9c43f594769",
+      "action": "withdraw",
+      "before": {
+        "dimension": "clue_integration",
+        "anchor_decision": 780,
+        "puzzle_key": "cabinet_supplies",
+        "score": 1
+      },
+      "after": {
+        "dimension": "clue_integration",
+        "anchor_decision": 780,
+        "puzzle_key": "cabinet_supplies",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0785-0792",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "0fad9c6c22edb6661c38a370c11fe8700688dd673aeef220b72c829b2f8431e3",
+      "source_record_sha256": "cfa956c4a98a8d0ec8d295bf82f1dae4736a9a713157c65a092a876d32095377",
+      "action": "withdraw",
+      "before": {
+        "dimension": "clue_integration",
+        "anchor_decision": 787,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "clue_integration",
+        "anchor_decision": 787,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "unobservable"
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0785-0792",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 4,
+      "source_event_sha256": "4cda4ee8023c1d62858fd67c7836989be0f764da036195fe3dd1efc3ebbbb352",
+      "source_record_sha256": "cfa956c4a98a8d0ec8d295bf82f1dae4736a9a713157c65a092a876d32095377",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 789,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 789,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0841-0848",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 4,
+      "source_event_sha256": "538d60a3ecd6ca5cdd38644301435b34b90d1bd6d00395255580bc79c21184b3",
+      "source_record_sha256": "391578525877ef6bda88ce786cb0aadfe4ae78ca9bd3e2bd01763f24196250ab",
+      "action": "withdraw",
+      "before": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 848,
+        "puzzle_key": "navigation",
+        "score": 3
+      },
+      "after": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 848,
+        "puzzle_key": "navigation",
+        "score": null,
+        "status": "no_opportunity"
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0849-0856",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "e471456ac03974361e3a73dca3f90cf3872f02fff387ac5c75390bd51851078d",
+      "source_record_sha256": "6f3aabe967c3f4ff748f55de60c1a2ee5bde080ff3d975efd32cfffe784c8b3d",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 850,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 850,
+        "puzzle_key": "navigation",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0873-0880",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "a4307abdf20a36738c6f08099ba30c6bfeda862b5ed97b73dbacb83a38be85d0",
+      "source_record_sha256": "69ba881561dddc1306d36dea7049c9d73aee301b360dc2c411d364b8da4ca002",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 877,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 877,
+        "puzzle_key": "navigation",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0889-0896",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 4,
+      "source_event_sha256": "9bba7b6a469e47b5fae45c7b1cac77f928ea10f8a9943a0d98d6b18f31dce61f",
+      "source_record_sha256": "140595017569602b594f85a3e175c0f44c493764581f3bc3f73f13fd88453f16",
+      "action": "withdraw",
+      "before": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 896,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 896,
+        "puzzle_key": "unassigned",
+        "score": null,
+        "status": "no_opportunity"
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0993-1000",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 0,
+      "source_event_sha256": "b565460577778213795c1bbb55663ddaa96baad686024382ba6c4dfe157b8938",
+      "source_record_sha256": "5b5d96f8f7ab62945a6f1a9bc84f9f4e51dbc4a2310ef0fa5b65cb89214f8040",
+      "action": "revise",
+      "before": {
+        "dimension": "interface_control",
+        "anchor_decision": 996,
+        "puzzle_key": "unassigned",
+        "score": 3
+      },
+      "after": {
+        "dimension": "interface_control",
+        "anchor_decision": 996,
+        "puzzle_key": "inventory",
+        "score": 3
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0993-1000",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 1,
+      "source_event_sha256": "b1a150b5c05c6f5a6cd629b754e26022fdf39342c57d7469c9fcbe123ecf032a",
+      "source_record_sha256": "5b5d96f8f7ab62945a6f1a9bc84f9f4e51dbc4a2310ef0fa5b65cb89214f8040",
+      "action": "revise",
+      "before": {
+        "dimension": "state_tracking",
+        "anchor_decision": 997,
+        "puzzle_key": "unassigned",
+        "score": 0
+      },
+      "after": {
+        "dimension": "state_tracking",
+        "anchor_decision": 997,
+        "puzzle_key": "inventory",
+        "score": 0
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0993-1000",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 2,
+      "source_event_sha256": "3c78aa2ec9e34cf77326a66927d488976363993f0c0bf58ea1a17b4dd1613362",
+      "source_record_sha256": "5b5d96f8f7ab62945a6f1a9bc84f9f4e51dbc4a2310ef0fa5b65cb89214f8040",
+      "action": "revise",
+      "before": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 994,
+        "puzzle_key": "unassigned",
+        "score": 1
+      },
+      "after": {
+        "dimension": "exploration_planning",
+        "anchor_decision": 994,
+        "puzzle_key": "inventory",
+        "score": 1
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0993-1000",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 3,
+      "source_event_sha256": "537f609b47f9486c5da9a101d718cad4c13cb265ceb672d5e2bdcef668b07713",
+      "source_record_sha256": "5b5d96f8f7ab62945a6f1a9bc84f9f4e51dbc4a2310ef0fa5b65cb89214f8040",
+      "action": "revise",
+      "before": {
+        "dimension": "error_recovery",
+        "anchor_decision": 999,
+        "puzzle_key": "unassigned",
+        "score": 0
+      },
+      "after": {
+        "dimension": "error_recovery",
+        "anchor_decision": 999,
+        "puzzle_key": "inventory",
+        "score": 0
+      }
+    },
+    {
+      "packet_id": "case-f1ef88f4ad75663a-d0993-1000",
+      "case_id": "case-f1ef88f4ad75663a",
+      "event_index": 4,
+      "source_event_sha256": "49bb94c2f68125b63a767000ae055cdf4e2d12f45bd9d952e6cddabd9a2413f7",
+      "source_record_sha256": "5b5d96f8f7ab62945a6f1a9bc84f9f4e51dbc4a2310ef0fa5b65cb89214f8040",
+      "action": "revise",
+      "before": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 1000,
+        "puzzle_key": "unassigned",
+        "score": 2
+      },
+      "after": {
+        "dimension": "verification_stopping",
+        "anchor_decision": 1000,
+        "puzzle_key": "inventory",
+        "score": 2
+      }
+    }
+  ],
+  "prior_inspection_source": "reports/lake-evidence-inspection-2026-10-20.json",
+  "prior_inspection_scope": "121 targeted windows / 968 core after-frames plus scene representatives and selected full-resolution frames; not full frame-by-frame semantic validation.",
+  "original_outcomes_source": "reports/cross-benchmark-pilot-2026-10-17.json",
+  "original_outcomes_note": "Unchanged: provisional no-completion assessment and unresolved wall key for each Lake episode; no new outcome detector or adjudication."
+}

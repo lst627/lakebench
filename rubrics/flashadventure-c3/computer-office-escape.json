@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "flashadventure-computer-office-native-items",
+  "version": "c2a9cdad-c3-review-v1",
+  "game": "Computer Office Escape",
+  "status": "provisional-adaptation-of-upstream-inventory-checklist",
+  "source_repository": "https://github.com/ahnjaewoo/FlashAdventure",
+  "source_commit": "c2a9cdad5dc03df1c901f0f5f872f7e21238e248",
+  "source_file": "evaluator/milestone_prompts.json",
+  "progress_semantics": "Terminal inventory snapshot; exclude items attached to devices. This is native diagnostic progress, not whole-game completion or a comparable fraction of game difficulty.",
+  "milestones": [
+    {"id": "red_connector", "weight": 1, "criterion": "A detached red USB connector is visible in the inventory."},
+    {"id": "green_connector", "weight": 1, "criterion": "A detached green USB connector is visible in the inventory."},
+    {"id": "blue_connector", "weight": 1, "criterion": "A detached blue USB connector is visible in the inventory."},
+    {"id": "hub", "weight": 1, "criterion": "The separate multi-port USB hub is visible in the inventory."}
+  ]
+}

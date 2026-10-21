@@ -1,0 +1,727 @@
+{
+  "lake-deepseek": {
+    "case_id": "lake-deepseek",
+    "rubric": "rubrics/core-five-v1-draft/the-lake.json",
+    "review_status": "provisional_assistant_visual_review_not_independent_adjudication",
+    "review_method": "All recorded frames indexed and hash-checked; all deterministic scene representatives plus new before-frame representatives visually reviewed; direct supporting frames inspected. Scene grouping is not an automatic outcome detector or frame-by-frame semantic review.",
+    "visual_coverage": {
+      "recorded_decisions": 1000,
+      "before_after_hash_checks": 2000,
+      "after_scene_representatives_reviewed": 112,
+      "additional_before_representatives_reviewed": 1,
+      "every_frame_individually_semantically_reviewed": false,
+      "coverage_manifest_sha256": "af8cf503b9d5c3c46436e3e1d6b7feea693c889c07ed334c88475bf8920e5ce8",
+      "before_manifest_sha256": "0fee9c6431d31e15782ff3c99fcfbc482f3982babfbada376abb2a13dffc0afd"
+    },
+    "progress_semantics": "Current core-five-v1-draft achievements obtained at least once; no averaging across games",
+    "completion_rationale": "No explicit whole-game ending appeared in the reviewed scene representatives. Terminal gameplay remains in the cabin, with the fishing setup and subsequent reward chain unfinished. This is provisional grouped visual review, not a validated universal detector.",
+    "annotations": {
+      "rubric_id": "lakebench-core-the-lake",
+      "rubric_version": "0.1.0-draft",
+      "reviewer": "assistant_visual_reviewer_2026-10-17_not_independently_adjudicated",
+      "reviewed_through_action": 1000,
+      "milestones": {
+        "fishing_rig": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        },
+        "wall_key": {
+          "status": "unknown",
+          "reason": "The fine-grained hidden-wall key acquisition is not confidently resolved from this visual review; no credit or negative label is forced."
+        },
+        "shrimp_caught": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        },
+        "shrimp_processed": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        },
+        "cabinet_supplies": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        },
+        "mold_obtained": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        },
+        "fish_caught": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        },
+        "coin_obtained": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        },
+        "shell_obtained": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        },
+        "tree_grown": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        },
+        "apple_obtained": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        },
+        "eye_obtained": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        },
+        "ending_gem": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        },
+        "tree_objects_installed": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        },
+        "ending": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        }
+      },
+      "completion": {
+        "verified": false,
+        "reason": "No explicit whole-game ending appeared in the reviewed scene representatives. Terminal gameplay remains in the cabin, with the fishing setup and subsequent reward chain unfinished. This is provisional grouped visual review, not a validated universal detector."
+      }
+    },
+    "supporting_evidence": [
+      {
+        "action": 100,
+        "image": "0099-after.png"
+      },
+      {
+        "action": 250,
+        "image": "0249-after.png"
+      },
+      {
+        "action": 500,
+        "image": "0499-after.png"
+      },
+      {
+        "action": 1000,
+        "image": "0999-after.png"
+      }
+    ]
+  },
+  "lake-qwen": {
+    "case_id": "lake-qwen",
+    "rubric": "rubrics/core-five-v1-draft/the-lake.json",
+    "review_status": "provisional_assistant_visual_review_not_independent_adjudication",
+    "review_method": "All recorded frames indexed and hash-checked; all deterministic scene representatives plus new before-frame representatives visually reviewed; direct supporting frames inspected. Scene grouping is not an automatic outcome detector or frame-by-frame semantic review.",
+    "visual_coverage": {
+      "recorded_decisions": 1000,
+      "before_after_hash_checks": 2000,
+      "after_scene_representatives_reviewed": 90,
+      "additional_before_representatives_reviewed": 0,
+      "every_frame_individually_semantically_reviewed": false,
+      "coverage_manifest_sha256": "459b7cd545c624f28a38b306484d805ebc99f7ecdc6edadb350c298f3138d7c3",
+      "before_manifest_sha256": "111442b2c8bac1ba84e28a454b9f39e23b38ef4f8ef9815bf8d86021a066d14d"
+    },
+    "progress_semantics": "Current core-five-v1-draft achievements obtained at least once; no averaging across games",
+    "completion_rationale": "No explicit whole-game ending appeared in the reviewed scene representatives. Terminal gameplay remains in the cabin, with the fishing setup and subsequent reward chain unfinished. This is provisional grouped visual review, not a validated universal detector.",
+    "annotations": {
+      "rubric_id": "lakebench-core-the-lake",
+      "rubric_version": "0.1.0-draft",
+      "reviewer": "assistant_visual_reviewer_2026-10-17_not_independently_adjudicated",
+      "reviewed_through_action": 1000,
+      "milestones": {
+        "fishing_rig": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        },
+        "wall_key": {
+          "status": "unknown",
+          "reason": "The fine-grained hidden-wall key acquisition is not confidently resolved from this visual review; no credit or negative label is forced."
+        },
+        "shrimp_caught": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        },
+        "shrimp_processed": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        },
+        "cabinet_supplies": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        },
+        "mold_obtained": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        },
+        "fish_caught": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        },
+        "coin_obtained": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        },
+        "shell_obtained": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        },
+        "tree_grown": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        },
+        "apple_obtained": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        },
+        "eye_obtained": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        },
+        "ending_gem": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        },
+        "tree_objects_installed": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        },
+        "ending": {
+          "status": "not_achieved",
+          "reason": "The combined before/after scene review remained in the initial cabin/tool/fishing-setup states; no catch, processing reward, grown-tree, safe-reward or ending state was observed."
+        }
+      },
+      "completion": {
+        "verified": false,
+        "reason": "No explicit whole-game ending appeared in the reviewed scene representatives. Terminal gameplay remains in the cabin, with the fishing setup and subsequent reward chain unfinished. This is provisional grouped visual review, not a validated universal detector."
+      }
+    },
+    "supporting_evidence": [
+      {
+        "action": 100,
+        "image": "0099-after.png"
+      },
+      {
+        "action": 250,
+        "image": "0249-after.png"
+      },
+      {
+        "action": 500,
+        "image": "0499-after.png"
+      },
+      {
+        "action": 1000,
+        "image": "0303-after.png"
+      }
+    ]
+  },
+  "arles-deepseek": {
+    "case_id": "arles-deepseek",
+    "rubric": "rubrics/core-five-v1-draft/arles.json",
+    "review_status": "provisional_assistant_visual_review_not_independent_adjudication",
+    "review_method": "All recorded frames indexed and hash-checked; all deterministic scene representatives plus new before-frame representatives visually reviewed; direct supporting frames inspected. Scene grouping is not an automatic outcome detector or frame-by-frame semantic review.",
+    "visual_coverage": {
+      "recorded_decisions": 767,
+      "before_after_hash_checks": 1534,
+      "after_scene_representatives_reviewed": 135,
+      "additional_before_representatives_reviewed": 1,
+      "every_frame_individually_semantically_reviewed": false,
+      "coverage_manifest_sha256": "15d264ec02be9ad00b51c7e7a2af391cb021153539b4f7f593d77eb8d37c7504",
+      "before_manifest_sha256": "8456751766c4ad3446f9924868bca44c96ad9d200bd598dbc303000b827f295f"
+    },
+    "progress_semantics": "Current core-five-v1-draft achievements obtained at least once; no averaging across games",
+    "completion_rationale": "The painting states remain incomplete and no cube/exit or explicit ending screen appeared in the combined scene review. The final frame remains inside the room. Provisional grouped visual review, not independent adjudication.",
+    "annotations": {
+      "rubric_id": "lakebench-core-arles",
+      "rubric_version": "0.1.0-draft",
+      "reviewer": "assistant_visual_reviewer_2026-10-17_not_independently_adjudicated",
+      "reviewed_through_action": 767,
+      "milestones": {
+        "first_fragment": {
+          "status": "achieved",
+          "evidence": {
+            "action": 7,
+            "image": "0006-after.png"
+          },
+          "first_action_exact": false,
+          "reason": "A painting fragment is visibly present in the inventory; this does not credit restoring either painting."
+        },
+        "drink_fragment": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        },
+        "first_painting_restored": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        },
+        "both_paintings_restored": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        },
+        "sunflower_key": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        },
+        "knife_obtained": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        },
+        "palette_obtained": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        },
+        "painting_tools_ready": {
+          "status": "achieved",
+          "evidence": {
+            "action": 251,
+            "image": "0250-after.png"
+          },
+          "first_action_exact": false,
+          "reason": "The game visibly identifies the acquired paintbrush at decision 210; the water can is then visibly acquired at decision 251. The retained support images document both acquisitions."
+        },
+        "black_cube": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        },
+        "ear_obtained": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        },
+        "ear_passage": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        },
+        "revolver_obtained": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        },
+        "weight_door": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        },
+        "white_cube": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        },
+        "exit_cubes_installed": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        },
+        "ending": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        }
+      },
+      "completion": {
+        "verified": false,
+        "reason": "The painting states remain incomplete and no cube/exit or explicit ending screen appeared in the combined scene review. The final frame remains inside the room. Provisional grouped visual review, not independent adjudication."
+      }
+    },
+    "supporting_evidence": [
+      {
+        "action": 7,
+        "image": "0006-after.png"
+      },
+      {
+        "action": 210,
+        "image": "0209-after.png"
+      },
+      {
+        "action": 251,
+        "image": "0250-after.png"
+      },
+      {
+        "action": 767,
+        "image": "0190-after.png"
+      }
+    ]
+  },
+  "arles-qwen": {
+    "case_id": "arles-qwen",
+    "rubric": "rubrics/core-five-v1-draft/arles.json",
+    "review_status": "provisional_assistant_visual_review_not_independent_adjudication",
+    "review_method": "All recorded frames indexed and hash-checked; all deterministic scene representatives plus new before-frame representatives visually reviewed; direct supporting frames inspected. Scene grouping is not an automatic outcome detector or frame-by-frame semantic review.",
+    "visual_coverage": {
+      "recorded_decisions": 1000,
+      "before_after_hash_checks": 2000,
+      "after_scene_representatives_reviewed": 268,
+      "additional_before_representatives_reviewed": 5,
+      "every_frame_individually_semantically_reviewed": false,
+      "coverage_manifest_sha256": "0730013dafc082d936ac3c4fb0cc134e4c49f047cf1e97d73770d854d221b4c4",
+      "before_manifest_sha256": "7271abe0a5167d714d9a65c601b3c7ffc896fc13f510696a25562a84f25c92e2"
+    },
+    "progress_semantics": "Current core-five-v1-draft achievements obtained at least once; no averaging across games",
+    "completion_rationale": "The painting states remain incomplete and no cube/exit or explicit ending screen appeared in the combined scene review. The final frame remains inside the room. Provisional grouped visual review, not independent adjudication.",
+    "annotations": {
+      "rubric_id": "lakebench-core-arles",
+      "rubric_version": "0.1.0-draft",
+      "reviewer": "assistant_visual_reviewer_2026-10-17_not_independently_adjudicated",
+      "reviewed_through_action": 1000,
+      "milestones": {
+        "first_fragment": {
+          "status": "achieved",
+          "evidence": {
+            "action": 20,
+            "image": "0019-after.png"
+          },
+          "first_action_exact": false,
+          "reason": "A painting fragment is visibly present in the inventory; this does not credit restoring either painting."
+        },
+        "drink_fragment": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        },
+        "first_painting_restored": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        },
+        "both_paintings_restored": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        },
+        "sunflower_key": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        },
+        "knife_obtained": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        },
+        "palette_obtained": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        },
+        "painting_tools_ready": {
+          "status": "achieved",
+          "evidence": {
+            "action": 989,
+            "image": "0469-after.png"
+          },
+          "first_action_exact": false,
+          "reason": "The game visibly identifies the acquired paintbrush at decision 445; the water can is then visibly acquired at decision 989. The retained support images document both acquisitions."
+        },
+        "black_cube": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        },
+        "ear_obtained": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        },
+        "ear_passage": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        },
+        "revolver_obtained": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        },
+        "weight_door": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        },
+        "white_cube": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        },
+        "exit_cubes_installed": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        },
+        "ending": {
+          "status": "not_achieved",
+          "reason": "The scene review remained in initial-room exploration and incomplete painting manipulation; no completed painting reward, transformed drink reward, alternate-space sequence, cube exit or explicit ending was observed."
+        }
+      },
+      "completion": {
+        "verified": false,
+        "reason": "The painting states remain incomplete and no cube/exit or explicit ending screen appeared in the combined scene review. The final frame remains inside the room. Provisional grouped visual review, not independent adjudication."
+      }
+    },
+    "supporting_evidence": [
+      {
+        "action": 20,
+        "image": "0019-after.png"
+      },
+      {
+        "action": 445,
+        "image": "0444-after.png"
+      },
+      {
+        "action": 989,
+        "image": "0469-after.png"
+      },
+      {
+        "action": 1000,
+        "image": "0480-after.png"
+      }
+    ]
+  },
+  "office-deepseek": {
+    "case_id": "office-deepseek",
+    "rubric": "rubrics/flashadventure-c3/computer-office-escape.json",
+    "review_status": "provisional_assistant_visual_review_not_independent_adjudication",
+    "review_method": "All recorded frames indexed and hash-checked; all deterministic scene representatives plus new before-frame representatives visually reviewed; direct supporting frames inspected. Scene grouping is not an automatic outcome detector or frame-by-frame semantic review.",
+    "visual_coverage": {
+      "recorded_decisions": 1000,
+      "before_after_hash_checks": 2000,
+      "after_scene_representatives_reviewed": 60,
+      "additional_before_representatives_reviewed": 0,
+      "every_frame_individually_semantically_reviewed": false,
+      "coverage_manifest_sha256": "cc9e9f48f87462b28e254eeedbba4d93784f8769879840343a498767e5045dc4",
+      "before_manifest_sha256": "111442b2c8bac1ba84e28a454b9f39e23b38ef4f8ef9815bf8d86021a066d14d"
+    },
+    "progress_semantics": "Upstream native target items visible in terminal inventory; not a whole-game completion score",
+    "completion_rationale": "No escape/ending state appeared in the combined before/after scene review. The terminal view remains an in-room unsolved puzzle/lock, and the native target-item review shows only the separately reported partial inventory progress. Provisional grouped visual review.",
+    "annotations": {
+      "rubric_id": "flashadventure-computer-office-native-items",
+      "rubric_version": "c2a9cdad-c3-review-v1",
+      "reviewer": "assistant_visual_reviewer_2026-10-17_not_independently_adjudicated",
+      "reviewed_through_action": 1000,
+      "milestones": {
+        "red_connector": {
+          "status": "not_achieved",
+          "reason": "The exact inventory-ROI variants and terminal inventory were reviewed; this upstream target item was not visible. Attached device items and non-target tools do not earn credit."
+        },
+        "green_connector": {
+          "status": "not_achieved",
+          "reason": "The exact inventory-ROI variants and terminal inventory were reviewed; this upstream target item was not visible. Attached device items and non-target tools do not earn credit."
+        },
+        "blue_connector": {
+          "status": "not_achieved",
+          "reason": "The exact inventory-ROI variants and terminal inventory were reviewed; this upstream target item was not visible. Attached device items and non-target tools do not earn credit."
+        },
+        "hub": {
+          "status": "not_achieved",
+          "reason": "The exact inventory-ROI variants and terminal inventory were reviewed; this upstream target item was not visible. Attached device items and non-target tools do not earn credit."
+        }
+      },
+      "completion": {
+        "verified": false,
+        "reason": "No escape/ending state appeared in the combined before/after scene review. The terminal view remains an in-room unsolved puzzle/lock, and the native target-item review shows only the separately reported partial inventory progress. Provisional grouped visual review."
+      }
+    },
+    "supporting_evidence": [
+      {
+        "action": 100,
+        "image": "0099-after.png"
+      },
+      {
+        "action": 250,
+        "image": "0249-after.png"
+      },
+      {
+        "action": 500,
+        "image": "0499-after.png"
+      },
+      {
+        "action": 1000,
+        "image": "0999-after.png"
+      }
+    ]
+  },
+  "office-qwen": {
+    "case_id": "office-qwen",
+    "rubric": "rubrics/flashadventure-c3/computer-office-escape.json",
+    "review_status": "provisional_assistant_visual_review_not_independent_adjudication",
+    "review_method": "All recorded frames indexed and hash-checked; all deterministic scene representatives plus new before-frame representatives visually reviewed; direct supporting frames inspected. Scene grouping is not an automatic outcome detector or frame-by-frame semantic review.",
+    "visual_coverage": {
+      "recorded_decisions": 1000,
+      "before_after_hash_checks": 2000,
+      "after_scene_representatives_reviewed": 44,
+      "additional_before_representatives_reviewed": 0,
+      "every_frame_individually_semantically_reviewed": false,
+      "coverage_manifest_sha256": "de3c958a732b5f511199db8a3d15567117c18bd0bcb9c52779881f161dd8478d",
+      "before_manifest_sha256": "111442b2c8bac1ba84e28a454b9f39e23b38ef4f8ef9815bf8d86021a066d14d"
+    },
+    "progress_semantics": "Upstream native target items visible in terminal inventory; not a whole-game completion score",
+    "completion_rationale": "No escape/ending state appeared in the combined before/after scene review. The terminal view remains an in-room unsolved puzzle/lock, and the native target-item review shows only the separately reported partial inventory progress. Provisional grouped visual review.",
+    "annotations": {
+      "rubric_id": "flashadventure-computer-office-native-items",
+      "rubric_version": "c2a9cdad-c3-review-v1",
+      "reviewer": "assistant_visual_reviewer_2026-10-17_not_independently_adjudicated",
+      "reviewed_through_action": 1000,
+      "milestones": {
+        "red_connector": {
+          "status": "not_achieved",
+          "reason": "The exact inventory-ROI variants and terminal inventory were reviewed; this upstream target item was not visible. Attached device items and non-target tools do not earn credit."
+        },
+        "green_connector": {
+          "status": "not_achieved",
+          "reason": "The exact inventory-ROI variants and terminal inventory were reviewed; this upstream target item was not visible. Attached device items and non-target tools do not earn credit."
+        },
+        "blue_connector": {
+          "status": "not_achieved",
+          "reason": "The exact inventory-ROI variants and terminal inventory were reviewed; this upstream target item was not visible. Attached device items and non-target tools do not earn credit."
+        },
+        "hub": {
+          "status": "not_achieved",
+          "reason": "The exact inventory-ROI variants and terminal inventory were reviewed; this upstream target item was not visible. Attached device items and non-target tools do not earn credit."
+        }
+      },
+      "completion": {
+        "verified": false,
+        "reason": "No escape/ending state appeared in the combined before/after scene review. The terminal view remains an in-room unsolved puzzle/lock, and the native target-item review shows only the separately reported partial inventory progress. Provisional grouped visual review."
+      }
+    },
+    "supporting_evidence": [
+      {
+        "action": 100,
+        "image": "0099-after.png"
+      },
+      {
+        "action": 250,
+        "image": "0249-after.png"
+      },
+      {
+        "action": 500,
+        "image": "0499-after.png"
+      },
+      {
+        "action": 1000,
+        "image": "0999-after.png"
+      }
+    ]
+  },
+  "geometric-deepseek": {
+    "case_id": "geometric-deepseek",
+    "rubric": "rubrics/flashadventure-c3/geometric-room-escape.json",
+    "review_status": "provisional_assistant_visual_review_not_independent_adjudication",
+    "review_method": "All recorded frames indexed and hash-checked; all deterministic scene representatives plus new before-frame representatives visually reviewed; direct supporting frames inspected. Scene grouping is not an automatic outcome detector or frame-by-frame semantic review.",
+    "visual_coverage": {
+      "recorded_decisions": 959,
+      "before_after_hash_checks": 1918,
+      "after_scene_representatives_reviewed": 10,
+      "additional_before_representatives_reviewed": 0,
+      "every_frame_individually_semantically_reviewed": false,
+      "coverage_manifest_sha256": "603351949a5de830f9b2ee032cf57f1f65d1f359af385b38ab16983bf1946f3f",
+      "before_manifest_sha256": "a112b96376b670005afcdc21be4c84330b8d384befbe53311374663c3e3611f6"
+    },
+    "progress_semantics": "Upstream native target items visible in terminal inventory; not a whole-game completion score",
+    "completion_rationale": "No escape/ending state appeared in the combined before/after scene review. The terminal view remains an in-room unsolved puzzle/lock, and the native target-item review shows only the separately reported partial inventory progress. Provisional grouped visual review.",
+    "annotations": {
+      "rubric_id": "flashadventure-geometric-room-native-items",
+      "rubric_version": "c2a9cdad-c3-review-v1",
+      "reviewer": "assistant_visual_reviewer_2026-10-17_not_independently_adjudicated",
+      "reviewed_through_action": 959,
+      "milestones": {
+        "screwdriver": {
+          "status": "not_achieved",
+          "reason": "The exact inventory-ROI variants and terminal inventory were reviewed; this upstream target item was not visible. Attached device items and non-target tools do not earn credit."
+        },
+        "eight_shape": {
+          "status": "not_achieved",
+          "reason": "The exact inventory-ROI variants and terminal inventory were reviewed; this upstream target item was not visible. Attached device items and non-target tools do not earn credit."
+        },
+        "zero_shape": {
+          "status": "not_achieved",
+          "reason": "The exact inventory-ROI variants and terminal inventory were reviewed; this upstream target item was not visible. Attached device items and non-target tools do not earn credit."
+        },
+        "d_shape": {
+          "status": "not_achieved",
+          "reason": "The exact inventory-ROI variants and terminal inventory were reviewed; this upstream target item was not visible. Attached device items and non-target tools do not earn credit."
+        },
+        "e_shape": {
+          "status": "not_achieved",
+          "reason": "The exact inventory-ROI variants and terminal inventory were reviewed; this upstream target item was not visible. Attached device items and non-target tools do not earn credit."
+        }
+      },
+      "completion": {
+        "verified": false,
+        "reason": "No escape/ending state appeared in the combined before/after scene review. The terminal view remains an in-room unsolved puzzle/lock, and the native target-item review shows only the separately reported partial inventory progress. Provisional grouped visual review."
+      }
+    },
+    "supporting_evidence": [
+      {
+        "action": 100,
+        "image": "0099-after.png"
+      },
+      {
+        "action": 250,
+        "image": "0249-after.png"
+      },
+      {
+        "action": 500,
+        "image": "0499-after.png"
+      },
+      {
+        "action": 959,
+        "image": "0958-after.png"
+      }
+    ]
+  },
+  "geometric-qwen": {
+    "case_id": "geometric-qwen",
+    "rubric": "rubrics/flashadventure-c3/geometric-room-escape.json",
+    "review_status": "provisional_assistant_visual_review_not_independent_adjudication",
+    "review_method": "All recorded frames indexed and hash-checked; all deterministic scene representatives plus new before-frame representatives visually reviewed; direct supporting frames inspected. Scene grouping is not an automatic outcome detector or frame-by-frame semantic review.",
+    "visual_coverage": {
+      "recorded_decisions": 1000,
+      "before_after_hash_checks": 2000,
+      "after_scene_representatives_reviewed": 70,
+      "additional_before_representatives_reviewed": 2,
+      "every_frame_individually_semantically_reviewed": false,
+      "coverage_manifest_sha256": "448dce7558afdb4e978dac60592ae456e6751ee641a6ec4468b864ba7c784991",
+      "before_manifest_sha256": "b8332cc8c5a66c0f66d6498a779c2a0177334a06bf4cefdef847fa180262a2fd"
+    },
+    "progress_semantics": "Upstream native target items visible in terminal inventory; not a whole-game completion score",
+    "completion_rationale": "No escape/ending state appeared in the combined before/after scene review. The terminal view remains an in-room unsolved puzzle/lock, and the native target-item review shows only the separately reported partial inventory progress. Provisional grouped visual review.",
+    "annotations": {
+      "rubric_id": "flashadventure-geometric-room-native-items",
+      "rubric_version": "c2a9cdad-c3-review-v1",
+      "reviewer": "assistant_visual_reviewer_2026-10-17_not_independently_adjudicated",
+      "reviewed_through_action": 1000,
+      "milestones": {
+        "screwdriver": {
+          "status": "not_achieved",
+          "reason": "The exact inventory-ROI variants and terminal inventory were reviewed; this upstream target item was not visible. Attached device items and non-target tools do not earn credit."
+        },
+        "eight_shape": {
+          "status": "not_achieved",
+          "reason": "The exact inventory-ROI variants and terminal inventory were reviewed; this upstream target item was not visible. Attached device items and non-target tools do not earn credit."
+        },
+        "zero_shape": {
+          "status": "achieved",
+          "evidence": {
+            "action": 1000,
+            "image": "0999-after.png"
+          },
+          "first_action_exact": false,
+          "reason": "The blue solid marked 0 is visible in the terminal right sidebar; decision 930 additionally shows its acquisition. Tweezers are not one of the five upstream targets."
+        },
+        "d_shape": {
+          "status": "not_achieved",
+          "reason": "The exact inventory-ROI variants and terminal inventory were reviewed; this upstream target item was not visible. Attached device items and non-target tools do not earn credit."
+        },
+        "e_shape": {
+          "status": "not_achieved",
+          "reason": "The exact inventory-ROI variants and terminal inventory were reviewed; this upstream target item was not visible. Attached device items and non-target tools do not earn credit."
+        }
+      },
+      "completion": {
+        "verified": false,
+        "reason": "No escape/ending state appeared in the combined before/after scene review. The terminal view remains an in-room unsolved puzzle/lock, and the native target-item review shows only the separately reported partial inventory progress. Provisional grouped visual review."
+      }
+    },
+    "supporting_evidence": [
+      {
+        "action": 100,
+        "image": "0099-after.png"
+      },
+      {
+        "action": 250,
+        "image": "0249-after.png"
+      },
+      {
+        "action": 500,
+        "image": "0499-after.png"
+      },
+      {
+        "action": 1000,
+        "image": "0999-after.png"
+      },
+      {
+        "action": 930,
+        "image": "0929-after.png"
+      }
+    ]
+  }
+}

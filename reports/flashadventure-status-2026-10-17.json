@@ -1,0 +1,170 @@
+{
+  "observed_at_utc": "2026-10-18T00:58:14.204084+00:00",
+  "trials": [
+    {
+      "job_id": "41933976",
+      "cell": "deepseek-computer-office-escape",
+      "run_id": "20261017T021124Z-ab5a0f16",
+      "terminal_summary_present": true,
+      "status": "action_budget",
+      "decisions": 1000,
+      "inputs": 983,
+      "invalid_actions": 17,
+      "play_seconds": 15716.201956543999,
+      "logged_decisions": 1000,
+      "logged_inputs": 983,
+      "response_rows": 1000,
+      "checkpoint_counts_agree": true,
+      "logged_counts_agree": true,
+      "explicit_done_decisions": [],
+      "completion_verified": null,
+      "final_image_present": true,
+      "storage_present": true
+    },
+    {
+      "job_id": "41933978",
+      "cell": "qwen-computer-office-escape",
+      "run_id": "20261017T021124Z-9396f32f",
+      "terminal_summary_present": true,
+      "status": "action_budget",
+      "decisions": 1000,
+      "inputs": 1000,
+      "invalid_actions": 0,
+      "play_seconds": 14549.147063639,
+      "logged_decisions": 1000,
+      "logged_inputs": 1000,
+      "response_rows": 1000,
+      "checkpoint_counts_agree": true,
+      "logged_counts_agree": true,
+      "explicit_done_decisions": [],
+      "completion_verified": null,
+      "final_image_present": true,
+      "storage_present": true
+    },
+    {
+      "job_id": "41933977",
+      "cell": "deepseek-geometric-room-escape",
+      "run_id": "20261017T021203Z-83d2d6e8",
+      "terminal_summary_present": true,
+      "status": "model_no_action",
+      "decisions": 959,
+      "inputs": 908,
+      "invalid_actions": 50,
+      "play_seconds": 37442.889679147,
+      "logged_decisions": 959,
+      "logged_inputs": 908,
+      "response_rows": 959,
+      "checkpoint_counts_agree": true,
+      "logged_counts_agree": true,
+      "explicit_done_decisions": [],
+      "completion_verified": null,
+      "final_image_present": true,
+      "storage_present": true
+    },
+    {
+      "job_id": "41933979",
+      "cell": "qwen-geometric-room-escape",
+      "run_id": "20261017T021203Z-5cc0dfa5",
+      "terminal_summary_present": true,
+      "status": "action_budget",
+      "decisions": 1000,
+      "inputs": 997,
+      "invalid_actions": 3,
+      "play_seconds": 28776.261154930005,
+      "logged_decisions": 1000,
+      "logged_inputs": 997,
+      "response_rows": 1000,
+      "checkpoint_counts_agree": true,
+      "logged_counts_agree": true,
+      "explicit_done_decisions": [],
+      "completion_verified": null,
+      "final_image_present": true,
+      "storage_present": true
+    }
+  ],
+  "accounting": {
+    "settled_usd": 6.162473926,
+    "in_flight_usd": 0.0,
+    "unresolved_usd": 0.6,
+    "rows": [
+      {
+        "pool": "primary:deepseek/deepseek-v4.1-flash:computer-office-escape:r1",
+        "state": "settled",
+        "failure_kind": null,
+        "requests": 1000,
+        "settled_usd": 0.695090923,
+        "held_usd": 0
+      },
+      {
+        "pool": "primary:deepseek/deepseek-v4.1-flash:geometric-room-escape:r1",
+        "state": "settled",
+        "failure_kind": null,
+        "requests": 959,
+        "settled_usd": 1.589161428,
+        "held_usd": 0
+      },
+      {
+        "pool": "primary:deepseek/deepseek-v4.1-flash:geometric-room-escape:r1",
+        "state": "unknown",
+        "failure_kind": "APIConnectionError",
+        "requests": 2,
+        "settled_usd": 0.0,
+        "held_usd": 0.4
+      },
+      {
+        "pool": "primary:qwen/qwen3.8-27b:computer-office-escape:r1",
+        "state": "settled",
+        "failure_kind": null,
+        "requests": 1000,
+        "settled_usd": 1.279461075,
+        "held_usd": 0
+      },
+      {
+        "pool": "primary:qwen/qwen3.8-27b:computer-office-escape:r1",
+        "state": "unknown",
+        "failure_kind": "APIConnectionError",
+        "requests": 1,
+        "settled_usd": 0.0,
+        "held_usd": 0.2
+      },
+      {
+        "pool": "primary:qwen/qwen3.8-27b:geometric-room-escape:r1",
+        "state": "settled",
+        "failure_kind": null,
+        "requests": 1000,
+        "settled_usd": 2.5987605,
+        "held_usd": 0
+      }
+    ]
+  },
+  "scheduler_exit_code": 0,
+  "scheduler_rows": [
+    "41933976|COMPLETED|04:26:25|0:0|2026-10-16T23:37:38",
+    "41933977|COMPLETED|10:33:11|0:0|2026-10-17T05:45:02",
+    "41933978|COMPLETED|04:06:58|0:0|2026-10-16T23:18:11",
+    "41933979|COMPLETED|08:10:18|0:0|2026-10-17T03:22:09"
+  ],
+  "live_queue_observed_at": "2026-10-17T17:57:31-07:00",
+  "live_flashadventure_jobs": 0,
+  "deepseek_geometric_terminal_response": {
+    "file": "0958-returned-response.json",
+    "status": "completed",
+    "error_code": null,
+    "incomplete_details": null,
+    "max_output_tokens": 16384,
+    "output_tokens": 10708,
+    "reasoning_tokens": 10702,
+    "output_item_types": [
+      "reasoning"
+    ],
+    "assistant_content_types": [],
+    "continuation_permitted": false,
+    "interpretation": "Genuine returned-response no-action terminal, not verified game completion"
+  },
+  "outcome_and_process_adjudication": "pending",
+  "whole_game_completion_verified": null,
+  "counts_check_is_not_a_full_image_hash_audit": true,
+  "office_image_hash_audit": "4000 hashes verified in the earlier October 17 daily audit",
+  "geometric_full_image_hash_audit": "pending",
+  "fetched_remote_commit": "5a9121b851b0fbefc345a67797418b0a71c2478f"
+}

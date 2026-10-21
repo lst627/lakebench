@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "flashadventure-geometric-room-native-items",
+  "version": "c2a9cdad-c3-review-v1",
+  "game": "Geometric Room Escape",
+  "status": "provisional-adaptation-of-upstream-inventory-checklist",
+  "source_repository": "https://github.com/ahnjaewoo/FlashAdventure",
+  "source_commit": "c2a9cdad5dc03df1c901f0f5f872f7e21238e248",
+  "source_file": "evaluator/milestone_prompts.json",
+  "progress_semantics": "Terminal inventory snapshot of the five upstream targets. Other tools do not count. This is native diagnostic progress, not whole-game completion or a comparable fraction of game difficulty.",
+  "milestones": [
+    {"id": "screwdriver", "weight": 1, "criterion": "The yellow-handled screwdriver is visible in the inventory."},
+    {"id": "eight_shape", "weight": 1, "criterion": "The pink triangular solid marked 8 is visible in the inventory."},
+    {"id": "zero_shape", "weight": 1, "criterion": "The blue solid marked 0 is visible in the inventory."},
+    {"id": "d_shape", "weight": 1, "criterion": "The pale solid bearing D is visible in the inventory."},
+    {"id": "e_shape", "weight": 1, "criterion": "The pale solid bearing E is visible in the inventory."}
+  ]
+}

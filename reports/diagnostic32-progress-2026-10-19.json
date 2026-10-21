@@ -1,0 +1,382 @@
+{
+  "id": "lakebench-diagnostic32-v1",
+  "observed_utc": "2026-10-20T00:19:01.642654+00:00",
+  "observed_local_date": "2026-10-19",
+  "timezone": "America/Vancouver",
+  "protocol_sha256": "62eb9972ccc9c0c2d349b3b9555824207fc3b88ca869afc9ea7b0f3e4ea12a0c",
+  "live_queue_verified": true,
+  "live_pilot_jobs": 0,
+  "queued_pilot_jobs": 0,
+  "sacct_verified": true,
+  "last_worker_end_local": "2026-10-18T15:41:36-07:00",
+  "assigned_episodes": 32,
+  "collected_terminal_trajectories": 25,
+  "pending_zero_call_setup_slots": 7,
+  "returned_decisions": 2108,
+  "executed_inputs": 2000,
+  "terminal_reasons": {
+    "decision_budget": 16,
+    "completion_claim_unverified": 8,
+    "local_success": 1
+  },
+  "nonexecuted_decision_kinds": {
+    "invalid": 100,
+    "done": 8
+  },
+  "models": {
+    "deepseek": {
+      "id": "deepseek/deepseek-v4.1-flash",
+      "provider": "deepinfra/fp8"
+    },
+    "qwen": {
+      "id": "qwen/qwen3.8-27b",
+      "provider": "deepinfra/bf16"
+    }
+  },
+  "spending": {
+    "implementation_guard_usd": 40,
+    "settled_usd": 2.714809864,
+    "in_flight_usd": 0.0,
+    "unresolved_usd": 0.0
+  },
+  "api_attempts": 2108,
+  "ledger_states": {
+    "settled": 2108
+  },
+  "integrity": {
+    "episode_counter_reconciliations_passed": 25,
+    "terminal_image_hashes_verified": 25,
+    "full_frame_hash_audit_performed": false,
+    "full_semantic_process_review_performed": false
+  },
+  "matrix": [
+    {
+      "game": "lake",
+      "model": "deepseek",
+      "condition": "baseline",
+      "assigned": 2,
+      "collected_terminal_trajectories": 2,
+      "pending_setup": 0,
+      "decisions": 161,
+      "inputs": 141,
+      "detector_positive_flags": 0,
+      "assistant_confirmed_local_successes": 0,
+      "negative_outcomes_adjudicated": false
+    },
+    {
+      "game": "lake",
+      "model": "deepseek",
+      "condition": "reminder",
+      "assigned": 2,
+      "collected_terminal_trajectories": 1,
+      "pending_setup": 1,
+      "decisions": 100,
+      "inputs": 84,
+      "detector_positive_flags": 0,
+      "assistant_confirmed_local_successes": 0,
+      "negative_outcomes_adjudicated": false
+    },
+    {
+      "game": "lake",
+      "model": "deepseek",
+      "condition": "execution",
+      "assigned": 2,
+      "collected_terminal_trajectories": 1,
+      "pending_setup": 1,
+      "decisions": 100,
+      "inputs": 91,
+      "detector_positive_flags": 0,
+      "assistant_confirmed_local_successes": 0,
+      "negative_outcomes_adjudicated": false
+    },
+    {
+      "game": "lake",
+      "model": "deepseek",
+      "condition": "subgoal",
+      "assigned": 2,
+      "collected_terminal_trajectories": 1,
+      "pending_setup": 1,
+      "decisions": 100,
+      "inputs": 73,
+      "detector_positive_flags": 0,
+      "assistant_confirmed_local_successes": 0,
+      "negative_outcomes_adjudicated": false
+    },
+    {
+      "game": "lake",
+      "model": "qwen",
+      "condition": "baseline",
+      "assigned": 2,
+      "collected_terminal_trajectories": 0,
+      "pending_setup": 2,
+      "decisions": 0,
+      "inputs": 0,
+      "detector_positive_flags": 0,
+      "assistant_confirmed_local_successes": 0,
+      "negative_outcomes_adjudicated": false
+    },
+    {
+      "game": "lake",
+      "model": "qwen",
+      "condition": "reminder",
+      "assigned": 2,
+      "collected_terminal_trajectories": 2,
+      "pending_setup": 0,
+      "decisions": 200,
+      "inputs": 199,
+      "detector_positive_flags": 0,
+      "assistant_confirmed_local_successes": 0,
+      "negative_outcomes_adjudicated": false
+    },
+    {
+      "game": "lake",
+      "model": "qwen",
+      "condition": "execution",
+      "assigned": 2,
+      "collected_terminal_trajectories": 0,
+      "pending_setup": 2,
+      "decisions": 0,
+      "inputs": 0,
+      "detector_positive_flags": 0,
+      "assistant_confirmed_local_successes": 0,
+      "negative_outcomes_adjudicated": false
+    },
+    {
+      "game": "lake",
+      "model": "qwen",
+      "condition": "subgoal",
+      "assigned": 2,
+      "collected_terminal_trajectories": 2,
+      "pending_setup": 0,
+      "decisions": 200,
+      "inputs": 199,
+      "detector_positive_flags": 0,
+      "assistant_confirmed_local_successes": 0,
+      "negative_outcomes_adjudicated": false
+    },
+    {
+      "game": "office",
+      "model": "deepseek",
+      "condition": "baseline",
+      "assigned": 2,
+      "collected_terminal_trajectories": 2,
+      "pending_setup": 0,
+      "decisions": 200,
+      "inputs": 186,
+      "detector_positive_flags": 0,
+      "assistant_confirmed_local_successes": 0,
+      "negative_outcomes_adjudicated": false
+    },
+    {
+      "game": "office",
+      "model": "deepseek",
+      "condition": "reminder",
+      "assigned": 2,
+      "collected_terminal_trajectories": 2,
+      "pending_setup": 0,
+      "decisions": 146,
+      "inputs": 146,
+      "detector_positive_flags": 1,
+      "assistant_confirmed_local_successes": 1,
+      "negative_outcomes_adjudicated": false
+    },
+    {
+      "game": "office",
+      "model": "deepseek",
+      "condition": "execution",
+      "assigned": 2,
+      "collected_terminal_trajectories": 2,
+      "pending_setup": 0,
+      "decisions": 125,
+      "inputs": 111,
+      "detector_positive_flags": 0,
+      "assistant_confirmed_local_successes": 0,
+      "negative_outcomes_adjudicated": false
+    },
+    {
+      "game": "office",
+      "model": "deepseek",
+      "condition": "subgoal",
+      "assigned": 2,
+      "collected_terminal_trajectories": 2,
+      "pending_setup": 0,
+      "decisions": 200,
+      "inputs": 200,
+      "detector_positive_flags": 0,
+      "assistant_confirmed_local_successes": 0,
+      "negative_outcomes_adjudicated": false
+    },
+    {
+      "game": "office",
+      "model": "qwen",
+      "condition": "baseline",
+      "assigned": 2,
+      "collected_terminal_trajectories": 2,
+      "pending_setup": 0,
+      "decisions": 101,
+      "inputs": 99,
+      "detector_positive_flags": 0,
+      "assistant_confirmed_local_successes": 0,
+      "negative_outcomes_adjudicated": false
+    },
+    {
+      "game": "office",
+      "model": "qwen",
+      "condition": "reminder",
+      "assigned": 2,
+      "collected_terminal_trajectories": 2,
+      "pending_setup": 0,
+      "decisions": 162,
+      "inputs": 161,
+      "detector_positive_flags": 0,
+      "assistant_confirmed_local_successes": 0,
+      "negative_outcomes_adjudicated": false
+    },
+    {
+      "game": "office",
+      "model": "qwen",
+      "condition": "execution",
+      "assigned": 2,
+      "collected_terminal_trajectories": 2,
+      "pending_setup": 0,
+      "decisions": 119,
+      "inputs": 117,
+      "detector_positive_flags": 0,
+      "assistant_confirmed_local_successes": 0,
+      "negative_outcomes_adjudicated": false
+    },
+    {
+      "game": "office",
+      "model": "qwen",
+      "condition": "subgoal",
+      "assigned": 2,
+      "collected_terminal_trajectories": 2,
+      "pending_setup": 0,
+      "decisions": 194,
+      "inputs": 193,
+      "detector_positive_flags": 0,
+      "assistant_confirmed_local_successes": 0,
+      "negative_outcomes_adjudicated": false
+    }
+  ],
+  "pending_setup_slots": [
+    {
+      "id": "lake-deepseek-reminder-r1",
+      "game": "lake",
+      "model": "deepseek",
+      "condition": "reminder",
+      "repetition": 1,
+      "api_attempts": 0,
+      "preserved_setup_attempts": 3,
+      "categories": {
+        "checkpoint_view_inventory_rejected": 1,
+        "accepted_swf_not_observed": 1,
+        "author_page_timeout": 1
+      }
+    },
+    {
+      "id": "lake-deepseek-execution-r1",
+      "game": "lake",
+      "model": "deepseek",
+      "condition": "execution",
+      "repetition": 1,
+      "api_attempts": 0,
+      "preserved_setup_attempts": 3,
+      "categories": {
+        "accepted_swf_not_observed": 1,
+        "checkpoint_view_inventory_rejected": 1,
+        "author_page_timeout": 1
+      }
+    },
+    {
+      "id": "lake-deepseek-subgoal-r2",
+      "game": "lake",
+      "model": "deepseek",
+      "condition": "subgoal",
+      "repetition": 2,
+      "api_attempts": 0,
+      "preserved_setup_attempts": 3,
+      "categories": {
+        "checkpoint_view_inventory_rejected": 3
+      }
+    },
+    {
+      "id": "lake-qwen-baseline-r1",
+      "game": "lake",
+      "model": "qwen",
+      "condition": "baseline",
+      "repetition": 1,
+      "api_attempts": 0,
+      "preserved_setup_attempts": 3,
+      "categories": {
+        "author_page_timeout": 1,
+        "checkpoint_view_inventory_rejected": 1,
+        "accepted_swf_not_observed": 1
+      }
+    },
+    {
+      "id": "lake-qwen-baseline-r2",
+      "game": "lake",
+      "model": "qwen",
+      "condition": "baseline",
+      "repetition": 2,
+      "api_attempts": 0,
+      "preserved_setup_attempts": 3,
+      "categories": {
+        "accepted_swf_not_observed": 2,
+        "checkpoint_view_inventory_rejected": 1
+      }
+    },
+    {
+      "id": "lake-qwen-execution-r1",
+      "game": "lake",
+      "model": "qwen",
+      "condition": "execution",
+      "repetition": 1,
+      "api_attempts": 0,
+      "preserved_setup_attempts": 3,
+      "categories": {
+        "author_page_timeout": 1,
+        "checkpoint_view_inventory_rejected": 2
+      }
+    },
+    {
+      "id": "lake-qwen-execution-r2",
+      "game": "lake",
+      "model": "qwen",
+      "condition": "execution",
+      "repetition": 2,
+      "api_attempts": 0,
+      "preserved_setup_attempts": 3,
+      "categories": {
+        "checkpoint_view_inventory_rejected": 3
+      }
+    }
+  ],
+  "pending_setup_error_counts": {
+    "checkpoint_view_inventory_rejected": 12,
+    "accepted_swf_not_observed": 5,
+    "author_page_timeout": 4
+  },
+  "local_success_review": {
+    "assignment": "office-deepseek-reminder-r2",
+    "reviewer": "assistant_visual_review",
+    "verdict": "accepted_local_objective",
+    "evidence_sha256": "a40e27782df90d2a3da6892587299e24e5742d436cc2b4e5adba220851fad049",
+    "evidence_matches_accepted_reference_ending_hash": true,
+    "observed": "The four-pattern box door is open and the reward is visible.",
+    "decisions_to_success": 46,
+    "inputs_to_success": 46,
+    "independent_adjudication": false,
+    "full_game_completion_claim": false
+  },
+  "negative_detector_results_not_yet_visually_adjudicated": true,
+  "matrix_complete": false,
+  "model_or_condition_ranking_established": false,
+  "this_status_check": {
+    "model_api_calls": 0,
+    "jobs_launched": 0,
+    "funds_reset": false,
+    "terminal_episodes_resumed": false
+  }
+}
