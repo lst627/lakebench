@@ -14,12 +14,20 @@ from lakebench.core import EFFICIENCY_INSTRUCTION, decide, request_messages
 
 
 class WirePreflightTests(unittest.TestCase):
-    def test_network_requests_are_locked_without_approval(self):
+    def test_missing_key_blocks_a_paid_run(self):
+        """No key means no client: the caller has not authorized any spend."""
+        with patch.dict(os.environ, {}, clear=False):
+            os.environ.pop('OPENROUTER_API_KEY', None)
+            with self.assertRaisesRegex(PermissionError, 'OPENROUTER_API_KEY'):
+                create_client()
+
+    def test_present_key_builds_a_live_client(self):
+        """A supplied key is the authorization; no separate approval file is needed."""
         with patch.dict(os.environ, {'OPENROUTER_API_KEY':'offline-test-key'}), \
                 patch.object(httpx2.HTTPTransport, 'handle_request', side_effect=AssertionError('Network transport reached')):
             with create_client() as client:
-                with self.assertRaisesRegex(PermissionError, 'disabled'):
-                    client.responses.create(model='must-not-run', input='test')
+                with self.assertRaisesRegex(AssertionError, 'Network transport reached'):
+                    client.responses.create(model='offline-probe', input='test')
 
     def test_real_transport_cannot_be_injected_as_a_dry_run(self):
         with self.assertRaisesRegex(ValueError, 'offline MockTransport'):

@@ -1,5 +1,19 @@
 # LakeBench documentation index
 
+**Rule-based ending detector (October 27):** the first implemented rule-based
+outcome detector ships for *Cube Escape: The Lake*. It decides whole-game
+completion from frames by rule, re-verifying every recorded hash, and separates
+the accepted reference ending from **2,143** negative and look-alike frames
+(minimum distance 0.396 vs a 0.2 threshold). It reproduces the reference ending
+as `verified` and returns `not_achieved` on both full model Lake episodes, with
+zero false positives. See the [report](outcome-detector-the-lake-ending-2026-10-27.md)
+and [aggregate](outcome-detector-the-lake-ending-2026-10-27.json). One ending
+detector is not a scored game; milestone detectors remain unimplemented.
+
+**Diagnostic outcome adjudication (October 27):** the one local success is corroborated (the player's hit frame is byte-identical to the accepted Office reference ending, which also calibrates the detector), and **all 11 terminal `done` claims are unsupported** well beyond tolerance. A stale `reference-evidence/*/reference-end.png` pair was flagged as a labelling hazard; it does not change any outcome. See the [adjudication](diagnostic32-adjudication-2026-10-27.md) and [aggregate](diagnostic32-adjudication-2026-10-27.json). Still not independent adjudication.
+
+**Diagnostic outcome review (October 27):** the 30 collected checkpoint episodes were reviewed offline with no API calls. All before/after hashes verify and the frozen detector reproduces exactly; **11 terminal `done` claims are unsupported** by a recomputed success, and **one** local success stands (DeepSeek, Office, reminder r2, 46 decisions). This is not a ranking. See the [review](diagnostic32-outcome-review-2026-10-27.md) and [aggregate](diagnostic32-outcome-review-2026-10-27.json).
+
 **Current Lake evaluation, v2 (October 20):** all 18 pending grouping cases have
 recorded dispositions. Five previously withheld cells now have provisional
 scores; Qwen clue integration remains not scorable. The pass retains explicit

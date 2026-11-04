@@ -67,19 +67,16 @@ New runs create fresh browser contexts. Reloading an existing run is not a
 reset, and fresh browser storage does not guarantee that a remote service has
 forgotten server-side state.
 
-## Paid execution is not a quickstart step
+## Paid execution
 
-The current [`create_client()`](../lakebench/config.py) uses a deny-by-default
-transport for paid player requests. Supplying `OPENROUTER_API_KEY` does **not**
-unlock it. Paid execution needs a separately reviewed implementation, controlled
-protocol and applicable approval; do not remove the lock just to follow an example.
+Paid player and judge calls use the `OPENROUTER_API_KEY` in your environment or
+`--env-file`. Supplying the key is your authorization to spend on your own runs;
+there is no separate unlock step. Use `--estimated-cost-budget` to cap a rollout;
+`grade --judge` uses its own per-run cap. Nothing here is a provider-side billing
+guarantee, so check current prices before a large batch.
 
-The retained adapter configuration uses OpenRouter's Responses interface.
-Only the authorized `OPENROUTER_API_KEY` is parsed from an optional `.env` file,
-as data rather than executable shell code. Never commit credentials or paste
-them into reports. External judging is a different adapter with its own approval
-and ledger: see the [judge implementation plan](../reports/llm-judge-plan-v1.md).
-No new paid call is authorized by this guide.
+Only the key is parsed from an optional `.env` file, as data rather than
+executable shell code. Never commit credentials or paste them into reports.
 
 When comparing or restoring runs, retain the recorded model/provider, reasoning
 setting, prompt condition, `--efficient`, history, output-token allowance,
@@ -170,10 +167,34 @@ python -m lakebench.metrics /path/to/run \
 
 For relocated recovery ancestry, supply the explicit `--artifact-root` rather
 than rewriting source configs. The scorer validates evidence bindings and
-computes numbers; it does not currently recognize milestones from pixels.
-Do not describe supplied manual/LLM labels as a completed rule-based detector.
+computes numbers; it does not recognize milestones from pixels on its own.
 For a resumed trajectory, `--budget` is the original declared cumulative
 episode budget, not the final segment's remaining `--steps` allowance.
+
+### Rule-based outcome detection
+
+`lakebench.outcome_detectors` produces the labels the scorer consumes, from
+frames, by rule. It reads a trajectory, re-verifies each frame against its
+recorded SHA-256, and emits `compute_metrics`-ready annotations:
+
+```bash
+python -m lakebench.outcome_detectors /path/to/run \
+  --detector rubrics/core-five-v1-draft/outcome-detector-the-lake.json \
+  --output /path/to/new-detector-annotations.json
+```
+
+A detector spec names pixel regions, pins its templates, and sets a threshold.
+Templates derived from game frames are excluded from the published release, so a
+spec references its template file by relative path and SHA-256 rather than
+embedding pixels; resolve that path from the repository root or pass
+`--base-dir`. Validate a detector against its declared positive, negative and
+look-alike frames with `--validate .`, which fails if any negative crosses the
+threshold. A match is `achieved`/`verified`; a miss is `unknown` unless the
+detector declares validated negative coverage, in which case it is
+`not_achieved`. Only *The Lake*'s ending detector is implemented today; milestone
+detectors for the remaining games are not, so most outcome labels still depend on
+reviewer annotation. See
+[the ending-detector report](../reports/outcome-detector-the-lake-ending-2026-10-27.md).
 
 To prepare every decision for process review, use `--full`:
 
@@ -206,10 +227,13 @@ Browser-integration tests require the browser/runtime prerequisites. A focused
 offline scoring check can be run without starting games or calling a model:
 
 ```bash
-python -m unittest discover -s tests -p 'test_metrics.py' -v
-python -m unittest discover -s tests -p 'test_judge.py' -v
-python -m unittest discover -s tests -p 'test_core_rubric_drafts.py' -v
+python -m unittest discover -s tests -t tests -p 'test_metrics.py' -v
+python -m unittest discover -s tests -t tests -p 'test_outcome_detectors.py' -v
+python -m unittest discover -s tests -t tests -p 'test_core_rubric_drafts.py' -v
 ```
+
+Running discovery without `-t tests` also picks up the frozen validation copies
+under `validation/`, which need the browser runtime and will error offline.
 
 Passing fixture/schema tests is not proof of live provider compatibility,
 game-ending detection, or benchmark validity.

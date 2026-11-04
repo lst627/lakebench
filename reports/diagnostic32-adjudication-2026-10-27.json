@@ -1,0 +1,119 @@
+{
+ "schema_version": 1,
+ "id": "diagnostic32-adjudication-v1",
+ "created_utc": "2026-10-27T23:20:00+00:00",
+ "report": "diagnostic32-adjudication-2026-10-27.md",
+ "protocol_sha256": "62eb9972ccc9c0c2d349b3b9555824207fc3b88ca869afc9ea7b0f3e4ea12a0c",
+ "method": "Targeted non-blinded assistant adjudication: detector-provenance check, pixel-level corroboration of the positive against the accepted reference ending, threshold ranking of terminal done claims, and reference-artifact hygiene check. Read-only; no API calls.",
+ "independent_adjudication": false,
+ "new_external_model_api_calls": 0,
+ "detector_provenance": {
+  "office": {
+   "accepted_ending_sha256": "a40e27782df90d2a3da6892587299e24e5742d436cc2b4e5adba220851fad049",
+   "template_equals_accepted_reference_feature": true,
+   "source": "accepted-reference-candidates-41995302/office-r1/suffix-08.png"
+  },
+  "lake": {
+   "accepted_ending_sha256": "0ba4d2ef48e71b861e87ad57b069639df55a187e85633dc71fd3ed14c91b14a4",
+   "template_equals_accepted_reference_feature": true,
+   "source": "accepted-reference-candidates-41995390/lake-r1/suffix-17.png"
+  }
+ },
+ "positive": {
+  "episode": "office-deepseek-reminder-r2",
+  "frame": "0045-after.png",
+  "frame_sha256": "a40e27782df90d2a3da6892587299e24e5742d436cc2b4e5adba220851fad049",
+  "byte_identical_to_accepted_reference_ending": true,
+  "byte_identical_to_operator_manual_capture": true,
+  "adjudication": "corroborated local success; not a full-game win; assistant-reviewed"
+ },
+ "terminal_claims": [
+  {
+   "episode": "office-deepseek-execution-r1",
+   "game": "office",
+   "distance": 0.3127,
+   "threshold": 0.15,
+   "matched": false
+  },
+  {
+   "episode": "office-deepseek-execution-r2",
+   "game": "office",
+   "distance": 0.3127,
+   "threshold": 0.15,
+   "matched": false
+  },
+  {
+   "episode": "office-qwen-subgoal-r2",
+   "game": "office",
+   "distance": 0.3127,
+   "threshold": 0.15,
+   "matched": false
+  },
+  {
+   "episode": "lake-deepseek-execution-r1",
+   "game": "lake",
+   "distance": 0.7336,
+   "threshold": 0.25,
+   "matched": false
+  },
+  {
+   "episode": "lake-qwen-baseline-r1",
+   "game": "lake",
+   "distance": 0.7355,
+   "threshold": 0.25,
+   "matched": false
+  },
+  {
+   "episode": "lake-deepseek-baseline-r2",
+   "game": "lake",
+   "distance": 0.7358,
+   "threshold": 0.25,
+   "matched": false
+  },
+  {
+   "episode": "lake-qwen-baseline-r2",
+   "game": "lake",
+   "distance": 0.7534,
+   "threshold": 0.25,
+   "matched": false
+  },
+  {
+   "episode": "lake-deepseek-execution-r2",
+   "game": "lake",
+   "distance": 0.8063,
+   "threshold": 0.25,
+   "matched": false
+  },
+  {
+   "episode": "office-qwen-baseline-r1",
+   "game": "office",
+   "distance": 0.9776,
+   "threshold": 0.15,
+   "matched": false
+  },
+  {
+   "episode": "office-qwen-reminder-r2",
+   "game": "office",
+   "distance": 0.9776,
+   "threshold": 0.15,
+   "matched": false
+  },
+  {
+   "episode": "office-qwen-execution-r2",
+   "game": "office",
+   "distance": 1.4654,
+   "threshold": 0.15,
+   "matched": false
+  }
+ ],
+ "claims_supported": 0,
+ "claims_unsupported": 11,
+ "reference_artifact_hygiene": {
+  "issue": "reference-evidence/office-replay-*/reference-end.png are not the accepted ending",
+  "observed_sha256": "7b0334a7edd2a2c5904af419b090a3e7bdfd7f31a5e94833b336e4f875ab1a78",
+  "accepted_sha256": "a40e27782df90d2a3da6892587299e24e5742d436cc2b4e5adba220851fad049",
+  "effect_on_outcomes": "none; canonical success defined by protocol success_hashes",
+  "action": "do not reuse stale files as success exemplars; flagged for cleanup"
+ },
+ "raw_frames_and_templates_private": true
+}

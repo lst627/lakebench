@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "lakebench-outcome-detector-the-lake-ending-validation-v1",
+  "created_utc": "2026-10-27T00:00:00Z",
+  "detector_id": "lakebench-outcome-the-lake-ending-v1",
+  "detector_spec_sha256": "2b512568fb515610e2ce9d2fd5df54cf9954a28259f396d11fdc27cbf80000cd",
+  "template_file_sha256": "8f4afd391018c9678483a0d08247b97e44c48b8c8e7431bd2c950a69fc95ce2b",
+  "feature": "10x7-box-rgb-white-contrast-normalized-l1-v1",
+  "detector_status": "draft-not-frozen",
+  "what_it_detects": "Only the explicit whole-game ending screen of Cube Escape: The Lake (the thank-you panel). A completion detector, not a per-milestone progress detector.",
+  "region": "The unique social/app icon row on the ending panel.",
+  "calibration": {
+    "positive": "Operator-run, model-free accepted reference ending (reports/reference-completions-2026-10-12.json).",
+    "positive_distance": 0.0,
+    "threshold": 0.2,
+    "minimum_negative_distance": 0.396,
+    "negative_frames_scanned": 2143,
+    "separation_ratio": "minimum negative distance is about 2x the threshold",
+    "declared_examples": {
+      "maximum_positive_distance": 0.0,
+      "minimum_negative_distance": 0.4003109092571707,
+      "margin": 0.4003109092571707,
+      "positive_count": 1,
+      "negative_count": 42
+    },
+    "declared_negative_validated": true
+  },
+  "look_alike_hazard": "A whole-frame feature falsely accepted the dark 'I found abandoned cabin at Rusty Lake' intro title card and transition frames (distance 0.17 < 0.2). The icon-row region rejects those dark screens (>=0.396), which is why the detector is region-scoped rather than whole-frame.",
+  "end_to_end": {
+    "reference-lake-ending": {
+      "segment_decisions": 40,
+      "frames_evaluated": 41,
+      "completion_status": "verified",
+      "verified_action": 40,
+      "distance": 0.0,
+      "first_action_exact": true
+    },
+    "deepseek-lake-20261015": {
+      "segment_decisions": 1000,
+      "frames_evaluated": 1001,
+      "completion_status": "not_achieved",
+      "verified_action": null,
+      "distance": null,
+      "first_action_exact": null
+    },
+    "qwen-lake-20261015": {
+      "segment_decisions": 696,
+      "frames_evaluated": 697,
+      "completion_status": "not_achieved",
+      "verified_action": null,
+      "distance": null,
+      "first_action_exact": null
+    }
+  },
+  "independent_adjudication": false,
+  "new_external_model_api_calls": 0,
+  "limitations": [
+    "Single-game completion detector; not a milestone/progress detector and not a benchmark score.",
+    "Segment-local action indices are shown; the full reference route reaches the ending at cumulative action 206 across its three segments.",
+    "Calibrated on one accepted ending; alternative valid endings need their own review per the rubric accepted-ending policy.",
+    "Validated against local reference and model frames, not independent adjudication.",
+    "The template file holds game-derived pixels and is excluded from the published source release."
+  ]
+}

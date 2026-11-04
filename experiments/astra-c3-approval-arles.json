@@ -1,0 +1,10 @@
+{
+  "approved": true,
+  "batch_id": "lakebench-astra-c3-pilot-1000",
+  "owner_authorization": "Evaluate Astra on The Lake and Arles for the blog post using the OpenRouter key; add results, analysis and diagnosis to the existing sections.",
+  "model": "openai/gpt-6-astra",
+  "per_run_cap_usd": 45,
+  "protocol_sha256": "3643d290983ca8515fdda5f04accb38de0c2a57a403662913eb62a3e13b34540",
+  "execution_environment": "local",
+  "note": "Cap is an OpenRouter-reported usage guard checked between requests, not a billing limit."
+}

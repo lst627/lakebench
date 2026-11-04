@@ -1,0 +1,303 @@
+{
+  "rows": [
+    {
+      "id": "lake-deepseek-baseline-r1",
+      "executed_actions": 84,
+      "kinds": {
+        "click": 57,
+        "drag": 20,
+        "wait": 7
+      },
+      "clicks": 57,
+      "drags": 20,
+      "keys": 0,
+      "waits": 7,
+      "no_state_change": 0,
+      "no_state_change_rate": 0.0,
+      "click_rate": 0.6785714285714286,
+      "drag_rate": 0.23809523809523808
+    },
+    {
+      "id": "lake-deepseek-baseline-r2",
+      "executed_actions": 57,
+      "kinds": {
+        "click": 42,
+        "wait": 9,
+        "drag": 6
+      },
+      "clicks": 42,
+      "drags": 6,
+      "keys": 0,
+      "waits": 9,
+      "no_state_change": 0,
+      "no_state_change_rate": 0.0,
+      "click_rate": 0.7368421052631579,
+      "drag_rate": 0.10526315789473684
+    },
+    {
+      "id": "lake-deepseek-execution-r1",
+      "executed_actions": 18,
+      "kinds": {
+        "click": 12,
+        "wait": 5,
+        "drag": 1
+      },
+      "clicks": 12,
+      "drags": 1,
+      "keys": 0,
+      "waits": 5,
+      "no_state_change": 0,
+      "no_state_change_rate": 0.0,
+      "click_rate": 0.6666666666666666,
+      "drag_rate": 0.05555555555555555
+    },
+    {
+      "id": "lake-deepseek-execution-r2",
+      "executed_actions": 91,
+      "kinds": {
+        "click": 69,
+        "wait": 4,
+        "drag": 18
+      },
+      "clicks": 69,
+      "drags": 18,
+      "keys": 0,
+      "waits": 4,
+      "no_state_change": 1,
+      "no_state_change_rate": 0.01098901098901099,
+      "click_rate": 0.7582417582417582,
+      "drag_rate": 0.1978021978021978
+    },
+    {
+      "id": "lake-deepseek-reminder-r2",
+      "executed_actions": 84,
+      "kinds": {
+        "click": 41,
+        "wait": 10,
+        "drag": 33
+      },
+      "clicks": 41,
+      "drags": 33,
+      "keys": 0,
+      "waits": 10,
+      "no_state_change": 1,
+      "no_state_change_rate": 0.011904761904761904,
+      "click_rate": 0.4880952380952381,
+      "drag_rate": 0.39285714285714285
+    },
+    {
+      "id": "lake-deepseek-subgoal-r1",
+      "executed_actions": 73,
+      "kinds": {
+        "drag": 30,
+        "click": 37,
+        "key": 1,
+        "wait": 5
+      },
+      "clicks": 37,
+      "drags": 30,
+      "keys": 1,
+      "waits": 5,
+      "no_state_change": 1,
+      "no_state_change_rate": 0.0136986301369863,
+      "click_rate": 0.5068493150684932,
+      "drag_rate": 0.410958904109589
+    },
+    {
+      "id": "lake-qwen-baseline-r1",
+      "executed_actions": 35,
+      "kinds": {
+        "click": 18,
+        "wait": 13,
+        "drag": 4
+      },
+      "clicks": 18,
+      "drags": 4,
+      "keys": 0,
+      "waits": 13,
+      "no_state_change": 0,
+      "no_state_change_rate": 0.0,
+      "click_rate": 0.5142857142857142,
+      "drag_rate": 0.11428571428571428
+    },
+    {
+      "id": "lake-qwen-baseline-r2",
+      "executed_actions": 96,
+      "kinds": {
+        "click": 66,
+        "wait": 10,
+        "drag": 20
+      },
+      "clicks": 66,
+      "drags": 20,
+      "keys": 0,
+      "waits": 10,
+      "no_state_change": 4,
+      "no_state_change_rate": 0.041666666666666664,
+      "click_rate": 0.6875,
+      "drag_rate": 0.20833333333333334
+    },
+    {
+      "id": "lake-qwen-execution-r1",
+      "executed_actions": 100,
+      "kinds": {
+        "click": 95,
+        "key": 3,
+        "wait": 1,
+        "drag": 1
+      },
+      "clicks": 95,
+      "drags": 1,
+      "keys": 3,
+      "waits": 1,
+      "no_state_change": 0,
+      "no_state_change_rate": 0.0,
+      "click_rate": 0.95,
+      "drag_rate": 0.01
+    },
+    {
+      "id": "lake-qwen-execution-r2",
+      "executed_actions": 100,
+      "kinds": {
+        "click": 66,
+        "wait": 7,
+        "drag": 27
+      },
+      "clicks": 66,
+      "drags": 27,
+      "keys": 0,
+      "waits": 7,
+      "no_state_change": 0,
+      "no_state_change_rate": 0.0,
+      "click_rate": 0.66,
+      "drag_rate": 0.27
+    },
+    {
+      "id": "lake-qwen-reminder-r1",
+      "executed_actions": 99,
+      "kinds": {
+        "click": 61,
+        "drag": 25,
+        "key": 12,
+        "wait": 1
+      },
+      "clicks": 61,
+      "drags": 25,
+      "keys": 12,
+      "waits": 1,
+      "no_state_change": 1,
+      "no_state_change_rate": 0.010101010101010102,
+      "click_rate": 0.6161616161616161,
+      "drag_rate": 0.25252525252525254
+    },
+    {
+      "id": "lake-qwen-reminder-r2",
+      "executed_actions": 100,
+      "kinds": {
+        "click": 51,
+        "wait": 10,
+        "drag": 33,
+        "key": 6
+      },
+      "clicks": 51,
+      "drags": 33,
+      "keys": 6,
+      "waits": 10,
+      "no_state_change": 1,
+      "no_state_change_rate": 0.01,
+      "click_rate": 0.51,
+      "drag_rate": 0.33
+    },
+    {
+      "id": "lake-qwen-subgoal-r1",
+      "executed_actions": 100,
+      "kinds": {
+        "click": 86,
+        "drag": 14
+      },
+      "clicks": 86,
+      "drags": 14,
+      "keys": 0,
+      "waits": 0,
+      "no_state_change": 2,
+      "no_state_change_rate": 0.02,
+      "click_rate": 0.86,
+      "drag_rate": 0.14
+    },
+    {
+      "id": "lake-qwen-subgoal-r2",
+      "executed_actions": 99,
+      "kinds": {
+        "click": 69,
+        "drag": 29,
+        "key": 1
+      },
+      "clicks": 69,
+      "drags": 29,
+      "keys": 1,
+      "waits": 0,
+      "no_state_change": 0,
+      "no_state_change_rate": 0.0,
+      "click_rate": 0.696969696969697,
+      "drag_rate": 0.29292929292929293
+    }
+  ],
+  "aggregation": {
+    "baseline::deepseek": {
+      "n": 2,
+      "total": 141,
+      "clicks": 99,
+      "drags": 26,
+      "no_change": 0
+    },
+    "execution::deepseek": {
+      "n": 2,
+      "total": 109,
+      "clicks": 81,
+      "drags": 19,
+      "no_change": 1
+    },
+    "reminder::deepseek": {
+      "n": 1,
+      "total": 84,
+      "clicks": 41,
+      "drags": 33,
+      "no_change": 1
+    },
+    "subgoal::deepseek": {
+      "n": 1,
+      "total": 73,
+      "clicks": 37,
+      "drags": 30,
+      "no_change": 1
+    },
+    "baseline::qwen": {
+      "n": 2,
+      "total": 131,
+      "clicks": 84,
+      "drags": 24,
+      "no_change": 4
+    },
+    "execution::qwen": {
+      "n": 2,
+      "total": 200,
+      "clicks": 161,
+      "drags": 28,
+      "no_change": 0
+    },
+    "reminder::qwen": {
+      "n": 2,
+      "total": 199,
+      "clicks": 112,
+      "drags": 58,
+      "no_change": 2
+    },
+    "subgoal::qwen": {
+      "n": 2,
+      "total": 199,
+      "clicks": 155,
+      "drags": 43,
+      "no_change": 2
+    }
+  }
+}

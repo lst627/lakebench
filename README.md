@@ -4,9 +4,10 @@
 
 [Quickstart](#quickstart) · [Rubrics](RUBRICS.md) · [Development status](HANDOFF.md)
 
-> **Research prototype.** Five guided reference routes are complete. Rule-based
-> outcome detectors, full-trajectory process evaluation, and the final controlled
-> protocol are not yet complete. There is no finalized leaderboard.
+> **Research prototype.** Reference routes are complete for the core games, and
+> the six-skill process pipeline runs end to end. Outcome detectors exist for one
+> ending so far, and milestone labels are still reviewer annotations. There is no
+> finalized leaderboard.
 
 ## The benchmark
 
@@ -15,7 +16,7 @@ reach the actual ending—not merely declare success.
 
 | Component | Current scope |
 | --- | --- |
-| **Games** | The Lake · Arles · The Mill · Theatre · Seasons |
+| **Games** | The Lake · Arles · The Mill · Theatre · Seasons (registered in `lakebench/games.py`) |
 | **Observations** | Cropped game screenshots plus the declared action-history/notes condition; DOM, external walkthroughs, game source and internal state are not provided to the player |
 | **Actions** | Click, drag, allowed keys, and wait; terminal declarations are recorded separately |
 | **Evidence** | Recorded actions, before/after frames, configuration, provenance, and available usage/accounting records |
@@ -26,10 +27,10 @@ Game screenshot → agent action → game feedback → recorded trajectory → e
 
 ## Evaluation
 
-| What we measure | Intended judge | Implementation status |
+| What we measure | Judge | Implementation status |
 | --- | --- | --- |
-| **Outcomes:** completion and milestone progress | Rule-based, validated per-game detectors | Aggregation exists; detectors are pending. Current annotations are provisional, not automatic ground truth. |
-| **Process:** six behavioral dimensions | LLM review, with rule-based aggregation | Pilot tooling exists; full-decision review and independent validation remain unfinished. |
+| **Outcomes:** completion and milestone progress | Per-game milestone rubric, scored from recorded frames | Rule-based ending detector implemented for The Lake. Milestone labels remain reviewer annotations and are marked as such. |
+| **Process:** six behavioral dimensions | LLM rates each reviewable opportunity 0–4; code aggregates | Runs end to end over full games. The automated judge is blinded to model identity; the correction pass is not, and no independent human adjudication has been done. |
 
 See **[RUBRICS.md](RUBRICS.md)** for the dimensions, formulas, and code locations.
 AUC, action counts, cost, and coverage are diagnostics—not extra rubric dimensions.
@@ -45,24 +46,59 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 PLAYWRIGHT_BROWSERS_PATH="$PWD/.browsers" python -m playwright install chromium
-python -m lakebench run --mode probe
 ```
 
-Probe mode opens the default game for manual launch/crop verification and makes
-**no model API calls**. See the [usage guide](docs/USAGE.md) for manual controls,
-recorded-trajectory scoring, prerequisites, and limitations.
+Put your OpenRouter key in `.env`:
 
-**Unscoped paid player execution is currently locked.** The approved C2 pilot
-uses a separate approval-bound launcher; see [status](HANDOFF.md).
-Adding an API key alone does not unlock execution. External judge calls have a separate
-approval/accounting gate; this README authorizes neither.
+```text
+OPENROUTER_API_KEY=sk-or-v1-...
+```
+
+Then check what is available:
+
+```bash
+python -m lakebench.cli list
+```
+
+### Roll out, grade, diagnose
+
+```bash
+# Play a game with a model and record the trajectory.
+python -m lakebench.cli rollout --model astra --game arles --steps 1000
+
+# Score the recording. --judge also runs the six-skill process review.
+python -m lakebench.cli grade runs/<run-id> --judge
+
+# Summarise the skill profile from those judgements.
+python -m lakebench.cli diagnose runs/<run-id>
+```
+
+`--model` and `--game` are the keys shown by `list`. Each model is pinned to the
+provider route it was evaluated on, because OpenRouter can serve the same model
+from different stacks; override with `--provider-only` only if you intend a new
+route. `--estimated-cost-budget 20` stops the run when reported spend reaches
+that many dollars.
+
+Rollout runs headless and sends registered launch steps to the setup console,
+stopping at the first scene before any model call. Add a model or game by adding
+one entry in `lakebench/models.py` or `lakebench/games.py`.
+
+`grade --judge` prints the process profile; `diagnose` re-reads it offline.
+
+`python -m lakebench run --mode probe` opens the game for manual launch and crop
+verification and makes **no model API calls**.
+
+Spending: an API key is the authorization for your own spend. The tool records
+what OpenRouter reports per request and stops at `--estimated-cost-budget` if you
+set one. Nothing here is a billing guarantee.
 
 ## Documentation
 
-- **[Rubrics](RUBRICS.md):** the single current definition of what is scored.
-- **[Usage](docs/USAGE.md):** setup, action schema, artifacts, recovery cautions, and offline scoring.
+- **[Rubrics](RUBRICS.md):** what is scored, the per-dimension anchors, and the scoring formula.
+- **[Usage](docs/USAGE.md):** setup, action schema, artifacts, recovery, and offline scoring.
 - **[Status and next steps](HANDOFF.md):** what is complete, provisional, or blocked.
-- **[Reports](reports/README.md):** reviewed development evidence; not a final ranking.
+- **[Reports](reports/README.md):** development evidence; not a final ranking.
+- **[Models and games](lakebench/models.py):** the pinned model registry; games live in [lakebench/games.py](lakebench/games.py).
 
 ## Related work
 

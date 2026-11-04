@@ -1,5 +1,28 @@
 # LakeBench handoff
 
+Updated **October 27, 2026 — first rule-based outcome detector implemented**
+(America/Vancouver). `lakebench/outcome_detectors.py` adds the missing rule-based
+layer: it reads a trajectory, re-verifies every frame against its recorded
+SHA-256, and emits `compute_metrics`-ready annotations from pixels. A validated
+whole-game ending detector now exists for *Cube Escape: The Lake*
+(`rubrics/core-five-v1-draft/outcome-detector-the-lake.json`). It matches the
+ending panel's unique social/app icon row and separates the accepted reference
+ending (distance 0.000) from **2,143** negative and look-alike frames (minimum
+distance 0.396 vs a 0.2 threshold). It reproduces the reference ending as
+`verified` at action 206 and returns `not_achieved` on both full model Lake
+episodes (1,000 and 696 decisions) — zero false positives. A whole-frame feature
+was tried first and wrongly accepted the dark "I found abandoned cabin at Rusty
+Lake" intro title card; the region scope exists to reject it. Validation:
+[report](reports/outcome-detector-the-lake-ending-2026-10-27.md) and
+[aggregate](reports/outcome-detector-the-lake-ending-2026-10-27.json). 15 offline
+tests pass. This is one ending detector, not a scored game: milestone detectors
+and the other games' endings remain unimplemented, the template file is
+game-derived and excluded from the published release, and there is no
+independent adjudication. Next: milestone/ending detectors for the other core
+games, reusing the existing labelled frames without new gameplay.
+
+Updated **October 27, 2026 — diagnostic pilot outcomes reviewed offline** (America/Vancouver). The 30 collected checkpoint episodes were validated offline with no API calls: zero before/after hash failures, zero detector disagreements, **11 terminal `done` claims unsupported** by a recomputed success, and **one** local success (DeepSeek, Office, reminder r2, 46 decisions). See the [review](reports/diagnostic32-outcome-review-2026-10-27.md) and [aggregate](reports/diagnostic32-outcome-review-2026-10-27.json). No ranking is established; independent adjudication of the one positive and the claims remains the next step. Earlier October 20 observations below are dated; verify live scheduler state before calling a job active or stopped.
+
 Updated **October 20, 2026 — all 18 pending grouping cases reviewed in v2** (America/Vancouver). Observations below
 are dated; verify live scheduler state before calling a job active or stopped.
 See the [judging report](reports/lake-c2-judging-2026-10-16.md) and
@@ -44,6 +67,10 @@ comparison claims. Do not repeat the completed 18-case review or call it pending
 Further amendments need explicit new provenance; no silent replacement of v1/v2.
 No new paid judge or resumed gameplay is authorized, and completed judges and
 sealed game episodes must not be rerun.
+
+## Diagnostic outcomes — offline review completed October 27
+
+The 30 collected checkpoint episodes now have an offline outcome review (`python3 runs/diagnostic-32-v1-20261018/review32.py`), with no player or judge API call. Zero before/after hash failures and zero detector disagreements; the frozen detector reproduces **one** local success (DeepSeek, Office, reminder r2, 46 decisions, first success at decision 45) and shows **all 11 terminal `done` claims unsupported**. Every condition's intervention was present in its first request. Review script SHA-256 `b222f17b9a4f5695e9a7d2380921ae4eec9f1cf20ad0d6df50ca294dc1617827`. Read the [review](reports/diagnostic32-outcome-review-2026-10-27.md) and [aggregate](reports/diagnostic32-outcome-review-2026-10-27.json). This is targeted, non-blinded assistant review, not independent adjudication and not a ranking. A targeted adjudication pass then corroborated the one success (the player's hit frame is byte-identical to the accepted Office reference ending, which also calibrates the detector) and confirmed all 11 `done` claims unsupported well beyond tolerance; it also flagged a stale `reference-evidence/*/reference-end.png` pair as a labelling hazard. See the [adjudication](reports/diagnostic32-adjudication-2026-10-27.md) and [aggregate](reports/diagnostic32-adjudication-2026-10-27.json). Next: independent (non-assistant) adjudication of the one positive and the shared process review. Do not restart any sealed episode or launch a paid judge without new authorization.
 
 ## Diagnostic retry — latest reconciliation and historical snapshots
 

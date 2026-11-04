@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "lakebench-outcome-the-lake-ending-v1",
+  "version": "0.1.0-draft",
+  "game": "Cube Escape: The Lake",
+  "rubric_id": "lakebench-core-the-lake",
+  "rubric_version": "0.1.0-draft",
+  "feature": "10x7-box-rgb-white-contrast-normalized-l1-v1",
+  "status": "draft-not-frozen",
+  "method": "Deterministic pixel detector over hash-verified recorded after-frames. Completion is the primary outcome.",
+  "milestones": [],
+  "completion": {
+    "id": "ending",
+    "regions": [
+      [
+        240,
+        230,
+        320,
+        90
+      ]
+    ],
+    "template_file": {
+      "path": "runs/lake-outcome-detector-v1-templates.json",
+      "sha256": "8f4afd391018c9678483a0d08247b97e44c48b8c8e7431bd2c950a69fc95ce2b"
+    },
+    "threshold": 0.2,
+    "negative_validated": true,
+    "detector_note": "Matches the unique social/app icon row on the explicit thank-you ending screen. Rejects the dark intro title card and transition frames that a whole-frame feature would falsely accept."
+  },
+  "validation_report": "reports/outcome-detector-the-lake-ending-2026-10-27.json",
+  "template_provenance": "The template file holds 10x7 BOX RGB feature vectors derived from a game frame, so it is excluded from the published source release (see PUBLISHING.md). It is supplied at runtime and its relative path is resolved against the repository root (override with --base-dir); its SHA-256 is pinned above. The frame it derives from is the operator-run, model-free accepted reference ending recorded in reports/reference-completions-2026-10-12.json."
+}

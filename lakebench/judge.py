@@ -247,6 +247,8 @@ def main():
     api.add_argument('--approval', required=True, type=Path)
     api.add_argument('--env-file', type=Path, default=Path('/dev/null'))
     api.add_argument('--limit-new-calls', type=int)
+    api.add_argument('--skip-invalid', action='store_true',
+                     help='record a rejected verdict and continue, instead of aborting the batch')
     information = commands.add_parser('api-info')
     information.add_argument('--bundle', required=True, type=Path)
     args = parser.parse_args()
@@ -281,7 +283,8 @@ def main():
     else:
         from .judge_api import run_approved
         print(json.dumps(run_approved(args.bundle, args.approval, args.env_file,
-                                      max_new_calls=args.limit_new_calls)))
+                                      max_new_calls=args.limit_new_calls,
+                                      skip_invalid=args.skip_invalid)))
 
 
 if __name__ == '__main__':

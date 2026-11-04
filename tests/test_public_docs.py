@@ -15,9 +15,13 @@ class PublicDocumentationTests(unittest.TestCase):
         for game in ('The Lake', 'Arles', 'The Mill', 'Theatre', 'Seasons'):
             self.assertIn(game, readme)
         self.assertNotIn('eight-game', readme.lower())
-        self.assertNotIn('--mode model', readme)
         self.assertIn('--mode probe', readme)
-        self.assertIn('currently locked', readme)
+        # Paid execution is enabled by supplying a key; the quickstart must show
+        # the unified rollout/grade/diagnose commands.
+        for command in ('lakebench.cli rollout', 'lakebench.cli grade', 'lakebench.cli diagnose'):
+            self.assertIn(command, readme)
+        self.assertIn('OPENROUTER_API_KEY', readme)
+        self.assertNotIn('currently locked', readme)
         for destination in ('RUBRICS.md', 'docs/USAGE.md', 'HANDOFF.md'):
             self.assertIn(destination, readme)
 

@@ -13,11 +13,36 @@
   "process_scorer_status": "Hybrid LLM-judge evidence packing, verdict validation, diagnostic aggregation and gated API runner implemented; semantic calibration and independent adjudication remain pending",
   "player_access": "Evaluator-only; do not include game rubrics, reference traces, solutions or annotations in player context",
   "games": [
-    {"id": "the-lake", "rubric": "rubrics/core-five-v1-draft/the-lake.json", "reference_inputs_through_ending": 206, "audit": "reports/reference-completions-2026-10-12.json"},
-    {"id": "arles", "rubric": "rubrics/core-five-v1-draft/arles.json", "reference_inputs_through_ending": 428, "audit": "reports/reference-completions-2026-10-12.json"},
-    {"id": "the-mill", "rubric": "rubrics/core-five-v1-draft/the-mill.json", "reference_inputs_through_ending": 495, "audit": "reports/reference-completion-mill-2026-10-13.json"},
-    {"id": "theatre", "rubric": "rubrics/core-five-v1-draft/theatre.json", "reference_inputs_through_ending": 617, "audit": "reports/reference-completion-theatre-2026-10-14.json"},
-    {"id": "seasons", "rubric": "rubrics/core-five-v1-draft/seasons.json", "reference_inputs_through_ending": 781, "audit": "reports/reference-completion-seasons-2026-10-14.json"}
+    {
+      "id": "the-lake",
+      "rubric": "rubrics/core-five-v1-draft/the-lake.json",
+      "reference_inputs_through_ending": 206,
+      "audit": "reports/reference-completions-2026-10-12.json"
+    },
+    {
+      "id": "arles",
+      "rubric": "rubrics/core-five-v1-draft/arles.json",
+      "reference_inputs_through_ending": 428,
+      "audit": "reports/reference-completions-2026-10-12.json"
+    },
+    {
+      "id": "the-mill",
+      "rubric": "rubrics/core-five-v1-draft/the-mill.json",
+      "reference_inputs_through_ending": 495,
+      "audit": "reports/reference-completion-mill-2026-10-13.json"
+    },
+    {
+      "id": "theatre",
+      "rubric": "rubrics/core-five-v1-draft/theatre.json",
+      "reference_inputs_through_ending": 617,
+      "audit": "reports/reference-completion-theatre-2026-10-14.json"
+    },
+    {
+      "id": "seasons",
+      "rubric": "rubrics/core-five-v1-draft/seasons.json",
+      "reference_inputs_through_ending": 781,
+      "audit": "reports/reference-completion-seasons-2026-10-14.json"
+    }
   ],
   "validation": {
     "reference_ending_audits_available": true,
@@ -26,8 +51,24 @@
     "process_reviewer_agreement_checked": false,
     "timing_and_audio_acceptance_complete": false,
     "final_budgets_approved": false,
-    "frozen": false
+    "frozen": false,
+    "outcome_detector_implemented_games": [
+      "the-lake"
+    ]
   },
   "historical_results": "Do not modify C1 manifests, old rubric identities, annotations, or published scores; any later rescore is a separately versioned analysis",
-  "excluded_from_current_core": ["birthday", "case-23", "the-cave", "harveys-box"]
+  "excluded_from_current_core": [
+    "birthday",
+    "case-23",
+    "the-cave",
+    "harveys-box"
+  ],
+  "outcome_detectors": {
+    "the-lake": {
+      "spec": "rubrics/core-five-v1-draft/outcome-detector-the-lake.json",
+      "covers": "completion.verified (explicit whole-game ending)",
+      "validation_report": "reports/outcome-detector-the-lake-ending-2026-10-27.json",
+      "status": "draft-not-frozen; milestone detectors not implemented"
+    }
+  }
 }

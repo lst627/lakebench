@@ -60,8 +60,15 @@ do not silently fall back to an LLM while labeling the outcome rule-based.
 Existing screenshot-only traces may lack evidence required by a new state
 oracle; adding a detector does not retroactively create missing observations.
 
-These are implementation requirements, not a claim that the detectors now
-exist.
+These are implementation requirements. They are now **partly implemented**:
+`lakebench/outcome_detectors.py` provides the rule-based layer, and a validated
+whole-game ending detector exists for *Cube Escape: The Lake*
+(`rubrics/core-five-v1-draft/outcome-detector-the-lake.json`; validation in
+`reports/outcome-detector-the-lake-ending-2026-10-27.json`). It separates the
+accepted reference ending from 2,143 negative and look-alike frames, including
+the dark intro title card that a whole-frame feature falsely accepted. Milestone
+detectors for the remaining games and endings are **not** implemented yet, so
+most outcome labels still depend on reviewer annotation.
 
 The current game files assign **weight 1 to each milestone**. Python normalizes
 within each game; collecting the same achievement repeatedly cannot earn more

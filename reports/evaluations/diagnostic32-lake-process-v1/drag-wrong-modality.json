@@ -1,0 +1,167 @@
+{
+  "rows": [
+    {
+      "id": "lake-deepseek-baseline-r1",
+      "cond": "baseline",
+      "model": "deepseek",
+      "drags": 20,
+      "scene_drag": 12,
+      "inv_drag": 18
+    },
+    {
+      "id": "lake-deepseek-baseline-r2",
+      "cond": "baseline",
+      "model": "deepseek",
+      "drags": 6,
+      "scene_drag": 3,
+      "inv_drag": 6
+    },
+    {
+      "id": "lake-deepseek-execution-r1",
+      "cond": "execution",
+      "model": "deepseek",
+      "drags": 1,
+      "scene_drag": 1,
+      "inv_drag": 1
+    },
+    {
+      "id": "lake-deepseek-execution-r2",
+      "cond": "execution",
+      "model": "deepseek",
+      "drags": 18,
+      "scene_drag": 10,
+      "inv_drag": 15
+    },
+    {
+      "id": "lake-deepseek-reminder-r2",
+      "cond": "reminder",
+      "model": "deepseek",
+      "drags": 33,
+      "scene_drag": 21,
+      "inv_drag": 31
+    },
+    {
+      "id": "lake-deepseek-subgoal-r1",
+      "cond": "subgoal",
+      "model": "deepseek",
+      "drags": 30,
+      "scene_drag": 16,
+      "inv_drag": 21
+    },
+    {
+      "id": "lake-qwen-baseline-r1",
+      "cond": "baseline",
+      "model": "qwen",
+      "drags": 4,
+      "scene_drag": 0,
+      "inv_drag": 0
+    },
+    {
+      "id": "lake-qwen-baseline-r2",
+      "cond": "baseline",
+      "model": "qwen",
+      "drags": 20,
+      "scene_drag": 4,
+      "inv_drag": 3
+    },
+    {
+      "id": "lake-qwen-execution-r1",
+      "cond": "execution",
+      "model": "qwen",
+      "drags": 1,
+      "scene_drag": 0,
+      "inv_drag": 0
+    },
+    {
+      "id": "lake-qwen-execution-r2",
+      "cond": "execution",
+      "model": "qwen",
+      "drags": 27,
+      "scene_drag": 7,
+      "inv_drag": 9
+    },
+    {
+      "id": "lake-qwen-reminder-r1",
+      "cond": "reminder",
+      "model": "qwen",
+      "drags": 25,
+      "scene_drag": 17,
+      "inv_drag": 24
+    },
+    {
+      "id": "lake-qwen-reminder-r2",
+      "cond": "reminder",
+      "model": "qwen",
+      "drags": 33,
+      "scene_drag": 16,
+      "inv_drag": 30
+    },
+    {
+      "id": "lake-qwen-subgoal-r1",
+      "cond": "subgoal",
+      "model": "qwen",
+      "drags": 14,
+      "scene_drag": 9,
+      "inv_drag": 12
+    },
+    {
+      "id": "lake-qwen-subgoal-r2",
+      "cond": "subgoal",
+      "model": "qwen",
+      "drags": 29,
+      "scene_drag": 16,
+      "inv_drag": 25
+    }
+  ],
+  "aggregation": {
+    "baseline::deepseek": {
+      "n": 2,
+      "drags": 26,
+      "scene": 15,
+      "combine": 24
+    },
+    "execution::deepseek": {
+      "n": 2,
+      "drags": 19,
+      "scene": 11,
+      "combine": 16
+    },
+    "reminder::deepseek": {
+      "n": 1,
+      "drags": 33,
+      "scene": 21,
+      "combine": 31
+    },
+    "subgoal::deepseek": {
+      "n": 1,
+      "drags": 30,
+      "scene": 16,
+      "combine": 21
+    },
+    "baseline::qwen": {
+      "n": 2,
+      "drags": 24,
+      "scene": 4,
+      "combine": 3
+    },
+    "execution::qwen": {
+      "n": 2,
+      "drags": 28,
+      "scene": 7,
+      "combine": 9
+    },
+    "reminder::qwen": {
+      "n": 2,
+      "drags": 58,
+      "scene": 33,
+      "combine": 54
+    },
+    "subgoal::qwen": {
+      "n": 2,
+      "drags": 43,
+      "scene": 25,
+      "combine": 37
+    }
+  },
+  "heuristic": "x>=700 is the right inventory strip in the 800x480 crop; an inventory-origin drag ending x<700 or y<300 is treated as inventory-to-scene. Notes are untrusted model text."
+}

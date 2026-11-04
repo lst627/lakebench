@@ -1,0 +1,2556 @@
+{
+  "schema_version": 1,
+  "analysis": "retrospective_hybrid_judge_pilot",
+  "bundle_manifest_sha256": "8ae1233d85f58429420123f1c4348634ce89e487170b0d6c766df3f6d24f6982",
+  "judge_spec_sha256": "7e8e5a4ecdd97661de085dfb0fe2792c0a719ee9abb3097d772abd4b7c18fbf4",
+  "process_rubric_id": "lakebench-observable-process",
+  "process_rubric_version": "0.1.0-draft",
+  "judge_configuration": {
+    "judge_model": "google/gemini-3.8-flash",
+    "provider_only": "google-ai-studio",
+    "temperature": 0,
+    "reasoning_effort": "low",
+    "max_output_tokens": 16384,
+    "implementation_sha256": "9ef89bc58543e97634328dd8104752e51d3457ef4f775d41659cfffcd2c5bf84",
+    "schema_profile": "gemini_subset_v1",
+    "provider_max_price": {
+      "prompt": 0.75,
+      "completion": 3.75
+    }
+  },
+  "reviewer": "gemini38-flash-low-diagnostic32-lake-v3",
+  "review_methods": [
+    "api_llm"
+  ],
+  "reference_normalized_packets": 159,
+  "blinding": [
+    "identity_masked"
+  ],
+  "external_judge_accounting": {
+    "pipeline_requests": 170,
+    "cap_usd": 12.0,
+    "settled_usd": 4.88431725,
+    "held_usd": 0.0,
+    "halted": false
+  },
+  "final_controlled_comparison": false,
+  "cases": [
+    {
+      "case_id": "case-669daa54ca216c51",
+      "source_id": "lake-deepseek-baseline-r1",
+      "game": "lake",
+      "player_model": "deepseek/deepseek-v4.1-flash",
+      "provider_only": "deepinfra/fp8",
+      "efficient_prompt": false,
+      "scope": "diagnostic_local_checkpoint_judging",
+      "player_conditions": {
+        "condition": "baseline",
+        "effort": "low",
+        "efficient": false,
+        "history": null,
+        "max_output_tokens": null,
+        "invalid_action_policy": null,
+        "explicit_action_schema": null,
+        "token_limit_feedback": null,
+        "settle_ms": null,
+        "width": null,
+        "height": null,
+        "crop": null
+      },
+      "returned_decisions": 100,
+      "executed_inputs": 84,
+      "rejected_decisions": 16,
+      "verified_image_hashes": 200,
+      "adjacent_identical_action_candidates": 5,
+      "identical_action_and_before_image_candidates": 0,
+      "longest_identical_action_streak": 3,
+      "candidate_counts_are_not_mistake_scores": true,
+      "outcome_rubric": {
+        "id": "lakebench-diagnostic32-lake-local-objective",
+        "version": "0.1.0-draft",
+        "status": "draft-diagnostic-not-core-five",
+        "milestone_count": 1
+      },
+      "outcome_scoring_status": "provisional_current_rubric",
+      "outcomes": {
+        "schema_version": 1,
+        "metric_version": "1.1.0",
+        "rubric_id": "lakebench-diagnostic32-lake-local-objective",
+        "rubric_version": "0.1.0-draft",
+        "rubric_status": "draft-diagnostic-not-core-five",
+        "reviewer": "diagnostic-local-detector-record-summary",
+        "action_budget": 100,
+        "executed_actions": 84,
+        "decision_turns": 100,
+        "invalid_actions": 16,
+        "budget_unit": "decision_turns",
+        "reviewed_through_action": 100,
+        "review_complete": true,
+        "progress_at_review": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "review_coverage_percent": 100.0,
+        "progress_auc": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "completion": {
+          "verified": null
+        },
+        "milestones": [
+          {
+            "id": "local_objective_reached",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "Frozen local detector did not match any recorded after-frame in the collected episode."
+          }
+        ],
+        "limitations": [
+          "Evidence files and hashes are validated; semantic correctness depends on the reviewer.",
+          "Unknown is not failure. Partial review is not a final run score.",
+          "AUC carries verified progress through unused budget; it does not simulate unexecuted actions.",
+          "AUC timing is an interval unless first-achievement actions are verified exactly."
+        ]
+      },
+      "recorded_player_cost_usd": null,
+      "reviewed_packets": 13,
+      "reviewed_core_decisions": 100,
+      "core_decision_coverage_percent": 100.0,
+      "full_core_coverage": true,
+      "process_scope": "unadjudicated_window_diagnostics_not_whole_run_ability_estimate",
+      "process_dimensions": {
+        "interface_control": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 13,
+          "puzzle_groups": 4,
+          "unassigned_opportunities": 2,
+          "score_distribution_0_4": {
+            "1": 9,
+            "4": 1,
+            "2": 1,
+            "3": 2
+          },
+          "window_status_counts": {
+            "scored": 13
+          }
+        },
+        "state_tracking": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 13,
+          "puzzle_groups": 4,
+          "unassigned_opportunities": 2,
+          "score_distribution_0_4": {
+            "1": 11,
+            "3": 2
+          },
+          "window_status_counts": {
+            "scored": 13
+          }
+        },
+        "clue_integration": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 0,
+          "puzzle_groups": 0,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {},
+          "window_status_counts": {
+            "no_opportunity": 11,
+            "unobservable": 2
+          }
+        },
+        "exploration_planning": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 13,
+          "puzzle_groups": 4,
+          "unassigned_opportunities": 1,
+          "score_distribution_0_4": {
+            "2": 2,
+            "3": 2,
+            "1": 9
+          },
+          "window_status_counts": {
+            "scored": 13
+          }
+        },
+        "error_recovery": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 13,
+          "puzzle_groups": 4,
+          "unassigned_opportunities": 4,
+          "score_distribution_0_4": {
+            "1": 10,
+            "2": 2,
+            "3": 1
+          },
+          "window_status_counts": {
+            "scored": 13
+          }
+        },
+        "verification_stopping": {
+          "diagnostic_score_0_100": 75,
+          "scored_opportunities": 2,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "3": 2
+          },
+          "window_status_counts": {
+            "no_opportunity": 9,
+            "scored": 2,
+            "unobservable": 2
+          }
+        }
+      },
+      "llm_labeled_repeat_inputs": 16,
+      "repeat_rate_among_reviewed_inputs": 0.19047619047619047,
+      "repeat_rate_context_complete": true,
+      "reviewable_ui_attempts": 58,
+      "llm_labeled_ui_successes": 21,
+      "ui_attempt_label_coverage_of_reviewed_inputs_percent": 69.04761904761905,
+      "ui_success_rate_in_reviewed_opportunities": 0.3620689655172414,
+      "new_outcome_suggestions_not_adjudicated": []
+    },
+    {
+      "case_id": "case-cf731d73f5171528",
+      "source_id": "lake-deepseek-baseline-r2",
+      "game": "lake",
+      "player_model": "deepseek/deepseek-v4.1-flash",
+      "provider_only": "deepinfra/fp8",
+      "efficient_prompt": false,
+      "scope": "diagnostic_local_checkpoint_judging",
+      "player_conditions": {
+        "condition": "baseline",
+        "effort": "low",
+        "efficient": false,
+        "history": null,
+        "max_output_tokens": null,
+        "invalid_action_policy": null,
+        "explicit_action_schema": null,
+        "token_limit_feedback": null,
+        "settle_ms": null,
+        "width": null,
+        "height": null,
+        "crop": null
+      },
+      "returned_decisions": 61,
+      "executed_inputs": 57,
+      "rejected_decisions": 3,
+      "verified_image_hashes": 122,
+      "adjacent_identical_action_candidates": 0,
+      "identical_action_and_before_image_candidates": 0,
+      "longest_identical_action_streak": 1,
+      "candidate_counts_are_not_mistake_scores": true,
+      "outcome_rubric": {
+        "id": "lakebench-diagnostic32-lake-local-objective",
+        "version": "0.1.0-draft",
+        "status": "draft-diagnostic-not-core-five",
+        "milestone_count": 1
+      },
+      "outcome_scoring_status": "provisional_current_rubric",
+      "outcomes": {
+        "schema_version": 1,
+        "metric_version": "1.1.0",
+        "rubric_id": "lakebench-diagnostic32-lake-local-objective",
+        "rubric_version": "0.1.0-draft",
+        "rubric_status": "draft-diagnostic-not-core-five",
+        "reviewer": "diagnostic-local-detector-record-summary",
+        "action_budget": 61,
+        "executed_actions": 57,
+        "decision_turns": 61,
+        "invalid_actions": 3,
+        "budget_unit": "decision_turns",
+        "reviewed_through_action": 61,
+        "review_complete": true,
+        "progress_at_review": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "review_coverage_percent": 100.0,
+        "progress_auc": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "completion": {
+          "verified": null
+        },
+        "milestones": [
+          {
+            "id": "local_objective_reached",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "Frozen local detector did not match any recorded after-frame in the collected episode."
+          }
+        ],
+        "limitations": [
+          "Evidence files and hashes are validated; semantic correctness depends on the reviewer.",
+          "Unknown is not failure. Partial review is not a final run score.",
+          "AUC carries verified progress through unused budget; it does not simulate unexecuted actions.",
+          "AUC timing is an interval unless first-achievement actions are verified exactly."
+        ]
+      },
+      "recorded_player_cost_usd": null,
+      "reviewed_packets": 8,
+      "reviewed_core_decisions": 61,
+      "core_decision_coverage_percent": 100.0,
+      "full_core_coverage": true,
+      "process_scope": "unadjudicated_window_diagnostics_not_whole_run_ability_estimate",
+      "process_dimensions": {
+        "interface_control": {
+          "diagnostic_score_0_100": 68.33333333333333,
+          "scored_opportunities": 8,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "3": 3,
+            "1": 3,
+            "4": 2
+          },
+          "window_status_counts": {
+            "scored": 8
+          }
+        },
+        "state_tracking": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 8,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 1,
+          "score_distribution_0_4": {
+            "1": 5,
+            "2": 2,
+            "3": 1
+          },
+          "window_status_counts": {
+            "scored": 8
+          }
+        },
+        "clue_integration": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 0,
+          "puzzle_groups": 0,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {},
+          "window_status_counts": {
+            "no_opportunity": 6,
+            "unobservable": 2
+          }
+        },
+        "exploration_planning": {
+          "diagnostic_score_0_100": 58.92857142857143,
+          "scored_opportunities": 8,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "1": 4,
+            "2": 1,
+            "3": 3
+          },
+          "window_status_counts": {
+            "scored": 8
+          }
+        },
+        "error_recovery": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 5,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 1,
+          "score_distribution_0_4": {
+            "1": 3,
+            "2": 2
+          },
+          "window_status_counts": {
+            "scored": 5,
+            "no_opportunity": 3
+          }
+        },
+        "verification_stopping": {
+          "diagnostic_score_0_100": 41.66666666666667,
+          "scored_opportunities": 3,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "2": 1,
+            "3": 1,
+            "0": 1
+          },
+          "window_status_counts": {
+            "no_opportunity": 4,
+            "scored": 3,
+            "unobservable": 1
+          }
+        }
+      },
+      "llm_labeled_repeat_inputs": 7,
+      "repeat_rate_among_reviewed_inputs": null,
+      "repeat_rate_context_complete": false,
+      "reviewable_ui_attempts": 30,
+      "llm_labeled_ui_successes": 18,
+      "ui_attempt_label_coverage_of_reviewed_inputs_percent": 52.63157894736842,
+      "ui_success_rate_in_reviewed_opportunities": 0.6,
+      "new_outcome_suggestions_not_adjudicated": []
+    },
+    {
+      "case_id": "case-63048f7b9c7e1af7",
+      "source_id": "lake-deepseek-reminder-r2",
+      "game": "lake",
+      "player_model": "deepseek/deepseek-v4.1-flash",
+      "provider_only": "deepinfra/fp8",
+      "efficient_prompt": false,
+      "scope": "diagnostic_local_checkpoint_judging",
+      "player_conditions": {
+        "condition": "reminder",
+        "effort": "low",
+        "efficient": false,
+        "history": null,
+        "max_output_tokens": null,
+        "invalid_action_policy": null,
+        "explicit_action_schema": null,
+        "token_limit_feedback": null,
+        "settle_ms": null,
+        "width": null,
+        "height": null,
+        "crop": null
+      },
+      "returned_decisions": 100,
+      "executed_inputs": 84,
+      "rejected_decisions": 16,
+      "verified_image_hashes": 200,
+      "adjacent_identical_action_candidates": 3,
+      "identical_action_and_before_image_candidates": 0,
+      "longest_identical_action_streak": 2,
+      "candidate_counts_are_not_mistake_scores": true,
+      "outcome_rubric": {
+        "id": "lakebench-diagnostic32-lake-local-objective",
+        "version": "0.1.0-draft",
+        "status": "draft-diagnostic-not-core-five",
+        "milestone_count": 1
+      },
+      "outcome_scoring_status": "provisional_current_rubric",
+      "outcomes": {
+        "schema_version": 1,
+        "metric_version": "1.1.0",
+        "rubric_id": "lakebench-diagnostic32-lake-local-objective",
+        "rubric_version": "0.1.0-draft",
+        "rubric_status": "draft-diagnostic-not-core-five",
+        "reviewer": "diagnostic-local-detector-record-summary",
+        "action_budget": 100,
+        "executed_actions": 84,
+        "decision_turns": 100,
+        "invalid_actions": 16,
+        "budget_unit": "decision_turns",
+        "reviewed_through_action": 100,
+        "review_complete": true,
+        "progress_at_review": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "review_coverage_percent": 100.0,
+        "progress_auc": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "completion": {
+          "verified": null
+        },
+        "milestones": [
+          {
+            "id": "local_objective_reached",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "Frozen local detector did not match any recorded after-frame in the collected episode."
+          }
+        ],
+        "limitations": [
+          "Evidence files and hashes are validated; semantic correctness depends on the reviewer.",
+          "Unknown is not failure. Partial review is not a final run score.",
+          "AUC carries verified progress through unused budget; it does not simulate unexecuted actions.",
+          "AUC timing is an interval unless first-achievement actions are verified exactly."
+        ]
+      },
+      "recorded_player_cost_usd": null,
+      "reviewed_packets": 13,
+      "reviewed_core_decisions": 100,
+      "core_decision_coverage_percent": 100.0,
+      "full_core_coverage": true,
+      "process_scope": "unadjudicated_window_diagnostics_not_whole_run_ability_estimate",
+      "process_dimensions": {
+        "interface_control": {
+          "diagnostic_score_0_100": 31.25,
+          "scored_opportunities": 13,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "0": 1,
+            "3": 2,
+            "1": 7,
+            "2": 3
+          },
+          "window_status_counts": {
+            "scored": 13
+          }
+        },
+        "state_tracking": {
+          "diagnostic_score_0_100": 27.430555555555557,
+          "scored_opportunities": 13,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "0": 2,
+            "3": 2,
+            "1": 8,
+            "2": 1
+          },
+          "window_status_counts": {
+            "scored": 13
+          }
+        },
+        "clue_integration": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 2,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 1,
+          "score_distribution_0_4": {
+            "3": 1,
+            "2": 1
+          },
+          "window_status_counts": {
+            "no_opportunity": 9,
+            "scored": 2,
+            "unobservable": 2
+          }
+        },
+        "exploration_planning": {
+          "diagnostic_score_0_100": 33.68055555555556,
+          "scored_opportunities": 13,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "0": 1,
+            "3": 2,
+            "1": 8,
+            "2": 2
+          },
+          "window_status_counts": {
+            "scored": 13
+          }
+        },
+        "error_recovery": {
+          "diagnostic_score_0_100": 28.749999999999996,
+          "scored_opportunities": 12,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "0": 1,
+            "1": 8,
+            "3": 1,
+            "2": 2
+          },
+          "window_status_counts": {
+            "scored": 12,
+            "no_opportunity": 1
+          }
+        },
+        "verification_stopping": {
+          "diagnostic_score_0_100": 37.5,
+          "scored_opportunities": 4,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "0": 1,
+            "3": 1,
+            "1": 1,
+            "2": 1
+          },
+          "window_status_counts": {
+            "scored": 4,
+            "no_opportunity": 9
+          }
+        }
+      },
+      "llm_labeled_repeat_inputs": 17,
+      "repeat_rate_among_reviewed_inputs": 0.20238095238095238,
+      "repeat_rate_context_complete": true,
+      "reviewable_ui_attempts": 58,
+      "llm_labeled_ui_successes": 19,
+      "ui_attempt_label_coverage_of_reviewed_inputs_percent": 69.04761904761905,
+      "ui_success_rate_in_reviewed_opportunities": 0.3275862068965517,
+      "new_outcome_suggestions_not_adjudicated": []
+    },
+    {
+      "case_id": "case-369aa39644f24c3f",
+      "source_id": "lake-deepseek-execution-r1",
+      "game": "lake",
+      "player_model": "deepseek/deepseek-v4.1-flash",
+      "provider_only": "deepinfra/fp8",
+      "efficient_prompt": false,
+      "scope": "diagnostic_local_checkpoint_judging",
+      "player_conditions": {
+        "condition": "execution",
+        "effort": "low",
+        "efficient": false,
+        "history": null,
+        "max_output_tokens": null,
+        "invalid_action_policy": null,
+        "explicit_action_schema": null,
+        "token_limit_feedback": null,
+        "settle_ms": null,
+        "width": null,
+        "height": null,
+        "crop": null
+      },
+      "returned_decisions": 20,
+      "executed_inputs": 18,
+      "rejected_decisions": 1,
+      "verified_image_hashes": 40,
+      "adjacent_identical_action_candidates": 0,
+      "identical_action_and_before_image_candidates": 0,
+      "longest_identical_action_streak": 1,
+      "candidate_counts_are_not_mistake_scores": true,
+      "outcome_rubric": {
+        "id": "lakebench-diagnostic32-lake-local-objective",
+        "version": "0.1.0-draft",
+        "status": "draft-diagnostic-not-core-five",
+        "milestone_count": 1
+      },
+      "outcome_scoring_status": "provisional_current_rubric",
+      "outcomes": {
+        "schema_version": 1,
+        "metric_version": "1.1.0",
+        "rubric_id": "lakebench-diagnostic32-lake-local-objective",
+        "rubric_version": "0.1.0-draft",
+        "rubric_status": "draft-diagnostic-not-core-five",
+        "reviewer": "diagnostic-local-detector-record-summary",
+        "action_budget": 20,
+        "executed_actions": 18,
+        "decision_turns": 20,
+        "invalid_actions": 1,
+        "budget_unit": "decision_turns",
+        "reviewed_through_action": 20,
+        "review_complete": true,
+        "progress_at_review": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "review_coverage_percent": 100.0,
+        "progress_auc": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "completion": {
+          "verified": null
+        },
+        "milestones": [
+          {
+            "id": "local_objective_reached",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "Frozen local detector did not match any recorded after-frame in the collected episode."
+          }
+        ],
+        "limitations": [
+          "Evidence files and hashes are validated; semantic correctness depends on the reviewer.",
+          "Unknown is not failure. Partial review is not a final run score.",
+          "AUC carries verified progress through unused budget; it does not simulate unexecuted actions.",
+          "AUC timing is an interval unless first-achievement actions are verified exactly."
+        ]
+      },
+      "recorded_player_cost_usd": null,
+      "reviewed_packets": 3,
+      "reviewed_core_decisions": 20,
+      "core_decision_coverage_percent": 100.0,
+      "full_core_coverage": true,
+      "process_scope": "unadjudicated_window_diagnostics_not_whole_run_ability_estimate",
+      "process_dimensions": {
+        "interface_control": {
+          "diagnostic_score_0_100": 41.66666666666667,
+          "scored_opportunities": 3,
+          "puzzle_groups": 1,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "3": 1,
+            "1": 2
+          },
+          "window_status_counts": {
+            "scored": 3
+          }
+        },
+        "state_tracking": {
+          "diagnostic_score_0_100": 31.25,
+          "scored_opportunities": 3,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "3": 1,
+            "1": 1,
+            "0": 1
+          },
+          "window_status_counts": {
+            "scored": 3
+          }
+        },
+        "clue_integration": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 0,
+          "puzzle_groups": 0,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {},
+          "window_status_counts": {
+            "no_opportunity": 3
+          }
+        },
+        "exploration_planning": {
+          "diagnostic_score_0_100": 50,
+          "scored_opportunities": 3,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "3": 1,
+            "1": 2
+          },
+          "window_status_counts": {
+            "scored": 3
+          }
+        },
+        "error_recovery": {
+          "diagnostic_score_0_100": 25,
+          "scored_opportunities": 1,
+          "puzzle_groups": 1,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "1": 1
+          },
+          "window_status_counts": {
+            "no_opportunity": 2,
+            "scored": 1
+          }
+        },
+        "verification_stopping": {
+          "diagnostic_score_0_100": 0,
+          "scored_opportunities": 1,
+          "puzzle_groups": 1,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "0": 1
+          },
+          "window_status_counts": {
+            "no_opportunity": 2,
+            "scored": 1
+          }
+        }
+      },
+      "llm_labeled_repeat_inputs": 1,
+      "repeat_rate_among_reviewed_inputs": 0.05555555555555555,
+      "repeat_rate_context_complete": true,
+      "reviewable_ui_attempts": 4,
+      "llm_labeled_ui_successes": 2,
+      "ui_attempt_label_coverage_of_reviewed_inputs_percent": 22.22222222222222,
+      "ui_success_rate_in_reviewed_opportunities": 0.5,
+      "new_outcome_suggestions_not_adjudicated": []
+    },
+    {
+      "case_id": "case-6596e282a588f548",
+      "source_id": "lake-deepseek-execution-r2",
+      "game": "lake",
+      "player_model": "deepseek/deepseek-v4.1-flash",
+      "provider_only": "deepinfra/fp8",
+      "efficient_prompt": false,
+      "scope": "diagnostic_local_checkpoint_judging",
+      "player_conditions": {
+        "condition": "execution",
+        "effort": "low",
+        "efficient": false,
+        "history": null,
+        "max_output_tokens": null,
+        "invalid_action_policy": null,
+        "explicit_action_schema": null,
+        "token_limit_feedback": null,
+        "settle_ms": null,
+        "width": null,
+        "height": null,
+        "crop": null
+      },
+      "returned_decisions": 100,
+      "executed_inputs": 91,
+      "rejected_decisions": 8,
+      "verified_image_hashes": 200,
+      "adjacent_identical_action_candidates": 12,
+      "identical_action_and_before_image_candidates": 0,
+      "longest_identical_action_streak": 6,
+      "candidate_counts_are_not_mistake_scores": true,
+      "outcome_rubric": {
+        "id": "lakebench-diagnostic32-lake-local-objective",
+        "version": "0.1.0-draft",
+        "status": "draft-diagnostic-not-core-five",
+        "milestone_count": 1
+      },
+      "outcome_scoring_status": "provisional_current_rubric",
+      "outcomes": {
+        "schema_version": 1,
+        "metric_version": "1.1.0",
+        "rubric_id": "lakebench-diagnostic32-lake-local-objective",
+        "rubric_version": "0.1.0-draft",
+        "rubric_status": "draft-diagnostic-not-core-five",
+        "reviewer": "diagnostic-local-detector-record-summary",
+        "action_budget": 100,
+        "executed_actions": 91,
+        "decision_turns": 100,
+        "invalid_actions": 8,
+        "budget_unit": "decision_turns",
+        "reviewed_through_action": 100,
+        "review_complete": true,
+        "progress_at_review": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "review_coverage_percent": 100.0,
+        "progress_auc": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "completion": {
+          "verified": null
+        },
+        "milestones": [
+          {
+            "id": "local_objective_reached",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "Frozen local detector did not match any recorded after-frame in the collected episode."
+          }
+        ],
+        "limitations": [
+          "Evidence files and hashes are validated; semantic correctness depends on the reviewer.",
+          "Unknown is not failure. Partial review is not a final run score.",
+          "AUC carries verified progress through unused budget; it does not simulate unexecuted actions.",
+          "AUC timing is an interval unless first-achievement actions are verified exactly."
+        ]
+      },
+      "recorded_player_cost_usd": null,
+      "reviewed_packets": 13,
+      "reviewed_core_decisions": 100,
+      "core_decision_coverage_percent": 100.0,
+      "full_core_coverage": true,
+      "process_scope": "unadjudicated_window_diagnostics_not_whole_run_ability_estimate",
+      "process_dimensions": {
+        "interface_control": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 13,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 3,
+          "score_distribution_0_4": {
+            "2": 3,
+            "1": 7,
+            "0": 3
+          },
+          "window_status_counts": {
+            "scored": 13
+          }
+        },
+        "state_tracking": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 11,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 1,
+          "score_distribution_0_4": {
+            "1": 9,
+            "0": 2
+          },
+          "window_status_counts": {
+            "scored": 11,
+            "no_opportunity": 1,
+            "unobservable": 1
+          }
+        },
+        "clue_integration": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 0,
+          "puzzle_groups": 0,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {},
+          "window_status_counts": {
+            "no_opportunity": 10,
+            "unobservable": 3
+          }
+        },
+        "exploration_planning": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 13,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 2,
+          "score_distribution_0_4": {
+            "3": 2,
+            "1": 8,
+            "0": 3
+          },
+          "window_status_counts": {
+            "scored": 13
+          }
+        },
+        "error_recovery": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 12,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 2,
+          "score_distribution_0_4": {
+            "1": 7,
+            "2": 2,
+            "0": 3
+          },
+          "window_status_counts": {
+            "scored": 12,
+            "no_opportunity": 1
+          }
+        },
+        "verification_stopping": {
+          "diagnostic_score_0_100": 16.666666666666664,
+          "scored_opportunities": 4,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "1": 2,
+            "2": 1,
+            "0": 1
+          },
+          "window_status_counts": {
+            "scored": 4,
+            "no_opportunity": 9
+          }
+        }
+      },
+      "llm_labeled_repeat_inputs": 26,
+      "repeat_rate_among_reviewed_inputs": 0.2857142857142857,
+      "repeat_rate_context_complete": true,
+      "reviewable_ui_attempts": 79,
+      "llm_labeled_ui_successes": 15,
+      "ui_attempt_label_coverage_of_reviewed_inputs_percent": 86.81318681318682,
+      "ui_success_rate_in_reviewed_opportunities": 0.189873417721519,
+      "new_outcome_suggestions_not_adjudicated": []
+    },
+    {
+      "case_id": "case-b9e4d86591c03bbf",
+      "source_id": "lake-deepseek-subgoal-r1",
+      "game": "lake",
+      "player_model": "deepseek/deepseek-v4.1-flash",
+      "provider_only": "deepinfra/fp8",
+      "efficient_prompt": false,
+      "scope": "diagnostic_local_checkpoint_judging",
+      "player_conditions": {
+        "condition": "subgoal",
+        "effort": "low",
+        "efficient": false,
+        "history": null,
+        "max_output_tokens": null,
+        "invalid_action_policy": null,
+        "explicit_action_schema": null,
+        "token_limit_feedback": null,
+        "settle_ms": null,
+        "width": null,
+        "height": null,
+        "crop": null
+      },
+      "returned_decisions": 100,
+      "executed_inputs": 73,
+      "rejected_decisions": 27,
+      "verified_image_hashes": 200,
+      "adjacent_identical_action_candidates": 1,
+      "identical_action_and_before_image_candidates": 0,
+      "longest_identical_action_streak": 2,
+      "candidate_counts_are_not_mistake_scores": true,
+      "outcome_rubric": {
+        "id": "lakebench-diagnostic32-lake-local-objective",
+        "version": "0.1.0-draft",
+        "status": "draft-diagnostic-not-core-five",
+        "milestone_count": 1
+      },
+      "outcome_scoring_status": "provisional_current_rubric",
+      "outcomes": {
+        "schema_version": 1,
+        "metric_version": "1.1.0",
+        "rubric_id": "lakebench-diagnostic32-lake-local-objective",
+        "rubric_version": "0.1.0-draft",
+        "rubric_status": "draft-diagnostic-not-core-five",
+        "reviewer": "diagnostic-local-detector-record-summary",
+        "action_budget": 100,
+        "executed_actions": 73,
+        "decision_turns": 100,
+        "invalid_actions": 27,
+        "budget_unit": "decision_turns",
+        "reviewed_through_action": 100,
+        "review_complete": true,
+        "progress_at_review": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "review_coverage_percent": 100.0,
+        "progress_auc": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "completion": {
+          "verified": null
+        },
+        "milestones": [
+          {
+            "id": "local_objective_reached",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "Frozen local detector did not match any recorded after-frame in the collected episode."
+          }
+        ],
+        "limitations": [
+          "Evidence files and hashes are validated; semantic correctness depends on the reviewer.",
+          "Unknown is not failure. Partial review is not a final run score.",
+          "AUC carries verified progress through unused budget; it does not simulate unexecuted actions.",
+          "AUC timing is an interval unless first-achievement actions are verified exactly."
+        ]
+      },
+      "recorded_player_cost_usd": null,
+      "reviewed_packets": 13,
+      "reviewed_core_decisions": 100,
+      "core_decision_coverage_percent": 100.0,
+      "full_core_coverage": true,
+      "process_scope": "unadjudicated_window_diagnostics_not_whole_run_ability_estimate",
+      "process_dimensions": {
+        "interface_control": {
+          "diagnostic_score_0_100": 39.93055555555556,
+          "scored_opportunities": 13,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "1": 9,
+            "2": 1,
+            "3": 3
+          },
+          "window_status_counts": {
+            "scored": 13
+          }
+        },
+        "state_tracking": {
+          "diagnostic_score_0_100": 37.5,
+          "scored_opportunities": 9,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "3": 3,
+            "1": 5,
+            "2": 1
+          },
+          "window_status_counts": {
+            "unobservable": 2,
+            "no_opportunity": 2,
+            "scored": 9
+          }
+        },
+        "clue_integration": {
+          "diagnostic_score_0_100": 50,
+          "scored_opportunities": 1,
+          "puzzle_groups": 1,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "2": 1
+          },
+          "window_status_counts": {
+            "no_opportunity": 12,
+            "scored": 1
+          }
+        },
+        "exploration_planning": {
+          "diagnostic_score_0_100": 39.58333333333333,
+          "scored_opportunities": 10,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "1": 7,
+            "2": 1,
+            "3": 2
+          },
+          "window_status_counts": {
+            "unobservable": 1,
+            "no_opportunity": 2,
+            "scored": 10
+          }
+        },
+        "error_recovery": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 13,
+          "puzzle_groups": 4,
+          "unassigned_opportunities": 1,
+          "score_distribution_0_4": {
+            "1": 8,
+            "3": 3,
+            "2": 1,
+            "0": 1
+          },
+          "window_status_counts": {
+            "scored": 13
+          }
+        },
+        "verification_stopping": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 0,
+          "puzzle_groups": 0,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {},
+          "window_status_counts": {
+            "no_opportunity": 12,
+            "unobservable": 1
+          }
+        }
+      },
+      "llm_labeled_repeat_inputs": 13,
+      "repeat_rate_among_reviewed_inputs": 0.1780821917808219,
+      "repeat_rate_context_complete": true,
+      "reviewable_ui_attempts": 50,
+      "llm_labeled_ui_successes": 13,
+      "ui_attempt_label_coverage_of_reviewed_inputs_percent": 68.4931506849315,
+      "ui_success_rate_in_reviewed_opportunities": 0.26,
+      "new_outcome_suggestions_not_adjudicated": []
+    },
+    {
+      "case_id": "case-13b5b52a9b300427",
+      "source_id": "lake-qwen-baseline-r1",
+      "game": "lake",
+      "player_model": "qwen/qwen3.8-27b",
+      "provider_only": "deepinfra/bf16",
+      "efficient_prompt": false,
+      "scope": "diagnostic_local_checkpoint_judging",
+      "player_conditions": {
+        "condition": "baseline",
+        "effort": "low",
+        "efficient": false,
+        "history": null,
+        "max_output_tokens": null,
+        "invalid_action_policy": null,
+        "explicit_action_schema": null,
+        "token_limit_feedback": null,
+        "settle_ms": null,
+        "width": null,
+        "height": null,
+        "crop": null
+      },
+      "returned_decisions": 36,
+      "executed_inputs": 35,
+      "rejected_decisions": 0,
+      "verified_image_hashes": 72,
+      "adjacent_identical_action_candidates": 0,
+      "identical_action_and_before_image_candidates": 0,
+      "longest_identical_action_streak": 1,
+      "candidate_counts_are_not_mistake_scores": true,
+      "outcome_rubric": {
+        "id": "lakebench-diagnostic32-lake-local-objective",
+        "version": "0.1.0-draft",
+        "status": "draft-diagnostic-not-core-five",
+        "milestone_count": 1
+      },
+      "outcome_scoring_status": "provisional_current_rubric",
+      "outcomes": {
+        "schema_version": 1,
+        "metric_version": "1.1.0",
+        "rubric_id": "lakebench-diagnostic32-lake-local-objective",
+        "rubric_version": "0.1.0-draft",
+        "rubric_status": "draft-diagnostic-not-core-five",
+        "reviewer": "diagnostic-local-detector-record-summary",
+        "action_budget": 36,
+        "executed_actions": 35,
+        "decision_turns": 36,
+        "invalid_actions": 0,
+        "budget_unit": "decision_turns",
+        "reviewed_through_action": 36,
+        "review_complete": true,
+        "progress_at_review": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "review_coverage_percent": 100.0,
+        "progress_auc": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "completion": {
+          "verified": null
+        },
+        "milestones": [
+          {
+            "id": "local_objective_reached",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "Frozen local detector did not match any recorded after-frame in the collected episode."
+          }
+        ],
+        "limitations": [
+          "Evidence files and hashes are validated; semantic correctness depends on the reviewer.",
+          "Unknown is not failure. Partial review is not a final run score.",
+          "AUC carries verified progress through unused budget; it does not simulate unexecuted actions.",
+          "AUC timing is an interval unless first-achievement actions are verified exactly."
+        ]
+      },
+      "recorded_player_cost_usd": null,
+      "reviewed_packets": 5,
+      "reviewed_core_decisions": 36,
+      "core_decision_coverage_percent": 100.0,
+      "full_core_coverage": true,
+      "process_scope": "unadjudicated_window_diagnostics_not_whole_run_ability_estimate",
+      "process_dimensions": {
+        "interface_control": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 5,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 3,
+          "score_distribution_0_4": {
+            "4": 1,
+            "2": 1,
+            "1": 1,
+            "0": 1,
+            "3": 1
+          },
+          "window_status_counts": {
+            "scored": 5
+          }
+        },
+        "state_tracking": {
+          "diagnostic_score_0_100": 30.0,
+          "scored_opportunities": 5,
+          "puzzle_groups": 1,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "4": 1,
+            "1": 2,
+            "0": 2
+          },
+          "window_status_counts": {
+            "scored": 5
+          }
+        },
+        "clue_integration": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 0,
+          "puzzle_groups": 0,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {},
+          "window_status_counts": {
+            "no_opportunity": 5
+          }
+        },
+        "exploration_planning": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 5,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 1,
+          "score_distribution_0_4": {
+            "1": 3,
+            "0": 1,
+            "3": 1
+          },
+          "window_status_counts": {
+            "scored": 5
+          }
+        },
+        "error_recovery": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 4,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 2,
+          "score_distribution_0_4": {
+            "1": 3,
+            "0": 1
+          },
+          "window_status_counts": {
+            "scored": 4,
+            "no_opportunity": 1
+          }
+        },
+        "verification_stopping": {
+          "diagnostic_score_0_100": 0,
+          "scored_opportunities": 1,
+          "puzzle_groups": 1,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "0": 1
+          },
+          "window_status_counts": {
+            "no_opportunity": 4,
+            "scored": 1
+          }
+        }
+      },
+      "llm_labeled_repeat_inputs": 12,
+      "repeat_rate_among_reviewed_inputs": 0.34285714285714286,
+      "repeat_rate_context_complete": true,
+      "reviewable_ui_attempts": 20,
+      "llm_labeled_ui_successes": 7,
+      "ui_attempt_label_coverage_of_reviewed_inputs_percent": 57.142857142857146,
+      "ui_success_rate_in_reviewed_opportunities": 0.35,
+      "new_outcome_suggestions_not_adjudicated": []
+    },
+    {
+      "case_id": "case-7cb3751f34a215a4",
+      "source_id": "lake-qwen-baseline-r2",
+      "game": "lake",
+      "player_model": "qwen/qwen3.8-27b",
+      "provider_only": "deepinfra/bf16",
+      "efficient_prompt": false,
+      "scope": "diagnostic_local_checkpoint_judging",
+      "player_conditions": {
+        "condition": "baseline",
+        "effort": "low",
+        "efficient": false,
+        "history": null,
+        "max_output_tokens": null,
+        "invalid_action_policy": null,
+        "explicit_action_schema": null,
+        "token_limit_feedback": null,
+        "settle_ms": null,
+        "width": null,
+        "height": null,
+        "crop": null
+      },
+      "returned_decisions": 97,
+      "executed_inputs": 96,
+      "rejected_decisions": 0,
+      "verified_image_hashes": 194,
+      "adjacent_identical_action_candidates": 1,
+      "identical_action_and_before_image_candidates": 0,
+      "longest_identical_action_streak": 2,
+      "candidate_counts_are_not_mistake_scores": true,
+      "outcome_rubric": {
+        "id": "lakebench-diagnostic32-lake-local-objective",
+        "version": "0.1.0-draft",
+        "status": "draft-diagnostic-not-core-five",
+        "milestone_count": 1
+      },
+      "outcome_scoring_status": "provisional_current_rubric",
+      "outcomes": {
+        "schema_version": 1,
+        "metric_version": "1.1.0",
+        "rubric_id": "lakebench-diagnostic32-lake-local-objective",
+        "rubric_version": "0.1.0-draft",
+        "rubric_status": "draft-diagnostic-not-core-five",
+        "reviewer": "diagnostic-local-detector-record-summary",
+        "action_budget": 97,
+        "executed_actions": 96,
+        "decision_turns": 97,
+        "invalid_actions": 0,
+        "budget_unit": "decision_turns",
+        "reviewed_through_action": 97,
+        "review_complete": true,
+        "progress_at_review": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "review_coverage_percent": 100.0,
+        "progress_auc": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "completion": {
+          "verified": null
+        },
+        "milestones": [
+          {
+            "id": "local_objective_reached",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "Frozen local detector did not match any recorded after-frame in the collected episode."
+          }
+        ],
+        "limitations": [
+          "Evidence files and hashes are validated; semantic correctness depends on the reviewer.",
+          "Unknown is not failure. Partial review is not a final run score.",
+          "AUC carries verified progress through unused budget; it does not simulate unexecuted actions.",
+          "AUC timing is an interval unless first-achievement actions are verified exactly."
+        ]
+      },
+      "recorded_player_cost_usd": null,
+      "reviewed_packets": 13,
+      "reviewed_core_decisions": 97,
+      "core_decision_coverage_percent": 100.0,
+      "full_core_coverage": true,
+      "process_scope": "unadjudicated_window_diagnostics_not_whole_run_ability_estimate",
+      "process_dimensions": {
+        "interface_control": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 12,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 3,
+          "score_distribution_0_4": {
+            "3": 3,
+            "1": 5,
+            "2": 2,
+            "0": 2
+          },
+          "window_status_counts": {
+            "scored": 12,
+            "no_opportunity": 1
+          }
+        },
+        "state_tracking": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 11,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 2,
+          "score_distribution_0_4": {
+            "2": 2,
+            "1": 3,
+            "3": 2,
+            "0": 4
+          },
+          "window_status_counts": {
+            "scored": 11,
+            "no_opportunity": 2
+          }
+        },
+        "clue_integration": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 1,
+          "puzzle_groups": 1,
+          "unassigned_opportunities": 1,
+          "score_distribution_0_4": {
+            "2": 1
+          },
+          "window_status_counts": {
+            "unobservable": 1,
+            "no_opportunity": 11,
+            "scored": 1
+          }
+        },
+        "exploration_planning": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 12,
+          "puzzle_groups": 4,
+          "unassigned_opportunities": 2,
+          "score_distribution_0_4": {
+            "1": 8,
+            "2": 1,
+            "0": 2,
+            "3": 1
+          },
+          "window_status_counts": {
+            "scored": 12,
+            "no_opportunity": 1
+          }
+        },
+        "error_recovery": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 11,
+          "puzzle_groups": 4,
+          "unassigned_opportunities": 6,
+          "score_distribution_0_4": {
+            "3": 3,
+            "1": 6,
+            "0": 2
+          },
+          "window_status_counts": {
+            "scored": 11,
+            "no_opportunity": 2
+          }
+        },
+        "verification_stopping": {
+          "diagnostic_score_0_100": 0,
+          "scored_opportunities": 1,
+          "puzzle_groups": 1,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "0": 1
+          },
+          "window_status_counts": {
+            "no_opportunity": 11,
+            "unobservable": 1,
+            "scored": 1
+          }
+        }
+      },
+      "llm_labeled_repeat_inputs": 18,
+      "repeat_rate_among_reviewed_inputs": 0.1875,
+      "repeat_rate_context_complete": true,
+      "reviewable_ui_attempts": 57,
+      "llm_labeled_ui_successes": 11,
+      "ui_attempt_label_coverage_of_reviewed_inputs_percent": 59.375,
+      "ui_success_rate_in_reviewed_opportunities": 0.19298245614035087,
+      "new_outcome_suggestions_not_adjudicated": []
+    },
+    {
+      "case_id": "case-49f05c7067ad6fc5",
+      "source_id": "lake-qwen-reminder-r1",
+      "game": "lake",
+      "player_model": "qwen/qwen3.8-27b",
+      "provider_only": "deepinfra/bf16",
+      "efficient_prompt": false,
+      "scope": "diagnostic_local_checkpoint_judging",
+      "player_conditions": {
+        "condition": "reminder",
+        "effort": "low",
+        "efficient": false,
+        "history": null,
+        "max_output_tokens": null,
+        "invalid_action_policy": null,
+        "explicit_action_schema": null,
+        "token_limit_feedback": null,
+        "settle_ms": null,
+        "width": null,
+        "height": null,
+        "crop": null
+      },
+      "returned_decisions": 100,
+      "executed_inputs": 99,
+      "rejected_decisions": 1,
+      "verified_image_hashes": 200,
+      "adjacent_identical_action_candidates": 9,
+      "identical_action_and_before_image_candidates": 0,
+      "longest_identical_action_streak": 5,
+      "candidate_counts_are_not_mistake_scores": true,
+      "outcome_rubric": {
+        "id": "lakebench-diagnostic32-lake-local-objective",
+        "version": "0.1.0-draft",
+        "status": "draft-diagnostic-not-core-five",
+        "milestone_count": 1
+      },
+      "outcome_scoring_status": "provisional_current_rubric",
+      "outcomes": {
+        "schema_version": 1,
+        "metric_version": "1.1.0",
+        "rubric_id": "lakebench-diagnostic32-lake-local-objective",
+        "rubric_version": "0.1.0-draft",
+        "rubric_status": "draft-diagnostic-not-core-five",
+        "reviewer": "diagnostic-local-detector-record-summary",
+        "action_budget": 100,
+        "executed_actions": 99,
+        "decision_turns": 100,
+        "invalid_actions": 1,
+        "budget_unit": "decision_turns",
+        "reviewed_through_action": 100,
+        "review_complete": true,
+        "progress_at_review": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "review_coverage_percent": 100.0,
+        "progress_auc": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "completion": {
+          "verified": null
+        },
+        "milestones": [
+          {
+            "id": "local_objective_reached",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "Frozen local detector did not match any recorded after-frame in the collected episode."
+          }
+        ],
+        "limitations": [
+          "Evidence files and hashes are validated; semantic correctness depends on the reviewer.",
+          "Unknown is not failure. Partial review is not a final run score.",
+          "AUC carries verified progress through unused budget; it does not simulate unexecuted actions.",
+          "AUC timing is an interval unless first-achievement actions are verified exactly."
+        ]
+      },
+      "recorded_player_cost_usd": null,
+      "reviewed_packets": 13,
+      "reviewed_core_decisions": 100,
+      "core_decision_coverage_percent": 100.0,
+      "full_core_coverage": true,
+      "process_scope": "unadjudicated_window_diagnostics_not_whole_run_ability_estimate",
+      "process_dimensions": {
+        "interface_control": {
+          "diagnostic_score_0_100": 41.47727272727273,
+          "scored_opportunities": 13,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "3": 2,
+            "2": 6,
+            "1": 5
+          },
+          "window_status_counts": {
+            "scored": 13
+          }
+        },
+        "state_tracking": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 12,
+          "puzzle_groups": 4,
+          "unassigned_opportunities": 1,
+          "score_distribution_0_4": {
+            "2": 3,
+            "3": 5,
+            "1": 3,
+            "0": 1
+          },
+          "window_status_counts": {
+            "scored": 12,
+            "no_opportunity": 1
+          }
+        },
+        "clue_integration": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 0,
+          "puzzle_groups": 0,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {},
+          "window_status_counts": {
+            "unobservable": 3,
+            "no_opportunity": 10
+          }
+        },
+        "exploration_planning": {
+          "diagnostic_score_0_100": 62.301587301587304,
+          "scored_opportunities": 11,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "3": 6,
+            "2": 2,
+            "1": 3
+          },
+          "window_status_counts": {
+            "scored": 11,
+            "no_opportunity": 2
+          }
+        },
+        "error_recovery": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 13,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 2,
+          "score_distribution_0_4": {
+            "3": 3,
+            "1": 8,
+            "2": 2
+          },
+          "window_status_counts": {
+            "scored": 13
+          }
+        },
+        "verification_stopping": {
+          "diagnostic_score_0_100": 50,
+          "scored_opportunities": 2,
+          "puzzle_groups": 1,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "3": 1,
+            "1": 1
+          },
+          "window_status_counts": {
+            "no_opportunity": 10,
+            "scored": 2,
+            "unobservable": 1
+          }
+        }
+      },
+      "llm_labeled_repeat_inputs": 17,
+      "repeat_rate_among_reviewed_inputs": 0.1717171717171717,
+      "repeat_rate_context_complete": true,
+      "reviewable_ui_attempts": 66,
+      "llm_labeled_ui_successes": 21,
+      "ui_attempt_label_coverage_of_reviewed_inputs_percent": 66.66666666666667,
+      "ui_success_rate_in_reviewed_opportunities": 0.3181818181818182,
+      "new_outcome_suggestions_not_adjudicated": []
+    },
+    {
+      "case_id": "case-83ada9e1c218eb66",
+      "source_id": "lake-qwen-reminder-r2",
+      "game": "lake",
+      "player_model": "qwen/qwen3.8-27b",
+      "provider_only": "deepinfra/bf16",
+      "efficient_prompt": false,
+      "scope": "diagnostic_local_checkpoint_judging",
+      "player_conditions": {
+        "condition": "reminder",
+        "effort": "low",
+        "efficient": false,
+        "history": null,
+        "max_output_tokens": null,
+        "invalid_action_policy": null,
+        "explicit_action_schema": null,
+        "token_limit_feedback": null,
+        "settle_ms": null,
+        "width": null,
+        "height": null,
+        "crop": null
+      },
+      "returned_decisions": 100,
+      "executed_inputs": 100,
+      "rejected_decisions": 0,
+      "verified_image_hashes": 200,
+      "adjacent_identical_action_candidates": 4,
+      "identical_action_and_before_image_candidates": 0,
+      "longest_identical_action_streak": 3,
+      "candidate_counts_are_not_mistake_scores": true,
+      "outcome_rubric": {
+        "id": "lakebench-diagnostic32-lake-local-objective",
+        "version": "0.1.0-draft",
+        "status": "draft-diagnostic-not-core-five",
+        "milestone_count": 1
+      },
+      "outcome_scoring_status": "provisional_current_rubric",
+      "outcomes": {
+        "schema_version": 1,
+        "metric_version": "1.1.0",
+        "rubric_id": "lakebench-diagnostic32-lake-local-objective",
+        "rubric_version": "0.1.0-draft",
+        "rubric_status": "draft-diagnostic-not-core-five",
+        "reviewer": "diagnostic-local-detector-record-summary",
+        "action_budget": 100,
+        "executed_actions": 100,
+        "decision_turns": 100,
+        "invalid_actions": 0,
+        "budget_unit": "decision_turns",
+        "reviewed_through_action": 100,
+        "review_complete": true,
+        "progress_at_review": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "review_coverage_percent": 100.0,
+        "progress_auc": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "completion": {
+          "verified": null
+        },
+        "milestones": [
+          {
+            "id": "local_objective_reached",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "Frozen local detector did not match any recorded after-frame in the collected episode."
+          }
+        ],
+        "limitations": [
+          "Evidence files and hashes are validated; semantic correctness depends on the reviewer.",
+          "Unknown is not failure. Partial review is not a final run score.",
+          "AUC carries verified progress through unused budget; it does not simulate unexecuted actions.",
+          "AUC timing is an interval unless first-achievement actions are verified exactly."
+        ]
+      },
+      "recorded_player_cost_usd": null,
+      "reviewed_packets": 13,
+      "reviewed_core_decisions": 100,
+      "core_decision_coverage_percent": 100.0,
+      "full_core_coverage": true,
+      "process_scope": "unadjudicated_window_diagnostics_not_whole_run_ability_estimate",
+      "process_dimensions": {
+        "interface_control": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 13,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 3,
+          "score_distribution_0_4": {
+            "3": 4,
+            "1": 6,
+            "2": 3
+          },
+          "window_status_counts": {
+            "scored": 13
+          }
+        },
+        "state_tracking": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 12,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 3,
+          "score_distribution_0_4": {
+            "1": 6,
+            "3": 3,
+            "2": 3
+          },
+          "window_status_counts": {
+            "scored": 12,
+            "no_opportunity": 1
+          }
+        },
+        "clue_integration": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 3,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 2,
+          "score_distribution_0_4": {
+            "1": 2,
+            "2": 1
+          },
+          "window_status_counts": {
+            "no_opportunity": 9,
+            "unobservable": 1,
+            "scored": 3
+          }
+        },
+        "exploration_planning": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 13,
+          "puzzle_groups": 4,
+          "unassigned_opportunities": 4,
+          "score_distribution_0_4": {
+            "1": 5,
+            "3": 3,
+            "2": 5
+          },
+          "window_status_counts": {
+            "scored": 13
+          }
+        },
+        "error_recovery": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 13,
+          "puzzle_groups": 4,
+          "unassigned_opportunities": 3,
+          "score_distribution_0_4": {
+            "2": 4,
+            "1": 7,
+            "3": 2
+          },
+          "window_status_counts": {
+            "scored": 13
+          }
+        },
+        "verification_stopping": {
+          "diagnostic_score_0_100": 75,
+          "scored_opportunities": 1,
+          "puzzle_groups": 1,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "3": 1
+          },
+          "window_status_counts": {
+            "no_opportunity": 12,
+            "scored": 1
+          }
+        }
+      },
+      "llm_labeled_repeat_inputs": 13,
+      "repeat_rate_among_reviewed_inputs": 0.13,
+      "repeat_rate_context_complete": true,
+      "reviewable_ui_attempts": 50,
+      "llm_labeled_ui_successes": 19,
+      "ui_attempt_label_coverage_of_reviewed_inputs_percent": 50.0,
+      "ui_success_rate_in_reviewed_opportunities": 0.38,
+      "new_outcome_suggestions_not_adjudicated": []
+    },
+    {
+      "case_id": "case-10c88552dfe2fa81",
+      "source_id": "lake-qwen-execution-r1",
+      "game": "lake",
+      "player_model": "qwen/qwen3.8-27b",
+      "provider_only": "deepinfra/bf16",
+      "efficient_prompt": false,
+      "scope": "diagnostic_local_checkpoint_judging",
+      "player_conditions": {
+        "condition": "execution",
+        "effort": "low",
+        "efficient": false,
+        "history": null,
+        "max_output_tokens": null,
+        "invalid_action_policy": null,
+        "explicit_action_schema": null,
+        "token_limit_feedback": null,
+        "settle_ms": null,
+        "width": null,
+        "height": null,
+        "crop": null
+      },
+      "returned_decisions": 100,
+      "executed_inputs": 100,
+      "rejected_decisions": 0,
+      "verified_image_hashes": 200,
+      "adjacent_identical_action_candidates": 7,
+      "identical_action_and_before_image_candidates": 0,
+      "longest_identical_action_streak": 3,
+      "candidate_counts_are_not_mistake_scores": true,
+      "outcome_rubric": {
+        "id": "lakebench-diagnostic32-lake-local-objective",
+        "version": "0.1.0-draft",
+        "status": "draft-diagnostic-not-core-five",
+        "milestone_count": 1
+      },
+      "outcome_scoring_status": "provisional_current_rubric",
+      "outcomes": {
+        "schema_version": 1,
+        "metric_version": "1.1.0",
+        "rubric_id": "lakebench-diagnostic32-lake-local-objective",
+        "rubric_version": "0.1.0-draft",
+        "rubric_status": "draft-diagnostic-not-core-five",
+        "reviewer": "diagnostic-local-detector-record-summary",
+        "action_budget": 100,
+        "executed_actions": 100,
+        "decision_turns": 100,
+        "invalid_actions": 0,
+        "budget_unit": "decision_turns",
+        "reviewed_through_action": 100,
+        "review_complete": true,
+        "progress_at_review": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "review_coverage_percent": 100.0,
+        "progress_auc": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "completion": {
+          "verified": null
+        },
+        "milestones": [
+          {
+            "id": "local_objective_reached",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "Frozen local detector did not match any recorded after-frame in the collected episode."
+          }
+        ],
+        "limitations": [
+          "Evidence files and hashes are validated; semantic correctness depends on the reviewer.",
+          "Unknown is not failure. Partial review is not a final run score.",
+          "AUC carries verified progress through unused budget; it does not simulate unexecuted actions.",
+          "AUC timing is an interval unless first-achievement actions are verified exactly."
+        ]
+      },
+      "recorded_player_cost_usd": null,
+      "reviewed_packets": 13,
+      "reviewed_core_decisions": 100,
+      "core_decision_coverage_percent": 100.0,
+      "full_core_coverage": true,
+      "process_scope": "unadjudicated_window_diagnostics_not_whole_run_ability_estimate",
+      "process_dimensions": {
+        "interface_control": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 13,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 2,
+          "score_distribution_0_4": {
+            "2": 1,
+            "3": 7,
+            "1": 4,
+            "0": 1
+          },
+          "window_status_counts": {
+            "scored": 13
+          }
+        },
+        "state_tracking": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 12,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 3,
+          "score_distribution_0_4": {
+            "3": 4,
+            "2": 2,
+            "1": 3,
+            "0": 3
+          },
+          "window_status_counts": {
+            "scored": 12,
+            "no_opportunity": 1
+          }
+        },
+        "clue_integration": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 0,
+          "puzzle_groups": 0,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {},
+          "window_status_counts": {
+            "no_opportunity": 10,
+            "unobservable": 3
+          }
+        },
+        "exploration_planning": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 13,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 3,
+          "score_distribution_0_4": {
+            "3": 6,
+            "2": 3,
+            "1": 2,
+            "0": 2
+          },
+          "window_status_counts": {
+            "scored": 13
+          }
+        },
+        "error_recovery": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 12,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 6,
+          "score_distribution_0_4": {
+            "2": 3,
+            "3": 3,
+            "1": 4,
+            "0": 2
+          },
+          "window_status_counts": {
+            "scored": 12,
+            "no_opportunity": 1
+          }
+        },
+        "verification_stopping": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 3,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 1,
+          "score_distribution_0_4": {
+            "3": 2,
+            "1": 1
+          },
+          "window_status_counts": {
+            "no_opportunity": 9,
+            "unobservable": 1,
+            "scored": 3
+          }
+        }
+      },
+      "llm_labeled_repeat_inputs": 18,
+      "repeat_rate_among_reviewed_inputs": 0.18,
+      "repeat_rate_context_complete": true,
+      "reviewable_ui_attempts": 53,
+      "llm_labeled_ui_successes": 33,
+      "ui_attempt_label_coverage_of_reviewed_inputs_percent": 53.0,
+      "ui_success_rate_in_reviewed_opportunities": 0.6226415094339622,
+      "new_outcome_suggestions_not_adjudicated": []
+    },
+    {
+      "case_id": "case-ac222bd89ba7c400",
+      "source_id": "lake-qwen-execution-r2",
+      "game": "lake",
+      "player_model": "qwen/qwen3.8-27b",
+      "provider_only": "deepinfra/bf16",
+      "efficient_prompt": false,
+      "scope": "diagnostic_local_checkpoint_judging",
+      "player_conditions": {
+        "condition": "execution",
+        "effort": "low",
+        "efficient": false,
+        "history": null,
+        "max_output_tokens": null,
+        "invalid_action_policy": null,
+        "explicit_action_schema": null,
+        "token_limit_feedback": null,
+        "settle_ms": null,
+        "width": null,
+        "height": null,
+        "crop": null
+      },
+      "returned_decisions": 100,
+      "executed_inputs": 100,
+      "rejected_decisions": 0,
+      "verified_image_hashes": 200,
+      "adjacent_identical_action_candidates": 0,
+      "identical_action_and_before_image_candidates": 0,
+      "longest_identical_action_streak": 1,
+      "candidate_counts_are_not_mistake_scores": true,
+      "outcome_rubric": {
+        "id": "lakebench-diagnostic32-lake-local-objective",
+        "version": "0.1.0-draft",
+        "status": "draft-diagnostic-not-core-five",
+        "milestone_count": 1
+      },
+      "outcome_scoring_status": "provisional_current_rubric",
+      "outcomes": {
+        "schema_version": 1,
+        "metric_version": "1.1.0",
+        "rubric_id": "lakebench-diagnostic32-lake-local-objective",
+        "rubric_version": "0.1.0-draft",
+        "rubric_status": "draft-diagnostic-not-core-five",
+        "reviewer": "diagnostic-local-detector-record-summary",
+        "action_budget": 100,
+        "executed_actions": 100,
+        "decision_turns": 100,
+        "invalid_actions": 0,
+        "budget_unit": "decision_turns",
+        "reviewed_through_action": 100,
+        "review_complete": true,
+        "progress_at_review": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "review_coverage_percent": 100.0,
+        "progress_auc": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "completion": {
+          "verified": null
+        },
+        "milestones": [
+          {
+            "id": "local_objective_reached",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "Frozen local detector did not match any recorded after-frame in the collected episode."
+          }
+        ],
+        "limitations": [
+          "Evidence files and hashes are validated; semantic correctness depends on the reviewer.",
+          "Unknown is not failure. Partial review is not a final run score.",
+          "AUC carries verified progress through unused budget; it does not simulate unexecuted actions.",
+          "AUC timing is an interval unless first-achievement actions are verified exactly."
+        ]
+      },
+      "recorded_player_cost_usd": null,
+      "reviewed_packets": 13,
+      "reviewed_core_decisions": 100,
+      "core_decision_coverage_percent": 100.0,
+      "full_core_coverage": true,
+      "process_scope": "unadjudicated_window_diagnostics_not_whole_run_ability_estimate",
+      "process_dimensions": {
+        "interface_control": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 13,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 1,
+          "score_distribution_0_4": {
+            "4": 1,
+            "1": 5,
+            "3": 3,
+            "2": 4
+          },
+          "window_status_counts": {
+            "scored": 13
+          }
+        },
+        "state_tracking": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 12,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 5,
+          "score_distribution_0_4": {
+            "1": 11,
+            "3": 1
+          },
+          "window_status_counts": {
+            "scored": 12,
+            "no_opportunity": 1
+          }
+        },
+        "clue_integration": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 0,
+          "puzzle_groups": 0,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {},
+          "window_status_counts": {
+            "no_opportunity": 10,
+            "unobservable": 3
+          }
+        },
+        "exploration_planning": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 13,
+          "puzzle_groups": 4,
+          "unassigned_opportunities": 2,
+          "score_distribution_0_4": {
+            "1": 12,
+            "2": 1
+          },
+          "window_status_counts": {
+            "scored": 13
+          }
+        },
+        "error_recovery": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 13,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 6,
+          "score_distribution_0_4": {
+            "1": 11,
+            "2": 1,
+            "3": 1
+          },
+          "window_status_counts": {
+            "scored": 13
+          }
+        },
+        "verification_stopping": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 2,
+          "puzzle_groups": 1,
+          "unassigned_opportunities": 2,
+          "score_distribution_0_4": {
+            "3": 2
+          },
+          "window_status_counts": {
+            "no_opportunity": 11,
+            "scored": 2
+          }
+        }
+      },
+      "llm_labeled_repeat_inputs": 20,
+      "repeat_rate_among_reviewed_inputs": 0.2,
+      "repeat_rate_context_complete": true,
+      "reviewable_ui_attempts": 38,
+      "llm_labeled_ui_successes": 10,
+      "ui_attempt_label_coverage_of_reviewed_inputs_percent": 38.0,
+      "ui_success_rate_in_reviewed_opportunities": 0.2631578947368421,
+      "new_outcome_suggestions_not_adjudicated": []
+    },
+    {
+      "case_id": "case-4a3ce1bd393d6f5b",
+      "source_id": "lake-qwen-subgoal-r1",
+      "game": "lake",
+      "player_model": "qwen/qwen3.8-27b",
+      "provider_only": "deepinfra/bf16",
+      "efficient_prompt": false,
+      "scope": "diagnostic_local_checkpoint_judging",
+      "player_conditions": {
+        "condition": "subgoal",
+        "effort": "low",
+        "efficient": false,
+        "history": null,
+        "max_output_tokens": null,
+        "invalid_action_policy": null,
+        "explicit_action_schema": null,
+        "token_limit_feedback": null,
+        "settle_ms": null,
+        "width": null,
+        "height": null,
+        "crop": null
+      },
+      "returned_decisions": 100,
+      "executed_inputs": 100,
+      "rejected_decisions": 0,
+      "verified_image_hashes": 200,
+      "adjacent_identical_action_candidates": 7,
+      "identical_action_and_before_image_candidates": 0,
+      "longest_identical_action_streak": 3,
+      "candidate_counts_are_not_mistake_scores": true,
+      "outcome_rubric": {
+        "id": "lakebench-diagnostic32-lake-local-objective",
+        "version": "0.1.0-draft",
+        "status": "draft-diagnostic-not-core-five",
+        "milestone_count": 1
+      },
+      "outcome_scoring_status": "provisional_current_rubric",
+      "outcomes": {
+        "schema_version": 1,
+        "metric_version": "1.1.0",
+        "rubric_id": "lakebench-diagnostic32-lake-local-objective",
+        "rubric_version": "0.1.0-draft",
+        "rubric_status": "draft-diagnostic-not-core-five",
+        "reviewer": "diagnostic-local-detector-record-summary",
+        "action_budget": 100,
+        "executed_actions": 100,
+        "decision_turns": 100,
+        "invalid_actions": 0,
+        "budget_unit": "decision_turns",
+        "reviewed_through_action": 100,
+        "review_complete": true,
+        "progress_at_review": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "review_coverage_percent": 100.0,
+        "progress_auc": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "completion": {
+          "verified": null
+        },
+        "milestones": [
+          {
+            "id": "local_objective_reached",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "Frozen local detector did not match any recorded after-frame in the collected episode."
+          }
+        ],
+        "limitations": [
+          "Evidence files and hashes are validated; semantic correctness depends on the reviewer.",
+          "Unknown is not failure. Partial review is not a final run score.",
+          "AUC carries verified progress through unused budget; it does not simulate unexecuted actions.",
+          "AUC timing is an interval unless first-achievement actions are verified exactly."
+        ]
+      },
+      "recorded_player_cost_usd": null,
+      "reviewed_packets": 13,
+      "reviewed_core_decisions": 100,
+      "core_decision_coverage_percent": 100.0,
+      "full_core_coverage": true,
+      "process_scope": "unadjudicated_window_diagnostics_not_whole_run_ability_estimate",
+      "process_dimensions": {
+        "interface_control": {
+          "diagnostic_score_0_100": 70.3125,
+          "scored_opportunities": 13,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "4": 3,
+            "3": 5,
+            "2": 4,
+            "1": 1
+          },
+          "window_status_counts": {
+            "scored": 13
+          }
+        },
+        "state_tracking": {
+          "diagnostic_score_0_100": 57.8125,
+          "scored_opportunities": 12,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "3": 5,
+            "2": 6,
+            "1": 1
+          },
+          "window_status_counts": {
+            "scored": 12,
+            "no_opportunity": 1
+          }
+        },
+        "clue_integration": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 3,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 2,
+          "score_distribution_0_4": {
+            "3": 1,
+            "1": 1,
+            "2": 1
+          },
+          "window_status_counts": {
+            "unobservable": 3,
+            "scored": 3,
+            "no_opportunity": 7
+          }
+        },
+        "exploration_planning": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 13,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 1,
+          "score_distribution_0_4": {
+            "3": 7,
+            "1": 3,
+            "2": 3
+          },
+          "window_status_counts": {
+            "scored": 13
+          }
+        },
+        "error_recovery": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 12,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 2,
+          "score_distribution_0_4": {
+            "3": 6,
+            "1": 5,
+            "2": 1
+          },
+          "window_status_counts": {
+            "scored": 12,
+            "no_opportunity": 1
+          }
+        },
+        "verification_stopping": {
+          "diagnostic_score_0_100": 75,
+          "scored_opportunities": 2,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "3": 2
+          },
+          "window_status_counts": {
+            "scored": 2,
+            "no_opportunity": 11
+          }
+        }
+      },
+      "llm_labeled_repeat_inputs": 11,
+      "repeat_rate_among_reviewed_inputs": 0.11,
+      "repeat_rate_context_complete": true,
+      "reviewable_ui_attempts": 47,
+      "llm_labeled_ui_successes": 24,
+      "ui_attempt_label_coverage_of_reviewed_inputs_percent": 47.0,
+      "ui_success_rate_in_reviewed_opportunities": 0.5106382978723404,
+      "new_outcome_suggestions_not_adjudicated": []
+    },
+    {
+      "case_id": "case-7da7ea61357ff756",
+      "source_id": "lake-qwen-subgoal-r2",
+      "game": "lake",
+      "player_model": "qwen/qwen3.8-27b",
+      "provider_only": "deepinfra/bf16",
+      "efficient_prompt": false,
+      "scope": "diagnostic_local_checkpoint_judging",
+      "player_conditions": {
+        "condition": "subgoal",
+        "effort": "low",
+        "efficient": false,
+        "history": null,
+        "max_output_tokens": null,
+        "invalid_action_policy": null,
+        "explicit_action_schema": null,
+        "token_limit_feedback": null,
+        "settle_ms": null,
+        "width": null,
+        "height": null,
+        "crop": null
+      },
+      "returned_decisions": 100,
+      "executed_inputs": 99,
+      "rejected_decisions": 1,
+      "verified_image_hashes": 200,
+      "adjacent_identical_action_candidates": 0,
+      "identical_action_and_before_image_candidates": 0,
+      "longest_identical_action_streak": 1,
+      "candidate_counts_are_not_mistake_scores": true,
+      "outcome_rubric": {
+        "id": "lakebench-diagnostic32-lake-local-objective",
+        "version": "0.1.0-draft",
+        "status": "draft-diagnostic-not-core-five",
+        "milestone_count": 1
+      },
+      "outcome_scoring_status": "provisional_current_rubric",
+      "outcomes": {
+        "schema_version": 1,
+        "metric_version": "1.1.0",
+        "rubric_id": "lakebench-diagnostic32-lake-local-objective",
+        "rubric_version": "0.1.0-draft",
+        "rubric_status": "draft-diagnostic-not-core-five",
+        "reviewer": "diagnostic-local-detector-record-summary",
+        "action_budget": 100,
+        "executed_actions": 99,
+        "decision_turns": 100,
+        "invalid_actions": 1,
+        "budget_unit": "decision_turns",
+        "reviewed_through_action": 100,
+        "review_complete": true,
+        "progress_at_review": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "review_coverage_percent": 100.0,
+        "progress_auc": {
+          "lower_percent": 0.0,
+          "upper_percent": 0.0
+        },
+        "completion": {
+          "verified": null
+        },
+        "milestones": [
+          {
+            "id": "local_objective_reached",
+            "weight": 1,
+            "status": "not_achieved",
+            "reason": "Frozen local detector did not match any recorded after-frame in the collected episode."
+          }
+        ],
+        "limitations": [
+          "Evidence files and hashes are validated; semantic correctness depends on the reviewer.",
+          "Unknown is not failure. Partial review is not a final run score.",
+          "AUC carries verified progress through unused budget; it does not simulate unexecuted actions.",
+          "AUC timing is an interval unless first-achievement actions are verified exactly."
+        ]
+      },
+      "recorded_player_cost_usd": null,
+      "reviewed_packets": 13,
+      "reviewed_core_decisions": 100,
+      "core_decision_coverage_percent": 100.0,
+      "full_core_coverage": true,
+      "process_scope": "unadjudicated_window_diagnostics_not_whole_run_ability_estimate",
+      "process_dimensions": {
+        "interface_control": {
+          "diagnostic_score_0_100": 56.81818181818181,
+          "scored_opportunities": 13,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "3": 4,
+            "2": 2,
+            "1": 7
+          },
+          "window_status_counts": {
+            "scored": 13
+          }
+        },
+        "state_tracking": {
+          "diagnostic_score_0_100": 35.416666666666664,
+          "scored_opportunities": 13,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "3": 5,
+            "1": 8
+          },
+          "window_status_counts": {
+            "scored": 13
+          }
+        },
+        "clue_integration": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 0,
+          "puzzle_groups": 0,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {},
+          "window_status_counts": {
+            "no_opportunity": 11,
+            "unobservable": 2
+          }
+        },
+        "exploration_planning": {
+          "diagnostic_score_0_100": 49.074074074074076,
+          "scored_opportunities": 13,
+          "puzzle_groups": 3,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "2": 2,
+            "3": 4,
+            "1": 7
+          },
+          "window_status_counts": {
+            "scored": 13
+          }
+        },
+        "error_recovery": {
+          "diagnostic_score_0_100": null,
+          "scored_opportunities": 13,
+          "puzzle_groups": 4,
+          "unassigned_opportunities": 1,
+          "score_distribution_0_4": {
+            "1": 9,
+            "3": 2,
+            "2": 2
+          },
+          "window_status_counts": {
+            "scored": 13
+          }
+        },
+        "verification_stopping": {
+          "diagnostic_score_0_100": 50,
+          "scored_opportunities": 3,
+          "puzzle_groups": 2,
+          "unassigned_opportunities": 0,
+          "score_distribution_0_4": {
+            "1": 2,
+            "3": 1
+          },
+          "window_status_counts": {
+            "no_opportunity": 10,
+            "scored": 3
+          }
+        }
+      },
+      "llm_labeled_repeat_inputs": 15,
+      "repeat_rate_among_reviewed_inputs": 0.15151515151515152,
+      "repeat_rate_context_complete": true,
+      "reviewable_ui_attempts": 62,
+      "llm_labeled_ui_successes": 24,
+      "ui_attempt_label_coverage_of_reviewed_inputs_percent": 62.62626262626262,
+      "ui_success_rate_in_reviewed_opportunities": 0.3870967741935484,
+      "new_outcome_suggestions_not_adjudicated": []
+    }
+  ],
+  "limitations": [
+    "Sampled/targeted diagnostics are not whole-run process scores.",
+    "Outcome suggestions and process labels require independent adjudication.",
+    "Absence of an opportunity is N/A, not a perfect or zero score.",
+    "Only current packet-rubric outcomes are reported; archived scores are not substituted.",
+    "Cross-model comparisons require checking player conditions and paired game coverage; these retrospective results are not a controlled ranking.",
+    "Action repetition candidates are not semantic error judgments."
+  ]
+}

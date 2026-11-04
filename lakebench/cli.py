@@ -1,0 +1,182 @@
+"""Unified command line: rollout, grade, diagnose.
+
+    python -m lakebench rollout  --model astra --game the-lake
+    python -m lakebench grade    runs/<id>            [--judge]
+    python -m lakebench diagnose runs/<id> [...]
+    python -m lakebench list
+
+Credential handling: pass --env-file with OPENROUTER_API_KEY=... (default
+./.env). Environment variables take precedence over the file. Rollout and the
+optional LLM judge both read the same key.
+"""
+import argparse
+import contextlib
+import json
+import os
+import sys
+from pathlib import Path
+
+from . import games, models
+
+
+def _add_common(parser):
+    parser.add_argument('--model', help='model key: ' + ', '.join(sorted(models.MODELS)))
+    parser.add_argument('--game', help='game key: ' + ', '.join(sorted(games.GAMES)))
+    parser.add_argument('--env-file', type=Path, default=Path('.env'),
+                        help='file containing OPENROUTER_API_KEY (default ./.env)')
+
+
+def _resolve_model(args):
+    model = models.lookup(args.model) if args.model else None
+    if model is None:
+        raise SystemExit('Error: --model is required (see --list)')
+    provider = getattr(args, 'provider_only', None)
+    if provider and provider != model.provider_only:
+        raise SystemExit(
+            f'Error: {model.key} is pinned to provider {model.provider_only!r}; '
+            f'--provider-only {provider!r} would change the evaluated route. '
+            'Use --allow-provider-override if you intend a new route.')
+    return model
+
+
+def cmd_rollout(args):
+    model = _resolve_model(args)
+    game = games.lookup(args.game) if args.game else None
+    if game is None:
+        raise SystemExit('Error: --game is required (see --list)')
+    if not os.environ.get('OPENROUTER_API_KEY') and not args.env_file.is_file():
+        raise SystemExit(f'Error: no OPENROUTER_API_KEY in environment and {args.env_file} not found')
+
+    argv = ['run', '--mode', 'model', '--url', game.url,
+            '--model', model.model_id, '--provider-only', model.provider_only,
+            '--effort', model.effort, '--env-file', str(args.env_file),
+            '--condition', 'notes', '--efficient',
+            '--invalid-action-policy', 'feedback',
+            '--explicit-action-schema', '--token-limit-feedback',
+            '--history', '12', '--steps', str(args.steps),
+            '--max-output-tokens', '16384', '--api-timeout', '600',
+            '--width', str(games.VIEWPORT[0]), '--height', str(games.VIEWPORT[1]),
+            '--crop', *[str(v) for v in games.CROP],
+            '--settle-ms', '750',
+            '--setup-console', '--headless', '--setup-target', 'first-scene',
+            '--output', str(args.output)]
+    if args.estimated_cost_budget is not None:
+        argv += ['--estimated-cost-budget', str(args.estimated_cost_budget)]
+    print(f'rollout: {model.key} ({model.model_id} via {model.provider_only}) on {game.title}')
+    if not game.launch:
+        print('No automated launch sequence is registered for this game; '
+              'the setup console will wait for manual launch input.')
+        _run_player(argv)
+        return
+    launch_input = []
+    for step in game.launch:
+        if step[0] == 'wait':
+            launch_input.append(json.dumps({'kind': 'wait', 'milliseconds': step[1]}))
+        elif step[0] == 'click':
+            launch_input.append(json.dumps({'kind': 'click', 'x': step[1], 'y': step[2]}))
+        else:
+            raise SystemExit(f'Error: unknown launch step {step!r} in game registry')
+    launch_input.append('ready')
+    print(f'launch: sending {len(game.launch)} registered actions, then "ready"')
+    _run_player(argv, stdin_text='\n'.join(launch_input) + '\n')
+
+
+@contextlib.contextmanager
+def _stdin_text(text):
+    """Temporarily feed setup-console lines without changing the player module."""
+    import io
+    original = sys.stdin
+    sys.stdin = io.StringIO(text)
+    try:
+        yield
+    finally:
+        sys.stdin = original
+
+
+def _run_player(argv, stdin_text=None):
+    from .__main__ import main as player_main
+
+    original = sys.argv
+    try:
+        sys.argv = ['lakebench'] + argv
+        if stdin_text is None:
+            player_main()
+        else:
+            with _stdin_text(stdin_text):
+                player_main()
+    finally:
+        sys.argv = original
+
+
+def cmd_grade(args):
+    """Outcome score, plus optional LLM process judgement."""
+    from . import grade as grading
+    run = Path(args.run).resolve()
+    result = grading.grade_run(run, judge=args.judge, env_file=args.env_file,
+                               model=args.judge_model, game=args.game)
+    print(json.dumps(result, indent=2))
+
+
+def cmd_diagnose(args):
+    """Process-skill profile, from stored judgements."""
+    from . import diagnosis
+    print(json.dumps(diagnosis.report(Path(args.run).resolve()), indent=2))
+
+
+def cmd_list(args):
+    print('player models:')
+    for key in sorted(models.MODELS):
+        m = models.MODELS[key]
+        print(f'  {key:10s} {m.model_id:34s} provider={m.provider_only}')
+    print('judges:')
+    for key in sorted(models.JUDGES):
+        judge = models.JUDGES[key]
+        suffix = ' (default)' if key == models.DEFAULT_JUDGE else ''
+        print(f'  {key:10s} {judge.model_id:34s} provider={judge.provider_only}{suffix}')
+    print('games:')
+    for key in sorted(games.GAMES):
+        g = games.GAMES[key]
+        print(f'  {key:10s} {g.title:26s} reference={g.reference_inputs} inputs')
+
+
+def build_parser():
+    parser = argparse.ArgumentParser(prog='lakebench', description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest='command', required=True)
+
+    r = sub.add_parser('rollout', help='play a game with a model and record the trajectory')
+    _add_common(r)
+    r.add_argument('--steps', type=int, default=1000, help='action budget (default 1000)')
+    r.add_argument('--estimated-cost-budget', type=float,
+                   help='stop when reported spend reaches this many USD')
+    r.add_argument('--provider-only', help='override the pinned provider route')
+    r.add_argument('--allow-provider-override', action='store_true')
+    r.add_argument('--output', type=Path, default=Path('runs'))
+    r.set_defaults(func=cmd_rollout)
+
+    g = sub.add_parser('grade', help='score outcome, and optionally process, for a recorded run')
+    g.add_argument('run')
+    g.add_argument('--judge', action='store_true', help='also run the LLM process judge')
+    g.add_argument('--judge-model',
+                   help='judge key from --list, or a registered judge model ID '
+                        f'(default {models.DEFAULT_JUDGE})')
+    g.add_argument('--game', help='game key, if not inferable from the run')
+    g.add_argument('--env-file', type=Path, default=Path('.env'))
+    g.set_defaults(func=cmd_grade)
+
+    d = sub.add_parser('diagnose', help='report the six-skill profile for a judged run')
+    d.add_argument('run')
+    d.set_defaults(func=cmd_diagnose)
+
+    l = sub.add_parser('list', help='list available models and games')
+    l.set_defaults(func=cmd_list)
+    return parser
+
+
+def main(argv=None):
+    args = build_parser().parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

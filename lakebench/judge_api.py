@@ -208,7 +208,7 @@ def correction_request(base, previous, approval):
 
 
 def run_approved(bundle, approval_path, env_file, sender=None, max_new_calls=None, on_review=None,
-                 max_new_reviews=None):
+                 max_new_reviews=None, skip_invalid=False):
     from .judge import reviewer_directory, save_review
 
     bundle = Path(bundle).resolve()
@@ -227,6 +227,7 @@ def run_approved(bundle, approval_path, env_file, sender=None, max_new_calls=Non
     if not receipts.resolve().is_relative_to(bundle):
         raise ValueError('Receipt directory escapes bundle')
     completed = cached = calls = 0
+    rejected = []
     stop = False
     for packet_id in approval['packet_ids']:
         if ((max_new_calls is not None and calls >= max_new_calls)
@@ -367,9 +368,18 @@ def run_approved(bundle, approval_path, env_file, sender=None, max_new_calls=Non
         if stop:
             break
         if not resolved:
-            raise ValueError('Judge verdict rejected after the allowed corrections; all costs retained')
+            if not skip_invalid:
+                raise ValueError('Judge verdict rejected after the allowed corrections; all costs retained')
+            # Opt-in: a single malformed verdict must not discard a long batch.
+            # Record the packet as rejected, keep its cost, and continue. The
+            # count is returned so incomplete coverage is reported honestly.
+            rejected.append(packet_id)
+            if max_new_calls is not None and calls >= max_new_calls:
+                break
+            continue
     snapshot = ledger.snapshot()
     return {'completed_new_reviews': completed, 'cached_reviews': cached, 'new_api_calls': calls,
+            'rejected_packets': rejected,
             'settled_usd': snapshot['settled_nano_usd'] / 1e9,
             'held_usd': snapshot['held_nano_usd'] / 1e9, 'halted': snapshot['halted'],
             'billing_limit_warning': 'Conservative reservations are not a provider-side billing guarantee'}
