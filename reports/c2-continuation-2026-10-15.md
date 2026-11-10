@@ -73,7 +73,7 @@ C1 and external-judge liabilities remain separate and untouched.
 
 ## Handoff
 
-Private workspace root: `runs/lake-arles-c2-20261015/`.
+Private workspace root: `runs/`.
 
 - `resume1-workers.json`: Qwen/Lake and Qwen/Arles live continuation identities;
   its DeepSeek entry is a terminal earlier segment, not the current worker.

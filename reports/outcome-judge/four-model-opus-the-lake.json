@@ -1,0 +1,66 @@
+{
+  "run": "runs/the-lake-claude-opus-5.5-718",
+  "game": "the-lake",
+  "rubric_id": "lakebench-core-the-lake",
+  "rubric_version": "0.1.0-draft",
+  "frames": 718,
+  "stride": 1,
+  "milestones_reached": 8,
+  "milestones_supported": 15,
+  "milestones_total": 15,
+  "milestones": {
+    "fishing_rig": {
+      "status": "achieved",
+      "first_step": 129
+    },
+    "wall_key": {
+      "status": "achieved",
+      "first_step": 150
+    },
+    "shrimp_caught": {
+      "status": "achieved",
+      "first_step": 141
+    },
+    "shrimp_processed": {
+      "status": "achieved",
+      "first_step": 151
+    },
+    "cabinet_supplies": {
+      "status": "achieved",
+      "first_step": 213
+    },
+    "mold_obtained": {
+      "status": "not_achieved"
+    },
+    "fish_caught": {
+      "status": "achieved",
+      "first_step": 289
+    },
+    "coin_obtained": {
+      "status": "not_achieved"
+    },
+    "shell_obtained": {
+      "status": "not_achieved"
+    },
+    "tree_grown": {
+      "status": "achieved",
+      "first_step": 650
+    },
+    "apple_obtained": {
+      "status": "not_achieved"
+    },
+    "eye_obtained": {
+      "status": "not_achieved"
+    },
+    "ending_gem": {
+      "status": "achieved",
+      "first_step": 559
+    },
+    "tree_objects_installed": {
+      "status": "not_achieved"
+    },
+    "ending": {
+      "status": "not_achieved"
+    }
+  }
+}

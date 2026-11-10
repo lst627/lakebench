@@ -135,7 +135,7 @@ accounted-resume path. Accounting metadata and a final ledger snapshot (or an
 explicit snapshot-error marker) are included in private evidence exports.
 
 The full local suite passed **106 tests** in 21.864 seconds; evidence:
-`runs/protocol-v4-preflight/tests-returned-failure-suite.log`. Tests establish
+`ops/protocol-v4-preflight/tests-returned-failure-suite.log`. Tests establish
 these fixture behaviors, not real provider compatibility or crash-safe cluster
 coordination. The source changes have not yet been deployed/tested on Cluster.
 

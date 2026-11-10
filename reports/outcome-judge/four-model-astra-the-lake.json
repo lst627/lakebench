@@ -1,0 +1,65 @@
+{
+  "run": "runs/the-lake-gpt-6-astra-1000",
+  "game": "the-lake",
+  "rubric_id": "lakebench-core-the-lake",
+  "rubric_version": "0.1.0-draft",
+  "frames": 1000,
+  "stride": 1,
+  "milestones_reached": 7,
+  "milestones_supported": 15,
+  "milestones_total": 15,
+  "milestones": {
+    "fishing_rig": {
+      "status": "achieved",
+      "first_step": 32
+    },
+    "wall_key": {
+      "status": "achieved",
+      "first_step": 542
+    },
+    "shrimp_caught": {
+      "status": "achieved",
+      "first_step": 41
+    },
+    "shrimp_processed": {
+      "status": "achieved",
+      "first_step": 587
+    },
+    "cabinet_supplies": {
+      "status": "achieved",
+      "first_step": 546
+    },
+    "mold_obtained": {
+      "status": "not_achieved"
+    },
+    "fish_caught": {
+      "status": "achieved",
+      "first_step": 562
+    },
+    "coin_obtained": {
+      "status": "achieved",
+      "first_step": 640
+    },
+    "shell_obtained": {
+      "status": "not_achieved"
+    },
+    "tree_grown": {
+      "status": "not_achieved"
+    },
+    "apple_obtained": {
+      "status": "not_achieved"
+    },
+    "eye_obtained": {
+      "status": "not_achieved"
+    },
+    "ending_gem": {
+      "status": "not_achieved"
+    },
+    "tree_objects_installed": {
+      "status": "not_achieved"
+    },
+    "ending": {
+      "status": "not_achieved"
+    }
+  }
+}

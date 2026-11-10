@@ -1,0 +1,77 @@
+{
+  "run": "runs/local-arles-guided-reference-v1/20261013T032845Z-ee977ab9",
+  "game": "arles",
+  "rubric_id": "lakebench-core-arles",
+  "rubric_version": "0.1.0-draft",
+  "frames": 428,
+  "stride": 1,
+  "milestones_reached": 14,
+  "milestones_supported": 14,
+  "milestones_total": 16,
+  "milestones": {
+    "first_fragment": {
+      "status": "achieved",
+      "first_step": 28
+    },
+    "drink_fragment": {
+      "status": "unsupported",
+      "reason": "the drink transformation prints the same 'painting piece' label as any other fragment, and in recorded runs the second 'painting piece' event is sometimes an unrelated portrait fragment (astra @197), so no unique signal exists"
+    },
+    "first_painting_restored": {
+      "status": "achieved",
+      "first_step": 114
+    },
+    "both_paintings_restored": {
+      "status": "achieved",
+      "first_step": 154
+    },
+    "sunflower_key": {
+      "status": "unsupported",
+      "reason": "the sunflower key prints 'key'/'small key', identical to the floor key collected much earlier (ref @39, astra @262), so the label cannot identify which key was collected"
+    },
+    "knife_obtained": {
+      "status": "achieved",
+      "first_step": 182
+    },
+    "palette_obtained": {
+      "status": "achieved",
+      "first_step": 264
+    },
+    "painting_tools_ready": {
+      "status": "achieved",
+      "first_step": 43
+    },
+    "black_cube": {
+      "status": "achieved",
+      "first_step": 421
+    },
+    "ear_obtained": {
+      "status": "achieved",
+      "first_step": 194
+    },
+    "ear_passage": {
+      "status": "achieved",
+      "first_step": 212
+    },
+    "revolver_obtained": {
+      "status": "achieved",
+      "first_step": 216
+    },
+    "weight_door": {
+      "status": "achieved",
+      "first_step": 241
+    },
+    "white_cube": {
+      "status": "achieved",
+      "first_step": 247
+    },
+    "exit_cubes_installed": {
+      "status": "achieved",
+      "first_step": 425
+    },
+    "ending": {
+      "status": "achieved",
+      "first_step": 427
+    }
+  }
+}

@@ -1,5 +1,24 @@
 # LakeBench handoff
 
+Updated **November 9, 2026 — per-milestone outcome judge, four-model outcome table**
+(America/Vancouver). `lakebench/outcome_judge.py` is a deterministic judge that
+decides each milestone from the game's own printed labels (OCR of the label band)
+and, for visual state changes, validated pixel regions, over hash-verified
+after-frames. Per-game specs are `rubrics/core-five-v1-draft/outcome-judge-<game>.json`,
+and `MILESTONES.md` lists every milestone with its criterion, signal and detector
+status. Coverage: The Lake **15 of 15** milestones detected, Arles **14 of 16**
+(two print text that is not unique to the object and are reported `unsupported`,
+not zero).
+
+Current four-model results (one 1,000-action run per cell; no model completed
+either game): DeepSeek V4.1 Flash 0/15 Lake, 2/16 Arles; Qwen3.8-27B 0/15, 1/16;
+GPT-6 Astra **7/15**, 2/16; Claude Opus 5.5 **8/15**, 2/16. The five P0+ Qwen
+harness cells on The Lake all reach 0 of 15. Full tables, per-model run IDs and
+step-log verification: `reports/outcome-judge/four-model-outcome-2026-11-09.md`
+(post-format: `four-model-post-format-2026-11-09.md`). Process scores are unchanged
+(reused from the LLM judge), and outcome counts supersede the earlier
+annotation-based figures (Astra 6→7, Opus 6→8). Still not independently adjudicated.
+
 Updated **October 27, 2026 — first rule-based outcome detector implemented**
 (America/Vancouver). `lakebench/outcome_detectors.py` adds the missing rule-based
 layer: it reads a trajectory, re-verifies every frame against its recorded
@@ -57,7 +76,7 @@ credit earlier context twice. Unknown subsegments remain explicitly reported.
 **77 judge-related tests plus 4 documentation tests pass.** The extended code
 reproduces v1 byte-for-byte and repeats v2 identically. New external model API
 calls/cost are **0 / $0**. Private derived reports and review sheets are under
-`runs/lake-offline-review-20261020/`; the latest paired-frame inspection is in
+`judging/lake-offline-review-20261020/`; the latest paired-frame inspection is in
 `remaining18/` (17 packets, 136 core decisions, 272 verified before/after refs).
 This remains targeted, non-blinded assistant review, not independent full-frame
 semantic adjudication of every decision.
@@ -249,7 +268,7 @@ the provisional outcome assessment and completes Geometric image-integrity
 checking. Independent semantic adjudication remains pending.
 
 Under `$LAKEBENCH_PROJECT_DIR`, the campaign is
-`runs/flashadventure-c3-pilot-20261016/` and active source is
+`ops/flashadventure-c3-pilot-20261016/` and active source is
 `validation/flashadventure-c3-pilot-20261016-r2/`. Preserve `jobs-r2.tsv`,
 `approval.json`, `ledger.sqlite`, `trials/`, `logs/`, and `controls/`. The initial
 adapter-forwarding failure made zero API calls; its source and `precall-r1/`
@@ -283,7 +302,7 @@ from their saved progress files or restart a terminal episode.
 
 Private server paths, under `$LAKEBENCH_PROJECT_DIR`:
 - Evidence, ledger, receipts, progress and final aggregate:
-  `runs/lake-c2-judge-v2-20261016/`.
+  `judging/lake-c2-judge-v2-20261016/`.
 - Active implementation: `validation/lake-judge-c2-20261016-r3/`.
 - Current bound approval: `approval-41931048.json` inside that evidence directory.
 - Progress: `progress.json`; accepted labels: `reviews/gemini38-flash-low-c2-lake-v1/`.
@@ -346,7 +365,7 @@ The owner explicitly confirmed on October 16: **if it said `completed`, do not
 continue it**. This Arles episode must remain sealed; no diagnostic continuation
 or appended decisions are authorized. This does not mean the game was completed.
 The source is
-`runs/lake-arles-c2-20261015/resumes/resume3-deepseek-arles/20261016T205551Z-8b56bb4c`.
+`runs/arles-deepseek-v4.1-flash-767`.
 All segment counters/checkpoints and 1,534 DeepSeek plus 2,000 Qwen Arles image
 hashes were rechecked. Neither whole-game completion is established.
 

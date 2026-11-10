@@ -113,7 +113,8 @@ def cmd_grade(args):
     from . import grade as grading
     run = Path(args.run).resolve()
     result = grading.grade_run(run, judge=args.judge, env_file=args.env_file,
-                               model=args.judge_model, game=args.game)
+                               model=args.judge_model, game=args.game,
+                               judge_cap=args.judge_cap)
     print(json.dumps(result, indent=2))
 
 
@@ -162,6 +163,10 @@ def build_parser():
                         f'(default {models.DEFAULT_JUDGE})')
     g.add_argument('--game', help='game key, if not inferable from the run')
     g.add_argument('--env-file', type=Path, default=Path('.env'))
+    g.add_argument('--judge-cap', type=float, default=None,
+                   help='USD cap for --judge. Default sizes the cap to cover every '
+                        'packet of the run (>= the legacy $15 floor); a smaller value '
+                        'gives partial coverage, reported in the process summary.')
     g.set_defaults(func=cmd_grade)
 
     d = sub.add_parser('diagnose', help='report the six-skill profile for a judged run')

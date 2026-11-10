@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "id": "lakebench-outcome-judge-the-mill",
+  "version": "1.0.0",
+  "game": "the-mill",
+  "rubric_id": "lakebench-core-the-mill",
+  "rubric_version": "0.1.0-draft",
+  "method": "Per-milestone signal (OCR label / full-frame text / visual). Game-specific criteria, unified taxonomy.",
+  "milestones": [
+    {
+      "id": "stove_lit",
+      "kind": "visual",
+      "region": [
+        352,
+        264,
+        64,
+        48
+      ],
+      "grid": [
+        200,
+        120
+      ],
+      "threshold": 12.9,
+      "note": "held-out validated margin 21.5"
+    },
+    {
+      "id": "cabinet_open",
+      "kind": "visual",
+      "region": [
+        672,
+        240,
+        64,
+        48
+      ],
+      "grid": [
+        200,
+        120
+      ],
+      "threshold": 10.4,
+      "note": "held-out validated margin 17.3"
+    },
+    {
+      "id": "gold_tooth",
+      "kind": "label",
+      "match": [
+        "tooth"
+      ]
+    },
+    {
+      "id": "attic_access",
+      "kind": "not_supported",
+      "reason": "visual: attic entered"
+    },
+    {
+      "id": "call_sequence",
+      "kind": "not_supported",
+      "reason": "visual: clock hands set"
+    },
+    {
+      "id": "basement_access",
+      "kind": "visual",
+      "region": [
+        96,
+        144,
+        64,
+        48
+      ],
+      "grid": [
+        200,
+        120
+      ],
+      "threshold": 32.0,
+      "note": "held-out validated margin 53.3"
+    },
+    {
+      "id": "grass_harvested",
+      "kind": "label",
+      "match": [
+        "grass"
+      ]
+    },
+    {
+      "id": "milk_obtained",
+      "kind": "label",
+      "match": [
+        "milk"
+      ]
+    },
+    {
+      "id": "wool_obtained",
+      "kind": "label",
+      "match": [
+        "wool"
+      ]
+    },
+    {
+      "id": "duck_obtained",
+      "kind": "label",
+      "match": [
+        "duck"
+      ]
+    },
+    {
+      "id": "clock_woman_released",
+      "kind": "not_supported",
+      "reason": "visual: woman freed"
+    },
+    {
+      "id": "woman_positioned",
+      "kind": "not_supported",
+      "reason": "visual: seated in extractor"
+    },
+    {
+      "id": "oven_glove",
+      "kind": "label",
+      "match": [
+        "glove"
+      ]
+    },
+    {
+      "id": "fishing_net",
+      "kind": "label",
+      "match": [
+        "net"
+      ]
+    },
+    {
+      "id": "strong_rope",
+      "kind": "label",
+      "match": [
+        "rope"
+      ]
+    },
+    {
+      "id": "extractor_powered",
+      "kind": "not_supported",
+      "reason": "visual: extractor running"
+    },
+    {
+      "id": "white_cube",
+      "kind": "label",
+      "match": [
+        "cube"
+      ]
+    },
+    {
+      "id": "white_cube_activated",
+      "kind": "visual",
+      "region": [
+        416,
+        96,
+        64,
+        48
+      ],
+      "grid": [
+        200,
+        120
+      ],
+      "threshold": 40.4,
+      "note": "held-out validated margin 67.4"
+    },
+    {
+      "id": "black_cube",
+      "kind": "label",
+      "match": [
+        "cube"
+      ]
+    },
+    {
+      "id": "black_cube_activated",
+      "kind": "visual",
+      "region": [
+        320,
+        408,
+        64,
+        48
+      ],
+      "grid": [
+        200,
+        120
+      ],
+      "threshold": 32.9,
+      "note": "held-out validated margin 54.9"
+    },
+    {
+      "id": "ending",
+      "kind": "full",
+      "match": [
+        "playing"
+      ]
+    }
+  ],
+  "visual_templates": {
+    "stove_lit": "runs/local-mill-guided-reference-v1-resume1/20261014T051852Z-db7f33e1/0005-after.png",
+    "cabinet_open": "runs/local-mill-guided-reference-v1-resume1/20261014T051852Z-db7f33e1/0010-after.png",
+    "basement_access": "runs/local-mill-guided-reference-v1-resume1/20261014T051852Z-db7f33e1/0060-after.png",
+    "white_cube_activated": "runs/local-mill-guided-reference-v1-resume1/20261014T051852Z-db7f33e1/0250-after.png",
+    "black_cube_activated": "runs/local-mill-guided-reference-v1-resume1/20261014T051852Z-db7f33e1/0290-after.png"
+  }
+}

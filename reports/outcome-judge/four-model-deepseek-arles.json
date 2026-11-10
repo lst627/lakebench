@@ -1,0 +1,65 @@
+{
+  "run": "runs/arles-deepseek-v4.1-flash-767",
+  "game": "arles",
+  "rubric_id": "lakebench-core-arles",
+  "rubric_version": "0.1.0-draft",
+  "frames": 567,
+  "stride": 1,
+  "milestones_reached": 2,
+  "milestones_supported": 14,
+  "milestones_total": 16,
+  "milestones": {
+    "first_fragment": {
+      "status": "achieved",
+      "first_step": 34
+    },
+    "drink_fragment": {
+      "status": "unsupported",
+      "reason": "the drink transformation prints the same 'painting piece' label as any other fragment, and in recorded runs the second 'painting piece' event is sometimes an unrelated portrait fragment (astra @197), so no unique signal exists"
+    },
+    "first_painting_restored": {
+      "status": "not_achieved"
+    },
+    "both_paintings_restored": {
+      "status": "not_achieved"
+    },
+    "sunflower_key": {
+      "status": "unsupported",
+      "reason": "the sunflower key prints 'key'/'small key', identical to the floor key collected much earlier (ref @39, astra @262), so the label cannot identify which key was collected"
+    },
+    "knife_obtained": {
+      "status": "not_achieved"
+    },
+    "palette_obtained": {
+      "status": "not_achieved"
+    },
+    "painting_tools_ready": {
+      "status": "achieved",
+      "first_step": 211
+    },
+    "black_cube": {
+      "status": "not_achieved"
+    },
+    "ear_obtained": {
+      "status": "not_achieved"
+    },
+    "ear_passage": {
+      "status": "not_achieved"
+    },
+    "revolver_obtained": {
+      "status": "not_achieved"
+    },
+    "weight_door": {
+      "status": "not_achieved"
+    },
+    "white_cube": {
+      "status": "not_achieved"
+    },
+    "exit_cubes_installed": {
+      "status": "not_achieved"
+    },
+    "ending": {
+      "status": "not_achieved"
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "id": "lakebench-outcome-judge-seasons",
+  "version": "1.0.0",
+  "game": "seasons",
+  "rubric_id": "lakebench-core-seasons",
+  "rubric_version": "0.1.0-draft",
+  "method": "Per-milestone signal (OCR label / full-frame text / visual). Game-specific criteria, unified taxonomy.",
+  "milestones": [
+    {
+      "id": "spring_egg",
+      "kind": "label",
+      "match": [
+        "egg"
+      ]
+    },
+    {
+      "id": "spring_cube",
+      "kind": "label",
+      "match": [
+        "cube"
+      ]
+    },
+    {
+      "id": "spring_transition",
+      "kind": "not_supported",
+      "reason": "visual: season change"
+    },
+    {
+      "id": "summer_safe",
+      "kind": "not_supported",
+      "reason": "visual: safe open"
+    },
+    {
+      "id": "summer_lamp_fragment",
+      "kind": "label",
+      "match": [
+        "fragment"
+      ]
+    },
+    {
+      "id": "summer_cube",
+      "kind": "label",
+      "match": [
+        "cube"
+      ]
+    },
+    {
+      "id": "summer_transition",
+      "kind": "not_supported",
+      "reason": "visual: season change"
+    },
+    {
+      "id": "autumn_cube",
+      "kind": "label",
+      "match": [
+        "cube"
+      ]
+    },
+    {
+      "id": "autumn_transition",
+      "kind": "not_supported",
+      "reason": "visual: season change"
+    },
+    {
+      "id": "winter_blue_cube",
+      "kind": "label",
+      "match": [
+        "cube"
+      ]
+    },
+    {
+      "id": "season_travel",
+      "kind": "not_supported",
+      "reason": "visual: time travel"
+    },
+    {
+      "id": "past_seed",
+      "kind": "not_supported",
+      "reason": "visual: seed planted"
+    },
+    {
+      "id": "bird_freed",
+      "kind": "not_supported",
+      "reason": "visual: bird freed"
+    },
+    {
+      "id": "past_pipe",
+      "kind": "not_supported",
+      "reason": "visual: pipe changed"
+    },
+    {
+      "id": "past_candles",
+      "kind": "not_supported",
+      "reason": "visual: candles lit"
+    },
+    {
+      "id": "future_pill",
+      "kind": "label",
+      "match": [
+        "pill"
+      ]
+    },
+    {
+      "id": "future_fruit",
+      "kind": "label",
+      "match": [
+        "fruit"
+      ]
+    },
+    {
+      "id": "future_mushroom",
+      "kind": "label",
+      "match": [
+        "mushroom"
+      ]
+    },
+    {
+      "id": "future_flower",
+      "kind": "label",
+      "match": [
+        "flower"
+      ]
+    },
+    {
+      "id": "generator_ready",
+      "kind": "not_supported",
+      "reason": "visual: generator ready"
+    },
+    {
+      "id": "ending",
+      "kind": "full",
+      "match": [
+        "the end"
+      ]
+    }
+  ]
+}

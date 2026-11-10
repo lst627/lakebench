@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "id": "lakebench-outcome-the-lake-milestones-v1",
+  "version": "1.0.0",
+  "game": "the-lake",
+  "rubric_id": "lakebench-core-the-lake",
+  "rubric_version": "0.1.0-draft",
+  "feature": "ocr-rapidocr-onnxruntime-v1",
+  "status": "built-from-reference",
+  "method": "Deterministic OCR predicate over the game's printed label band. The game names each acquired item; the predicate matches that name. Verified against reference and model frames.",
+  "milestones": [
+    {"id": "fishing_rig", "kind": "label_text", "match": ["rig", "rod"]},
+    {"id": "wall_key", "kind": "label_text", "match": ["key", "chest"]},
+    {"id": "shrimp_caught", "kind": "label_text", "match": ["shrimp"]},
+    {"id": "shrimp_processed", "kind": "label_text", "match": ["hedd", "head", "shrimp head"]},
+    {"id": "cabinet_supplies", "kind": "label_text", "match": ["magnet", "worm"]},
+    {"id": "mold_obtained", "kind": "label_text", "match": ["mold"]},
+    {"id": "fish_caught", "kind": "label_text", "match": ["fish"]},
+    {"id": "coin_obtained", "kind": "label_text", "match": ["coin"]},
+    {"id": "shell_obtained", "kind": "label_text", "match": ["shell"]},
+    {"id": "tree_grown", "kind": "label_text", "match": ["枝", "众", "p"]},
+    {"id": "apple_obtained", "kind": "label_text", "match": ["apple", "dpple", "ápple"]},
+    {"id": "eye_obtained", "kind": "label_text", "match": ["eye"]},
+    {"id": "ending_gem", "kind": "label_text", "match": ["gem"]},
+    {"id": "tree_objects_installed", "kind": "label_text", "match": ["众", "枝"]},
+    {"id": "ending", "kind": "any_text", "match": ["thank you for playing", "cube escape: the lake"]}
+  ]
+}

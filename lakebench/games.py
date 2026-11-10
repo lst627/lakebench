@@ -19,6 +19,8 @@ class Game:
     # Confirmed build identity of the game resource, when known.
     build_sha256: str = ''
     reference_inputs: int = 0
+    # Deterministic outcome-judge spec (per-milestone signals); '' until written.
+    outcome_spec: str = ''
 
 
 VIEWPORT = (1280, 900)
@@ -42,14 +44,37 @@ GAMES = {
         rubric='rubrics/core-five-v1-draft/the-lake.json',
         launch=NG_LAUNCH,
         build_sha256='2919f42c4d4c4cf25b2eb2e15880baab9078d2d70f1bfb173b5927cff48abdf7',
-        reference_inputs=206),
+        reference_inputs=206,
+        outcome_spec='rubrics/core-five-v1-draft/outcome-judge-the-lake.json'),
     'arles': Game(
         key='arles', title='Cube Escape: Arles',
         url='https://www.newgrounds.com/portal/view/659187',
         rubric='rubrics/core-five-v1-draft/arles.json',
         launch=NG_LAUNCH,
         build_sha256='4fc8d5516cc44550a23e3ab189faa619e4793b4e36f66924c69cfa4c6b6e1ea8',
-        reference_inputs=428),
+        reference_inputs=428,
+        outcome_spec='rubrics/core-five-v1-draft/outcome-judge-arles.json'),
+    'the-mill': Game(
+        key='the-mill', title='Cube Escape: The Mill',
+        url='https://www.newgrounds.com/portal/view/663439',
+        rubric='rubrics/core-five-v1-draft/the-mill.json',
+        launch=NG_LAUNCH,
+        reference_inputs=495,
+        outcome_spec='rubrics/core-five-v1-draft/outcome-judge-the-mill.json'),
+    'theatre': Game(
+        key='theatre', title='Cube Escape: Theatre',
+        url='https://www.newgrounds.com/portal/view/673777',
+        rubric='rubrics/core-five-v1-draft/theatre.json',
+        launch=NG_LAUNCH,
+        reference_inputs=617,
+        outcome_spec='rubrics/core-five-v1-draft/outcome-judge-theatre.json'),
+    'seasons': Game(
+        key='seasons', title='Cube Escape: Seasons',
+        url='https://www.newgrounds.com/portal/view/657567',
+        rubric='rubrics/core-five-v1-draft/seasons.json',
+        launch=NG_LAUNCH,
+        reference_inputs=781,
+        outcome_spec='rubrics/core-five-v1-draft/outcome-judge-seasons.json'),
 }
 
 

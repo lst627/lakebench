@@ -45,7 +45,7 @@
     {
       "id": "c2-deepseek-lake",
       "game": "the-lake",
-      "run": "runs/lake-arles-c2-20261015/trials/deepseek-lake/20261015T203225Z-b4d0c912",
+      "run": "runs/the-lake-deepseek-v4.1-flash-1000",
       "evaluation_validity": "valid_model_trial",
       "expected_decisions": 1000,
       "executed_inputs": 945,
@@ -73,7 +73,7 @@
     {
       "id": "c2-qwen-lake",
       "game": "the-lake",
-      "run": "runs/lake-arles-c2-20261015/resumes/resume1-qwen-lake/20261016T034339Z-95bd9743",
+      "run": "runs/the-lake-qwen3.8-27b-1000",
       "evaluation_validity": "valid_model_trial",
       "expected_decisions": 1000,
       "executed_inputs": 996,

@@ -66,7 +66,7 @@ enforcement, no hidden resend, device-window and startup-build checks.
 The [protocol](../validation/collection-c2-20261015/experiments/lake-arles-c2-1000.json)
 SHA-256 is `6e44c53c3a65db9fa78cb0e97c8b8602524594c7cd66683a6d9df71fd9effa3e`.
 Private approval, ledger, controller FIFOs and trajectories are rooted at
-`runs/lake-arles-c2-20261015/` in the evidence workspace, not in this repository.
+`runs/` in the evidence workspace, not in this repository.
 The generic client remains locked; only the exact approved contract and
 matching ledger reservation authorize the scoped launcher.
 

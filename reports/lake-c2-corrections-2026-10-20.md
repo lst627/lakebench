@@ -73,7 +73,7 @@ Implementation: [`judge_corrections.py`](../lakebench/judge_corrections.py).
 Input annotations: [corrections.json](evaluations/lake-c2-offline-v1/corrections.json).
 Public result/audit summary: [aggregate JSON](lake-c2-corrections-2026-10-20.json).
 The complete derived report remains in the private evidence workspace at
-`runs/lake-offline-review-20261020/corrected-report-v1.json`.
+`judging/lake-offline-review-20261020/corrected-report-v1.json`.
 
 ```bash
 python3 -m lakebench.judge_corrections \

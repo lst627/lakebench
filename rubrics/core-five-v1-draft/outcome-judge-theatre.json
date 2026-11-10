@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "id": "lakebench-outcome-judge-theatre",
+  "version": "1.0.0",
+  "game": "theatre",
+  "rubric_id": "lakebench-core-theatre",
+  "rubric_version": "0.1.0-draft",
+  "method": "Per-milestone signal (OCR label / full-frame text / visual). Game-specific criteria, unified taxonomy.",
+  "milestones": [
+    {
+      "id": "screwdriver_reward",
+      "kind": "label",
+      "match": [
+        "screwdriver"
+      ]
+    },
+    {
+      "id": "piano_key",
+      "kind": "label",
+      "match": [
+        "key"
+      ]
+    },
+    {
+      "id": "sliding_rewards",
+      "kind": "not_supported",
+      "reason": "visual: tools released"
+    },
+    {
+      "id": "stage_light",
+      "kind": "not_supported",
+      "reason": "visual: light repaired"
+    },
+    {
+      "id": "lady_reward",
+      "kind": "label",
+      "match": [
+        "flower"
+      ]
+    },
+    {
+      "id": "signs_reward",
+      "kind": "label",
+      "match": [
+        "sign"
+      ]
+    },
+    {
+      "id": "wallbanger",
+      "kind": "not_supported",
+      "reason": "visual: cocktail prepared"
+    },
+    {
+      "id": "guest_blood",
+      "kind": "label",
+      "match": [
+        "blood"
+      ]
+    },
+    {
+      "id": "guest_memory",
+      "kind": "not_supported",
+      "reason": "visual: memory entered"
+    },
+    {
+      "id": "first_white_cube",
+      "kind": "label",
+      "match": [
+        "cube"
+      ]
+    },
+    {
+      "id": "four_white_cubes",
+      "kind": "not_supported",
+      "reason": "visual: four cubes"
+    },
+    {
+      "id": "fish_parrot_act",
+      "kind": "not_supported",
+      "reason": "visual: act transition"
+    },
+    {
+      "id": "crow_act",
+      "kind": "not_supported",
+      "reason": "visual: act transition"
+    },
+    {
+      "id": "heart_obtained",
+      "kind": "label",
+      "match": [
+        "heart"
+      ]
+    },
+    {
+      "id": "fetus_obtained",
+      "kind": "label",
+      "match": [
+        "fetus"
+      ]
+    },
+    {
+      "id": "portrait_composition",
+      "kind": "not_supported",
+      "reason": "visual: portrait framed"
+    },
+    {
+      "id": "white_frames_filled",
+      "kind": "not_supported",
+      "reason": "visual: frames filled"
+    },
+    {
+      "id": "black_cube",
+      "kind": "label",
+      "match": [
+        "cube"
+      ]
+    },
+    {
+      "id": "black_frame_used",
+      "kind": "not_supported",
+      "reason": "visual: frame advanced"
+    },
+    {
+      "id": "windmill_act",
+      "kind": "not_supported",
+      "reason": "visual: windmill done"
+    },
+    {
+      "id": "ending",
+      "kind": "full",
+      "match": [
+        "rusty lake"
+      ]
+    }
+  ]
+}

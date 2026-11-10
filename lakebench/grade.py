@@ -42,7 +42,7 @@ def infer_game(run):
     return None
 
 
-def grade_run(run, judge=False, env_file=Path('.env'), model=None, game=None, sender=None):
+def grade_run(run, judge=False, env_file=Path('.env'), model=None, game=None, sender=None, judge_cap=None):
     run = Path(run).resolve()
     summary_path = run / 'summary.json'
     if not summary_path.is_file():
@@ -76,5 +76,6 @@ def grade_run(run, judge=False, env_file=Path('.env'), model=None, game=None, se
     if judge:
         from . import judge_pipeline
         result['process'] = judge_pipeline.judge_run(
-            run, env_file=env_file, judge_model=model, game=game_key, sender=sender)
+            run, env_file=env_file, judge_model=model, game=game_key, sender=sender,
+            cap_usd=judge_cap)
     return result

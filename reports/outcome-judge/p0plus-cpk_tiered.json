@@ -1,0 +1,58 @@
+{
+  "run": "runs/harness-p0plus-qwen-lake/full/cpk_tiered",
+  "game": "the-lake",
+  "rubric_id": "lakebench-core-the-lake",
+  "rubric_version": "0.1.0-draft",
+  "frames": 0,
+  "stride": 1,
+  "milestones_reached": 0,
+  "milestones_supported": 15,
+  "milestones_total": 15,
+  "milestones": {
+    "fishing_rig": {
+      "status": "not_achieved"
+    },
+    "wall_key": {
+      "status": "not_achieved"
+    },
+    "shrimp_caught": {
+      "status": "not_achieved"
+    },
+    "shrimp_processed": {
+      "status": "not_achieved"
+    },
+    "cabinet_supplies": {
+      "status": "not_achieved"
+    },
+    "mold_obtained": {
+      "status": "not_achieved"
+    },
+    "fish_caught": {
+      "status": "not_achieved"
+    },
+    "coin_obtained": {
+      "status": "not_achieved"
+    },
+    "shell_obtained": {
+      "status": "not_achieved"
+    },
+    "tree_grown": {
+      "status": "not_achieved"
+    },
+    "apple_obtained": {
+      "status": "not_achieved"
+    },
+    "eye_obtained": {
+      "status": "not_achieved"
+    },
+    "ending_gem": {
+      "status": "not_achieved"
+    },
+    "tree_objects_installed": {
+      "status": "not_achieved"
+    },
+    "ending": {
+      "status": "not_achieved"
+    }
+  }
+}

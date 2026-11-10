@@ -76,7 +76,7 @@ duplicate review identities, tampered images and exclusion of judge rationales
 and player notes. All six pass. An integrity pass is not semantic judgment.
 
 Local private checkpoint:
-`runs/lake-offline-review-20261020/` contains the execution note, inspection audit,
+`judging/lake-offline-review-20261020/` contains the execution note, inspection audit,
 and rendered review sheets. The raw reviews and game assets remain in their
 original locations. Do not publish those private files.
 

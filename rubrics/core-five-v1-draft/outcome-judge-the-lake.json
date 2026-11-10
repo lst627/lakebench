@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "id": "lakebench-outcome-judge-the-lake",
+  "version": "1.0.0",
+  "game": "the-lake",
+  "rubric_id": "lakebench-core-the-lake",
+  "rubric_version": "0.1.0-draft",
+  "method": "Deterministic OCR of the game's printed label, exact-token match, over hash-verified after-frames.",
+  "milestones": [
+    {
+      "id": "fishing_rig",
+      "kind": "visual",
+      "region": [
+        490,
+        340,
+        60,
+        50
+      ],
+      "grid": [
+        20,
+        20
+      ],
+      "threshold": 4.0,
+      "note": "the attached hook/line end (ref step 22 = 'Attach hook'); first fire 22, not the bare rod at 20-21; 0 fires in all five P0+ harness cells"
+    },
+    {
+      "id": "wall_key",
+      "kind": "label",
+      "match": [
+        "key"
+      ]
+    },
+    {
+      "id": "shrimp_caught",
+      "kind": "label",
+      "match": [
+        "shrimp"
+      ]
+    },
+    {
+      "id": "shrimp_processed",
+      "kind": "label",
+      "match": [
+        "hedd"
+      ]
+    },
+    {
+      "id": "cabinet_supplies",
+      "kind": "label",
+      "match": [
+        "magnet"
+      ]
+    },
+    {
+      "id": "mold_obtained",
+      "kind": "label",
+      "match": [
+        "mold"
+      ]
+    },
+    {
+      "id": "fish_caught",
+      "kind": "label",
+      "match": [
+        "fish"
+      ]
+    },
+    {
+      "id": "coin_obtained",
+      "kind": "label",
+      "match": [
+        "coin"
+      ]
+    },
+    {
+      "id": "shell_obtained",
+      "kind": "label",
+      "match": [
+        "shell"
+      ]
+    },
+    {
+      "id": "tree_grown",
+      "kind": "visual",
+      "region": [
+        100,
+        0,
+        240,
+        280
+      ],
+      "threshold": 8.0,
+      "note": "grown-tree canopy; reference frames 93-97 give distance <=1.1, all others >=27"
+    },
+    {
+      "id": "apple_obtained",
+      "kind": "label",
+      "match": [
+        "apple"
+      ]
+    },
+    {
+      "id": "eye_obtained",
+      "kind": "label",
+      "match": [
+        "eye"
+      ]
+    },
+    {
+      "id": "ending_gem",
+      "kind": "label",
+      "match": [
+        "gem"
+      ]
+    },
+    {
+      "id": "tree_objects_installed",
+      "kind": "visual",
+      "region": [
+        250,
+        180,
+        120,
+        120
+      ],
+      "grid": [
+        32,
+        32
+      ],
+      "threshold": 10.0,
+      "note": "pentagon overlay crossing point; installed 0.0 vs >=50 elsewhere"
+    },
+    {
+      "id": "ending",
+      "kind": "full",
+      "match": [
+        "playing"
+      ],
+      "max_mean_luma": 120
+    }
+  ],
+  "visual_templates": {
+    "tree_grown": [
+      "runs/local-lake-guided-reference-v2/20261012T223216Z-cf80ab93/0093-after.png",
+      "runs/local-lake-guided-reference-v2/20261012T223216Z-cf80ab93/0096-after.png"
+    ],
+    "tree_objects_installed": "runs/local-lake-guided-reference-v2-resume3/20261013T031431Z-74ed6605/0031-after.png",
+    "fishing_rig": "runs/local-lake-guided-reference-v1/20261012T205746Z-ec84d241/0022-after.png"
+  }
+}

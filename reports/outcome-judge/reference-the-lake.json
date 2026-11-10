@@ -1,0 +1,73 @@
+{
+  "run": "/tmp/lake_lineage",
+  "game": "the-lake",
+  "rubric_id": "lakebench-core-the-lake",
+  "rubric_version": "0.1.0-draft",
+  "frames": 312,
+  "stride": 1,
+  "milestones_reached": 15,
+  "milestones_supported": 15,
+  "milestones_total": 15,
+  "milestones": {
+    "fishing_rig": {
+      "status": "achieved",
+      "first_step": 22
+    },
+    "wall_key": {
+      "status": "achieved",
+      "first_step": 47
+    },
+    "shrimp_caught": {
+      "status": "achieved",
+      "first_step": 39
+    },
+    "shrimp_processed": {
+      "status": "achieved",
+      "first_step": 48
+    },
+    "cabinet_supplies": {
+      "status": "achieved",
+      "first_step": 54
+    },
+    "mold_obtained": {
+      "status": "achieved",
+      "first_step": 64
+    },
+    "fish_caught": {
+      "status": "achieved",
+      "first_step": 173
+    },
+    "coin_obtained": {
+      "status": "achieved",
+      "first_step": 239
+    },
+    "shell_obtained": {
+      "status": "achieved",
+      "first_step": 223
+    },
+    "tree_grown": {
+      "status": "achieved",
+      "first_step": 199
+    },
+    "apple_obtained": {
+      "status": "achieved",
+      "first_step": 82
+    },
+    "eye_obtained": {
+      "status": "achieved",
+      "first_step": 89
+    },
+    "ending_gem": {
+      "status": "achieved",
+      "first_step": 272
+    },
+    "tree_objects_installed": {
+      "status": "achieved",
+      "first_step": 303
+    },
+    "ending": {
+      "status": "achieved",
+      "first_step": 311
+    }
+  }
+}

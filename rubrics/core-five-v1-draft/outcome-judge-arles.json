@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "id": "lakebench-outcome-judge-arles",
+  "version": "1.0.0",
+  "game": "arles",
+  "rubric_id": "lakebench-core-arles",
+  "rubric_version": "0.1.0-draft",
+  "method": "Per-milestone signal (OCR label / full-frame text / visual). Game-specific criteria, unified taxonomy.",
+  "milestones": [
+    {
+      "id": "first_fragment",
+      "kind": "label",
+      "match": [
+        "painting",
+        "piece"
+      ],
+      "after_step": 20,
+      "note": "OCR prints 'painting piece' (step 28); the plain token 'fragment' never appears"
+    },
+    {
+      "id": "drink_fragment",
+      "kind": "not_supported",
+      "reason": "the drink transformation prints the same 'painting piece' label as any other fragment, and in recorded runs the second 'painting piece' event is sometimes an unrelated portrait fragment (astra @197), so no unique signal exists"
+    },
+    {
+      "id": "first_painting_restored",
+      "kind": "visual",
+      "region": [
+        178,
+        180,
+        44,
+        50
+      ],
+      "grid": [
+        20,
+        20
+      ],
+      "threshold": 8.0,
+      "note": "room view: left portrait painted; fires 114-124,154-419 (persists); 0 fires in astra/opus arles runs"
+    },
+    {
+      "id": "both_paintings_restored",
+      "kind": "visual",
+      "region": [
+        288,
+        178,
+        46,
+        52
+      ],
+      "grid": [
+        20,
+        20
+      ],
+      "threshold": 10.0,
+      "note": "room view: right portrait painted (second restored); first fire 154; 0 fires in astra/opus arles runs"
+    },
+    {
+      "id": "sunflower_key",
+      "kind": "not_supported",
+      "reason": "the sunflower key prints 'key'/'small key', identical to the floor key collected much earlier (ref @39, astra @262), so the label cannot identify which key was collected"
+    },
+    {
+      "id": "knife_obtained",
+      "kind": "label",
+      "match": [
+        "knife"
+      ]
+    },
+    {
+      "id": "palette_obtained",
+      "kind": "label",
+      "match": [
+        "palette"
+      ]
+    },
+    {
+      "id": "painting_tools_ready",
+      "kind": "label",
+      "match": [
+        "brush"
+      ],
+      "note": "paintbrush label (step 43/46/72)"
+    },
+    {
+      "id": "black_cube",
+      "kind": "label",
+      "match": [
+        "bldck",
+        "cube"
+      ],
+      "after_step": 415,
+      "note": "the black cube's own label OCRs as 'bldck cube' (step 421); the bare token 'cube' also matches the sugar cube, so both tokens are required"
+    },
+    {
+      "id": "ear_obtained",
+      "kind": "label",
+      "match": [
+        "edr"
+      ],
+      "after_step": 185,
+      "note": "the game's own label for the cut ear OCRs as 'edr 0' at step 194; the literal 'ear' never appears"
+    },
+    {
+      "id": "ear_passage",
+      "kind": "visual",
+      "region": [
+        650,
+        40,
+        100,
+        80
+      ],
+      "grid": [
+        20,
+        20
+      ],
+      "threshold": 32.4,
+      "note": "ear-passage close-up (dark red halo); fires 212-218 exactly; 0 fires in astra/opus arles runs"
+    },
+    {
+      "id": "revolver_obtained",
+      "kind": "visual",
+      "region": [
+        700,
+        110,
+        90,
+        90
+      ],
+      "grid": [
+        20,
+        20
+      ],
+      "threshold": 18.0,
+      "note": "the game prints 'gun' on a near-black frame (OCR cannot read it), so the revolver is detected by its inventory icon; fires 216-243 in the reference, 0 in both held-out runs"
+    },
+    {
+      "id": "weight_door",
+      "kind": "visual",
+      "region": [
+        480,
+        140,
+        80,
+        80
+      ],
+      "grid": [
+        20,
+        20
+      ],
+      "threshold": 30.0,
+      "note": "black door opened after weight code; fires 241 only; 0 fires in astra/opus arles runs"
+    },
+    {
+      "id": "white_cube",
+      "kind": "label",
+      "match": [
+        "white",
+        "cube"
+      ],
+      "note": "white cube: OCR 'white cube' at 247 and 424",
+      "after_step": 240
+    },
+    {
+      "id": "exit_cubes_installed",
+      "kind": "visual",
+      "region": [
+        520,
+        160,
+        40,
+        40
+      ],
+      "grid": [
+        20,
+        20
+      ],
+      "threshold": 26.0,
+      "note": "both exit cubes in the door slots; fires 425 only; 0 fires in astra/opus arles runs"
+    },
+    {
+      "id": "ending",
+      "kind": "full",
+      "match": [
+        "thank",
+        "you",
+        "for",
+        "playing"
+      ],
+      "note": "the end card reads 'THANK YOU FOR PLAYING CUBE ESCAPE: ARLES'; 'rusty lake' is NOT unique because the launch menu also prints it",
+      "max_mean_luma": 120
+    }
+  ],
+  "visual_templates": {
+    "first_painting_restored": "runs/local-arles-guided-reference-v1/20261013T032845Z-ee977ab9/0114-after.png",
+    "both_paintings_restored": "runs/local-arles-guided-reference-v1/20261013T032845Z-ee977ab9/0154-after.png",
+    "ear_passage": "runs/local-arles-guided-reference-v1/20261013T032845Z-ee977ab9/0213-after.png",
+    "weight_door": "runs/local-arles-guided-reference-v1/20261013T032845Z-ee977ab9/0241-after.png",
+    "exit_cubes_installed": "runs/local-arles-guided-reference-v1/20261013T032845Z-ee977ab9/0425-after.png",
+    "revolver_obtained": "runs/local-arles-guided-reference-v1/20261013T032845Z-ee977ab9/0216-after.png"
+  }
+}

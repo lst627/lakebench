@@ -9,8 +9,25 @@ from pathlib import Path
 
 from .judge_evidence import digest, read_json, write_json
 
-DEFAULT_CAP_USD = 15.0
+# Conservative per-request reservation used to bound max_calls. Actual measured
+# cost is ~$0.03/call; the reservation stays deliberately high as a safety bound.
 PER_REQUEST_USD = 0.20
+# Legacy flat default, retained only as a floor. A full 1,000-decision run needs
+# 125 packets (WINDOW=8), so a $15 flat cap stops at 75 calls = 60% coverage.
+LEGACY_DEFAULT_CAP_USD = 15.0
+
+
+def cap_for_packets(packet_count, per_request_usd=PER_REQUEST_USD, repair_headroom=0.2):
+    """Cap sized to cover every packet *plus* validator-repair headroom.
+
+    Repairs consume call slots (`max_calls` counts every call), so a cap sized to
+    exactly `packet_count` will still miss the tail packets whenever any first-pass
+    verdict is rejected. Headroom defaults to 20%; never below the legacy floor.
+    """
+    import math
+    with_headroom = packet_count * (1 + repair_headroom)
+    needed = with_headroom * per_request_usd
+    return max(LEGACY_DEFAULT_CAP_USD, math.ceil(needed * 100) / 100)
 
 
 def load_verdicts(run):
@@ -41,8 +58,12 @@ def _normalized_verdicts(bundle, reviewer):
 
 
 def judge_run(run, env_file=Path('.env'), judge_model=None,
-              cap_usd=DEFAULT_CAP_USD, repository=None, game=None, sender=None):
-    """Judge one run, then return billing counts and its process profile."""
+              cap_usd=None, repository=None, game=None, sender=None):
+    """Judge one run, then return billing counts and its process profile.
+
+    ``cap_usd=None`` (default) sizes the cap to the run's own packet count so a
+    single pass covers every packet. Pass an explicit ``cap_usd`` to bound spend,
+    accepting partial coverage (reported in ``coverage``)."""
     from . import games
     from . import models
     from . import package_judge_bundle
@@ -79,6 +100,7 @@ def judge_run(run, env_file=Path('.env'), judge_model=None,
 
     manifest_data = read_json(webp / 'manifest.json')
     packet_ids = [p['packet_id'] for p in manifest_data['packets']]
+    resolved_cap = cap_for_packets(len(packet_ids)) if cap_usd is None else cap_usd
     approval = {
         'approved': True, 'scope': 'retrospective_judge_only',
         'owner_authorization': 'Caller invoked `lakebench grade --judge`, which is the authorization '
@@ -93,8 +115,8 @@ def judge_run(run, env_file=Path('.env'), judge_model=None,
         'max_output_tokens': judge.max_output_tokens,
         'max_images_per_request': judge.max_images_per_request,
         'max_request_bytes': 19000000, 'timeout_seconds': 600,
-        'cap_usd': cap_usd, 'max_request_usd': PER_REQUEST_USD,
-        'max_calls': max(1, int(cap_usd / PER_REQUEST_USD)),
+        'cap_usd': resolved_cap, 'max_request_usd': PER_REQUEST_USD,
+        'max_calls': max(1, int(resolved_cap / PER_REQUEST_USD)),
         'max_verdict_repairs': 2, 'explicit_validator_contract': True,
         'packet_ids': packet_ids,
         'provider_max_price': {'prompt': 0.75, 'completion': 3.75},
@@ -106,6 +128,17 @@ def judge_run(run, env_file=Path('.env'), judge_model=None,
     approval_path = webp / 'approval.json'
     write_json(approval_path, approval)
     summary = run_approved(webp, approval_path, env_file, sender=sender)
+    judged = summary['completed_new_reviews'] + summary['cached_reviews']
+    summary['total_packets'] = len(packet_ids)
+    summary['judged_packets'] = judged
+    summary['coverage'] = round(judged / len(packet_ids), 4) if packet_ids else 0.0
+    summary['full_coverage'] = judged >= len(packet_ids)
+    if not summary['full_coverage']:
+        summary['coverage_warning'] = (
+            f"Partial coverage: {judged}/{len(packet_ids)} packets "
+            f"({100 * summary['coverage']:.1f}%). Process means are over the "
+            "covered packets only and are biased toward the covered phase; raise "
+            "--judge-cap to cover every packet.")
 
     verdict_store = judge_dir / 'verdicts'
     verdict_store.mkdir(parents=True, exist_ok=True)
