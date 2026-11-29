@@ -21,33 +21,34 @@ stored evidence and are not carried forward here.
 **Supported milestones:** 15 of 15 for The Lake; 14 of 14 for Arles. Two Arles
 milestones (`drink_fragment`, `sunflower_key`) have **no usable signal** and are
 reported `unsupported`, not zero: the game prints the same label text for other
-objects, so the label cannot identify which one was collected. The Arles denominator is therefore **14** (the supported milestones), and the
-model rows read "N of 14".
+objects, so the label cannot identify which one was collected. The Arles
+denominator is therefore **14** (the supported milestones), and the model rows read
+"N of 14".
 
 ## Per-model detail
 
 **DeepSeek V4.1 Flash** — The Lake 0 of 15; Arles 2 of 14
 - Lake reached: none
 - Arles reached: `first_fragment`, `painting_tools_ready`
-- Frames: Lake 1000, Arles 567  
+- Frames: Lake 1000, Arles 767
 - Runs: `runs/the-lake-deepseek-v4.1-flash-1000` / `runs/arles-deepseek-v4.1-flash-767`
 
 **Qwen3.8-27B** — The Lake 0 of 15; Arles 1 of 14
 - Lake reached: none
 - Arles reached: `first_fragment`
-- Frames: Lake 696, Arles 519  
+- Frames: Lake 1000, Arles 1000
 - Runs: `runs/the-lake-qwen3.8-27b-1000` / `runs/arles-qwen3.8-27b-1000`
 
 **GPT-6 Astra** — The Lake 7 of 15; Arles 2 of 14
 - Lake reached: `cabinet_supplies`, `coin_obtained`, `fish_caught`, `fishing_rig`, `shrimp_caught`, `shrimp_processed`, `wall_key`
 - Arles reached: `first_fragment`, `painting_tools_ready`
-- Frames: Lake 1000, Arles 1000  
+- Frames: Lake 1000, Arles 1000
 - Runs: `runs/the-lake-gpt-6-astra-1000` / `runs/arles-gpt-6-astra-1000`
 
 **Claude Opus 5.5** — The Lake 8 of 15; Arles 2 of 14
 - Lake reached: `cabinet_supplies`, `ending_gem`, `fish_caught`, `fishing_rig`, `shrimp_caught`, `shrimp_processed`, `tree_grown`, `wall_key`
 - Arles reached: `first_fragment`, `painting_tools_ready`
-- Frames: Lake 718, Arles 1000  
+- Frames: Lake 718, Arles 1000
 - Runs: `runs/the-lake-claude-opus-5.5-718` / `runs/arles-claude-opus-5.5-1000`
 
 ## Reference positives (same judge, completed playthroughs)
@@ -57,19 +58,22 @@ model rows read "N of 14".
 | The Lake — full reference lineage (4 segments, 312 frames) | **15 of 15** | 15 |
 | Arles — `local-arles-guided-reference-v1` (428 frames) | **14 of 14** | 14 |
 
-## P0+ Qwen harness cells — The Lake (5 x 1,000 decisions)
+## P0+ Qwen harness cells — The Lake (harness comparison invalidated)
+
+The runner ignored the named harness implementations in four non-baseline cells.
+Their raw trajectories and judge outputs are retained for audit but excluded
+from harness comparisons.
 
 | Harness | Milestones reached | Supported |
 | --- | ---: | ---: |
 | baseline | **0 of 15** | 15 |
-| cpk_tiered | **0 of 15** | 15 |
-| escapeagent | **0 of 15** | 15 |
-| mage_tree | **0 of 15** | 15 |
-| stacked | **0 of 15** | 15 |
+| cpk_tiered | Invalid harness attribution | — |
+| escapeagent | Invalid harness attribution | — |
+| mage_tree | Invalid harness attribution | — |
+| stacked | Invalid harness attribution | — |
 
-All five cells reach zero milestones. Unlike the earlier 0-of-12 figures, all 15
-Lake milestones are now supported, so these are genuine zeros rather than coverage
-gaps.
+The baseline reached zero milestones with all 15 Lake milestones supported.
+The other four trajectories cannot support harness-specific conclusions.
 
 ## Verification that the fires are genuine
 
@@ -110,6 +114,7 @@ detector can name the wrong frame while still detecting the right milestone.
   model runs (astra, opus, deepseek, qwen and 4 c2 resumes), 3,758 frames.
 - The Lake's 15/15 reference score concatenates four separate runs with renumbered
   frames; per-segment scores are necessarily partial.
-- The Astra and Opus runs here are the `c3` pilots; the DeepSeek and Qwen runs are
-  the `c2` trials. They are the same four models on the same two games, but they are
-  not guaranteed to be the exact episodes the earlier post measured.
+- These are the episodes the post reports, not stand-in pilots. `c3` and `c2` are
+  **campaign labels, not run lengths**: every cell is a targeted **1,000-step full
+  run** (`--steps 1000`), and a model may exit early (accepted ending, `done` claim,
+  or `blocked` stop) before the ceiling. Astra/Opus = `c3`; DeepSeek/Qwen = `c2`.

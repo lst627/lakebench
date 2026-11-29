@@ -9,10 +9,13 @@ import time
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from .core import Action, decide, execute, request_messages
+from .core import Action, decide, decide_retained, execute, request_messages
+from .harness import HarnessContext, build as build_harness
+from .reasoning import RetainedConversation, retained_observation
 from .config import load_api_key, create_client
 from .provenance import game_resource_record
 from .feedback import finish_feedback_turn, history_entry
+from .retrying import ReturnedFailurePolicy, TransientRetryPolicy
 
 URL = "https://www.newgrounds.com/portal/view/657107"
 
@@ -31,6 +34,50 @@ def checkpoint_counts(summary):
     if "decisions_received" in summary:
         result["decisions_received"] = summary["decisions_received"]
     return result
+
+
+def retained_checkpoint(source):
+    """The nearest retained-conversation checkpoint in a resume ancestry.
+
+    Returns ``(folder, path)`` or ``(None, None)``. The checkpoint records the
+    exact running conversation so a retained episode can continue after an
+    interrupted request instead of being resumable only as a fresh arm.
+    """
+    if not source:
+        return None, None
+    for folder, _ in reversed(resume_sources(source)):
+        path = folder / "retained-conversation.json"
+        if path.is_file():
+            return folder, path
+    return None, None
+
+
+def conversation_image_loader(roots):
+    """Resolve a checkpoint image reference to bytes, across the resume ancestry.
+
+    A reference is ``{"run": <folder name>, "file": <before.png>}``. Only folders
+    in this run's own ancestry may be read, and only plain ``.png`` names, so a
+    checkpoint can never pull an arbitrary file into the model's context.
+    """
+    by_name = {}
+    for folder in roots:
+        by_name.setdefault(folder.name, folder)
+
+    def load(ref):
+        if not isinstance(ref, dict) or not isinstance(ref.get("run"), str) or not isinstance(ref.get("file"), str):
+            raise ValueError(f"invalid checkpoint image reference: {ref!r}")
+        folder = by_name.get(ref["run"])
+        if folder is None:
+            raise ValueError(f"checkpoint references run {ref['run']!r}, outside the resume ancestry")
+        name = ref["file"]
+        if Path(name).name != name or Path(name).suffix.lower() != ".png":
+            raise ValueError(f"invalid checkpoint image filename: {name!r}")
+        path = folder / name
+        if not path.is_file():
+            raise ValueError(f"checkpoint image is missing: {path}")
+        return path.read_bytes()
+
+    return load
 
 
 def resume_sources(source, artifact_root=None):
@@ -141,6 +188,38 @@ def run(args, *, accounting=None):
         raise ValueError('Accounted resume is not enabled until cumulative recovery accounting is integrated and verified')
     if getattr(args, "token_limit_feedback", False) and not feedback_mode:
         raise ValueError("Token-limit feedback requires invalid-action feedback mode")
+    memory_mode = getattr(args, "memory", "stateless")
+    if memory_mode not in {"stateless", "retained"}:
+        raise ValueError("Unknown memory mode")
+    # A named harness selects a condition. ``paradigm3`` is a loop port: it needs the
+    # retained-reasoning channel, so asking for it implies memory=retained rather than
+    # silently running the stateless prompt under a different label.
+    harness_name = getattr(args, "harness", "baseline") or "baseline"
+    from .harness import REGISTRY as _REGISTRY
+    if harness_name not in _REGISTRY:
+        raise ValueError(f"Unknown harness {harness_name!r}; choose from {sorted(_REGISTRY)}")
+    selected_harness = build_harness(
+        harness_name, explicit_action_schema=bool(getattr(args, "explicit_action_schema", False)))
+    resume_source = Path(args.resume_run).resolve() if getattr(args, "resume_run", None) else None
+    resume_is_retained = bool(resume_source and (resume_source / "retained-conversation.json").is_file())
+    if harness_name in {"paradigm3", "paradigm3_evidence"}:
+        if memory_mode != "retained":
+            raise ValueError(f"The {harness_name} harness requires --memory retained")
+        if not getattr(args, "explicit_action_schema", False):
+            raise ValueError(f"The {harness_name} harness requires the explicit action schema")
+        if resume_source and not resume_is_retained:
+            raise ValueError(f"The {harness_name} harness can only resume a run that wrote a "
+                             "retained-conversation.json checkpoint")
+    # The reverse direction is allowed: --memory retained is the pre-existing condition
+    # and stays valid on its own. Naming the harness is the explicit way to ask for it.
+    if memory_mode == "retained" and args.mode != "model":
+        raise ValueError("Retained-reasoning memory is a model-mode condition")
+    if memory_mode == "retained" and not getattr(args, "explicit_action_schema", False):
+        raise ValueError("Retained-reasoning memory requires the explicit action schema")
+    if memory_mode == "retained" and resume_source and not resume_is_retained:
+        raise ValueError("Retained-reasoning memory cannot resume a stateless run")
+    if memory_mode == "retained" and not feedback_mode:
+        raise ValueError("Retained-reasoning memory requires invalid-action feedback mode")
     folder = Path(args.output) / (datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid4().hex[:8])
     folder.mkdir(parents=True)
     write_json(folder / "config.json", vars(args) | {"provider": "openrouter", "base_url": "https://openrouter.ai/api/v1"})
@@ -150,19 +229,30 @@ def run(args, *, accounting=None):
                "input_tokens": 0, "output_tokens": 0, "total_tokens": 0, "estimated_cost_usd": 0}
     if feedback_mode:
         summary.update(decisions_received=0, invalid_actions=0, budget_unit="decision_turns")
+    returned_failure_policy = ReturnedFailurePolicy()
+    transient_retry_policy = TransientRetryPolicy()
     print(f"Run: {folder.resolve()}", flush=True)
     start = None
     source = Path(args.resume_run).resolve() if getattr(args, "resume_run", None) else None
     storage_source = Path(args.resume_storage_from).resolve() if getattr(args, "resume_storage_from", None) else None
     if storage_source and (not source or storage_source not in [p for p, _ in resume_sources(source)]):
         raise ValueError("Storage source must belong to the resumed run's ancestry")
+    storage_actions = None   # executed actions the loaded save already reflects
     if storage_source:
         saved_counts = json.loads((storage_source / ("checkpoint.json" if (storage_source / "checkpoint.json").exists() else "summary.json")).read_text())
         logged = [json.loads(line) for line in (storage_source / "steps.jsonl").read_text().splitlines()]
         logged_count = sum(bool(entry.get("after")) and not entry.get("error") and entry.get("executed", True) is True for entry in logged)
-        logged_decisions = sum(entry.get("decision_recorded", False) for entry in logged)
-        if saved_counts["actions_executed"] != logged_count or (feedback_mode and saved_counts.get("decisions_received") != logged_decisions):
-            raise ValueError("Saved storage is older than the action log; replay is required")
+        saved_actions = saved_counts.get("actions_executed")
+        if not isinstance(saved_actions, int):
+            saved_actions = logged_count
+        if saved_actions > logged_count:
+            raise ValueError("Saved storage is ahead of the action log; refusing to resume")
+        storage_actions = saved_actions
+        if saved_actions != logged_count:
+            # The save (and its checkpoint) is written every 10 decisions, so it
+            # trails the action log by up to 9. Resume from the save and replay
+            # only that tail, rather than refusing or replaying the whole episode.
+            print(f"Save trails the log by {logged_count - saved_actions} action(s); replaying the tail", flush=True)
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=args.headless)
@@ -203,18 +293,30 @@ def run(args, *, accounting=None):
                     if storage_source:
                         setup_console(page, folder, args.width, args.height, saved_game=True)
                     restore_crop = dict(zip(("x", "y", "width", "height"), args.crop))
-                    skipped = {p for p, _ in chain[:[p for p, _ in chain].index(storage_source) + 1]} if storage_source else set()
-                    recorded = [(line, config["settle_ms"], prior in skipped) for prior, config in chain
+                    # Directories before the storage source are already baked into
+                    # that source's loaded save. Inside the storage source itself the
+                    # save reflects only its first `storage_actions` executed actions
+                    # (written every 10 decisions), so replay just the tail after
+                    # them. Never replay the whole episode.
+                    chain_dirs = [p for p, _ in chain]
+                    before = set(chain_dirs[:chain_dirs.index(storage_source)]) if storage_source else set()
+                    seen_in_source = 0
+                    recorded = [(prior, config["settle_ms"], line) for prior, config in chain
                                 for line in (prior / "steps.jsonl").read_text().splitlines()]
-                    for line, settle_ms, skip in recorded:
+                    for prior, settle_ms, line in recorded:
                         entry = json.loads(line)
                         if entry.get("decision_recorded") and (not entry.get("after") or entry.get("execution_uncertain")):
                             raise ValueError("Cannot replay a decision with uncertain execution or missing evidence")
                         if not entry.get("after") or entry.get("error"):
                             continue
+                        executed = entry.get("executed", True) is True
+                        is_storage_source = storage_source is not None and prior == storage_source
+                        skip = prior in before or (is_storage_source and seen_in_source < (storage_actions or 0))
+                        if executed and is_storage_source:
+                            seen_in_source += 1
                         if not skip:
                             page.wait_for_timeout(entry.get("decision_seconds", 0) * 1000)
-                            if entry.get("executed", True):
+                            if executed:
                                 execute(page, Action.model_validate(entry["action"]), restore_crop)
                             page.wait_for_timeout(settle_ms)
                         entry["step"] = len(restored)
@@ -259,6 +361,45 @@ def run(args, *, accounting=None):
                 if args.mode == "model":
                     client = create_client(timeout=getattr(args, "api_timeout", 120))
                 history, memory, last_action_error = [], "", None
+                conversation = None
+                observation_refs = []
+                if memory_mode == "retained":
+                    # Seed from the selected harness. Baseline and paradigm3 produce
+                    # the same system text as the historical direct request path.
+                    initial_ctx = HarnessContext(
+                        png=png, crop=crop, history=(), memory="", condition=args.condition,
+                        action_budget={} if getattr(args, "efficient", False) else None,
+                        last_action_error=None)
+                    retained_instructions = selected_harness.build_messages(initial_ctx)[0]["content"]
+                    ckpt_folder, ckpt_path = retained_checkpoint(source)
+                    if ckpt_path is not None:
+                        # Resume rebuilds the exact conversation; the condition must be
+                        # unchanged or the arm is no longer the one that was recorded.
+                        state = json.loads(ckpt_path.read_text())
+                        if state.get("instructions") != retained_instructions:
+                            raise ValueError("Retained checkpoint system prompt does not match this "
+                                             "run's condition; refusing to mix conditions")
+                        if state.get("image_keep") != getattr(args, "memory_images", None):
+                            raise ValueError("Retained checkpoint image_keep differs from --memory-images")
+                        conversation = RetainedConversation.from_state(
+                            state, conversation_image_loader([p for p, _ in resume_sources(source)]))
+                        observation_refs = [entry.get("image") for entry in state["items"]
+                                            if entry["kind"] == "observation"]
+                        print(f"Resumed retained conversation: {conversation.turns} turns from "
+                              f"{ckpt_folder.name}", flush=True)
+                    else:
+                        conversation = RetainedConversation(
+                            instructions=retained_instructions,
+                            image_keep=getattr(args, "memory_images", None))
+                    write_json(folder / "harness.json", {
+                        "harness": selected_harness.meta(),
+                        "explicit_action_schema": bool(getattr(args, "explicit_action_schema", False))})
+                    write_json(folder / "memory.json", {
+                        "mode": "retained", "harness": harness_name,
+                        "image_keep": getattr(args, "memory_images", None),
+                        "include": ["reasoning.encrypted_content"],
+                        "note": "One running conversation per episode; every reply including encrypted "
+                                "reasoning is resent each turn. Provider support must be verified, not assumed."})
                 if restored:
                     history = [history_entry(entry, entry["step"]) for entry in restored]
                     history = history[-args.history:] if args.history else []
@@ -305,12 +446,36 @@ def run(args, *, accounting=None):
                                 "actions_used": len(restored) + step,
                                 "actions_remaining": args.steps - step,
                             }
-                        messages = request_messages(png, crop, history, memory, args.condition, action_budget, last_action_error,
-                                                    explicit_action_schema=getattr(args, "explicit_action_schema", False))
+                        turn_ctx = HarnessContext(
+                            png=png, crop=crop, history=tuple(history), memory=memory,
+                            condition=args.condition, action_budget=action_budget,
+                            last_action_error=last_action_error, step=len(restored) + step)
+                        messages = selected_harness.build_messages(turn_ctx)
                         # Save exactly the text context; the image is stored as before.png.
-                        write_json(folder / f"{step:04d}-request.json", {
-                            "system": messages[0]["content"], "state": json.loads(messages[1]["content"][0]["text"]),
-                            "image": before})
+                        if conversation is not None:
+                            if hasattr(selected_harness, "prepare_conversation"):
+                                selected_harness.prepare_conversation(conversation)
+                            if harness_name == "baseline":
+                                # Preserve the existing plain retained-memory arm:
+                                # its observation omits the stateless history and note.
+                                observation = retained_observation(
+                                    png, crop, action_budget if args.mode == "model" else None,
+                                    last_action_error)
+                            else:
+                                observation = messages[1]
+                            conversation.enforce_image_limit()
+                            sent = conversation.turn_input(observation)
+                            write_json(folder / f"{step:04d}-request.json", {
+                                "system": conversation.instructions, "state": json.loads(observation["content"][0]["text"]),
+                                "image": before, "memory": "retained",
+                                "retained_turns": conversation.turns,
+                                "retained_history_turns": conversation.observation_count(),
+                                "input_items": len(sent),
+                                "trimmed_screenshots": conversation.trimmed_images})
+                        else:
+                            write_json(folder / f"{step:04d}-request.json", {
+                                "system": messages[0]["content"], "state": json.loads(messages[1]["content"][0]["text"]),
+                                "image": before})
                         if feedback_mode:
                             accounted_options = {}
                             if accounting is not None:
@@ -318,9 +483,19 @@ def run(args, *, accounting=None):
                                     return accounting.request(client, payload, f'{folder.name}:{step + len(restored)}',
                                                               start + args.minutes * 60)
                                 accounted_options['request_operation'] = request_operation
-                            action, record = decide(client, args.model, messages, args.max_output_tokens, args.effort,
-                                                    invalid_action_policy="feedback", token_limit_feedback=getattr(args, "token_limit_feedback", False),
-                                                    provider_only=getattr(args, "provider_only", None), **accounted_options)
+                            if conversation is not None:
+                                action, record = decide_retained(
+                                    client, args.model, conversation, observation, args.max_output_tokens, args.effort,
+                                    token_limit_feedback=getattr(args, "token_limit_feedback", False),
+                                    provider_only=getattr(args, "provider_only", None),
+                                    retry_policy=transient_retry_policy,
+                                    observation_ref={"run": folder.name, "file": before},
+                                    **accounted_options)
+                            else:
+                                action, record = decide(client, args.model, messages, args.max_output_tokens, args.effort,
+                                                        invalid_action_policy="feedback", token_limit_feedback=getattr(args, "token_limit_feedback", False),
+                                                        provider_only=getattr(args, "provider_only", None),
+                                                        retry_policy=transient_retry_policy, **accounted_options)
                             summary["decisions_received"] += 1
                         else:
                             if getattr(args, "provider_only", None):
@@ -328,20 +503,36 @@ def run(args, *, accounting=None):
                                                         provider_only=args.provider_only)
                             else:
                                 action, record = decide(client, args.model, messages, args.max_output_tokens, args.effort)
+                        if action is not None and not record.get("validation_error"):
+                            model_action = action.model_dump()
+                            action = selected_harness.postprocess(action, turn_ctx)
+                            if action.model_dump() != model_action:
+                                record["model_action_before_harness"] = model_action
+                                record["harness_action"] = action.model_dump()
                         returned_failure_plan = None
                         if accounting is not None:
                             returned_failure_plan = accounting.returned_failure_plan(record, args.steps - step - 1,
                                                                                       start + args.minutes * 60)
-                            if returned_failure_plan is not None:
-                                record['returned_failure_disposition'] = returned_failure_plan
-                                record['no_action_reason'] = 'returned_infrastructure_failure'
-                                summary['returned_failure_continuations'] = returned_failure_plan['continuations_used']
+                        elif feedback_mode:
+                            # Unaccounted CLI rollout: apply the same bounded
+                            # continuation so a returned provider overload does
+                            # not terminate a paid run as a false model stop.
+                            returned_failure_plan = returned_failure_policy.returned_failure_plan(
+                                record, args.steps - step - 1, start + args.minutes * 60)
+                        if returned_failure_plan is not None:
+                            record['returned_failure_disposition'] = returned_failure_plan
+                            record['no_action_reason'] = 'returned_infrastructure_failure'
+                            summary['returned_failure_continuations'] = returned_failure_plan['continuations_used']
                         append(folder / "responses.jsonl", {"step": step, **record})
                         for key in ("input_tokens", "output_tokens", "total_tokens"):
                             summary[key] += record["usage"].get(key, 0)
                         reported_cost = record["usage"].get("cost")
                         if reported_cost is None:
-                            summary["estimated_cost_usd"] = None
+                            # A returned infrastructure failure carries no usage;
+                            # it must not void the accumulated cost and trip the
+                            # cost-budget guard before the bounded continuation.
+                            if returned_failure_plan is None:
+                                summary["estimated_cost_usd"] = None
                         elif summary["estimated_cost_usd"] is not None:
                             summary["estimated_cost_usd"] += float(reported_cost)
                         entry["usage"] = record["usage"]
@@ -362,13 +553,18 @@ def run(args, *, accounting=None):
                                 memory = action.memory if args.condition == "notes" else ""
                             print(f"{step + 1}/{args.steps} decisions: {entry['action']['kind']} — {entry['action']['note']}", flush=True)
                             write_json(folder / "progress.json", summary | {"status": "running", "play_seconds": time.monotonic() - start})
+                            if conversation is not None:
+                                write_json(folder / "retained-conversation.json", conversation.to_state())
                             if summary["decisions_received"] % 10 == 0 or terminal:
                                 context.storage_state(path=str(folder / "browser-storage.json"), indexed_db=True)
                                 write_json(folder / "checkpoint.json", checkpoint_counts(summary))
+                                if conversation is not None:
+                                    write_json(folder / "retained-conversation.json", conversation.to_state())
                             if terminal:
                                 if returned_failure_plan is not None:
                                     if returned_failure_plan['continue']:
-                                        accounting.sleep(returned_failure_plan['delay_seconds'])
+                                        (accounting.sleep if accounting is not None else time.sleep)(
+                                            returned_failure_plan['delay_seconds'])
                                         last_action_error = {'executed': False, 'code': 'returned_infrastructure_failure',
                                             'message': 'The provider returned a transient infrastructure failure. No game input was executed. This response consumed one decision; continue from the current screenshot.'}
                                         continue
@@ -487,6 +683,15 @@ def main():
     r.add_argument("--provider-only", help="Opt-in exact OpenRouter provider slug; disable fallbacks and require parameter support")
     r.add_argument("--env-file", default=".env", help="Read OPENROUTER_API_KEY only; existing environment takes precedence")
     r.add_argument("--condition", choices=["history", "notes"], default="notes")
+    r.add_argument("--harness", default="baseline",
+                   help="Harness scaffold name (see lakebench.harness.PRIORITY). 'paradigm3' is a loop port "
+                        "and implies --memory retained. It resumes only from a run that wrote a "
+                        "retained-conversation.json checkpoint.")
+    r.add_argument("--memory", choices=["stateless", "retained"], default="stateless",
+                   help="stateless: rebuild each request from window+note (default). retained: one running "
+                        "conversation per episode, every reply resent including encrypted reasoning")
+    r.add_argument("--memory-images", type=int, default=None, metavar="N",
+                   help="retained memory: keep screenshots on only the newest N observations (default: all)")
     r.add_argument("--efficient", action="store_true", help="Opt-in efficiency prompt and visible used/remaining action budget")
     r.add_argument("--invalid-action-policy", choices=["stop", "feedback"], default="stop",
                    help="Stop on invalid actions (legacy), or consume a decision turn and return generic validation feedback")

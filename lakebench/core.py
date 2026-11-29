@@ -112,11 +112,12 @@ def provider_preferences(provider_only):
 
 
 def decide(client, model, messages, max_output_tokens, effort=None, invalid_action_policy="stop", token_limit_feedback=False,
-           provider_only=None, request_operation=None):
+           provider_only=None, request_operation=None, retry_policy=None):
     if invalid_action_policy not in {"stop", "feedback"}:
         raise ValueError("Unknown invalid-action policy")
     if invalid_action_policy == "feedback":
-        return decide_with_validation_record(client, model, messages, max_output_tokens, effort, token_limit_feedback, provider_only, request_operation)
+        return decide_with_validation_record(client, model, messages, max_output_tokens, effort, token_limit_feedback,
+                                             provider_only, request_operation, retry_policy)
     if request_operation is not None:
         raise ValueError('Accounted requests require returned-decision feedback mode')
     kwargs = {"model": model, "input": messages, "text_format": Action,
@@ -126,7 +127,7 @@ def decide(client, model, messages, max_output_tokens, effort=None, invalid_acti
     preferences = provider_preferences(provider_only)
     if preferences:
         kwargs["extra_body"] = {"provider": preferences}
-    response = client.responses.parse(**kwargs)
+    response = _send(client, kwargs, retry_policy, parse=True)
     usage = response.usage.model_dump() if response.usage else {}
     action = response.output_parsed
     return action, {"response_id": response.id, "status": response.status,
@@ -135,23 +136,51 @@ def decide(client, model, messages, max_output_tokens, effort=None, invalid_acti
                     "usage": usage, "action": action.model_dump() if action else None}
 
 
-def decide_with_validation_record(client, model, messages, max_output_tokens, effort=None, token_limit_feedback=False,
-                                 provider_only=None, request_operation=None):
-    from .retrying import ReturnedResponseError
+def _send(client, kwargs, retry_policy, parse=False, sleep=None):
+    """Send one request, optionally retrying raised transient provider errors.
+
+    ``retry_policy`` is a ``retrying.TransientRetryPolicy``; when it is None the
+    call is made once, preserving legacy behaviour for callers that manage their
+    own retries (e.g. the accounted path inside the spending ledger).
+    """
+    def send():
+        return client.responses.parse(**kwargs) if parse else client.responses.create(**kwargs)
+    if retry_policy is None:
+        return send()
+    return retry_policy.run(send) if sleep is None else retry_policy.run(send, sleep=sleep)
+
+
+def _request_kwargs(model, messages, max_output_tokens, effort, provider_only, include=None):
     kwargs = {"model": model, "input": messages, "max_output_tokens": max_output_tokens, "store": False,
               "text": {"format": {"type": "json_schema", "name": "Action", "strict": True,
                                   "schema": Action.model_json_schema()}}}
     if effort:
         kwargs["reasoning"] = {"effort": effort}
+    if include:
+        kwargs["include"] = list(include)
     preferences = provider_preferences(provider_only)
     if preferences:
         kwargs["extra_body"] = {"provider": preferences}
-    accounting_error = None
-    try:
-        response = request_operation(kwargs) if request_operation is not None else client.responses.create(**kwargs)
-    except ReturnedResponseError as error:
-        response = error.response
-        accounting_error = type(error.__cause__).__name__ if error.__cause__ else 'UnpricedReturnedResponse'
+    return kwargs, preferences
+
+
+def feedback_request_payload(model, messages, max_output_tokens, effort=None, provider_only=None):
+    """Compatibility wrapper: request kwargs only, without the provider preferences.
+
+    ``_request_kwargs`` returns ``(kwargs, preferences)``; protocol and audit code only
+    needs the payload, so keep the historical name available.
+    """
+    kwargs, _ = _request_kwargs(model, messages, max_output_tokens, effort, provider_only)
+    return kwargs
+
+
+def _record_from_response(model, response, preferences, token_limit_feedback=False):
+    """Interpret one Responses API reply into (action, record). Shared by every decide path.
+
+    Returns the record only; the caller decides what to do with a None action. This is
+    where a reply becomes an Action, so all schema, refusal and truncation handling lives
+    here once and stays identical across the stateless and retained-reasoning paths.
+    """
     record = {"response_id": response.id, "status": response.status, "requested_model": model,
               "response_model": getattr(response, "model", None), "action": None,
               "provider_preferences": preferences,
@@ -165,11 +194,6 @@ def decide_with_validation_record(client, model, messages, max_output_tokens, ef
         record["response_error"] = response_error.model_dump() if hasattr(response_error, "model_dump") else response_error
     refusals = [content.refusal for output in response.output or [] if output.type == "message"
                 for content in output.content if content.type == "refusal"]
-    if accounting_error:
-        record.update(no_action_reason='accounting_unresolved', accounting_error_kind=accounting_error)
-        if refusals:
-            record['refusal'] = refusals
-        return None, record
     if refusals:
         record.update(no_action_reason="model_refused", refusal=refusals)
         return None, record
@@ -196,6 +220,72 @@ def decide_with_validation_record(client, model, messages, max_output_tokens, ef
             pass
         return None, record
     record["action"] = action.model_dump()
+    return action, record
+
+
+def decide_with_validation_record(client, model, messages, max_output_tokens, effort=None, token_limit_feedback=False,
+                                 provider_only=None, request_operation=None, retry_policy=None):
+    from .retrying import ReturnedResponseError
+    kwargs, preferences = _request_kwargs(model, messages, max_output_tokens, effort, provider_only)
+    accounting_error = None
+    try:
+        response = request_operation(kwargs) if request_operation is not None else _send(client, kwargs, retry_policy)
+    except ReturnedResponseError as error:
+        response = error.response
+        accounting_error = type(error.__cause__).__name__ if error.__cause__ else 'UnpricedReturnedResponse'
+    if accounting_error:
+        # Retain the reported usage: a priced returned failure still consumed budget,
+        # so the caller must be able to charge for it.
+        record = {"response_id": response.id, "status": response.status, "action": None,
+                  "provider_preferences": preferences,
+                  "usage": response.usage.model_dump() if response.usage else {},
+                  "no_action_reason": 'accounting_unresolved', "accounting_error_kind": accounting_error}
+        refusals = [content.refusal for output in response.output or [] if output.type == "message"
+                    for content in output.content if content.type == "refusal"]
+        if refusals:
+            record['refusal'] = refusals
+        return None, record
+    return _record_from_response(model, response, preferences, token_limit_feedback)
+
+
+def decide_retained(client, model, conversation, observation, max_output_tokens, effort=None,
+                    token_limit_feedback=False, provider_only=None, request_operation=None, retry_policy=None,
+                    observation_ref=None):
+    """One retained-reasoning turn: every prior reply, encrypted reasoning included, is resent.
+
+    ``observation`` is the user message built exactly as in stateless mode. The
+    conversation supplies system text and all committed items; the model's own
+    output items are appended after the turn so the next request carries them.
+    Returns ``(action, record)``. ``record['reasoning_retained']`` records whether
+    the provider actually returned reasoning items, so a route that ignores
+    ``include`` cannot be silently scored as retained.
+    """
+    from .retrying import ReturnedResponseError
+    messages = conversation.turn_input(observation)
+    kwargs, preferences = _request_kwargs(model, messages, max_output_tokens, effort, provider_only,
+                                          include=["reasoning.encrypted_content"])
+    accounting_error = None
+    try:
+        response = request_operation(kwargs) if request_operation is not None else _send(client, kwargs, retry_policy)
+    except ReturnedResponseError as error:
+        response = error.response
+        accounting_error = type(error.__cause__).__name__ if error.__cause__ else 'UnpricedReturnedResponse'
+    if accounting_error:
+        record = {"response_id": response.id, "status": response.status, "action": None,
+                  "provider_preferences": preferences,
+                  "usage": response.usage.model_dump() if response.usage else {},
+                  "no_action_reason": 'accounting_unresolved', "accounting_error_kind": accounting_error}
+        return None, record
+    output_items = [item.model_dump(exclude_none=True) if hasattr(item, "model_dump") else item
+                    for item in (getattr(response, "output", None) or [])]
+    reasoning_items = sum(1 for item in output_items if item.get("type") == "reasoning"
+                          and item.get("encrypted_content"))
+    action, record = _record_from_response(model, response, preferences, token_limit_feedback)
+    record["reasoning_retained"] = reasoning_items
+    record["retained_turn"] = conversation.turns
+    # Commit only a completed turn: a failed or unparsed reply is never carried forward.
+    if action is not None:
+        conversation.commit(observation, output_items, ref=observation_ref)
     return action, record
 
 

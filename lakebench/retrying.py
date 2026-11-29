@@ -118,6 +118,38 @@ def bounded_request(operation, payload, ledger, pool, request_id, maximum_usd, u
         return response
 
 
+class TransientRetryPolicy:
+    """Bounded retry of a *raised* transient provider error (unaccounted path).
+
+    ``bounded_request`` retries inside the spending ledger; this covers the plain
+    CLI rollout, where ``create_client(..., max_retries=0)`` means a single raised
+    500/connection blip would otherwise end a paid episode. It re-issues the same
+    request only; it never executes or repeats a game action, and never retries a
+    refusal, policy stop, or non-transient error.
+    """
+
+    def __init__(self, attempts=4, backoff=(5, 15, 30)):
+        self.attempts = attempts
+        self.backoff = backoff
+        self.retries = 0
+
+    def run(self, operation, *, deadline=None, sleep=time.sleep,
+            monotonic=time.monotonic, wall_clock=time.time):
+        last = self.attempts - 1
+        for attempt in range(self.attempts):
+            try:
+                return operation()
+            except BaseException as error:
+                if (not isinstance(error, Exception) or not retryable(error, wall_clock())
+                        or attempt == last):
+                    raise
+                delay = retry_delay(error, self.backoff[min(attempt, len(self.backoff) - 1)], wall_clock())
+                if deadline is not None and monotonic() + delay >= deadline:
+                    raise TimeoutError('Transient-retry backoff exceeds remaining wall-time budget') from error
+                self.retries += 1
+                sleep(delay)
+
+
 class RequestAccounting:
     def __init__(self, ledger, pool, maximum_usd, *, request_timeout=600, sleep=time.sleep):
         self.ledger = ledger
@@ -125,9 +157,16 @@ class RequestAccounting:
         self.maximum_usd = maximum_usd
         self.request_timeout = request_timeout
         self.sleep = sleep
-        self.returned_failure_streak = 0
-        self.returned_failure_continuations = 0
+        self.policy = ReturnedFailurePolicy()
         self.returned_retry_after = None
+
+    @property
+    def returned_failure_streak(self):
+        return self.policy.returned_failure_streak
+
+    @property
+    def returned_failure_continuations(self):
+        return self.policy.returned_failure_continuations
 
     def metadata(self):
         return {'protocol_sha256': self.ledger.protocol_sha256, 'pool': self.pool,
@@ -155,6 +194,36 @@ class RequestAccounting:
         return response
 
     def returned_failure_plan(self, record, remaining_decisions, deadline, monotonic=time.monotonic):
+        return self.policy.returned_failure_plan(record, remaining_decisions, deadline,
+                                                 monotonic=monotonic, retry_after=self.returned_retry_after)
+
+
+class ReturnedFailurePolicy:
+    """Bounded continuation of a returned transient infrastructure failure.
+
+    A provider can answer HTTP 200 with ``status = "failed"`` and an overloaded
+    ``server_error``/``rate_limit_exceeded`` body instead of raising. That is a
+    transient infrastructure event, not a model decision or a game outcome.
+    This policy lets the caller count the failed turn as one consumed decision,
+    wait a bounded backoff, and re-issue the request, matching the recorded
+    ``returned_failure_continuation`` contract. It is deliberately independent
+    of the spending ledger so the unaccounted CLI rollout path behaves the same
+    as the accounted one.
+
+    Limits: at most 2 consecutive and 20 total continuations, 5 s/15 s backoff,
+    and a Retry-After header raises the wait. Unknown codes, refusals, policy
+    stops and accounting errors never qualify.
+    """
+
+    def __init__(self, max_consecutive=2, max_total=20, backoff=(5, 15)):
+        self.max_consecutive = max_consecutive
+        self.max_total = max_total
+        self.backoff = backoff
+        self.returned_failure_streak = 0
+        self.returned_failure_continuations = 0
+
+    def returned_failure_plan(self, record, remaining_decisions, deadline,
+                              monotonic=time.monotonic, retry_after=None):
         error = record.get('response_error')
         eligible = (record.get('status') == 'failed' and not record.get('refusal')
                     and not record.get('accounting_error_kind') and isinstance(error, dict)
@@ -169,9 +238,9 @@ class RequestAccounting:
                 'continuations_used': self.returned_failure_continuations}
         if remaining_decisions <= 0:
             return plan | {'stop_reason': 'action_budget'}
-        if self.returned_failure_streak > 2 or self.returned_failure_continuations >= 20:
+        if self.returned_failure_streak > self.max_consecutive or self.returned_failure_continuations >= self.max_total:
             return plan | {'stop_reason': 'returned_failure_retry_budget'}
-        delay = max((5, 15)[self.returned_failure_streak - 1], self.returned_retry_after or 0)
+        delay = max(self.backoff[self.returned_failure_streak - 1], retry_after or 0)
         if monotonic() + delay >= deadline:
             return plan | {'stop_reason': 'time_budget', 'required_delay_seconds': delay}
         self.returned_failure_continuations += 1

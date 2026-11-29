@@ -46,6 +46,12 @@ def cmd_rollout(args):
         raise SystemExit('Error: --game is required (see --list)')
     if not os.environ.get('OPENROUTER_API_KEY') and not args.env_file.is_file():
         raise SystemExit(f'Error: no OPENROUTER_API_KEY in environment and {args.env_file} not found')
+    if args.token_budget is None:
+        # A retained conversation is resent in full every turn, so its cumulative
+        # input grows with the square of the episode length: ~80M tokens by 500
+        # decisions, versus ~2M for a stateless run. One default cannot serve both.
+        retained = args.harness in {'paradigm3', 'paradigm3_evidence'} or args.memory == 'retained'
+        args.token_budget = 400_000_000 if retained else 20_000_000
 
     argv = ['run', '--mode', 'model', '--url', game.url,
             '--model', model.model_id, '--provider-only', model.provider_only,
@@ -54,14 +60,23 @@ def cmd_rollout(args):
             '--invalid-action-policy', 'feedback',
             '--explicit-action-schema', '--token-limit-feedback',
             '--history', '12', '--steps', str(args.steps),
+            '--minutes', str(args.minutes), '--token-budget', str(args.token_budget),
             '--max-output-tokens', '16384', '--api-timeout', '600',
             '--width', str(games.VIEWPORT[0]), '--height', str(games.VIEWPORT[1]),
             '--crop', *[str(v) for v in games.CROP],
             '--settle-ms', '750',
             '--setup-console', '--headless', '--setup-target', 'first-scene',
+            '--memory', args.memory,
+            '--harness', args.harness,
             '--output', str(args.output)]
+    if args.memory_images is not None:
+        argv += ['--memory-images', str(args.memory_images)]
     if args.estimated_cost_budget is not None:
         argv += ['--estimated-cost-budget', str(args.estimated_cost_budget)]
+    if getattr(args, 'resume_run', None) is not None:
+        argv += ['--resume-run', str(args.resume_run)]
+    if getattr(args, 'resume_storage_from', None) is not None:
+        argv += ['--resume-storage-from', str(args.resume_storage_from)]
     print(f'rollout: {model.key} ({model.model_id} via {model.provider_only}) on {game.title}')
     if not game.launch:
         print('No automated launch sequence is registered for this game; '
@@ -148,10 +163,31 @@ def build_parser():
     r = sub.add_parser('rollout', help='play a game with a model and record the trajectory')
     _add_common(r)
     r.add_argument('--steps', type=int, default=1000, help='action budget (default 1000)')
+    r.add_argument('--minutes', type=float, default=20000,
+                   help='wall-clock play limit; a finite compatibility guard, not an ETA '
+                        '(default 20000, matching the C2 protocol)')
+    r.add_argument('--token-budget', type=int, default=None,
+                   help='stop after this many cumulative tokens. Defaults are per-condition: '
+                        '20000000 for stateless, 400000000 for retained (which resends the whole '
+                        'growing conversation each turn, so cumulative input is far larger)')
+    r.add_argument('--resume-run', type=Path, default=None,
+                   help='continue a prior run. Stateless runs replay their recorded actions; a '
+                        'retained run rebuilds its exact conversation from retained-conversation.json.')
+    r.add_argument('--resume-storage-from', type=Path, default=None,
+                   help='load an ancestor run episode\'s saved browser storage before replay')
     r.add_argument('--estimated-cost-budget', type=float,
                    help='stop when reported spend reaches this many USD')
     r.add_argument('--provider-only', help='override the pinned provider route')
     r.add_argument('--allow-provider-override', action='store_true')
+    r.add_argument('--harness', default='baseline',
+                   help='harness scaffold name (see lakebench.harness.PRIORITY). '
+                        "'paradigm3' and 'paradigm3_evidence' require --memory retained.")
+    r.add_argument('--memory', choices=['stateless', 'retained'], default='stateless',
+                   help='stateless (default) rebuilds each request from the window+note; '
+                        'retained keeps one running conversation per episode and resends every reply '
+                        '(encrypted reasoning included). Opt-in A/B condition.')
+    r.add_argument('--memory-images', type=int, default=None, metavar='N',
+                   help='retained memory: keep screenshots on only the newest N observations')
     r.add_argument('--output', type=Path, default=Path('runs'))
     r.set_defaults(func=cmd_rollout)
 

@@ -1,6 +1,11 @@
 > **Superseded (2026-11-09).** The 0-of-12 figures below are stale: they counted
 > only the 12 milestones that had a text signal at the time. All 15 are now
 > supported. Current numbers: `four-model-outcome-2026-11-09.md`.
+>
+> **Harness comparison invalidated (2026-11-29).** The runner did not dispatch
+> named harness `build_messages()` or `postprocess()` for the four non-baseline
+> cells. Their raw trajectories and judge files remain for audit, but their
+> harness-attributed results are excluded from comparisons.
 
 # Outcome-judge results — The Lake, P0+ harnesses (2026-11-08)
 
@@ -13,13 +18,13 @@ Deterministic outcome judge (`lakebench/outcome_judge.py`, spec
 | Harness | Milestones reached | Supported |
 | --- | ---: | ---: |
 | baseline | **0 of 15** | 15 |
-| cpk_tiered | **0 of 15** | 15 |
-| escapeagent | **0 of 15** | 15 |
-| mage_tree | **0 of 15** | 15 |
-| stacked | **0 of 15** | 15 |
+| cpk_tiered | Invalid harness attribution | — |
+| escapeagent | Invalid harness attribution | — |
+| mage_tree | Invalid harness attribution | — |
+| stacked | Invalid harness attribution | — |
 
-All five harnesses: **no milestone reached**. This agrees with the four-model post,
-which reported **Qwen 0 of 15** on The Lake.
+The baseline reached no milestone. The four named-harness runs cannot establish
+the performance of their selected harnesses.
 
 ## What "supported" means here
 

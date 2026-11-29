@@ -18,7 +18,9 @@ The four-model outcome table (same layout as the published post) is in
 Earlier outcome numbers for these runs are **superseded** and not carried forward;
 see the note at the top of `four-model-outcome-2026-11-09.md`.
 
-Reference positives and the five P0+ Qwen Lake cells (all 0 of 15):
+Reference positives and the Qwen baseline Lake cell are reported below. Four
+other P0+ cells are invalid as harness comparisons because the runner did not
+dispatch their named harnesses.
 
 | Run | Milestones reached | Supported |
 | --- | ---: | ---: |
@@ -84,7 +86,7 @@ state actually appears, and the label rules use the text the game really prints
 
 | Check | Result |
 | --- | --- |
-| The Lake, 5 P0+ Qwen harness cells (5,000 frames) | **0 of 15** each — matches the published Qwen 0/15 |
+| The Lake, P0+ Qwen baseline cell | **0 of 15**; four named-harness cells excluded from comparisons |
 | Arles visuals vs 6 same-game held-out runs (3,758 frames) | 0 false fires on all 6 detectors |
 | `ending` vs 3,718 held-out frames | 0 false fires |
 
