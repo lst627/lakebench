@@ -8,7 +8,7 @@
 #SBATCH --signal=B:TERM@120
 set -euo pipefail
 umask 077
-project=$LAKEBENCH_PROJECT_DIR
+project=${LAKEBENCH_PROJECT_DIR:?Set LAKEBENCH_PROJECT_DIR}
 campaign=$project/runs/diagnostic-32-v1-20261018
 snapshot=$project/validation/diagnostic32-20261018-r2
 mode=${1:-run}

@@ -68,7 +68,9 @@ every game.
 python -m unittest discover -s tests -v
 ```
 
-The `validation/` tree contains frozen historical snapshots; do not use it as
+The `validation/` tree contains historical snapshots sanitized for publication;
+host names, account names, and local paths have been generalized, and the source
+manifest hashes identify the sanitized files. Do not use it as
 the current implementation or combine its tests with the active test suite.
 Passing fixture/schema tests is not proof of live provider compatibility,
 game-ending detection, or benchmark validity.

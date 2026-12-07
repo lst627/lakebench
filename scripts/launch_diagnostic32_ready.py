@@ -9,8 +9,9 @@ import sys
 from playwright.sync_api import Page
 
 
-campaign = Path('$LAKEBENCH_PROJECT_DIR/runs/diagnostic-32-v1-20261018')
-source = Path('$LAKEBENCH_PROJECT_DIR/validation/diagnostic32-20261018-r2')
+project = Path(os.environ['LAKEBENCH_PROJECT_DIR'])
+campaign = project / 'runs/diagnostic-32-v1-20261018'
+source = project / 'validation/diagnostic32-20261018-r2'
 amendment = json.loads((campaign / 'setup-readiness-amendment.json').read_text())
 if (amendment['base_protocol_sha256'] != hashlib.sha256((campaign / 'protocol.json').read_bytes()).hexdigest()
         or amendment['overlay_sha256'] != hashlib.sha256(Path(__file__).read_bytes()).hexdigest()

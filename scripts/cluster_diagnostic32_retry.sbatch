@@ -7,7 +7,7 @@
 #SBATCH --time=12:00:00
 set -euo pipefail
 umask 077
-project=$LAKEBENCH_PROJECT_DIR
+project=${LAKEBENCH_PROJECT_DIR:?Set LAKEBENCH_PROJECT_DIR}
 campaign=$project/runs/diagnostic-32-v1-20261018
 source=$project/validation/diagnostic32-20261018-r2
 if [[ ${SLURM_RESTART_COUNT:-0} -gt 0 ]]; then

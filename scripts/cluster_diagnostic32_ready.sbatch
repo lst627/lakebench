@@ -7,7 +7,7 @@
 #SBATCH --time=12:00:00
 set -euo pipefail
 umask 077
-project=$LAKEBENCH_PROJECT_DIR
+project=${LAKEBENCH_PROJECT_DIR:?Set LAKEBENCH_PROJECT_DIR}
 campaign=$project/runs/diagnostic-32-v1-20261018
 snapshot=$project/validation/diagnostic32-20261018-r2
 [[ ${SLURM_RESTART_COUNT:-0} -eq 0 ]] || exit 75
@@ -24,5 +24,6 @@ if (( SLURM_ARRAY_TASK_ID < 4 )); then
 fi
 apptainer exec --cleanenv --contain --bind "$project:$project" --bind "$scratch:/tmp" --pwd "$snapshot" \
     --env PYTHONPATH="/tmp/python:$project/.runtime/diagnostic-pillow-10.4.0" --env PLAYWRIGHT_BROWSERS_PATH=/ms-playwright \
-    --env LAKEBENCH_SLURM_JOB_ID="$SLURM_JOB_ID" "$project/.runtime/playwright-1.63.0-noble.sif" \
+    --env LAKEBENCH_SLURM_JOB_ID="$SLURM_JOB_ID" --env LAKEBENCH_PROJECT_DIR="$project" \
+    "$project/.runtime/playwright-1.63.0-noble.sif" \
     python3 -B -u "$campaign/launch_diagnostic32_ready.py" "${arguments[@]}"

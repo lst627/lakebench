@@ -413,5 +413,6 @@
       "path": ".agents/skills/lakebench-reference-discipline/references/oct-12-lessons.md",
       "sha256": "47621779aecd6e69f74f38fbd0919a419e9fb7425f117c7fdf1b180cac925359"
     }
-  ]
+  ],
+  "sanitized_for_publication": true
 }

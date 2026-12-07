@@ -3,6 +3,9 @@
 The cluster holds the browser, API requests, logs, and checkpoints. A submitted
 Slurm job does not require the initiating SSH connection or laptop to stay online.
 Use compute nodes, not the shared login node, for browser workloads.
+Set `LAKEBENCH_PROJECT_DIR` to the project directory before submitting the
+older diagnostic batch scripts. The retry-wave script also accepts
+`LAKEBENCH_CAMPAIGN_DIR` for its campaign directory.
 
 ## Bootstrap and preflight
 

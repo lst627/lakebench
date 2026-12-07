@@ -8,5 +8,5 @@
 set -euo pipefail
 umask 077
 [[ ${SLURM_RESTART_COUNT:-0} -eq 0 ]] || exit 75
-campaign=$LAKEBENCH_PROJECT_DIR/runs/diagnostic-32-v1-20261018
+campaign=${LAKEBENCH_CAMPAIGN_DIR:?Set LAKEBENCH_CAMPAIGN_DIR}
 python3 "$campaign/diagnostic32_retry_wave.py" "$campaign" "$campaign/seven-slot-retry-20261019.json"
