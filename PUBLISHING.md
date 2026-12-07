@@ -1,7 +1,8 @@
 # Publication checklist
 
-Do not push or publish until the owner supplies the GitHub repository and approves
-publication. No game executable, SWF, paid asset, credential, private SSH skill,
+For a new release or visibility change, obtain owner approval before publication.
+This checklist does not supersede an existing public repository. No game
+executable, SWF, paid asset, credential, private SSH skill,
 browser profile, or raw browser storage belongs in the source release.
 
 ## Include

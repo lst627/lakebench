@@ -19,16 +19,22 @@ dimensions**. There is no combined outcome-plus-process score.
 - **LLM/human -> rules:** a reviewer supplies labels; Python checks their
   structure/evidence references and calculates the reported result.
 
-**Recommended target: rule-based outcomes, LLM-based process ratings.** The
-first two measures can be rule-based if we implement validated per-game ending
-and milestone detectors. The six process ratings remain contextual LLM/human
-judgments followed by deterministic aggregation.
+**Current design: rule-based outcome measures and LLM/human process ratings.**
+The outcome judge applies validated per-game milestone detectors where
+available; the six process ratings remain contextual judgments followed by
+deterministic aggregation.
 
-**Current implementation gap:** those outcome detectors are not implemented.
-The code currently calculates numbers from supplied provisional annotations;
-it does not automatically recognize an ending or solved puzzle from pixels.
-This document distinguishes that existing code from the rule-based target,
-rather than calling manually supplied labels an automatic oracle.
+**Current implementation:** the outcome detectors are implemented for all five
+games. `lakebench/outcome_judge.py` decides each milestone from the game's own
+printed labels (OCR) and, for visual state changes, validated pixel regions over
+hash-verified after-frames; per-game specs are
+`rubrics/core-five-v1-draft/outcome-judge-<game>.json` and `MILESTONES.md` lists
+every milestone's detector status. Coverage today: The Lake 15 of 15 and Arles 14
+of 16 scored (two Arles milestones print text that is not unique to the object and
+are reported `unsupported`, never zero); the Mill, Theatre and Seasons detectors
+are partly `not built` and report `unsupported` rather than zero. This document
+still distinguishes rule-based detection from provisional reviewer annotation for
+the milestones that have no detector.
 
 ## Current dimensions and code locations
 
@@ -38,8 +44,8 @@ in six separate Python classifiers.
 
 | Dimension name / ID | Meaning | Calculation method: rule or LLM? | Current definition and code location |
 | --- | --- | --- | --- |
-| **Game completion** (`completion.verified`) | Did the player reach the accepted whole-game ending, rather than merely claim success or finish a chapter? | **Rule-based target; detector pending.** A validated ending-state predicate or visual detector should produce `true` / `false` / `null`. Today, provisional LLM/human annotation supplies that label; Python only validates it and positive evidence. | [Game-specific ending criteria](#game-specific-outcome-criteria); existing aggregation/validation: [`compute_metrics()`](lakebench/metrics.py#L70), [`verify_evidence()`](lakebench/metrics.py#L46). Automatic detector: **not implemented**. |
-| **Milestone progress** (`progress_at_review`) | Which required game achievements have been obtained at least once? | **Rule-based target; detectors pending.** Validated predicates should mark achievements once, then rules calculate progress bounds. Today, supplied annotations mark `achieved` / `not_achieved` / `unknown`. See [outcome calculation](#outcome-calculation). | [Game-specific milestone lists](#game-specific-outcome-criteria); existing arithmetic: [`compute_metrics()`](lakebench/metrics.py#L70). Automatic detectors: **not implemented**. [`OutcomeSuggestion`](lakebench/judge_contract.py#L66) is only a development proposal, not rule-based credit. |
+| **Game completion** (`completion.verified`) | Did the player reach the accepted whole-game ending, rather than merely claim success or finish a chapter? | **Rule-based where implemented.** The whole-game ending detector currently covers The Lake; other game endings remain unscored by an ending detector. | [Game-specific ending criteria](#game-specific-outcome-criteria); implementation in `lakebench/outcome_judge.py` and the Lake detector spec. |
+| **Milestone progress** (`progress_at_review`) | Which required game achievements have been obtained at least once? | **Rule-based where supported.** The outcome judge reports `unsupported` for milestones without a validated detector; unsupported is not zero. | [Game-specific milestone lists](#game-specific-outcome-criteria); `lakebench/outcome_judge.py` and specs under `rubrics/core-five-v1-draft/`. |
 | **Interface control** (`interface_control`) | Does the player use the appropriate visible target, input mode and selected item, and respond to the resulting UI feedback? A correctly delivered wrong puzzle hypothesis is not necessarily a UI error. | **LLM rating, then rule aggregation.** Rate each reviewable manipulation opportunity 0–4; apply the shared process calculation. | [Meaning, opportunities, anchors and exclusions](rubrics/core-five-v1-draft/process.json#L19); shared [`ProcessEvent`](lakebench/judge_contract.py#L52) and [`report()`](lakebench/judge.py#L73). |
 | **State tracking** (`state_tracking`) | Do later actions respect previously observed acquisitions, consumption, clues and changes in game state? | **LLM rating, then rule aggregation.** Rate evidence-supported state-dependent opportunities 0–4. Earlier state evidence must be available; otherwise use `unobservable`. | [Definition and anchors](rubrics/core-five-v1-draft/process.json#L33); [`ProcessEvent`](lakebench/judge_contract.py#L52), [`report()`](lakebench/judge.py#L73). |
 | **Clue integration / observable insight** (`clue_integration`) | Do actions apply or combine visible clues into an appropriate test or solution? This does not measure private reasoning or prove originality. | **LLM rating, then rule aggregation.** Rate visible clue -> action -> consequence opportunities 0–4. A correct answer without evidence of clue use does not prove insight. | [Definition and anchors](rubrics/core-five-v1-draft/process.json#L47); [`ProcessEvent`](lakebench/judge_contract.py#L52), [`report()`](lakebench/judge.py#L73). |
@@ -60,15 +66,18 @@ do not silently fall back to an LLM while labeling the outcome rule-based.
 Existing screenshot-only traces may lack evidence required by a new state
 oracle; adding a detector does not retroactively create missing observations.
 
-These are implementation requirements. They are now **partly implemented**:
-`lakebench/outcome_detectors.py` provides the rule-based layer, and a validated
-whole-game ending detector exists for *Cube Escape: The Lake*
+These are implementation requirements, and the detector layer is now built.
+`lakebench/outcome_judge.py` decides each milestone deterministically over
+hash-verified after-frames; `lakebench/outcome_detectors.py` supplies the
+rule-based pixel predicates, and a validated whole-game ending detector exists
+for *Cube Escape: The Lake*
 (`rubrics/core-five-v1-draft/outcome-detector-the-lake.json`; validation in
-`reports/outcome-detector-the-lake-ending-2026-10-27.json`). It separates the
-accepted reference ending from 2,143 negative and look-alike frames, including
-the dark intro title card that a whole-frame feature falsely accepted. Milestone
-detectors for the remaining games and endings are **not** implemented yet, so
-most outcome labels still depend on reviewer annotation.
+`reports/outcome-detector-the-lake-ending-2026-10-27.json`). The ending detector
+separates the accepted reference ending from 2,143 negative and look-alike frames,
+including the dark intro title card that a whole-frame feature falsely accepted.
+Detectors for milestones whose signal is a plain printed label use OCR, and a
+few milestones with non-unique printed text remain `unsupported`. Milestones
+still lacking a detector report `unsupported`, not zero.
 
 The current game files assign **weight 1 to each milestone**. Python normalizes
 within each game; collecting the same achievement repeatedly cannot earn more
@@ -216,9 +225,7 @@ Process evidence may cite supplied earlier clues outside the scored event's acti
 span; it may not cite frames after that event ends. Scored anchors and individually
 classified inputs remain constrained to the core, preventing duplicate credit.
 
-The present applications remain provisional, and full-trajectory process review
-is unfinished. See [HANDOFF.md](HANDOFF.md) for execution status, not for another
-set of rubric definitions. The [detailed design notes](reports/core-evaluation-rubrics-v1-draft.md)
+The present applications remain provisional. The [detailed design notes](reports/core-evaluation-rubrics-v1-draft.md)
 elaborate this same version; the [judge plan](reports/llm-judge-plan-v1.md)
 describes implementation and rollout. Neither adds another scoring rubric.
 

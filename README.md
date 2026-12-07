@@ -2,19 +2,16 @@
 
 **A screenshot-based benchmark for agents solving Rusty Lake escape-room games.**
 
-[Main results](#main-results) · [Quickstart](#quickstart) · [Rubrics](RUBRICS.md) · [Development status](HANDOFF.md)
+[Main results](#main-results) · [Quickstart](#quickstart) · [Rubrics](RUBRICS.md)
 
-> **Research prototype.** Reference routes are complete for the core games, and
-> the six-skill process pipeline runs end to end. Outcome detectors exist for one
-> ending so far, and milestone labels are still reviewer annotations. There is no
-> finalized leaderboard.
+> **Research prototype.** Five games are registered. Rollouts record trajectories;
+> outcome judging is deterministic, process judging uses an LLM, and diagnosis
+> summarizes the six-skill profile. Reported results are provisional.
 
 ## Main results
 
-Four models, two games, one attempt each, at a 1,000-action ceiling with identical
-prompt and screenshots. Milestones confirmed by the deterministic outcome judge
-(`lakebench/outcome_judge.py`, rule-based, over hash-verified frames)—**no model
-completed either game**:
+Four basic-player models each attempted The Lake and Arles once, at a
+1,000-decision ceiling. The per-milestone outcome judge reported:
 
 | Model | The Lake (15) | Arles (16) |
 | --- | ---: | ---: |
@@ -23,16 +20,54 @@ completed either game**:
 | GPT-6 Astra | **7** | 2 |
 | Claude Opus 5.5 | **8** | 2 |
 
-All 15 Lake milestones have a detector; two Arles milestones print text that is not
-unique to the object and are reported unsupported, so the Arles ceiling is 14.
-Outcome counts alone hide *why* a run failed: Astra and Opus both reached the middle
-of The Lake, but Astra stalled on planning while Opus stopped at 718/1,000 before a
-safe whose code is in another game. Six 0–4 process scores are per game; see the
-[reports index](reports/README.md).
+All 15 Lake milestones and 14 of 16 Arles milestones are scored; two Arles
+milestones are unsupported because their printed text is not unique. The later
+retained-conversation GPT-6 Astra run and four-game comparison are summarized below.
 
 **Caveats.** One run per model and game—what is achievable, not how often. Process
 scores come from the LLM judge and are provisional; outcome counts are
 deterministic but not independently adjudicated, and this is not a leaderboard.
+
+### Paradigm 3: retained conversation
+
+GPT-6 Astra with the `paradigm3` retained-conversation harness completed The Lake
+in 214 decisions: **15/15 supported milestones**, with the ending verified at
+decision 212. Its six process dimensions received full coverage (27/27 packets);
+ratings ranged from 75/100 (error recovery, one opportunity) to 100/100 (interface
+control and state tracking). The stateless baseline reached 7/15 in 1,000
+decisions. This is one run per condition, and the process scores are provisional.
+
+The comparison against stateless Astra is below. Scores use each game's
+supported milestones; denominators differ, so do not compare fractions across
+games. The Lake result is from the separate 500-decision Paradigm 3 run, while its
+stateless baseline is the 1,000-decision basic-player run above. The Mill value
+includes the corrected score. Theatre's retained result is disputed because the
+ending detector matched a settings menu, and The Mill episode has a suspected
+restore desynchronization.
+
+| Game | Paradigm 3 retained | Stateless baseline |
+| --- | ---: | ---: |
+| The Lake | 15/15 (214 decisions; ending verified at 212) | 7/15 (1,000) |
+| Arles | 5/14 (500 decisions) | 2/14 (500) |
+| The Mill | 5/15 (493) | 0/15 (479) |
+| Theatre | 3/8 (362, disputed) | 2/8 (362) |
+| Seasons | 3/7 (500) | 2/7 (500) |
+
+Only the retained-conversation runs were process-judged. Their six dimension
+means (0–4, event-weighted) were:
+
+| Dimension | Arles | The Mill | Theatre | Seasons |
+| --- | ---: | ---: | ---: | ---: |
+| Interface control | 3.55 | 3.74 | 3.45 | 3.89 |
+| State tracking | 3.47 | 3.58 | 3.29 | 3.84 |
+| Clue integration | 2.93 | 3.24 | 2.48 | 3.76 |
+| Exploration planning | 3.26 | 3.47 | 3.20 | 3.74 |
+| Error recovery | 3.11 | 3.04 | 2.71 | 3.30 |
+| Verification and stopping | 3.31 | 3.42 | 3.06 | 3.64 |
+
+These are descriptive single-run results, not evidence of a repeatable causal
+effect. Process means describe judged opportunities, not whole-game competence.
+The [reports index](reports/README.md) links the reports available in this checkout.
 
 ## The benchmark
 
@@ -42,20 +77,22 @@ actual ending—not merely declare success:
 
 | Component | Current scope |
 | --- | --- |
-| **Games** | The Lake · Arles are registered; The Mill · Theatre · Seasons have reviewed references but are unregistered |
+| **Games** | The Lake · Arles · The Mill · Theatre · Seasons |
 | **Observations** | Cropped screenshots plus declared history/notes; no DOM, walkthroughs, or game state |
 | **Actions** | Click, drag, allowed keys, and wait; terminal declarations recorded apart |
 | **Evidence** | Recorded actions, before/after frames, config, provenance, usage records |
 
 ## Evaluation
 
-Two things are scored separately. **Outcomes** (completion and milestones) come
-from a deterministic outcome judge (`lakebench/outcome_judge.py`, specs
-`outcome-judge-<game>.json`) over hash-verified frames. **Process** rates six
-behavioral dimensions 0–4 per reviewable opportunity; an LLM judges and code
-aggregates. See **[RUBRICS.md](RUBRICS.md)** and **[MILESTONES.md](MILESTONES.md)**
-for formulas and per-milestone detectors. AUC, action counts, cost, and coverage
-are diagnostics, not extra rubric dimensions.
+Outcomes and process are separate. `lakebench.outcome_judge` deterministically
+scores per-game milestones from hash-verified frames. `lakebench.cli grade RUN
+--judge` runs the paid LLM process judge and records its verdicts; `lakebench.cli
+diagnose RUN` reads those verdicts and summarizes six behavioral dimensions
+(0–4 per reviewable opportunity). `grade RUN` also runs the registered whole-game
+ending detector for The Lake; it does not currently provide an ending detector for
+the other games. These commands do not produce a combined score. See
+**[RUBRICS.md](RUBRICS.md)** and **[MILESTONES.md](MILESTONES.md)** for definitions
+and detector coverage.
 
 ## Quickstart
 
@@ -65,6 +102,7 @@ Requires Python 3.11+. From the repository root:
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+pip install rapidocr_onnxruntime  # required by the outcome judge
 PLAYWRIGHT_BROWSERS_PATH="$PWD/.browsers" python -m playwright install chromium
 ```
 
@@ -73,24 +111,26 @@ Put your key in `.env` (`OPENROUTER_API_KEY=sk-or-v1-...`), then:
 ```bash
 python -m lakebench.cli list
 python -m lakebench.cli rollout --model astra --game arles --steps 1000
+python -m lakebench.outcome_judge --game arles --run runs/<run-id> --output outcome.json
 python -m lakebench.cli grade runs/<run-id> --judge
 python -m lakebench.cli diagnose runs/<run-id>
-python -m lakebench run --mode probe   # manual launch + crop check, no API calls
 ```
 
-`--model` and `--game` are the keys from `list`. Models are pinned to their
-evaluated provider route; override with `--provider-only` only for a new route.
-Rollout runs headless and stops at the first scene before any model call. Add a
-model or game with one entry in `lakebench/models.py` or `games.py`. An API key
-authorizes your own spend; the tool records OpenRouter's reported cost and stops
-at `--estimated-cost-budget`.
+`--model` and `--game` are keys from `list`. The registries pin the provider route,
+viewport, crop, and game launch sequence. Rollout runs headless and applies the
+registered launch steps before the model acts. The first-scene visual gate currently
+checks Arles and The Mill; inspect the setup screenshot for the other games. The
+outcome command scans every recorded decision by default. `grade --judge` makes paid
+judge calls; outcome judging and diagnosis do not. Cost controls used during
+development are configured locally and are not part of the benchmark protocol.
+For checkpoint experiments, see the [diagnosis protocol](reports/diagnostic32-protocol-2026-10-18.md);
+that experiment is separate from full-game runs.
 
 ## Documentation
 
 - **[Rubrics](RUBRICS.md):** what is scored, per-dimension anchors, scoring formula.
 - **[Usage](docs/USAGE.md):** setup, action schema, artifacts, recovery, scoring.
-- **[Status](HANDOFF.md):** what is complete, provisional, or blocked.
-- **[Reports](reports/README.md):** development evidence; not a final ranking.
+- **[Reports](reports/README.md):** scored results and supporting evidence; not a final ranking.
 - **[Models and games](lakebench/models.py):** the pinned registry; games in [games.py](lakebench/games.py).
 
 ## Related work

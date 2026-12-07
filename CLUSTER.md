@@ -33,17 +33,24 @@ key in command arguments, or include it in a publication artifact.
 sbatch --partition=YOUR_PARTITION --account=YOUR_ACCOUNT --qos=YOUR_QOS \
   --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=8G --time=08:00:00 --requeue \
   --job-name=lakebench-trial --output=logs/trial-%j.log \
-  scripts/cluster_trial.sh PROJECT_DIRECTORY UNIQUE_TRIAL_ID MODEL_ID GAME_URL low
+  scripts/cluster_trial.sh PROJECT_DIRECTORY UNIQUE_TRIAL_ID MODEL_KEY GAME_KEY STEPS
 ```
 
-The current batch launcher permits only DeepSeek/Qwen, to enforce the user's
-non-GPT test policy. It runs the original prompt condition, not `--efficient`.
-Its optional seventh argument selects `stop` (default) or `feedback`; v2 trials
-use `feedback` and a 1,000-decision budget as defined in `PROTOCOL_V2.md`.
-Use `default` instead of `low` when a model does not advertise reasoning-effort
-control, and label that difference in reports. Each trial has a 1,000-action
-maximum and an $8 returned-usage stopping threshold; one in-flight request may
-overshoot, and missing cost stops further requests. This is not an account cap.
+`cluster_trial.sh` is the generalized model launcher. It accepts any registered
+model key (`deepseek`, `qwen`, `astra`, `opus`) or a registered model id, and
+any registered game key (`the-lake`, `arles`, `the-mill`, `theatre`, `seasons`)
+or its URL, and dispatches the unified CLI one-liner (`python -m
+lakebench.cli rollout`) inside the pinned container. The game registry owns the
+URL, viewport, crop and launch sequence; the model registry owns the pinned
+provider route; the launcher only wires the container, the dependency archive
+and local runtime configuration. Every model therefore gets the same contract: notes +
+`--efficient` + explicit action schema + token-limit feedback, 12-turn history,
+600 s request timeout, and the registry crop `240 229 800 480`.
+
+`STEPS` defaults to 1000. Local cost controls are configured outside the shared
+repository; this guide does not prescribe a threshold or account cap. An
+optional following argument sets a launch cooldown in seconds, and a later
+argument can override the source snapshot that holds `lakebench/cli.py`.
 
 ### Launch gate
 
@@ -84,7 +91,7 @@ action counts, checkpoint metadata, and screenshot evidence even when Slurm says
 `COMPLETED`. Keep interrupted and blocked runs in the results, not just successes.
 
 Stagger Newgrounds page loads; simultaneous starts from a shared cluster address
-can trigger HTTP 429 responses. The launcher accepts an optional sixth argument
-of 0–600 seconds for a startup cooldown. Preserve rate-limited launches, wait
+can trigger HTTP 429 responses. The launcher accepts an optional cooldown
+argument for startup staggering. Preserve rate-limited launches, wait
 before retrying, and do not bypass verification or change network identity to
 evade limits. A healthy title screen still needs to be checked before `ready`.

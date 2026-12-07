@@ -1,4 +1,8 @@
-# Feedback protocol v2: decision-budgeted trials
+# Feedback protocol v2: decision-budgeted trials (historical)
+
+> Historical experiment protocol. Current rollouts use the registered settings
+> described in [README.md](README.md); do not treat this document as current
+> launch instructions.
 
 The strict v1 pilots remain preserved. DeepSeek's Arles pilot stopped after one
 executed action because a subsequent click had null coordinates. Qwen's Lake

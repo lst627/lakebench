@@ -89,8 +89,7 @@ separately from the owner's full-length-only comparison.
 ## Reproduction and next work
 
 The [Lake selection manifest](../experiments/lake-c2-comparison-v1.json) is a
-selection-time snapshot. Current runtime identities and private paths are in
-[HANDOFF.md](../HANDOFF.md). The [aggregate audit](lake-c2-judging-2026-10-16.json)
+selection-time snapshot. The [aggregate audit](lake-c2-judging-2026-10-16.json)
 contains counts/accounting only, not raw images, requests, reasoning or secrets.
 
 Next: validate outcome evidence and review process-label quality/opportunity

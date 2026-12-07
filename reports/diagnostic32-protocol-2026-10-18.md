@@ -110,5 +110,3 @@ this repairs incomplete author-page loading without changing player observations
 prompts, action semantics, local limits, detector thresholds or existing costs.
 Its code hash and scope are recorded in the private campaign amendment. Successful
 setup still must pass all original asset and checkpoint checks.
-
-See `HANDOFF.md` for the separately verified live launch status and job IDs.

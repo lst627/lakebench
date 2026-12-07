@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "lakebench-outcome-judge-theatre",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "game": "theatre",
   "rubric_id": "lakebench-core-theatre",
   "rubric_version": "0.1.0-draft",
@@ -16,10 +16,8 @@
     },
     {
       "id": "piano_key",
-      "kind": "label",
-      "match": [
-        "key"
-      ]
+      "kind": "not_supported",
+      "reason": "the piano reward label prints at the very top edge and is clipped (unreadable to OCR); no usable signal"
     },
     {
       "id": "sliding_rewards",
@@ -42,8 +40,11 @@
       "id": "signs_reward",
       "kind": "label",
       "match": [
-        "sign"
-      ]
+        "harvey",
+        "wallbanger"
+      ],
+      "after_step": 270,
+      "note": "the Signs act reward is the Harvey Wallbanger recipe (game prints \"harvey wallbanger\"); after_step avoids the recipe text seen earlier"
     },
     {
       "id": "wallbanger",
@@ -110,10 +111,8 @@
     },
     {
       "id": "black_cube",
-      "kind": "label",
-      "match": [
-        "cube"
-      ]
+      "kind": "not_supported",
+      "reason": "the game prints the same 'cube' label for the white and black cube; no signal distinguishes the second cube"
     },
     {
       "id": "black_frame_used",
@@ -128,9 +127,13 @@
     {
       "id": "ending",
       "kind": "full",
+      "max_mean_luma": 100,
       "match": [
-        "rusty lake"
-      ]
+        "discover",
+        "premium",
+        "newsletter"
+      ],
+      "note": "The post-ascent end card invites players to discover Rusty Lake's premium game and subscribe to the newsletter. These words are absent from the settings menu, which also shows the Rusty Lake Hotel logo."
     }
   ]
 }

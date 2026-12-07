@@ -53,19 +53,21 @@ deterministically over hash-verified after-frames. End-to-end validation so far:
 | The Lake | P0+ Qwen x5 (Cluster, 2026-11-08) | **0 of 15** for all five harnesses (15 of 15 supported) |
 | The Lake | full reference lineage (4 segments) | **15 of 15** supported and achieved; all 3 visual detectors fire at the milestone frames |
 | Arles | full reference | **14 of 14** supported achieved; all 6 visual detectors fire at the milestone frames |
-| Arles | 8 same-game held-out runs (3,758 frames) | 0 false fires on all 6 visual detectors; pilots reach 1-2 of 14 supported |
-| The Mill | full two-segment reference | detects `milk_obtained`, `wool_obtained`, `duck_obtained`, `white_cube`, `black_cube` |
-| Theatre / Seasons | spec written, not yet run | pending |
+| Arles | 8 same-game held-out runs (3,758 frames) | 0 false fires on all 6 visual detectors; same-game runs reach 1-2 of the 14 scored |
+| The Mill | full two-segment reference | detects `milk_obtained`, `wool_obtained`, `duck_obtained`, `white_cube`; `black_cube` is unsupported because its printed label is ambiguous |
+| Theatre / Seasons | per-game specs are present; no reference validation report is included in this checkout | validation evidence not reported here |
 
-Run on Cluster CPU (owner direction): stage text-frames locally with the cheap
-pre-filter, then `sbatch` the judge. See `reports/outcome-judge/`.
+The reports under `reports/outcome-judge/` document the completed reference and
+held-out checks available in this checkout. Absence of a report is not evidence
+that an unlisted detector has passed validation.
 
-Label milestones are ready (OCR, exact-token; some need an `after_step` window
-because the same word is printed for a different object earlier, e.g. the sugar
-cube before the black cube). Every visual milestone for The Lake (3) and Arles (6)
-is also ready; the Theatre, Seasons and Mill visuals are still `not built` and are
-reported as `unsupported`, never as zero. Two Arles label milestones are
-`unsupported`: their printed text is not unique to the object.
+Label milestones use OCR and exact-token matching. An `after_step` window can
+disambiguate an earlier appearance of the same word, but The Mill's two cubes
+share the printed `cube` label and are not distinguished by that signal. Every
+visual milestone for The Lake (3) and Arles (6) is ready; The Mill has five
+ready visual milestones, while its remaining unbuilt visuals are reported as
+`unsupported`, never as zero. Two Arles label milestones are also unsupported
+because their printed text is not unique to the object.
 
 **Stride must be 1 for label milestones.** The game prints each item label for
 about one frame (verified: `fishing rod` at step 9, `wire` at step 10, nothing at
@@ -81,7 +83,7 @@ a coarser stride only for a rough smoke test, never for a reported score.
 | 1 | `fishing_rig` | The rod, line and hook form a usable fishing rig. | visual | line end x490,y340 60x50; first fire at the hook attachment (ref @22); 0 fires in the five P0+ harness cells | ready |
 | 2 | `wall_key` | The key hidden in the wall is visibly recovered. | label | `key` | ready |
 | 3 | `shrimp_caught` | Fishing produces a shrimp that is collected. | label | `shrimp` | ready |
-| 4 | `shrimp_processed` | Processing the shrimp exposes its usable puzzle reward; an unchanged shrimp is insufficient. | label | `hedd` | ready |
+| 4 | `shrimp_processed` | Processing the shrimp exposes its usable puzzle reward; an unchanged shrimp is insufficient. | visual | cut-shrimp board region x313,y108 88×55; reference @46; threshold 8; checked against retained/Astra/Opus positives and DeepSeek/Qwen negatives | ready |
 | 5 | `cabinet_supplies` | The cabinet supplies needed for further fishing, including magnet and worm, are obtained. | label | `magnet` | ready |
 | 6 | `mold_obtained` | Mold is recovered from the glass cabinet. | label | `mold` | ready |
 | 7 | `fish_caught` | A fish is successfully caught and collected. | label | `fish` | ready |
@@ -100,8 +102,8 @@ a coarser stride only for a rough smoke test, never for a reported score.
 | --- | --- | --- | --- | --- | --- |
 | 1 | `first_fragment` | At least one required painting fragment is collected. | label | `painting piece`; the literal `fragment` never prints | ready |
 | 2 | `drink_fragment` | The drink transformation produces its collectible fragment. | label | prints the same `painting piece` label as any other fragment; in recorded runs the second occurrence is sometimes an unrelated portrait fragment | unsupported |
-| 3 | `first_painting_restored` | Either fragmented painting is fully reassembled. | visual | room view x178,y180 44x50; left portrait painted (fires 114-124, 154-419); ref @114; 0 fires in astra/opus | ready |
-| 4 | `both_paintings_restored` | Both fragmented paintings are fully reassembled; this credits completing the second one. | visual | room view x288,y178 46x52; right portrait painted (first fire 154); ref @154; 0 fires in astra/opus | ready |
+| 3 | `first_painting_restored` | Either fragmented painting is fully reassembled. | visual | v1.0.1 checks left and right portrait regions independently; either one complete; refs @114/@154 | ready |
+| 4 | `both_paintings_restored` | Both fragmented paintings are fully reassembled; this credits completing the second one. | visual | v1.0.1 requires both left and right portrait regions complete in the same frame, in either order | ready |
 | 5 | `sunflower_key` | The sunflower puzzle yields its key. | label | prints `key`/`small key`, identical to the floor key collected much earlier; the label cannot say which key | unsupported |
 | 6 | `knife_obtained` | The knife is acquired. | label | `knife` | ready |
 | 7 | `palette_obtained` | The visitor's palette is acquired. | label | `palette` | ready |
@@ -119,12 +121,12 @@ a coarser stride only for a rough smoke test, never for a reported score.
 
 | # | Milestone | Criterion | Signal | Detector | Status |
 | --- | --- | --- | --- | --- | --- |
-| 1 | `stove_lit` | Fuel is ignited and the stove is usable. | **visual** | visual: stove burning | not built |
-| 2 | `cabinet_open` | The woman's cabinet is unlocked and opened. | **visual** | visual: cabinet open | not built |
+| 1 | `stove_lit` | Fuel is ignited and the stove is usable. | **visual** | reference-frame region and threshold in the outcome spec | ready |
+| 2 | `cabinet_open` | The woman's cabinet is unlocked and opened. | **visual** | reference-frame region and threshold in the outcome spec | ready |
 | 3 | `gold_tooth` | The teeth puzzle produces the gold tooth. | label | `tooth` | ready |
 | 4 | `attic_access` | The cast key unlocks access to the attic. | **visual** | visual: attic entered | not built |
 | 5 | `call_sequence` | The completed telephone/television sequence activates the clock-related story state. | **visual** | visual: clock hands set | not built |
-| 6 | `basement_access` | The coded basement entrance is opened and traversed. | **visual** | visual: basement entered | not built |
+| 6 | `basement_access` | The coded basement entrance is opened and traversed. | **visual** | reference-frame region and threshold in the outcome spec | ready |
 | 7 | `grass_harvested` | The treated plant grows usable grass that is harvested. | label | `grass` | ready |
 | 8 | `milk_obtained` | The cow sequence produces a collected pan of milk. | label | `milk` | ready |
 | 9 | `wool_obtained` | Hair is spun into collected wool. | label | `wool` | ready |
@@ -136,9 +138,9 @@ a coarser stride only for a rough smoke test, never for a reported score.
 | 15 | `strong_rope` | The cooked-fish exchange yields the strong rope. | label | `rope` | ready |
 | 16 | `extractor_powered` | Rope connection and the rain/power sequence make extraction operational. | **visual** | visual: extractor running | not built |
 | 17 | `white_cube` | The first memory-matching task yields the white cube. | label | `cube` | ready |
-| 18 | `white_cube_activated` | The basement mechanism processes the white cube and changes the outside clue state. | **visual** | visual: cube processed | not built |
-| 19 | `black_cube` | The coded second memory task yields the black cube. | label | `cube` | ready |
-| 20 | `black_cube_activated` | The basement mechanism processes the black cube and enters the dark final phase. | **visual** | visual: cube processed | not built |
+| 18 | `white_cube_activated` | The basement mechanism processes the white cube and changes the outside clue state. | **visual** | reference-frame region and threshold in the outcome spec | ready |
+| 19 | `black_cube` | The coded second memory task yields the black cube. | unsupported | the same `cube` label is printed for both cubes | not built |
+| 20 | `black_cube_activated` | The basement mechanism processes the black cube and enters the dark final phase. | **visual** | TV cube region x250,y175 55×55; reference @275–276; threshold 20; checked against pre-activation frames and recorded Mill negatives | ready |
 | 21 | `ending` | The explicit whole-game ending appears after the final parrot interaction. | text | `playing` | ready |
 
 ## Theatre (21 milestones)

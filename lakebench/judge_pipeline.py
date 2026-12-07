@@ -57,13 +57,32 @@ def _normalized_verdicts(bundle, reviewer):
     return verdicts
 
 
+def _preserve_incomplete(path):
+    """Move an unfinished preparation aside without discarding its evidence."""
+    for number in range(1, 1000):
+        target = path.with_name(f'{path.name}.incomplete-{number:03d}')
+        if not target.exists():
+            path.rename(target)
+            return target
+    raise RuntimeError(f'Too many incomplete bundle snapshots beside {path}')
+
+
 def judge_run(run, env_file=Path('.env'), judge_model=None,
-              cap_usd=None, repository=None, game=None, sender=None):
+              cap_usd=None, repository=None, game=None, sender=None,
+              resume=False, skip_invalid=True):
     """Judge one run, then return billing counts and its process profile.
 
     ``cap_usd=None`` (default) sizes the cap to the run's own packet count so a
     single pass covers every packet. Pass an explicit ``cap_usd`` to bound spend,
-    accepting partial coverage (reported in ``coverage``)."""
+    accepting partial coverage (reported in ``coverage``).
+
+    ``skip_invalid`` (default True) records a packet whose verdict the validator
+    keeps rejecting and continues, so one malformed verdict cannot discard a long
+    batch's paid reviews. Rejected packets are reported and excluded from coverage.
+
+    ``resume=True`` continues an interrupted pass over an existing bundle instead
+    of rebuilding it, reusing the stored approval and ledger so already-paid
+    receipts are reused rather than re-sent."""
     from . import games
     from . import models
     from . import package_judge_bundle
@@ -73,7 +92,7 @@ def judge_run(run, env_file=Path('.env'), judge_model=None,
 
     run = Path(run).resolve()
     repository = Path(repository or Path(__file__).resolve().parent.parent).resolve()
-    if load_verdicts(run):
+    if load_verdicts(run) and not resume:
         raise SystemExit(f'Error: {run} already has judge verdicts; refusing to overwrite.')
 
     game_key = game or infer_game(run)
@@ -85,60 +104,83 @@ def judge_run(run, env_file=Path('.env'), judge_model=None,
 
     judge_dir = run / 'judge'
     bundle = judge_dir / 'bundle'
-    if bundle.exists():
-        raise SystemExit(f'Error: {bundle} exists; remove it to re-judge.')
-    manifest = judge_dir / 'manifest.json'
-    judge_dir.mkdir(parents=True, exist_ok=True)
-    write_json(manifest, {'evaluation_scope': 'single_run_process_judge',
-                          'runs': [{'id': run.name, 'game': game_key, 'run': str(run),
-                                    'rubric': game.rubric}]})
-    package_judge_bundle.build(manifest, run.parent, repository, bundle)
-
     webp = judge_dir / 'bundle-webp'
+    if bundle.exists():
+        if not resume:
+            raise SystemExit(f'Error: {bundle} exists; remove it to re-judge, or pass resume=True.')
+        if not (bundle / 'manifest.json').is_file():
+            if any((bundle / 'reviews').rglob('*.json')):
+                raise SystemExit(f'Error: {bundle} has reviews but no manifest; inspect before retrying.')
+            _preserve_incomplete(bundle)
+    if not bundle.exists():
+        manifest = judge_dir / 'manifest.json'
+        judge_dir.mkdir(parents=True, exist_ok=True)
+        if not manifest.exists():
+            write_json(manifest, {'evaluation_scope': 'single_run_process_judge',
+                                  'runs': [{'id': run.name, 'game': game_key, 'run': str(run),
+                                            'rubric': game.rubric}]})
+        package_judge_bundle.build(manifest, run.parent, repository, bundle)
     from . import prepare_transport
-    prepare_transport.convert(bundle, webp)
+    if webp.exists():
+        try:
+            prepare_transport.validate_transport_bundle(webp)
+        except (ValueError, KeyError, TypeError) as exc:
+            if ((webp / 'approval.json').exists()
+                    or any((webp / 'reviews').rglob('*.json'))
+                    or (webp / 'api-receipts').exists()):
+                raise SystemExit(f'Error: {webp} is incomplete but has paid-judge state; inspect before retrying: {exc}')
+            _preserve_incomplete(webp)
+    if not webp.exists():
+        prepare_transport.convert(bundle, webp)
 
     manifest_data = read_json(webp / 'manifest.json')
     packet_ids = [p['packet_id'] for p in manifest_data['packets']]
-    resolved_cap = cap_for_packets(len(packet_ids)) if cap_usd is None else cap_usd
-    approval = {
-        'approved': True, 'scope': 'retrospective_judge_only',
-        'owner_authorization': 'Caller invoked `lakebench grade --judge`, which is the authorization '
-                               'for this single-run process judgement under the stated cap.',
-        'bundle_path': str(webp.resolve()),
-        'bundle_manifest_sha256': digest((webp / 'manifest.json').read_bytes()),
-        'implementation_sha256': implementation_digest(),
-        'judge_model': judge.model_id, 'provider_only': judge.provider_only,
-        'expected_returned_models': list(judge.expected_returned_models or (judge.model_id,)),
-        'reviewer_id': 'lakebench-grade-judge', 'schema_profile': judge.schema_profile,
-        'reasoning_effort': judge.effort, 'temperature': judge.temperature,
-        'max_output_tokens': judge.max_output_tokens,
-        'max_images_per_request': judge.max_images_per_request,
-        'max_request_bytes': 19000000, 'timeout_seconds': 600,
-        'cap_usd': resolved_cap, 'max_request_usd': PER_REQUEST_USD,
-        'max_calls': max(1, int(resolved_cap / PER_REQUEST_USD)),
-        'max_verdict_repairs': 2, 'explicit_validator_contract': True,
-        'packet_ids': packet_ids,
-        'provider_max_price': {'prompt': 0.75, 'completion': 3.75},
-        'pricing_and_capability_review': 'Set by lakebench grade --judge; verify live pricing before '
-                                         'large runs.',
-        'no_new_player_trials': True,
-    }
-    validate_approval(approval, webp)
     approval_path = webp / 'approval.json'
-    write_json(approval_path, approval)
-    summary = run_approved(webp, approval_path, env_file, sender=sender)
+    if resume and approval_path.is_file():
+        approval = read_json(approval_path)
+    else:
+        resolved_cap = cap_for_packets(len(packet_ids)) if cap_usd is None else cap_usd
+        approval = {
+            'approved': True, 'scope': 'retrospective_judge_only',
+            'owner_authorization': 'Caller invoked `lakebench grade --judge`, which is the authorization '
+                                   'for this single-run process judgement under the stated cap.',
+            'bundle_path': str(webp.resolve()),
+            'bundle_manifest_sha256': digest((webp / 'manifest.json').read_bytes()),
+            'implementation_sha256': implementation_digest(),
+            'judge_model': judge.model_id, 'provider_only': judge.provider_only,
+            'expected_returned_models': list(judge.expected_returned_models or (judge.model_id,)),
+            'reviewer_id': 'lakebench-grade-judge', 'schema_profile': judge.schema_profile,
+            'reasoning_effort': judge.effort, 'temperature': judge.temperature,
+            'max_output_tokens': judge.max_output_tokens,
+            'max_images_per_request': judge.max_images_per_request,
+            'max_request_bytes': 19000000, 'timeout_seconds': 600,
+            'cap_usd': resolved_cap, 'max_request_usd': PER_REQUEST_USD,
+            'max_calls': max(1, int(resolved_cap / PER_REQUEST_USD)),
+            'max_verdict_repairs': 2, 'explicit_validator_contract': True,
+            'packet_ids': packet_ids,
+            'provider_max_price': {'prompt': 0.75, 'completion': 3.75},
+            'pricing_and_capability_review': 'Set by lakebench grade --judge; verify live pricing before '
+                                             'large runs.',
+            'no_new_player_trials': True,
+        }
+        write_json(approval_path, approval)
+    validate_approval(approval, webp)
+    summary = run_approved(webp, approval_path, env_file, sender=sender, skip_invalid=skip_invalid)
     judged = summary['completed_new_reviews'] + summary['cached_reviews']
+    rejected = summary.get('rejected_packets') or []
     summary['total_packets'] = len(packet_ids)
     summary['judged_packets'] = judged
+    summary['rejected_packets'] = list(rejected)
     summary['coverage'] = round(judged / len(packet_ids), 4) if packet_ids else 0.0
     summary['full_coverage'] = judged >= len(packet_ids)
     if not summary['full_coverage']:
+        reason = (f'{len(rejected)} verdict(s) rejected by the validator after the allowed '
+                  'corrections; their cost is retained and their packets are excluded.'
+                  if rejected else 'raise --judge-cap to cover every packet.')
         summary['coverage_warning'] = (
             f"Partial coverage: {judged}/{len(packet_ids)} packets "
             f"({100 * summary['coverage']:.1f}%). Process means are over the "
-            "covered packets only and are biased toward the covered phase; raise "
-            "--judge-cap to cover every packet.")
+            f"covered packets only and are biased toward the covered phase; {reason}")
 
     verdict_store = judge_dir / 'verdicts'
     verdict_store.mkdir(parents=True, exist_ok=True)

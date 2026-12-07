@@ -1,4 +1,8 @@
-# Explicit JSON contract pilot, protocol v3
+# Explicit JSON contract pilot, protocol v3 (historical)
+
+> Historical record of the v3 pilot conditions. This is not the current
+> registered rollout contract; see [README.md](README.md) and
+> [CLUSTER.md](CLUSTER.md) for current launch guidance.
 
 V2 DeepSeek runs stopped at 24–35 returned decisions with incomplete responses.
 Two recorded outputs contained long whitespace tails after a partial action;
@@ -12,8 +16,8 @@ requires every field, including memory, and reiterates pixel—not normalized—
 coordinates. No puzzle solutions, target click positions, or rubric content are
 added. The original prompt remains available when the flag is absent.
 
-The per-response output allowance becomes 16,384 tokens for all models in this
-pilot. The per-trial returned-cost threshold remains $8. This is a joint contract
+The per-response output allowance became 16,384 tokens for all models in this
+pilot. This is a joint contract
 and output-allowance change, not a controlled estimate of either component's
 individual effect. Compare v3 models under v3 settings; do not pool protocol
 versions or claim that a format fix demonstrates better puzzle reasoning.
