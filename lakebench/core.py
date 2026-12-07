@@ -250,7 +250,7 @@ def decide_with_validation_record(client, model, messages, max_output_tokens, ef
 
 def decide_retained(client, model, conversation, observation, max_output_tokens, effort=None,
                     token_limit_feedback=False, provider_only=None, request_operation=None, retry_policy=None,
-                    observation_ref=None):
+                    observation_ref=None, expected_input_sha256=None):
     """One retained-reasoning turn: every prior reply, encrypted reasoning included, is resent.
 
     ``observation`` is the user message built exactly as in stateless mode. The
@@ -262,6 +262,10 @@ def decide_retained(client, model, conversation, observation, max_output_tokens,
     """
     from .retrying import ReturnedResponseError
     messages = conversation.turn_input(observation)
+    if expected_input_sha256 is not None:
+        from .reasoning import sent_input_sha256
+        if sent_input_sha256(messages) != expected_input_sha256:
+            raise ValueError('Retained request changed after its manifest was recorded')
     kwargs, preferences = _request_kwargs(model, messages, max_output_tokens, effort, provider_only,
                                           include=["reasoning.encrypted_content"])
     accounting_error = None

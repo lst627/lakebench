@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "lakebench-outcome-judge-the-mill",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "game": "the-mill",
   "rubric_id": "lakebench-core-the-mill",
   "rubric_version": "0.1.0-draft",
@@ -161,26 +161,24 @@
     },
     {
       "id": "black_cube",
-      "kind": "label",
-      "match": [
-        "cube"
-      ]
+      "kind": "not_supported",
+      "reason": "the game prints the same 'cube' label for the white and black cube; no signal distinguishes the second cube"
     },
     {
       "id": "black_cube_activated",
       "kind": "visual",
       "region": [
-        320,
-        408,
-        64,
-        48
+        250,
+        175,
+        55,
+        55
       ],
       "grid": [
-        200,
-        120
+        50,
+        50
       ],
-      "threshold": 32.9,
-      "note": "held-out validated margin 54.9"
+      "threshold": 20.0,
+      "note": "TV shows the processed black cube at reference steps 275-276; checked against pre-activation reference frames and recorded Mill runs, including portrait false positives"
     },
     {
       "id": "ending",
@@ -195,6 +193,9 @@
     "cabinet_open": "runs/local-mill-guided-reference-v1-resume1/20261014T051852Z-db7f33e1/0010-after.png",
     "basement_access": "runs/local-mill-guided-reference-v1-resume1/20261014T051852Z-db7f33e1/0060-after.png",
     "white_cube_activated": "runs/local-mill-guided-reference-v1-resume1/20261014T051852Z-db7f33e1/0250-after.png",
-    "black_cube_activated": "runs/local-mill-guided-reference-v1-resume1/20261014T051852Z-db7f33e1/0290-after.png"
+    "black_cube_activated": [
+      "runs/local-mill-guided-reference-v1-resume1/20261014T051852Z-db7f33e1/0275-after.png",
+      "runs/local-mill-guided-reference-v1-resume1/20261014T051852Z-db7f33e1/0276-after.png"
+    ]
   }
 }

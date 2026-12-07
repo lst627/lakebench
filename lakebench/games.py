@@ -103,7 +103,7 @@ GAMES = {
         launch=ARLES_LAUNCH,
         build_sha256='4fc8d5516cc44550a23e3ab189faa619e4793b4e36f66924c69cfa4c6b6e1ea8',
         reference_inputs=428,
-        outcome_spec='rubrics/core-five-v1-draft/outcome-judge-arles.json'),
+        outcome_spec='rubrics/core-five-v1-draft/outcome-judge-arles-v1.0.2.json'),
     'the-mill': Game(
         key='the-mill', title='Cube Escape: The Mill',
         url='https://www.newgrounds.com/portal/view/663439',
@@ -111,7 +111,7 @@ GAMES = {
         launch=MILL_LAUNCH,
         build_sha256='5acbfde895e35d5d45585ea92d9bcfb0442c2b25a96344f91642670dd54709ef',
         reference_inputs=495,
-        outcome_spec='rubrics/core-five-v1-draft/outcome-judge-the-mill.json'),
+        outcome_spec='rubrics/core-five-v1-draft/outcome-judge-the-mill-v1.0.2.json'),
     'theatre': Game(
         key='theatre', title='Cube Escape: Theatre',
         url='https://www.newgrounds.com/portal/view/673777',

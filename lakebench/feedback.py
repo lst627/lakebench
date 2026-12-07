@@ -55,9 +55,15 @@ def finish_feedback_turn(page, action, record, entry, crop, settle_ms, snapshot)
                                    "No partial action was executed. Return a compact, complete Action JSON object. "
                                    "This rejected attempt consumed one turn.")
             feedback["code"] = "output_token_limit"
+        if record.get("validation_error_kind") == "destructive_reset":
+            feedback["message"] = ("Reset Game would erase recorded progress. No input was executed; "
+                                   "choose an action that preserves the current game state.")
+            feedback["code"] = "destructive_reset"
         entry["action_error"] = feedback
-        entry["action"] = {"kind": "invalid", "note": "Rejected action: " +
-                           ("output token limit" if feedback.get("code") == "output_token_limit" else "schema or pixel bounds invalid")}
+        reason = {"output_token_limit": "output token limit",
+                  "destructive_reset": "destructive reset blocked"}.get(
+                      feedback.get("code"), "schema or pixel bounds invalid")
+        entry["action"] = {"kind": "invalid", "note": "Rejected action: " + reason}
     page.wait_for_timeout(settle_ms)
     entry["after"] = f"{entry['step']:04d}-after.png"
     entry["after_sha256"] = hashlib.sha256(snapshot(entry["after"])).hexdigest()

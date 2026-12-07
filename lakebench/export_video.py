@@ -55,10 +55,29 @@ def export(run, output, seconds):
                 index += 1
         manifest.append(f"file '{filename}'")
         (temp / "frames.txt").write_text("\n".join(manifest) + "\n")
-        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-n", "-f", "concat",
-                        "-safe", "0", "-i", str(temp / "frames.txt"), "-vf", "fps=30",
-                        "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
-                        "-movflags", "+faststart", str(output)], check=True)
+        prefix = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-n", "-f", "concat",
+                  "-safe", "0", "-i", str(temp / "frames.txt"), "-vf", "fps=30"]
+        # Encoder capability varies by build: prefer libx264, else the portable
+        # mpeg4 encoder. Options like -preset/-movflags are also optional.
+        attempts = [
+            prefix + ["-c:v", "libx264", "-preset", "medium", "-crf", "20",
+                      "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(output)],
+            prefix + ["-c:v", "libx264", "-pix_fmt", "yuv420p", str(output)],
+            prefix + ["-c:v", "libx264", str(output)],
+            prefix + ["-c:v", "mpeg4", "-q:v", "4", "-pix_fmt", "yuv420p", str(output)],
+            prefix + ["-c:v", "mpeg4", "-q:v", "4", str(output)],
+        ]
+        base = prefix  # kept for readability of the attempts above
+        last = None
+        for argv in attempts:
+            try:
+                subprocess.run(argv, check=True)
+                break
+            except subprocess.CalledProcessError as error:
+                last = error
+                Path(output).unlink(missing_ok=True)
+        else:
+            raise last
     print(output.resolve())
 
 

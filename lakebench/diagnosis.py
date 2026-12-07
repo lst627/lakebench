@@ -1,5 +1,6 @@
 """Summarise the six-skill profile from stored judgements for one run."""
 import json
+import re
 from pathlib import Path
 from statistics import mean
 
@@ -22,23 +23,36 @@ def report(run):
     if summary_path.is_file():
         decisions = read_json(summary_path).get('decisions_received')
         if isinstance(decisions, int) and decisions > 0:
-            covered = 0
-            for v in verdicts:
-                covered = max(covered, int(v.get('core_end') or 0))
-            if not covered:  # fall back to packet-id parsing
-                import re
-                for v in verdicts:
-                    m = re.search(r'-d(\d{4})-(\d{4})', str(v.get('packet_id', '')))
-                    if m:
-                        covered = max(covered, int(m.group(2)))
-            if covered:
-                result['coverage'] = {'decisions_covered': min(covered, decisions),
+            intervals = []
+            for verdict in verdicts:
+                start, end = verdict.get('core_start'), verdict.get('core_end')
+                if not isinstance(start, int) or not isinstance(end, int):
+                    match = re.search(r'-d(\d{4})-(\d{4})', str(verdict.get('packet_id', '')))
+                    if match:
+                        start, end = map(int, match.groups())
+                if isinstance(start, int) and isinstance(end, int) and 1 <= start <= end:
+                    intervals.append((start, min(end, decisions)))
+            covered = set()
+            for start, end in intervals:
+                covered.update(range(start, end + 1))
+            if intervals:
+                count = len(covered)
+                missing = []
+                gap_start = None
+                for decision in range(1, decisions + 2):
+                    if decision <= decisions and decision not in covered:
+                        if gap_start is None:
+                            gap_start = decision
+                    elif gap_start is not None:
+                        missing.append([gap_start, decision - 1])
+                        gap_start = None
+                result['coverage'] = {'decisions_covered': count,
+                                      'unjudged_decision_ranges': missing,
                                       'decisions_total': decisions,
-                                      'fraction': round(min(covered, decisions) / decisions, 4),
-                                      'full': covered >= decisions,
-                                      'warning': (None if covered >= decisions else
-                                                  'Partial coverage: means cover only the judged '
-                                                  'prefix of the run and are biased toward that phase.')}
+                                      'fraction': round(count / decisions, 4),
+                                      'full': count == decisions,
+                                      'warning': (None if count == decisions else
+                                                  'Partial coverage: means exclude unjudged decisions.')}
     return result
 
 

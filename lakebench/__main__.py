@@ -1,4 +1,5 @@
 import argparse
+from io import BytesIO
 import hashlib
 import html
 import json
@@ -11,7 +12,8 @@ from uuid import uuid4
 
 from .core import Action, decide, decide_retained, execute, request_messages
 from .harness import HarnessContext, build as build_harness
-from .reasoning import RetainedConversation, retained_observation
+from .reasoning import (RetainedConversation, retained_observation, request_manifest,
+                        verify_request_manifest_images)
 from .config import load_api_key, create_client
 from .provenance import game_resource_record
 from .feedback import finish_feedback_turn, history_entry
@@ -24,6 +26,14 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=2) + "\n")
 
 
+def write_json_exclusive(path, value):
+    with path.open('x') as handle:
+        json.dump(value, handle, indent=2)
+        handle.write('\n')
+        handle.flush()
+        os.fsync(handle.fileno())
+
+
 def append(path, value):
     with path.open("a") as f:
         f.write(json.dumps(value) + "\n")
@@ -34,6 +44,22 @@ def checkpoint_counts(summary):
     if "decisions_received" in summary:
         result["decisions_received"] = summary["decisions_received"]
     return result
+
+
+def storage_replay_boundary(saved_actions, logged_actions, replay_last_actions=0):
+    """First recorded action to replay after loading a browser save.
+
+    Some games persist inventory but lose transient puzzle selections. An
+    operator may replay a small, source-backed tail after navigating to the
+    recorded view; the normal visual restore gate still has to pass.
+    """
+    if not isinstance(replay_last_actions, int) or not 0 <= replay_last_actions <= 10:
+        raise ValueError("Storage replay tail must contain 0–10 recorded actions")
+    if saved_actions > logged_actions:
+        raise ValueError("Saved storage is ahead of the action log; refusing to resume")
+    if replay_last_actions > saved_actions:
+        raise ValueError("Storage replay tail exceeds actions represented by the save")
+    return saved_actions - replay_last_actions
 
 
 def retained_checkpoint(source):
@@ -108,7 +134,80 @@ def manual_action(raw):
     return Action.model_validate(defaults | json.loads(raw))
 
 
-def setup_console(page, folder, width, height, saved_game=False, target='title'):
+def arles_reset_confirmation_visible(image_bytes):
+    """Detect the bordered Arles progress-loss dialog before its Yes click.
+
+    The fixed game crop is 800x480. The modal's black rectangular border is
+    independent of its animated wood texture and absent from the title screen.
+    """
+    from PIL import Image
+    image = Image.open(BytesIO(image_bytes)).convert('RGB')
+    if image.size != (800, 480):
+        return False
+    border = ([(x, 132) for x in range(230, 545, 20)] +
+              [(x, 315) for x in range(230, 545, 20)] +
+              [(230, y) for y in range(135, 315, 20)] +
+              [(544, y) for y in range(135, 315, 20)])
+    return sum(max(image.getpixel(point)) < 20 for point in border) >= 40
+
+
+def destructive_arles_reset(png, action, game_url):
+    """Protect recorded progress from the game's explicit Reset Game dialog."""
+    from .games import GAMES
+    if game_url != GAMES['arles'].url:
+        return False
+    point_in_yes = lambda x, y: x is not None and y is not None and 275 <= x <= 360 and 250 <= y <= 305
+    confirms = ((action.kind in {'click', 'drag'} and
+                 (point_in_yes(action.x, action.y) or
+                  (action.kind == 'drag' and point_in_yes(action.end_x, action.end_y)))) or
+                (action.kind == 'key' and action.key in {'Enter', 'Space'}))
+    return confirms and arles_reset_confirmation_visible(png)
+
+
+def arles_first_scene_visible(image_bytes):
+    """Recognize Arles's empty-inventory bedroom, rather than its splash/title."""
+    from PIL import Image
+    image = Image.open(BytesIO(image_bytes)).convert('RGB')
+    if image.size != (800, 480):
+        return False
+    # Six empty white inventory slots and the blue bedroom door are present in
+    # independently verified Arles starts; neither appears on splash/title.
+    slots = [image.getpixel((750, y)) for y in (70, 140, 205, 275, 345, 410)]
+    door = image.getpixel((540, 330))
+    return all(min(rgb) >= 230 for rgb in slots) and door[2] > door[0] + 55 and door[1] > door[0] + 35
+
+
+def mill_first_scene_visible(image_bytes):
+    """Recognize the fresh Mill machine room with empty inventory.
+
+    Anchors come from independent saved first-scene captures. Requiring both
+    the machine and six blank inventory slots rejects a loader, title, map,
+    or later room before a paid decision is sent.
+    """
+    from PIL import Image
+    image = Image.open(BytesIO(image_bytes)).convert('RGB')
+    if image.size != (800, 480):
+        return False
+    if not all(min(image.getpixel((750, y))) >= 240 for y in (70, 140, 205, 275, 345, 465)):
+        return False
+    anchors = (((360, 215), (90, 90, 86)), ((365, 300), (112, 110, 109)),
+               ((320, 185), (117, 117, 99)), ((418, 200), (249, 247, 243)),
+               ((120, 210), (48, 48, 42)), ((570, 215), (191, 174, 148)))
+    matches = sum(max(abs(actual - target) for actual, target in
+                      zip(image.getpixel(point), expected)) <= 25
+                  for point, expected in anchors)
+    return matches >= 5
+
+
+def first_scene_visible(game_key, image_bytes):
+    if game_key == 'arles':
+        return arles_first_scene_visible(image_bytes)
+    if game_key == 'the-mill':
+        return mill_first_scene_visible(image_bytes)
+    return None
+
+
+def setup_console(page, folder, width, height, saved_game=False, target='title', game_key=None):
     """Launch-only controls. Images/logs are kept separate from the player context."""
     crop = {"x": 0, "y": 0, "width": width, "height": height}
     page.screenshot(path=str(folder / "setup-0000.png"))
@@ -123,6 +222,14 @@ def setup_console(page, folder, width, height, saved_game=False, target='title')
     while True:
         raw = input("setup> ").strip()
         if raw == "ready":
+            if target == 'first-scene' and not saved_game and game_key == 'arles':
+                screenshot = page.screenshot(clip={'x': 240, 'y': 229, 'width': 800, 'height': 480})
+                if not arles_first_scene_visible(screenshot):
+                    raise ValueError('Arles setup is not at the empty-inventory first playable room')
+            if target == 'first-scene' and not saved_game and game_key == 'the-mill':
+                screenshot = page.screenshot(clip={'x': 240, 'y': 229, 'width': 800, 'height': 480})
+                if not mill_first_scene_visible(screenshot):
+                    raise ValueError('Mill setup is not at the empty-inventory first playable machine room')
             return
         if raw == "q":
             raise KeyboardInterrupt
@@ -235,8 +342,17 @@ def run(args, *, accounting=None):
     start = None
     source = Path(args.resume_run).resolve() if getattr(args, "resume_run", None) else None
     storage_source = Path(args.resume_storage_from).resolve() if getattr(args, "resume_storage_from", None) else None
+    replay_last_actions = getattr(args, "resume_storage_replay_last_actions", 0)
+    if replay_last_actions and not storage_source:
+        raise ValueError("Storage replay tail requires --resume-storage-from")
     if storage_source and (not source or storage_source not in [p for p, _ in resume_sources(source)]):
         raise ValueError("Storage source must belong to the resumed run's ancestry")
+    if source:
+        ancestry = [folder for folder, _ in resume_sources(source)]
+        load_image = conversation_image_loader(ancestry)
+        for prior in ancestry:
+            for manifest_path in sorted(prior.glob('*-request-manifest.json')):
+                verify_request_manifest_images(json.loads(manifest_path.read_text()), load_image)
     storage_actions = None   # executed actions the loaded save already reflects
     if storage_source:
         saved_counts = json.loads((storage_source / ("checkpoint.json" if (storage_source / "checkpoint.json").exists() else "summary.json")).read_text())
@@ -245,14 +361,12 @@ def run(args, *, accounting=None):
         saved_actions = saved_counts.get("actions_executed")
         if not isinstance(saved_actions, int):
             saved_actions = logged_count
-        if saved_actions > logged_count:
-            raise ValueError("Saved storage is ahead of the action log; refusing to resume")
-        storage_actions = saved_actions
-        if saved_actions != logged_count:
+        storage_actions = storage_replay_boundary(saved_actions, logged_count, replay_last_actions)
+        if storage_actions != logged_count:
             # The save (and its checkpoint) is written every 10 decisions, so it
-            # trails the action log by up to 9. Resume from the save and replay
-            # only that tail, rather than refusing or replaying the whole episode.
-            print(f"Save trails the log by {logged_count - saved_actions} action(s); replaying the tail", flush=True)
+            # may trail the action log. An explicit small overlap also restores
+            # transient state not represented by browser storage.
+            print(f"Replaying {logged_count - storage_actions} recorded action(s) after the browser save", flush=True)
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=args.headless)
@@ -293,6 +407,26 @@ def run(args, *, accounting=None):
                     if storage_source:
                         setup_console(page, folder, args.width, args.height, saved_game=True)
                     restore_crop = dict(zip(("x", "y", "width", "height"), args.crop))
+                    if not storage_source and chain[0][1].get('setup_target') == 'first-scene':
+                        from . import games
+                        game_key = next((key for key, game in games.GAMES.items() if game.url == args.url), None)
+                        first = chain[0][0] / '0000-before.png'
+                        source_rows = [json.loads(line) for line in (chain[0][0] / 'steps.jsonl').read_text().splitlines() if line]
+                        if not source_rows or source_rows[0].get('before') != first.name:
+                            raise ValueError('Resume source lacks its first recorded frame')
+                        source_png = first.read_bytes()
+                        if hashlib.sha256(source_png).hexdigest() != source_rows[0].get('before_sha256'):
+                            raise ValueError('Resume source first frame failed its recorded SHA-256 check')
+                        restored_start = page.screenshot(path=str(folder / 'restore-start.png'), clip=restore_crop)
+                        source_ok = first_scene_visible(game_key, source_png)
+                        restored_ok = first_scene_visible(game_key, restored_start)
+                        write_json(folder / 'restore-start-check.json', {
+                            'game': game_key, 'source': str(first),
+                            'source_sha256': hashlib.sha256(source_png).hexdigest(),
+                            'restored_sha256': hashlib.sha256(restored_start).hexdigest(),
+                            'source_first_scene': source_ok, 'restored_first_scene': restored_ok})
+                        if source_ok is not True or restored_ok is not True:
+                            raise ValueError('Resume setup did not restore the verified first playable scene')
                     # Directories before the storage source are already baked into
                     # that source's loaded save. Inside the storage source itself the
                     # save reflects only its first `storage_actions` executed actions
@@ -324,17 +458,39 @@ def run(args, *, accounting=None):
                         if not skip and len(restored) % 10 == 0:
                             page.screenshot(path=str(folder / f"restore-{len(restored):04d}.png"), clip=restore_crop)
                             print(f"Restored {len(restored)} recorded actions (no API calls)", flush=True)
-                    page.screenshot(path=str(folder / "restored.png"), clip=restore_crop)
-                    # Persist recovery before pausing for visual verification.
+                    restored_png = page.screenshot(path=str(folder / "restored.png"), clip=restore_crop)
+                    restored_sha = hashlib.sha256(restored_png).hexdigest()
+                    source_final = source / 'final.png'
+                    if not source_final.is_file():
+                        # An interrupted run may have no final.png; its last
+                        # recorded after-frame is still a source-backed view.
+                        source_rows = [json.loads(line) for line in (source / 'steps.jsonl').read_text().splitlines() if line]
+                        last_after = next((row for row in reversed(source_rows) if row.get('after')), None)
+                        if last_after is None:
+                            raise ValueError('No source final or recorded after-frame for restore comparison')
+                        source_final = source / last_after['after']
+                        if hashlib.sha256(source_final.read_bytes()).hexdigest() != last_after['after_sha256']:
+                            raise ValueError('Source comparison frame failed its recorded SHA-256 check')
+                    source_sha = hashlib.sha256(source_final.read_bytes()).hexdigest()
+                    # Persist the exact pair before an operator compares scene,
+                    # inventory, and progress. A prewritten bare "continue" can
+                    # no longer authorize an unseen restoration.
                     context.storage_state(path=str(folder / "restored-browser-storage.json"), indexed_db=True)
                     write_json(folder / "restoration.json", {"source": str(source.resolve()),
+                        "source_final_sha256": source_sha, "restored_sha256": restored_sha,
                         "method": "storage_plus_action_replay" if storage_source else "recorded_action_replay",
                         "storage_source": str(storage_source) if storage_source else None,
+                        "storage_replay_last_actions": replay_last_actions,
                         "actions": sum(entry.get("executed", True) is True for entry in restored), "decisions": len(restored)})
-                    if input("Inspect restored.png against source final.png; type 'continue' if state matches: ").strip() != "continue":
+                    challenge = 'continue ' + restored_sha[:12]
+                    answer = input(f"Compare restored.png with {source_final}; type '{challenge}' only if state matches: ").strip()
+                    if answer != challenge:
                         raise ValueError("Restored state not confirmed")
                 elif console:
-                    setup_console(page, folder, args.width, args.height, target=getattr(args, 'setup_target', 'title'))
+                    from . import games
+                    game_key = next((key for key, game in games.GAMES.items() if game.url == args.url), None)
+                    setup_console(page, folder, args.width, args.height,
+                                  target=getattr(args, 'setup_target', 'title'), game_key=game_key)
                 elif not args.skip_setup:
                     print("Launch the game manually. Handle any browser verification yourself.\n"
                           "Stop at the same NEW GAME/title screen for every run; do not solve puzzles.\n"
@@ -361,6 +517,7 @@ def run(args, *, accounting=None):
                 if args.mode == "model":
                     client = create_client(timeout=getattr(args, "api_timeout", 120))
                 history, memory, last_action_error = [], "", None
+                last_override = None
                 conversation = None
                 observation_refs = []
                 if memory_mode == "retained":
@@ -409,6 +566,8 @@ def run(args, *, accounting=None):
                     if feedback_mode:
                         summary["prior_decisions"] = len(restored)
                         last_action_error = restored[-1].get("action_error")
+                    last_override = (restored[-1].get("harness_override")
+                                     if restored[-1].get("executed", True) is True else None)
                 start = time.monotonic()
                 if accounting is not None and len(restored) + args.steps > 1000:
                     raise ValueError('Cumulative accounted episode exceeds 1000 returned decisions')
@@ -451,6 +610,10 @@ def run(args, *, accounting=None):
                             condition=args.condition, action_budget=action_budget,
                             last_action_error=last_action_error, step=len(restored) + step)
                         messages = selected_harness.build_messages(turn_ctx)
+                        if last_override is not None:
+                            state = json.loads(messages[1]["content"][0]["text"])
+                            state["last_override"] = last_override
+                            messages[1]["content"][0]["text"] = json.dumps(state)
                         # Save exactly the text context; the image is stored as before.png.
                         if conversation is not None:
                             if hasattr(selected_harness, "prepare_conversation"):
@@ -461,10 +624,19 @@ def run(args, *, accounting=None):
                                 observation = retained_observation(
                                     png, crop, action_budget if args.mode == "model" else None,
                                     last_action_error)
+                                if last_override is not None:
+                                    state = json.loads(observation["content"][0]["text"])
+                                    state["last_override"] = last_override
+                                    observation["content"][0]["text"] = json.dumps(state)
                             else:
                                 observation = messages[1]
                             conversation.enforce_image_limit()
                             sent = conversation.turn_input(observation)
+                            current_ref = {'run': folder.name, 'file': before}
+                            roots = [folder] + ([p for p, _ in resume_sources(source)] if source else [])
+                            manifest = request_manifest(
+                                conversation, sent, current_ref, conversation_image_loader(roots))
+                            write_json_exclusive(folder / f'{step:04d}-request-manifest.json', manifest)
                             write_json(folder / f"{step:04d}-request.json", {
                                 "system": conversation.instructions, "state": json.loads(observation["content"][0]["text"]),
                                 "image": before, "memory": "retained",
@@ -490,6 +662,7 @@ def run(args, *, accounting=None):
                                     provider_only=getattr(args, "provider_only", None),
                                     retry_policy=transient_retry_policy,
                                     observation_ref={"run": folder.name, "file": before},
+                                    expected_input_sha256=manifest['sent_input_sha256'],
                                     **accounted_options)
                             else:
                                 action, record = decide(client, args.model, messages, args.max_output_tokens, args.effort,
@@ -509,6 +682,15 @@ def run(args, *, accounting=None):
                             if action.model_dump() != model_action:
                                 record["model_action_before_harness"] = model_action
                                 record["harness_action"] = action.model_dump()
+                                entry["harness_override"] = {
+                                    "proposed_action": {k: v for k, v in model_action.items() if k != "memory"},
+                                    "executed_action": action.model_dump(exclude={"memory"}),
+                                    "message": "The harness changed the proposed game input; the executed action is shown here."}
+                        if action is not None and not record.get("validation_error") and destructive_arles_reset(png, action, args.url):
+                            record["validation_error"] = "Destructive Arles Reset Game confirmation blocked"
+                            record["validation_error_kind"] = "destructive_reset"
+                            if not feedback_mode:
+                                raise ValueError(record["validation_error"])
                         returned_failure_plan = None
                         if accounting is not None:
                             returned_failure_plan = accounting.returned_failure_plan(record, args.steps - step - 1,
@@ -547,6 +729,7 @@ def run(args, *, accounting=None):
                             summary["actions_executed"] += int(entry["executed"])
                             summary["invalid_actions"] += int(last_action_error is not None)
                             append(folder / "steps.jsonl", entry)
+                            last_override = entry.get("harness_override") if entry.get("executed") else None
                             history.append(history_entry(entry, step + len(restored)))
                             history = history[-args.history:] if args.history else []
                             if action is not None and last_action_error is None:
@@ -595,6 +778,7 @@ def run(args, *, accounting=None):
                         append(folder / "steps.jsonl", entry)
                         raise
                     append(folder / "steps.jsonl", entry)
+                    last_override = entry.get("harness_override")
                     # Notes are intentionally excluded from history in both conditions.
                     history.append({"step": step + len(restored), "action": action.model_dump(exclude={"memory"}),
                                     "image_changed": entry["before_sha256"] != entry["after_sha256"]})
@@ -715,6 +899,8 @@ def main():
     r.add_argument("--setup-target", choices=['title','first-scene'], default='title', help='Declared operator-verified start gate; does not automate puzzle actions')
     r.add_argument("--resume-run", help="Reconstruct a previous run by replaying its actions; visually verify before continuing")
     r.add_argument("--resume-storage-from", help="Load an ancestor's saved browser storage, verify launch in the console, then replay only later runs")
+    r.add_argument("--resume-storage-replay-last-actions", type=int, default=0, metavar="N",
+                   help="After loading storage, replay up to 10 recorded source actions to restore transient state; requires visual confirmation")
     r.add_argument("--output", default="runs")
     s = commands.add_parser("score")
     s.add_argument("run")

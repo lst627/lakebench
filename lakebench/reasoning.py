@@ -25,6 +25,8 @@ so the checkpoint stays small and every image is hash-verifiable where it lives.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import base64
+import hashlib
 import json
 
 OBSERVATION_PLACEHOLDER = "[earlier screenshot omitted]"
@@ -38,6 +40,80 @@ def _as_dict(item):
     if hasattr(item, "model_dump"):
         return item.model_dump(exclude_none=True)
     return dict(item)
+
+
+def _canonical_bytes(value) -> bytes:
+    return json.dumps(value, sort_keys=True, separators=(',', ':'),
+                      ensure_ascii=False, default=str).encode('utf-8')
+
+
+def sent_input_sha256(items) -> str:
+    """Digest the exact ordered Python input objects passed to the client."""
+    return hashlib.sha256(_canonical_bytes(items)).hexdigest()
+
+
+def request_manifest(conversation, sent, current_ref, image_loader):
+    """Audit an ordered retained request without copying images or output text.
+
+    Each live image is checked against its immutable saved PNG reference before
+    a paid request. The full-list digest covers the raw request objects, while
+    the manifest itself contains only hashes, types, and source references.
+    """
+    if len(sent) != len(conversation.base) + 2:
+        raise ValueError('Retained request length differs from conversation state')
+    entries = []
+    observation_index = 0
+    for index, item in enumerate(sent):
+        entry = {'index': index, 'role': item.get('role'), 'type': item.get('type'),
+                 'sha256': hashlib.sha256(_canonical_bytes(item)).hexdigest()}
+        if isinstance(item.get('id'), str):
+            entry['item_id'] = item['id']
+        parts = item.get('content')
+        if isinstance(parts, str):
+            entry['content_sha256'] = hashlib.sha256(parts.encode('utf-8')).hexdigest()
+        elif isinstance(parts, list):
+            described = []
+            is_observation = _is_observation(item)
+            ref = None
+            if is_observation:
+                ref = (current_ref if index == len(sent) - 1 else
+                       conversation.obs_refs[observation_index])
+                observation_index += 1
+            for part in parts:
+                kind = part.get('type')
+                detail = {'type': kind}
+                if kind == 'input_image':
+                    if ref is None or not part.get('image_url', '').startswith('data:image/png;base64,'):
+                        raise ValueError('Live retained image lacks a saved PNG reference')
+                    png = base64.b64decode(part['image_url'].split(',', 1)[1], validate=True)
+                    digest = hashlib.sha256(png).hexdigest()
+                    if hashlib.sha256(image_loader(ref)).hexdigest() != digest:
+                        raise ValueError('Retained image differs from its saved PNG reference')
+                    detail.update(image=ref, image_sha256=digest, detail=part.get('detail'))
+                else:
+                    detail['sha256'] = hashlib.sha256(_canonical_bytes(part)).hexdigest()
+                described.append(detail)
+            entry['parts'] = described
+        entries.append(entry)
+    return {'schema_version': 1, 'sent_input_sha256': sent_input_sha256(sent),
+            'input_items': len(sent), 'items': entries}
+
+
+def verify_request_manifest_images(manifest, image_loader):
+    """Fail closed if any image named by a saved request has changed or vanished."""
+    if manifest.get('schema_version') != 1 or manifest.get('input_items') != len(manifest.get('items', [])):
+        raise ValueError('Invalid retained request manifest')
+    for index, item in enumerate(manifest['items']):
+        if item.get('index') != index:
+            raise ValueError('Retained request manifest item order changed')
+        for part in item.get('parts', []):
+            if part.get('type') != 'input_image':
+                continue
+            ref, expected = part.get('image'), part.get('image_sha256')
+            if not isinstance(expected, str) or len(expected) != 64:
+                raise ValueError('Retained request manifest lacks image SHA-256')
+            if hashlib.sha256(image_loader(ref)).hexdigest() != expected:
+                raise ValueError('Retained request image differs from its manifest')
 
 
 def _is_observation(item) -> bool:

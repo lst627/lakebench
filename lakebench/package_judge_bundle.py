@@ -35,6 +35,7 @@ summary["assignment"]["model"] via the map.
 import argparse
 import hashlib
 import json
+from decimal import Decimal
 from pathlib import Path
 
 from .judge import judge_spec
@@ -46,7 +47,7 @@ CONTEXT = 2
 # Terminal model outcomes. "blocked" is a model's own declaration that the task
 # cannot be completed from the current state; it is recorded, not treated as error.
 FINAL_STATUSES = {'action_budget', 'completion_claim_unverified', 'model_no_action',
-                  'decision_budget', 'local_success', 'blocked'}
+                  'decision_budget', 'estimated_cost_budget', 'local_success', 'blocked'}
 
 
 def sha(path):
@@ -91,6 +92,29 @@ def run_status(folders):
     raise ValueError('No summary.json found in any segment')
 
 
+def episode_player_cost(folders):
+    """Sum each segment's incremental cost, including interrupted segments."""
+    total = Decimal('0')
+    for segment in folders:
+        summary_path = segment / 'summary.json'
+        summary = read_json(summary_path) if summary_path.is_file() else {}
+        cost = summary.get('estimated_cost_usd')
+        if cost is None:
+            costs = []
+            for line in (segment / 'steps.jsonl').read_text().splitlines():
+                row = json.loads(line)
+                usage = row.get('usage') or {}
+                if usage.get('cost') is not None:
+                    costs.append(Decimal(str(usage['cost'])))
+                elif row.get('decision_recorded'):
+                    raise ValueError(f'{segment}: recorded decision has no priced usage')
+            if not costs:
+                raise ValueError(f'{segment}: no player cost in summary or steps')
+            cost = sum(costs, Decimal('0'))
+        total += Decimal(str(cost))
+    return float(total)
+
+
 def resolve_identity(item, folders, summary, model_map):
     model = item.get('model')
     provider = item.get('provider_only')
@@ -121,6 +145,14 @@ def build(manifest_path, workspace, repository, output, require_terminal=True):
 
     spec = judge_spec(repository)
     spec_hash = digest(json.dumps(spec, sort_keys=True, separators=(',', ':'), allow_nan=False).encode())
+
+    # Check terminality before creating the bundle, so an ineligible episode
+    # cannot leave behind a directory that a later retry mistakes for a bundle.
+    if require_terminal:
+        for item in manifest['runs']:
+            status, _ = run_status(resolve_segments(item, workspace))
+            if status not in FINAL_STATUSES:
+                raise ValueError(f"{item['id']}: status {status!r} is not a terminal model outcome")
 
     output.mkdir(parents=True, mode=0o700, exist_ok=False)
     for name in ('assets', 'packets', 'reviews'):
@@ -177,7 +209,7 @@ def build(manifest_path, workspace, repository, output, require_terminal=True):
                                'condition': item.get('condition') or 'notes',
                                'effort': item.get('effort', 'low')},
                 'hashes_verified': 2 * len(records),
-                'recorded_player_cost_usd': summary.get('estimated_cost_usd'),
+                'recorded_player_cost_usd': episode_player_cost(folders),
                 'sources': [{'run_id': s.name, 'steps_sha256': sha(s / 'steps.jsonl'),
                              'summary_sha256': sha(s / 'summary.json') if (s / 'summary.json').is_file() else None}
                             for s in folders],

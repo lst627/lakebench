@@ -35,15 +35,15 @@
       "id": "summer_lamp_fragment",
       "kind": "label",
       "match": [
-        "fragment"
-      ]
+        "piece"
+      ],
+      "after_step": 180,
+      "note": "the lamp reveals a \"photo piece\"; earlier photo pieces belong to Spring"
     },
     {
       "id": "summer_cube",
-      "kind": "label",
-      "match": [
-        "cube"
-      ]
+      "kind": "not_supported",
+      "reason": "the game prints the same 'cube' label for every season's cube; no signal distinguishes them"
     },
     {
       "id": "summer_transition",
@@ -52,10 +52,8 @@
     },
     {
       "id": "autumn_cube",
-      "kind": "label",
-      "match": [
-        "cube"
-      ]
+      "kind": "not_supported",
+      "reason": "the game prints the same 'cube' label for every season's cube; no signal distinguishes them"
     },
     {
       "id": "autumn_transition",
@@ -64,10 +62,8 @@
     },
     {
       "id": "winter_blue_cube",
-      "kind": "label",
-      "match": [
-        "cube"
-      ]
+      "kind": "not_supported",
+      "reason": "the game prints the same 'cube' label for every season's cube; no signal distinguishes them"
     },
     {
       "id": "season_travel",
@@ -96,10 +92,8 @@
     },
     {
       "id": "future_pill",
-      "kind": "label",
-      "match": [
-        "pill"
-      ]
+      "kind": "not_supported",
+      "reason": "the printed text \"prozac\" is not unique to the pill item (it also appears on menu screens) and the item-label OCR is unreliable (\"prozdc\"); no usable signal, reported unsupported not zero"
     },
     {
       "id": "future_fruit",

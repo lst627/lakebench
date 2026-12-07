@@ -1,0 +1,32 @@
+from pathlib import Path
+from types import SimpleNamespace
+from unittest import TestCase
+from unittest.mock import patch
+
+from lakebench import cli
+
+
+def args(resume):
+    return SimpleNamespace(model='astra', game='the-mill', env_file=Path('/unused'),
+        token_budget=1000, harness='baseline', memory='stateless', steps=2,
+        minutes=1, output=Path('/tmp/unused-output'), memory_images=None,
+        estimated_cost_budget=None, resume_run=Path('/saved/run') if resume else None,
+        resume_storage_from=Path('/saved/run') if resume else None)
+
+
+class ResumeStdinTest(TestCase):
+    def test_resume_keeps_operator_stdin_for_restore_confirmation(self):
+        with patch.dict('os.environ', {'OPENROUTER_API_KEY': 'offline'}), \
+             patch.object(cli, '_run_player') as player:
+            cli.cmd_rollout(args(True))
+        argv, kwargs = player.call_args
+        self.assertIn('--resume-run', argv[0])
+        self.assertNotIn('stdin_text', kwargs)
+
+    def test_fresh_start_still_sends_registered_launch_steps(self):
+        with patch.dict('os.environ', {'OPENROUTER_API_KEY': 'offline'}), \
+             patch.object(cli, '_run_player') as player:
+            cli.cmd_rollout(args(False))
+        _, kwargs = player.call_args
+        self.assertIn('"kind": "click"', kwargs['stdin_text'])
+        self.assertTrue(kwargs['stdin_text'].endswith('ready\n'))

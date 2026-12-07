@@ -176,7 +176,7 @@ class RunTests(unittest.TestCase):
                 self.assertEqual((second["actions_used"], second["actions_remaining"]), (1, 1))
                 args.resume_run = str(folder)
                 args.steps = 1
-                with patch("builtins.input", return_value="continue"):
+                with patch("builtins.input", side_effect=lambda prompt: prompt.split("type '")[1].split("'")[0]):
                     run(args)
                 resumed = next(path for path in Path(directory).iterdir() if path != folder)
                 request = json.loads((resumed / "0000-request.json").read_text())
@@ -219,7 +219,11 @@ class RunTests(unittest.TestCase):
             self.assertTrue((folder / "replay.html").exists())
             # Rebuild the prior game state without asking the model to replay it.
             args.resume_run = str(folder)
-            with patch("builtins.input", side_effect=["continue", '{"kind":"done"}']):
+            def resume_input(prompt):
+                if "Compare restored.png" in prompt:
+                    return prompt.split("type '")[1].split("'")[0]
+                return '{"kind":"done"}'
+            with patch("builtins.input", side_effect=resume_input):
                 run(args)
             resumed = next(p for p in Path(d).iterdir() if p != folder)
             self.assertEqual((folder / "final.png").read_bytes(), (resumed / "initial.png").read_bytes())

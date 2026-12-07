@@ -78,6 +78,10 @@ def cmd_rollout(args):
     if getattr(args, 'resume_storage_from', None) is not None:
         argv += ['--resume-storage-from', str(args.resume_storage_from)]
     print(f'rollout: {model.key} ({model.model_id} via {model.provider_only}) on {game.title}')
+    if getattr(args, 'resume_run', None) is not None:
+        print('resume: compare the restored image with the source and enter the player confirmation interactively')
+        _run_player(argv)
+        return
     if not game.launch:
         print('No automated launch sequence is registered for this game; '
               'the setup console will wait for manual launch input.')

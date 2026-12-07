@@ -6,7 +6,7 @@ from lakebench.resume import recovery_args
 
 class RecoveryTests(unittest.TestCase):
     def setUp(self):
-        self.config = {'mode':'model', 'model':'deepseek/test', 'resume_run':None,
+        self.config = {'mode':'model', 'model':'deepseek/deepseek-v4.1-flash', 'resume_run':None,
             'invalid_action_policy':'feedback', 'steps':1000, 'token_budget':10000,
             'minutes':420, 'estimated_cost_budget':8, 'condition':'notes',
             'provider_only':'deepinfra/fp8', 'effort':'low', 'efficient':False,
@@ -35,6 +35,41 @@ class RecoveryTests(unittest.TestCase):
         for updates in ({'model':'gpt/example'}, {'resume_run':'/tmp/ancestor'}, {'invalid_action_policy':'stop'}):
             with self.subTest(updates=updates), self.assertRaises(ValueError):
                 recovery_args(Path('/tmp/source'), Path('/tmp/new'), self.config | updates, self.summary)
+
+    def test_registered_astra_run_is_recoverable_after_infrastructure_stop(self):
+        import json, tempfile
+        from pathlib import Path as P
+        with tempfile.TemporaryDirectory() as directory:
+            source = P(directory)
+            # a returned transient failure as the final decision
+            (source / 'responses.jsonl').write_text('\n'.join([
+                json.dumps({'step': 0, 'status': 'completed', 'usage': {'cost': .03}}),
+                json.dumps({'step': 1, 'status': 'failed',
+                            'response_error': {'code': 'server_error', 'message': 'overloaded',
+                                               'misalignment': None},
+                            'usage': {}}),
+            ]) + '\n')
+            config = self.config | {'model': 'openai/gpt-6-astra', 'provider_only': 'openai'}
+            summary = self.summary | {'status': 'model_no_action', 'estimated_cost_usd': None,
+                                     'decisions_received': 2, 'total_tokens': 100}
+            result = recovery_args(source, P('/tmp/new'), config, summary)
+            # ceiling preserved from the journal, not the null aggregate
+            self.assertAlmostEqual(result.estimated_cost_budget, 8 - .03)
+            self.assertEqual(result.steps, 998)
+            self.assertEqual(result.model, 'openai/gpt-6-astra')
+
+    def test_model_stop_without_infrastructure_failure_is_not_recoverable(self):
+        import json, tempfile
+        from pathlib import Path as P
+        with tempfile.TemporaryDirectory() as directory:
+            source = P(directory)
+            (source / 'responses.jsonl').write_text(
+                json.dumps({'step': 0, 'status': 'failed',
+                            'response_error': {'code': 'server_error', 'message': 'x'},
+                            'usage': {}}) + '\n')
+            summary = self.summary | {'status': 'model_no_action', 'estimated_cost_usd': None}
+            with self.assertRaises(ValueError):
+                recovery_args(source, P('/tmp/new'), self.config, summary)
 
 
 if __name__ == '__main__':

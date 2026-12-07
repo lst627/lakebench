@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "id": "lakebench-outcome-judge-the-lake",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "game": "the-lake",
   "rubric_id": "lakebench-core-the-lake",
   "rubric_version": "0.1.0-draft",
-  "method": "Deterministic OCR of the game's printed label, exact-token match, over hash-verified after-frames.",
+  "method": "Deterministic OCR and visual predicates over recorded after-frames.",
   "milestones": [
     {
       "id": "fishing_rig",
@@ -39,10 +39,19 @@
     },
     {
       "id": "shrimp_processed",
-      "kind": "label",
-      "match": [
-        "hedd"
-      ]
+      "kind": "visual",
+      "region": [
+        313,
+        108,
+        88,
+        55
+      ],
+      "grid": [
+        30,
+        20
+      ],
+      "threshold": 8.0,
+      "note": "Cut-shrimp board state. Template from independent guided reference step 46. Validated against retained and earlier Astra/Opus positives; no fires in 1,000-frame DeepSeek or Qwen negatives. Cropped region excludes item-label text."
     },
     {
       "id": "cabinet_supplies",
@@ -143,6 +152,7 @@
       "runs/local-lake-guided-reference-v2/20261012T223216Z-cf80ab93/0096-after.png"
     ],
     "tree_objects_installed": "runs/local-lake-guided-reference-v2-resume3/20261013T031431Z-74ed6605/0031-after.png",
-    "fishing_rig": "runs/local-lake-guided-reference-v1/20261012T205746Z-ec84d241/0022-after.png"
+    "fishing_rig": "runs/local-lake-guided-reference-v1/20261012T205746Z-ec84d241/0022-after.png",
+    "shrimp_processed": "runs/local-lake-guided-reference-v1/20261012T205746Z-ec84d241/0046-after.png"
   }
 }

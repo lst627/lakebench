@@ -167,7 +167,7 @@ class FeedbackRunTests(unittest.TestCase):
             args.resume_run, args.steps = str(folder), 1
             with patch.dict(os.environ, {"OPENROUTER_API_KEY":"test-not-used"}), \
                     patch("lakebench.__main__.decide", return_value=(Action.model_validate(payload()), usage_record())), \
-                    patch("builtins.input", return_value="continue"):
+                    patch("builtins.input", side_effect=lambda prompt: prompt.split("'")[1]):
                 run(args)
             resumed = next(path for path in Path(directory).iterdir() if path != folder)
             state = json.loads((resumed/'0000-request.json').read_text())['state']
@@ -193,17 +193,27 @@ class FeedbackRunTests(unittest.TestCase):
             args.resume_run, args.steps = str(folder), 1
             with patch.dict(os.environ, {"OPENROUTER_API_KEY":"test-not-used"}), \
                     patch("lakebench.__main__.decide", return_value=(None, usage_record(no_action_reason="model_refused"))) as mocked, \
-                    patch("builtins.input", return_value="continue"):
+                    patch("builtins.input", side_effect=lambda prompt: prompt.split("'")[1]):
                 run(args)
                 self.assertEqual(mocked.call_count, 1)
             resumed = next(path for path in Path(directory).iterdir() if path != folder)
             request = json.loads((resumed/'0000-request.json').read_text())['state']
             self.assertIn('last_action_error', request)
             self.assertEqual(json.loads((resumed/'summary.json').read_text())['status'], 'model_refused')
+            # A save that TRAILS the action log is normal (it is written every 10
+            # decisions): resume loads the save and replays only the tail, instead
+            # of refusing. A save AHEAD of the log is still refused.
             (folder/'checkpoint.json').write_text(json.dumps({'actions_executed':0,'decisions_received':1}))
             args.resume_storage_from = str(folder)
+            # storage restore re-enters the setup console (needs 'ready') and then
+            # the restored-state gate (needs 'continue').
+            with patch.dict(os.environ, {"OPENROUTER_API_KEY":"test-not-used"}), \
+                    patch("lakebench.__main__.decide", return_value=(None, usage_record(no_action_reason="model_refused"))), \
+                    patch("builtins.input", side_effect=lambda prompt: prompt.split("'")[1] if "Compare restored.png" in prompt else "ready"):
+                run(args)
+            (folder/'checkpoint.json').write_text(json.dumps({'actions_executed':99,'decisions_received':99}))
             with patch.dict(os.environ, {"OPENROUTER_API_KEY":"test-not-used"}):
-                with self.assertRaisesRegex(ValueError, 'Saved storage is older'):
+                with self.assertRaisesRegex(ValueError, 'Saved storage is ahead'):
                     run(args)
 
     def test_cost_threshold_applies_to_rejected_decisions(self):

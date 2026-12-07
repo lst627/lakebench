@@ -195,3 +195,43 @@ class AccountedEpisodeTests(unittest.TestCase):
         self.assertEqual(handler.call_count, 1)
         self.assertEqual(summary['status'], 'model_refused')
         self.sleep.assert_not_called()
+
+    def invoke_unaccounted(self, handler, args=None):
+        """CLI rollout path: no spending ledger is supplied."""
+        with patch.dict(os.environ, {'OPENROUTER_API_KEY': 'offline-only'}):
+            with create_client(mock_transport=httpx2.MockTransport(handler)) as client:
+                with patch('lakebench.__main__.create_client', return_value=client):
+                    run(args or self.args, accounting=None)
+
+    def test_unaccounted_returned_overload_continues_instead_of_stopping(self):
+        # A returned provider overload must not terminate an unaccounted CLI
+        # rollout as a false model stop; it consumes one decision, backs off, and
+        # re-issues the request.
+        captured = []
+
+        def handler(request):
+            captured.append(json.loads(request.content))
+            if len(captured) == 1:
+                return self.response(status='failed', error_code='server_error')
+            return self.response()
+
+        with patch('lakebench.__main__.time.sleep') as sleep:
+            self.invoke_unaccounted(handler)
+        folder, summary = self.artifacts()
+        self.assertEqual(len(captured), 2)
+        self.assertEqual((summary['decisions_received'], summary['actions_executed']), (2, 1))
+        self.assertNotEqual(summary['status'], 'model_no_action')
+        self.assertTrue(all(attempt['continue'] for attempt in
+                            [json.loads(line)['returned_failure_disposition']
+                             for line in (folder / 'responses.jsonl').read_text().splitlines()
+                             if 'returned_failure_disposition' in line]))
+        sleep.assert_called_once_with(5)
+
+    def test_unaccounted_repeated_overload_stops_after_two_continuations(self):
+        args = SimpleNamespace(**{**vars(self.args), 'steps': 8})
+        handler = Mock(side_effect=lambda request: self.response(status='failed', error_code='server_error'))
+        with patch('lakebench.__main__.time.sleep'):
+            self.invoke_unaccounted(handler, args)
+        _, summary = self.artifacts()
+        self.assertEqual(handler.call_count, 3)
+        self.assertEqual(summary['status'], 'returned_failure_retry_budget')

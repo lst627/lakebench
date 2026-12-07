@@ -18,9 +18,9 @@ The four-model outcome table (same layout as the published post) is in
 Earlier outcome numbers for these runs are **superseded** and not carried forward;
 see the note at the top of `four-model-outcome-2026-11-09.md`.
 
-Reference positives and the Qwen baseline Lake cell are reported below. Four
-other P0+ cells are invalid as harness comparisons because the runner did not
-dispatch their named harnesses.
+Reference positives are reported below. The Qwen baseline Lake cell remains
+valid; four other P0+ cells are invalid as harness comparisons because the
+runner did not dispatch their named harnesses.
 
 | Run | Milestones reached | Supported |
 | --- | ---: | ---: |

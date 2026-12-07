@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "lakebench-outcome-judge-arles",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "game": "arles",
   "rubric_id": "lakebench-core-arles",
   "rubric_version": "0.1.0-draft",
@@ -24,35 +24,75 @@
     },
     {
       "id": "first_painting_restored",
-      "kind": "visual",
-      "region": [
-        178,
-        180,
-        44,
-        50
+      "kind": "visual_parts",
+      "parts": [
+        {
+          "region": [
+            178,
+            180,
+            44,
+            50
+          ],
+          "grid": [
+            20,
+            20
+          ],
+          "threshold": 8.0,
+          "template": "runs/local-arles-guided-reference-v1/20261013T032845Z-ee977ab9/0114-after.png"
+        },
+        {
+          "region": [
+            288,
+            178,
+            46,
+            52
+          ],
+          "grid": [
+            20,
+            20
+          ],
+          "threshold": 10.0,
+          "template": "runs/local-arles-guided-reference-v1/20261013T032845Z-ee977ab9/0154-after.png"
+        }
       ],
-      "grid": [
-        20,
-        20
-      ],
-      "threshold": 8.0,
-      "note": "room view: left portrait painted; fires 114-124,154-419 (persists); 0 fires in astra/opus arles runs"
+      "required": 1,
+      "note": "Either completed portrait"
     },
     {
       "id": "both_paintings_restored",
-      "kind": "visual",
-      "region": [
-        288,
-        178,
-        46,
-        52
+      "kind": "visual_parts",
+      "parts": [
+        {
+          "region": [
+            178,
+            180,
+            44,
+            50
+          ],
+          "grid": [
+            20,
+            20
+          ],
+          "threshold": 8.0,
+          "template": "runs/local-arles-guided-reference-v1/20261013T032845Z-ee977ab9/0114-after.png"
+        },
+        {
+          "region": [
+            288,
+            178,
+            46,
+            52
+          ],
+          "grid": [
+            20,
+            20
+          ],
+          "threshold": 10.0,
+          "template": "runs/local-arles-guided-reference-v1/20261013T032845Z-ee977ab9/0154-after.png"
+        }
       ],
-      "grid": [
-        20,
-        20
-      ],
-      "threshold": 10.0,
-      "note": "room view: right portrait painted (second restored); first fire 154; 0 fires in astra/opus arles runs"
+      "required": 2,
+      "note": "Both portraits completed, in either order"
     },
     {
       "id": "sunflower_key",
@@ -188,8 +228,6 @@
     }
   ],
   "visual_templates": {
-    "first_painting_restored": "runs/local-arles-guided-reference-v1/20261013T032845Z-ee977ab9/0114-after.png",
-    "both_paintings_restored": "runs/local-arles-guided-reference-v1/20261013T032845Z-ee977ab9/0154-after.png",
     "ear_passage": "runs/local-arles-guided-reference-v1/20261013T032845Z-ee977ab9/0213-after.png",
     "weight_door": "runs/local-arles-guided-reference-v1/20261013T032845Z-ee977ab9/0241-after.png",
     "exit_cubes_installed": "runs/local-arles-guided-reference-v1/20261013T032845Z-ee977ab9/0425-after.png",
