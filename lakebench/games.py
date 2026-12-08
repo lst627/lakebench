@@ -103,7 +103,7 @@ GAMES = {
         launch=ARLES_LAUNCH,
         build_sha256='4fc8d5516cc44550a23e3ab189faa619e4793b4e36f66924c69cfa4c6b6e1ea8',
         reference_inputs=428,
-        outcome_spec='rubrics/core-five-v1-draft/outcome-judge-arles-v1.0.2.json'),
+        outcome_spec='rubrics/core-five-v1-draft/outcome-judge-arles-v1.0.3.json'),
     'the-mill': Game(
         key='the-mill', title='Cube Escape: The Mill',
         url='https://www.newgrounds.com/portal/view/663439',

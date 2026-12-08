@@ -30,3 +30,15 @@ class ResumeStdinTest(TestCase):
         _, kwargs = player.call_args
         self.assertIn('"kind": "click"', kwargs['stdin_text'])
         self.assertTrue(kwargs['stdin_text'].endswith('ready\n'))
+
+    def test_arles_waits_for_verified_launch_screens(self):
+        request = args(False)
+        request.game = 'arles'
+        with patch.dict('os.environ', {'OPENROUTER_API_KEY': 'offline'}), \
+             patch.object(cli, '_run_player') as player:
+            cli.cmd_rollout(request)
+        _, kwargs = player.call_args
+        lines = kwargs['stdin_text'].splitlines()
+        self.assertEqual(lines[-1], 'arles-fresh')
+        self.assertEqual(len(lines), 5)
+        self.assertNotIn('ready', lines)

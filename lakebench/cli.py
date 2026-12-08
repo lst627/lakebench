@@ -87,16 +87,19 @@ def cmd_rollout(args):
               'the setup console will wait for manual launch input.')
         _run_player(argv)
         return
+    # Arles's loader timing varies: the two in-game clicks must be tied to
+    # observed Continue/Play screens, not sent on a fixed schedule.
+    launch_steps = game.launch[:4] if game.key == 'arles' else game.launch
     launch_input = []
-    for step in game.launch:
+    for step in launch_steps:
         if step[0] == 'wait':
             launch_input.append(json.dumps({'kind': 'wait', 'milliseconds': step[1]}))
         elif step[0] == 'click':
             launch_input.append(json.dumps({'kind': 'click', 'x': step[1], 'y': step[2]}))
         else:
             raise SystemExit(f'Error: unknown launch step {step!r} in game registry')
-    launch_input.append('ready')
-    print(f'launch: sending {len(game.launch)} registered actions, then "ready"')
+    launch_input.append('arles-fresh' if game.key == 'arles' else 'ready')
+    print(f'launch: sending {len(launch_steps)} registered actions, then verified setup')
     _run_player(argv, stdin_text='\n'.join(launch_input) + '\n')
 
 

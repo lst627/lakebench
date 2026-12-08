@@ -177,6 +177,68 @@ def arles_first_scene_visible(image_bytes):
     return all(min(rgb) >= 230 for rgb in slots) and door[2] > door[0] + 55 and door[1] > door[0] + 35
 
 
+def _arles_text_fraction(image, box):
+    pixels = image.crop(box).getdata()
+    return sum(min(rgb) >= 185 and max(rgb) - min(rgb) < 50 for rgb in pixels) / (
+        (box[2] - box[0]) * (box[3] - box[1]))
+
+
+def arles_continue_visible(image_bytes):
+    """Recognize the red launch splash, never a playable scene or Play menu."""
+    from PIL import Image
+    image = Image.open(BytesIO(image_bytes)).convert('RGB')
+    if image.size != (800, 480):
+        return False
+    pixels = image.crop((280, 100, 520, 210)).getdata()
+    red_fraction = sum(red > green * 1.35 and red > blue * 1.2
+                       for red, green, blue in pixels) / (240 * 110)
+    return red_fraction > 0.6 and _arles_text_fraction(image, (300, 350, 500, 420)) > 0.025
+
+
+def arles_play_menu_visible(image_bytes):
+    """Require both the title and Play lettering before sending the Play click."""
+    from PIL import Image
+    image = Image.open(BytesIO(image_bytes)).convert('RGB')
+    if image.size != (800, 480) or arles_first_scene_visible(image_bytes):
+        return False
+    return (_arles_text_fraction(image, (280, 100, 520, 210)) > 0.04 and
+            _arles_text_fraction(image, (340, 290, 460, 345)) > 0.06 and
+            not arles_continue_visible(image_bytes))
+
+
+def finish_arles_fresh_setup(page, folder, crop, index):
+    """Wait for each observed launch state; fail closed without model requests."""
+    game_crop = {'x': 240, 'y': 229, 'width': 800, 'height': 480}
+
+    def wait_for(*predicates):
+        for _ in range(90):
+            shot = page.screenshot(clip=game_crop)
+            for name, predicate in predicates:
+                if predicate(shot):
+                    page.screenshot(path=str(folder / f'setup-{name}.png'))
+                    return name
+            page.wait_for_timeout(1000)
+        page.screenshot(path=str(folder / 'setup-unverified.png'))
+        raise ValueError('Arles setup did not reach the verified launch state')
+
+    def click(x, y):
+        nonlocal index
+        action = manual_action(json.dumps({'kind': 'click', 'x': x, 'y': y}))
+        execute(page, action, crop)
+        page.wait_for_timeout(1000)
+        index += 1
+        name = f'setup-{index:04d}.png'
+        page.screenshot(path=str(folder / name))
+        append(folder / 'setup.jsonl', {'action': action.model_dump(), 'after': name})
+
+    state = wait_for(('continue', arles_continue_visible), ('play', arles_play_menu_visible))
+    if state == 'continue':
+        raise ValueError('Arles setup reached ambiguous CONTINUE screen; refusing fresh launch')
+    click(635, 560)
+    wait_for(('ready', arles_first_scene_visible))
+    return index
+
+
 def mill_first_scene_visible(image_bytes):
     """Recognize the fresh Mill machine room with empty inventory.
 
@@ -233,6 +295,11 @@ def setup_console(page, folder, width, height, saved_game=False, target='title',
             return
         if raw == "q":
             raise KeyboardInterrupt
+        if raw == 'arles-fresh':
+            if saved_game or game_key != 'arles' or target != 'first-scene':
+                raise ValueError('Arles fresh setup command requires a fresh first-scene target')
+            index = finish_arles_fresh_setup(page, folder, crop, index)
+            return
         action = manual_action(raw)
         if action.kind in {"done", "blocked"}:
             raise ValueError("Use ready or q to end setup")
