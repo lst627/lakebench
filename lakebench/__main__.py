@@ -233,7 +233,11 @@ def finish_arles_fresh_setup(page, folder, crop, index):
 
     state = wait_for(('continue', arles_continue_visible), ('play', arles_play_menu_visible))
     if state == 'continue':
-        raise ValueError('Arles setup reached ambiguous CONTINUE screen; refusing fresh launch')
+        # This is the observed Rusty Lake launch splash. Record its presence
+        # and advance once; a saved-game screen still cannot satisfy Play +
+        # the empty-inventory first-scene gate below.
+        click(640, 600)
+        wait_for(('play', arles_play_menu_visible))
     click(635, 560)
     wait_for(('ready', arles_first_scene_visible))
     return index

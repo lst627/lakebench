@@ -30,16 +30,31 @@ class ArlesLaunchRegression(unittest.TestCase):
                              [(635, 560)])
             self.assertEqual(len((Path(directory) / 'setup.jsonl').read_text().splitlines()), 1)
 
-    def test_ambiguous_continue_stops_without_click(self):
+    def test_continue_advances_once_only_after_observation(self):
         with TemporaryDirectory() as directory:
-            page = self.page_with_frames([b'continue'])
+            page = self.page_with_frames([b'continue', b'play', b'room'])
+            with patch('lakebench.__main__.arles_continue_visible', side_effect=lambda data: data == b'continue'), \
+                 patch('lakebench.__main__.arles_play_menu_visible', side_effect=lambda data: data == b'play'), \
+                 patch('lakebench.__main__.arles_first_scene_visible', side_effect=lambda data: data == b'room'), \
+                 patch('lakebench.__main__.execute') as execute:
+                finish_arles_fresh_setup(page, Path(directory),
+                                         {'x': 0, 'y': 0, 'width': 1280, 'height': 900}, 4)
+            self.assertEqual([(call.args[1].x, call.args[1].y) for call in execute.call_args_list],
+                             [(640, 600), (635, 560)])
+            self.assertIn('setup-continue.png',
+                          [Path(call.kwargs['path']).name for call in page.screenshot.call_args_list
+                           if 'path' in call.kwargs])
+
+    def test_continue_without_play_fails_before_model(self):
+        with TemporaryDirectory() as directory:
+            page = self.page_with_frames([b'continue'] + [b'loader'] * 90)
             with patch('lakebench.__main__.arles_continue_visible', side_effect=lambda data: data == b'continue'), \
                  patch('lakebench.__main__.arles_play_menu_visible', return_value=False), \
                  patch('lakebench.__main__.execute') as execute:
-                with self.assertRaisesRegex(ValueError, 'ambiguous CONTINUE'):
+                with self.assertRaisesRegex(ValueError, 'verified launch state'):
                     finish_arles_fresh_setup(page, Path(directory),
                                              {'x': 0, 'y': 0, 'width': 1280, 'height': 900}, 4)
-            execute.assert_not_called()
+            self.assertEqual(execute.call_count, 1)
 
 
 class ArlesFragmentRegression(unittest.TestCase):
