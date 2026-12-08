@@ -201,18 +201,47 @@ def arles_play_menu_visible(image_bytes):
     image = Image.open(BytesIO(image_bytes)).convert('RGB')
     if image.size != (800, 480) or arles_first_scene_visible(image_bytes):
         return False
-    return (_arles_text_fraction(image, (280, 100, 520, 210)) > 0.04 and
+    # The Newgrounds outer overlay has a large pale triangle/circle in the
+    # center that previously satisfied both loose text-density checks.
+    return (_arles_text_fraction(image, (300, 160, 500, 300)) < 0.20 and
+            _arles_text_fraction(image, (280, 100, 520, 210)) > 0.04 and
             _arles_text_fraction(image, (340, 290, 460, 345)) > 0.06 and
             not arles_continue_visible(image_bytes))
+
+
+def arles_outer_overlay_visible(image_bytes):
+    """Recognize Newgrounds' large central play icon before Ruffle starts."""
+    from PIL import Image
+    image = Image.open(BytesIO(image_bytes)).convert('RGB')
+    return (image.size == (800, 480) and
+            _arles_text_fraction(image, (300, 160, 500, 300)) > 0.20 and
+            not arles_first_scene_visible(image_bytes))
+
+
+def arles_hardware_notice_visible(image_bytes):
+    """Recognize Ruffle's white hardware-acceleration notice over the game."""
+    from PIL import Image
+    image = Image.open(BytesIO(image_bytes)).convert('RGB')
+    return (image.size == (800, 480) and
+            _arles_text_fraction(image, (50, 10, 750, 90)) > 0.70)
 
 
 def finish_arles_fresh_setup(page, folder, crop, index):
     """Wait for each observed launch state; fail closed without model requests."""
     game_crop = {'x': 240, 'y': 229, 'width': 800, 'height': 480}
+    notice_dismissed = False
 
     def wait_for(*predicates):
+        nonlocal notice_dismissed
         for _ in range(90):
             shot = page.screenshot(clip=game_crop)
+            if arles_hardware_notice_visible(shot):
+                page.screenshot(path=str(folder / 'setup-hardware-notice.png'))
+                if notice_dismissed:
+                    raise ValueError('Arles hardware notice returned after dismissal')
+                click(996, 250)
+                notice_dismissed = True
+                continue
             for name, predicate in predicates:
                 if predicate(shot):
                     page.screenshot(path=str(folder / f'setup-{name}.png'))
@@ -231,7 +260,11 @@ def finish_arles_fresh_setup(page, folder, crop, index):
         page.screenshot(path=str(folder / name))
         append(folder / 'setup.jsonl', {'action': action.model_dump(), 'after': name})
 
-    state = wait_for(('continue', arles_continue_visible), ('play', arles_play_menu_visible))
+    state = wait_for(('outer-play', arles_outer_overlay_visible),
+                     ('continue', arles_continue_visible), ('play', arles_play_menu_visible))
+    if state == 'outer-play':
+        click(646, 474)
+        state = wait_for(('continue', arles_continue_visible), ('play', arles_play_menu_visible))
     if state == 'continue':
         # This is the observed Rusty Lake launch splash. Record its presence
         # and advance once; a saved-game screen still cannot satisfy Play +
