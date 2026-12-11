@@ -780,6 +780,13 @@ def run(args, *, accounting=None):
                                                         provider_only=args.provider_only)
                             else:
                                 action, record = decide(client, args.model, messages, args.max_output_tokens, args.effort)
+                        # A harness callback may fail after the provider has settled
+                        # the response. Record its usage before calling the harness.
+                        for key in ("input_tokens", "output_tokens", "total_tokens"):
+                            summary[key] += record["usage"].get(key, 0)
+                        reported_cost = record["usage"].get("cost")
+                        if reported_cost is not None and summary["estimated_cost_usd"] is not None:
+                            summary["estimated_cost_usd"] += float(reported_cost)
                         if action is not None and not record.get("validation_error"):
                             model_action = action.model_dump()
                             action = selected_harness.postprocess(action, turn_ctx)
@@ -810,17 +817,12 @@ def run(args, *, accounting=None):
                             record['no_action_reason'] = 'returned_infrastructure_failure'
                             summary['returned_failure_continuations'] = returned_failure_plan['continuations_used']
                         append(folder / "responses.jsonl", {"step": step, **record})
-                        for key in ("input_tokens", "output_tokens", "total_tokens"):
-                            summary[key] += record["usage"].get(key, 0)
-                        reported_cost = record["usage"].get("cost")
                         if reported_cost is None:
                             # A returned infrastructure failure carries no usage;
                             # it must not void the accumulated cost and trip the
                             # cost-budget guard before the bounded continuation.
                             if returned_failure_plan is None:
                                 summary["estimated_cost_usd"] = None
-                        elif summary["estimated_cost_usd"] is not None:
-                            summary["estimated_cost_usd"] += float(reported_cost)
                         entry["usage"] = record["usage"]
                         if feedback_mode:
                             entry["decision_seconds"] = time.monotonic() - step_start

@@ -112,6 +112,36 @@ class AccountedEpisodeTests(unittest.TestCase):
         self.assertTrue(self.ledger.snapshot()['halted'])
         self.assertIn('ReservationExceeded', (folder / 'responses.jsonl').read_text())
 
+    def test_settled_response_is_counted_when_harness_callback_fails(self):
+        handler = Mock(side_effect=lambda request: self.response())
+        page = Mock(url=self.args.url)
+        page.goto.return_value = SimpleNamespace(status=200)
+        page.screenshot.side_effect = lambda **kwargs: (Path(kwargs['path']).write_bytes(b'offline-png'), b'offline-png')[1]
+        context = Mock()
+        context.new_page.return_value = page
+        context.storage_state.side_effect = lambda **kwargs: Path(kwargs['path']).write_text('{}')
+        browser = Mock(version='offline')
+        browser.new_context.return_value = context
+        playwright = Mock()
+        playwright.chromium.launch.return_value = browser
+        sync = Mock()
+        sync.__enter__ = Mock(return_value=playwright)
+        sync.__exit__ = Mock(return_value=False)
+        with patch('lakebench.harness.BaselineHarness.postprocess',
+                   side_effect=RuntimeError('injected harness failure')), \
+             patch('playwright.sync_api.sync_playwright', return_value=sync), \
+             patch('lakebench.__main__.replay'):
+            with self.assertRaisesRegex(RuntimeError, 'injected harness failure'):
+                self.invoke(handler)
+        folder, summary = self.artifacts()
+        self.assertEqual(handler.call_count, 1)
+        self.assertEqual(summary['status'], 'error')
+        self.assertEqual((summary['decisions_received'], summary['actions_executed']), (1, 0))
+        self.assertEqual((summary['input_tokens'], summary['output_tokens'], summary['total_tokens']), (5, 2, 7))
+        self.assertAlmostEqual(summary['estimated_cost_usd'], .03)
+        self.assertEqual(json.loads((folder / 'request-accounting-final.json').read_text())['settled_nano_usd'],
+                         money_units('.03'))
+
     def test_returned_failed_response_counts_without_hidden_transport_retry(self):
         handler = Mock(side_effect=lambda request: self.response(status='failed'))
         self.invoke(handler)
