@@ -77,12 +77,10 @@ Their six dimension means (0–4, event-weighted) were:
 | Error recovery | 3.04 | Pending | 3.08 | 1.62 |
 | Verification and stopping | 3.09 | Pending | 3.37 | 3.00 |
 
-Stateless process coverage was Arles 62/63 packets, Theatre 46/46, and Seasons
-62/63; each partial run had one validator-rejected packet. The Mill process
-bundle is pending an evaluation fix: recorded decision 411 is a `model_no_action`
-with no priced usage, which the existing packager rejects. Its outcome result
-and trajectory are retained. The Lake stateless run is outside this four-game
-process comparison.
+The Mill process bundle is pending an evaluation fix: recorded decision 411 is
+a `model_no_action` with no priced usage, which the existing packager rejects.
+Its outcome result and trajectory are retained. The Lake stateless run is
+outside this four-game process comparison.
 
 These are descriptive single-run results, not evidence of a repeatable causal
 effect. Process means describe judged opportunities, not whole-game competence.
