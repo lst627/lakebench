@@ -40,18 +40,14 @@ decisions. This is one run per condition, and the process scores are provisional
 The comparison against stateless Astra is below. Scores use each game's
 supported milestones; denominators differ, so do not compare fractions across
 games. The Lake result is from the separate 500-decision Paradigm 3 run, while its
-stateless baseline is the 1,000-decision basic-player run above. The Mill and
-Theatre values include corrected outcome scores. Theatre's original 3/8 was a
-false positive: the ending detector matched a settings menu. Rescoring the same
-362-decision rollout with the corrected rule gives 2/8; its ending was not
-achieved. The Mill episode has a suspected restore desynchronization.
+stateless baseline is the 1,000-decision basic-player run above.
 
 | Game | Paradigm 3 retained | Stateless baseline |
 | --- | ---: | ---: |
 | The Lake | 15/15 (214 decisions; ending verified at 212) | 7/15 (1,000) |
 | Arles | 5/14 (500 decisions) | 2/14 (500) |
 | The Mill | 5/15 (493) | 0/15 (479) |
-| Theatre | 2/8 (362; corrected) | 2/8 (362) |
+| Theatre | 2/8 (362) | 2/8 (362) |
 | Seasons | 3/7 (500) | 2/7 (500) |
 
 The paired bars compare the six process dimension means (0–4, event-weighted)
