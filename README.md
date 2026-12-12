@@ -44,11 +44,11 @@ stateless baseline is the 1,000-decision basic-player run above.
 
 | Game | Paradigm 3 retained | Stateless baseline |
 | --- | ---: | ---: |
-| The Lake | 15/15 (214 decisions; ending verified at 212) | 7/15 (1,000) |
-| Arles | 5/14 (500 decisions) | 2/14 (500) |
-| The Mill | 5/15 (493) | 0/15 (479) |
-| Theatre | 2/8 (362) | 2/8 (362) |
-| Seasons | 3/7 (500) | 2/7 (500) |
+| The Lake | 15/15 | 7/15 |
+| Arles | 5/14 | 2/14 |
+| The Mill | 5/15 | 0/15 |
+| Theatre | 2/8 | 2/8 |
+| Seasons | 3/7 | 2/7 |
 
 The paired bars compare the six process dimension means (0–4, event-weighted)
 for the retained-conversation Paradigm 3 runs and their stateless prefixes.
