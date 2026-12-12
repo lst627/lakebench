@@ -53,8 +53,8 @@ restore desynchronization.
 | Theatre | 3/8 (362, disputed) | 2/8 (362) |
 | Seasons | 3/7 (500) | 2/7 (500) |
 
-Only the retained-conversation runs were process-judged. Their six dimension
-means (0–4, event-weighted) were:
+The retained-conversation runs have the following six process dimension means
+(0–4, event-weighted):
 
 | Dimension | Arles | The Mill | Theatre | Seasons |
 | --- | ---: | ---: | ---: | ---: |
@@ -64,6 +64,25 @@ means (0–4, event-weighted) were:
 | Exploration planning | 3.26 | 3.47 | 3.20 | 3.74 |
 | Error recovery | 3.11 | 3.04 | 2.71 | 3.30 |
 | Verification and stopping | 3.31 | 3.42 | 3.06 | 3.64 |
+
+The corresponding stateless prefixes were process-judged with the same rubric.
+Each entry below is the mean followed by the number of scored opportunities:
+
+| Dimension | Arles | The Mill | Theatre | Seasons |
+| --- | ---: | ---: | ---: | ---: |
+| Interface control | 3.32 (53) | Pending | 3.67 (45) | 3.30 (60) |
+| State tracking | 3.29 (49) | Pending | 3.39 (44) | 2.45 (55) |
+| Clue integration | 2.76 (25) | Pending | 3.48 (21) | 1.70 (23) |
+| Exploration planning | 3.13 (54) | Pending | 3.25 (44) | 2.77 (60) |
+| Error recovery | 3.04 (25) | Pending | 3.08 (13) | 1.62 (39) |
+| Verification and stopping | 3.09 (11) | Pending | 3.37 (19) | 3.00 (25) |
+
+Stateless process coverage was Arles 62/63 packets, Theatre 46/46, and Seasons
+62/63; each partial run had one validator-rejected packet. The Mill process
+bundle is pending an evaluation fix: recorded decision 411 is a `model_no_action`
+with no priced usage, which the existing packager rejects. Its outcome result
+and trajectory are retained. The Lake stateless run is outside this four-game
+process comparison.
 
 These are descriptive single-run results, not evidence of a repeatable causal
 effect. Process means describe judged opportunities, not whole-game competence.
