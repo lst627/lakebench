@@ -42,13 +42,10 @@ supported milestones; denominators differ, so do not compare fractions across
 games. The Lake result is from the separate 500-decision Paradigm 3 run, while its
 stateless baseline is the 1,000-decision basic-player run above.
 
-| Game | Paradigm 3 retained | Stateless baseline |
-| --- | ---: | ---: |
-| The Lake | 15/15 | 7/15 |
-| Arles | 5/14 | 2/14 |
-| The Mill | 5/15 | 0/15 |
-| Theatre | 2/8 | 2/8 |
-| Seasons | 3/7 | 2/7 |
+| Astra harness | The Lake | Arles | The Mill | Theatre | Seasons |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Paradigm 3 retained | 15/15 | 5/14 | 5/15 | 2/8 | 3/7 |
+| Stateless baseline | 7/15 | 2/14 | 0/15 | 2/8 | 2/7 |
 
 The paired bars compare the six process dimension means (0–4, event-weighted)
 for the retained-conversation Paradigm 3 runs and their stateless prefixes.
