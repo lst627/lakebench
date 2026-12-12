@@ -50,6 +50,10 @@ FINAL_STATUSES = {'action_budget', 'completion_claim_unverified', 'model_no_acti
                   'decision_budget', 'estimated_cost_budget', 'local_success', 'blocked'}
 
 
+class UnpricedPlayerDecision(ValueError):
+    """A recorded decision has no provider-reported cost."""
+
+
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -107,7 +111,7 @@ def episode_player_cost(folders):
                 if usage.get('cost') is not None:
                     costs.append(Decimal(str(usage['cost'])))
                 elif row.get('decision_recorded'):
-                    raise ValueError(f'{segment}: recorded decision has no priced usage')
+                    raise UnpricedPlayerDecision(f'{segment}: recorded decision has no priced usage')
             if not costs:
                 raise ValueError(f'{segment}: no player cost in summary or steps')
             cost = sum(costs, Decimal('0'))
@@ -202,6 +206,11 @@ def build(manifest_path, workspace, repository, output, require_terminal=True):
         case_id = 'case-' + digest(f"{item['id']}:{ancestry}".encode())[:16]
         stats = trajectory_stats(records)
 
+        try:
+            player_cost = episode_player_cost(folders)
+        except UnpricedPlayerDecision:
+            player_cost = None
+
         case = {'case_id': case_id, 'source_id': item['id'], 'game': item['game'],
                 'condition': item.get('condition') or 'notes', 'model': model,
                 'provider_only': provider, 'phase': status, 'local_success': item.get('local_success'),
@@ -209,7 +218,8 @@ def build(manifest_path, workspace, repository, output, require_terminal=True):
                                'condition': item.get('condition') or 'notes',
                                'effort': item.get('effort', 'low')},
                 'hashes_verified': 2 * len(records),
-                'recorded_player_cost_usd': episode_player_cost(folders),
+                'recorded_player_cost_usd': player_cost,
+                'recorded_player_cost_status': 'available' if player_cost is not None else 'unavailable',
                 'sources': [{'run_id': s.name, 'steps_sha256': sha(s / 'steps.jsonl'),
                              'summary_sha256': sha(s / 'summary.json') if (s / 'summary.json').is_file() else None}
                             for s in folders],

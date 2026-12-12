@@ -53,34 +53,15 @@ restore desynchronization.
 | Theatre | 3/8 (362, disputed) | 2/8 (362) |
 | Seasons | 3/7 (500) | 2/7 (500) |
 
-The retained-conversation runs have the following six process dimension means
-(0–4, event-weighted):
+The paired bars compare the six process dimension means (0–4, event-weighted)
+for the retained-conversation Paradigm 3 runs and their stateless prefixes.
+The right-hand number for each pair is the Paradigm 3 minus stateless change.
 
-| Dimension | Arles | The Mill | Theatre | Seasons |
-| --- | ---: | ---: | ---: | ---: |
-| Interface control | 3.55 | 3.74 | 3.45 | 3.89 |
-| State tracking | 3.47 | 3.58 | 3.29 | 3.84 |
-| Clue integration | 2.93 | 3.24 | 2.48 | 3.76 |
-| Exploration planning | 3.26 | 3.47 | 3.20 | 3.74 |
-| Error recovery | 3.11 | 3.04 | 2.71 | 3.30 |
-| Verification and stopping | 3.31 | 3.42 | 3.06 | 3.64 |
+![Paired bar plots of Paradigm 3 and stateless Astra process scores for Arles, The Mill, Theatre, and Seasons](docs/figures/process-paradigm3-vs-stateless.png)
 
-The corresponding stateless prefixes were process-judged with the same rubric.
-Their six dimension means (0–4, event-weighted) were:
-
-| Dimension | Arles | The Mill | Theatre | Seasons |
-| --- | ---: | ---: | ---: | ---: |
-| Interface control | 3.32 | Pending | 3.67 | 3.30 |
-| State tracking | 3.29 | Pending | 3.39 | 2.45 |
-| Clue integration | 2.76 | Pending | 3.48 | 1.70 |
-| Exploration planning | 3.13 | Pending | 3.25 | 2.77 |
-| Error recovery | 3.04 | Pending | 3.08 | 1.62 |
-| Verification and stopping | 3.09 | Pending | 3.37 | 3.00 |
-
-The Mill process bundle is pending an evaluation fix: recorded decision 411 is
-a `model_no_action` with no priced usage, which the existing packager rejects.
-Its outcome result and trajectory are retained. The Lake stateless run is
-outside this four-game process comparison.
+The Lake stateless run is outside this four-game process comparison. The
+[process report](reports/stateless-astra-process-2026-12-12.md) records packet
+coverage, score provenance, and judge spending.
 
 These are descriptive single-run results, not evidence of a repeatable causal
 effect. Process means describe judged opportunities, not whole-game competence.
