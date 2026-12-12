@@ -13,7 +13,7 @@
 Four basic-player models each attempted The Lake and Arles once, at a
 1,000-decision ceiling. The per-milestone outcome judge reported:
 
-| Model | The Lake (15) | Arles (16) |
+| Model | The Lake (15) | Arles (14) |
 | --- | ---: | ---: |
 | DeepSeek V4.1 Flash | 0 | 2 |
 | Qwen3.8-27B | 0 | 1 |
