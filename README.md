@@ -44,8 +44,8 @@ stateless baseline is the 1,000-decision basic-player run above.
 
 | Astra harness | The Lake | Arles | The Mill | Theatre | Seasons |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Paradigm 3 retained | 15/15 | 5/14 | 5/15 | 2/8 | 3/7 |
 | Stateless baseline | 7/15 | 2/14 | 0/15 | 2/8 | 2/7 |
+| Paradigm 3 retained | 15/15 | 5/14 | 5/15 | 2/8 | 3/7 |
 
 The paired bars compare the six process dimension means (0–4, event-weighted)
 for the retained-conversation Paradigm 3 runs and their stateless prefixes.
