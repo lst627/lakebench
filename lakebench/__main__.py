@@ -276,6 +276,97 @@ def finish_arles_fresh_setup(page, folder, crop, index):
     return index
 
 
+def seasons_first_scene_visible(image_bytes):
+    """Recognize the empty-inventory Spring 1964 clock room."""
+    from PIL import Image
+    image = Image.open(BytesIO(image_bytes)).convert('RGB')
+    if image.size != (800, 480):
+        return False
+    if not all(min(image.getpixel((750, y))) >= 240 for y in (70, 140, 205, 275, 345, 410)):
+        return False
+    anchors = (((350, 150), (190, 178, 158)),  # grandfather clock
+               ((180, 300), (182, 204, 110)),  # green dresser
+               ((400, 100), (172, 171, 159)))  # patterned wall
+    return sum(max(abs(actual - target) for actual, target in
+                   zip(image.getpixel(point), expected)) <= 35
+               for point, expected in anchors) >= 2
+
+
+def seasons_outer_overlay_visible(image_bytes):
+    """Recognize the Newgrounds play overlay without matching the Spring room."""
+    from PIL import Image
+    image = Image.open(BytesIO(image_bytes)).convert('RGB')
+    return (image.size == (800, 480) and
+            all(all(150 <= channel <= 205 for channel in image.getpixel(point))
+                for point in ((400, 180), (400, 220), (400, 240))))
+
+
+def seasons_title_visible(image_bytes):
+    """Recognize the Cube Escape: Seasons menu before its Play click."""
+    from PIL import Image
+    image = Image.open(BytesIO(image_bytes)).convert('RGB')
+    return (image.size == (800, 480) and
+            arles_play_menu_visible(image_bytes) and
+            not seasons_first_scene_visible(image_bytes))
+
+
+def seasons_memory_select_visible(image_bytes):
+    """Recognize the unlocked Spring card on the memory selector."""
+    from PIL import Image
+    image = Image.open(BytesIO(image_bytes)).convert('RGB')
+    if image.size != (800, 480):
+        return False
+    card = image.getpixel((215, 230))
+    background = image.getpixel((330, 230))
+    return (min(card) >= 185 and max(background) <= 80 and
+            max(image.getpixel((750, 70))) < 30)
+
+
+def finish_seasons_fresh_setup(page, folder, crop, index):
+    """Advance only observed launch screens; stop before any model request on failure."""
+    game_crop = {'x': 240, 'y': 229, 'width': 800, 'height': 480}
+    controls = (
+        ('outer-play', seasons_outer_overlay_visible, (647, 475)),
+        ('continue', arles_continue_visible, (638, 600)),
+        ('play', seasons_title_visible, (640, 565)),
+        ('spring', seasons_memory_select_visible, (455, 518)),
+    )
+    clicked = set()
+
+    def click(name, x, y):
+        nonlocal index
+        page.screenshot(path=str(folder / f'setup-{name}.png'))
+        action = manual_action(json.dumps({'kind': 'click', 'x': x, 'y': y}))
+        execute(page, action, crop)
+        page.wait_for_timeout(1000)
+        index += 1
+        after = f'setup-{index:04d}.png'
+        page.screenshot(path=str(folder / after))
+        append(folder / 'setup.jsonl', {'action': action.model_dump(), 'after': after})
+        clicked.add(name)
+
+    for _ in range(180):
+        shot = page.screenshot(clip=game_crop)
+        if seasons_first_scene_visible(shot):
+            page.screenshot(path=str(folder / 'setup-ready.png'))
+            return index
+        if arles_hardware_notice_visible(shot):
+            if 'hardware-notice' not in clicked:
+                click('hardware-notice', 996, 251)
+                continue
+        else:
+            for name, visible, (x, y) in controls:
+                if name not in clicked and visible(shot):
+                    click(name, x, y)
+                    break
+            else:
+                page.wait_for_timeout(1000)
+            continue
+        page.wait_for_timeout(1000)
+    page.screenshot(path=str(folder / 'setup-unverified.png'))
+    raise ValueError('Seasons setup did not reach the empty-inventory Spring 1964 room')
+
+
 def mill_first_scene_visible(image_bytes):
     """Recognize the fresh Mill machine room with empty inventory.
 
@@ -303,6 +394,8 @@ def first_scene_visible(game_key, image_bytes):
         return arles_first_scene_visible(image_bytes)
     if game_key == 'the-mill':
         return mill_first_scene_visible(image_bytes)
+    if game_key == 'seasons':
+        return seasons_first_scene_visible(image_bytes)
     return None
 
 
@@ -329,6 +422,11 @@ def setup_console(page, folder, width, height, saved_game=False, target='title',
                 screenshot = page.screenshot(clip={'x': 240, 'y': 229, 'width': 800, 'height': 480})
                 if not mill_first_scene_visible(screenshot):
                     raise ValueError('Mill setup is not at the empty-inventory first playable machine room')
+            if target == 'first-scene' and not saved_game and game_key == 'seasons':
+                screenshot = page.screenshot(clip={'x': 240, 'y': 229, 'width': 800, 'height': 480})
+                if not seasons_first_scene_visible(screenshot):
+                    page.screenshot(path=str(folder / 'setup-unverified.png'))
+                    raise ValueError('Seasons setup is not at the empty-inventory Spring 1964 room')
             return
         if raw == "q":
             raise KeyboardInterrupt
@@ -336,6 +434,11 @@ def setup_console(page, folder, width, height, saved_game=False, target='title',
             if saved_game or game_key != 'arles' or target != 'first-scene':
                 raise ValueError('Arles fresh setup command requires a fresh first-scene target')
             index = finish_arles_fresh_setup(page, folder, crop, index)
+            return
+        if raw == 'seasons-fresh':
+            if saved_game or game_key != 'seasons' or target != 'first-scene':
+                raise ValueError('Seasons fresh setup command requires a fresh first-scene target')
+            finish_seasons_fresh_setup(page, folder, crop, index)
             return
         action = manual_action(raw)
         if action.kind in {"done", "blocked"}:
