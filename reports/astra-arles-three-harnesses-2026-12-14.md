@@ -18,10 +18,10 @@ milestones: `first_fragment` and `painting_tools_ready`. Paradigm 3 also reached
 `first_painting_restored`, `both_paintings_restored`, and `palette_obtained` at
 decisions 380, 389, and 398. None reached the verified ending.
 
-The `retrained_chunked` player calls cost **$14.705468** versus **$143.208091**
-for Paradigm 3. The stateless player cost is **unavailable** in the reconciled
-records used here. These amounts exclude process-judge charges. The chart rounds
-the available costs to cents.
+The stateless player's first 500 calls cost **$18.9569625**. The
+`retrained_chunked` player calls cost **$14.705468** versus **$143.208091**
+for Paradigm 3. These amounts exclude process-judge charges. The chart rounds
+the costs to cents.
 
 `retrained_chunked` is the current name of the harness registered as
 `m4_retained_chunked` during the recorded trial; the rename did not change its
@@ -35,4 +35,5 @@ context pruning caused the different gameplay route.
 ## Source records
 
 - Deterministic outcome files: [stateless](three-harness-arles-2026-12-14/stateless-outcome.json), [`retrained_chunked`](three-harness-arles-2026-12-14/retrained-outcome.json), and [Paradigm 3](three-harness-arles-2026-12-14/paradigm3-outcome.json). These are byte-identical copies of the saved judge outputs, with SHA-256 values `f62aaa1a…`, `9053a668…`, and `8e565ae3…`, respectively.
-- Player API charges and the predeclared gate: `experiments/m4-astra-baseline-20261211/result-2026-12-11.md` in the project records (SHA-256 `89b6df7a…`). The comparison draws on recorded per-step usage receipts; it does not estimate the stateless charge.
+- Stateless player API charge: sum of the 500 `usage.cost` receipts in `runs/arles-gpt-6-astra-500-prefix/steps.jsonl` in the project records (SHA-256 `a2b44fb74f6bd09d88e1e8d005095ef7373f9818da79987b62d1087be8f100d9`). All 500 sequential decisions have a recorded charge.
+- Other player API charges and the predeclared gate: `experiments/m4-astra-baseline-20261211/result-2026-12-11.md` in the project records (SHA-256 `89b6df7a…`).
