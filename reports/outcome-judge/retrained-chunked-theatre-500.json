@@ -1,0 +1,91 @@
+{
+  "run": "/gscratch/simondu/siting/lakebench-evidence-v24-scene-20261207/experiments/retrained-chunked-other-games-20261214/theatre-500-paid-job-44175563/20261214T190053Z-cba480e9",
+  "game": "theatre",
+  "rubric_id": "lakebench-core-theatre",
+  "rubric_version": "0.1.0-draft",
+  "frames": 500,
+  "stride": 1,
+  "milestones_reached": 2,
+  "milestones_supported": 8,
+  "milestones_total": 21,
+  "milestones": {
+    "screwdriver_reward": {
+      "status": "achieved",
+      "first_step": 42
+    },
+    "piano_key": {
+      "status": "unsupported",
+      "reason": "the piano reward label prints at the very top edge and is clipped (unreadable to OCR); no usable signal"
+    },
+    "sliding_rewards": {
+      "status": "unsupported",
+      "reason": "visual: tools released"
+    },
+    "stage_light": {
+      "status": "unsupported",
+      "reason": "visual: light repaired"
+    },
+    "lady_reward": {
+      "status": "not_achieved"
+    },
+    "signs_reward": {
+      "status": "not_achieved"
+    },
+    "wallbanger": {
+      "status": "unsupported",
+      "reason": "visual: cocktail prepared"
+    },
+    "guest_blood": {
+      "status": "achieved",
+      "first_step": 5
+    },
+    "guest_memory": {
+      "status": "unsupported",
+      "reason": "visual: memory entered"
+    },
+    "first_white_cube": {
+      "status": "not_achieved"
+    },
+    "four_white_cubes": {
+      "status": "unsupported",
+      "reason": "visual: four cubes"
+    },
+    "fish_parrot_act": {
+      "status": "unsupported",
+      "reason": "visual: act transition"
+    },
+    "crow_act": {
+      "status": "unsupported",
+      "reason": "visual: act transition"
+    },
+    "heart_obtained": {
+      "status": "not_achieved"
+    },
+    "fetus_obtained": {
+      "status": "not_achieved"
+    },
+    "portrait_composition": {
+      "status": "unsupported",
+      "reason": "visual: portrait framed"
+    },
+    "white_frames_filled": {
+      "status": "unsupported",
+      "reason": "visual: frames filled"
+    },
+    "black_cube": {
+      "status": "unsupported",
+      "reason": "the game prints the same 'cube' label for the white and black cube; no signal distinguishes the second cube"
+    },
+    "black_frame_used": {
+      "status": "unsupported",
+      "reason": "visual: frame advanced"
+    },
+    "windmill_act": {
+      "status": "unsupported",
+      "reason": "visual: windmill done"
+    },
+    "ending": {
+      "status": "not_achieved"
+    }
+  }
+}

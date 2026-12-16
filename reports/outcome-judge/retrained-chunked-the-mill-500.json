@@ -1,0 +1,86 @@
+{
+  "run": "/gscratch/simondu/siting/lakebench-evidence-v24-scene-20261207/experiments/retrained-chunked-other-games-20261214/the-mill-500-paid-job-44175401/20261214T185521Z-b0d79e21",
+  "game": "the-mill",
+  "rubric_id": "lakebench-core-the-mill",
+  "rubric_version": "0.1.0-draft",
+  "frames": 500,
+  "stride": 1,
+  "milestones_reached": 4,
+  "milestones_supported": 15,
+  "milestones_total": 21,
+  "milestones": {
+    "stove_lit": {
+      "status": "achieved",
+      "first_step": 17
+    },
+    "cabinet_open": {
+      "status": "achieved",
+      "first_step": 201
+    },
+    "gold_tooth": {
+      "status": "achieved",
+      "first_step": 339
+    },
+    "attic_access": {
+      "status": "unsupported",
+      "reason": "visual: attic entered"
+    },
+    "call_sequence": {
+      "status": "unsupported",
+      "reason": "visual: clock hands set"
+    },
+    "basement_access": {
+      "status": "not_achieved"
+    },
+    "grass_harvested": {
+      "status": "not_achieved"
+    },
+    "milk_obtained": {
+      "status": "not_achieved"
+    },
+    "wool_obtained": {
+      "status": "achieved",
+      "first_step": 468
+    },
+    "duck_obtained": {
+      "status": "not_achieved"
+    },
+    "clock_woman_released": {
+      "status": "unsupported",
+      "reason": "visual: woman freed"
+    },
+    "woman_positioned": {
+      "status": "unsupported",
+      "reason": "visual: seated in extractor"
+    },
+    "oven_glove": {
+      "status": "not_achieved"
+    },
+    "fishing_net": {
+      "status": "not_achieved"
+    },
+    "strong_rope": {
+      "status": "not_achieved"
+    },
+    "extractor_powered": {
+      "status": "unsupported",
+      "reason": "visual: extractor running"
+    },
+    "white_cube": {
+      "status": "not_achieved"
+    },
+    "white_cube_activated": {
+      "status": "not_achieved"
+    },
+    "black_cube": {
+      "status": "unsupported",
+      "reason": "the game prints the same 'cube' label for the white and black cube; no signal distinguishes the second cube"
+    },
+    "black_cube_activated": {
+      "status": "not_achieved"
+    },
+    "ending": {
+      "status": "not_achieved"
+    }
+  }
+}

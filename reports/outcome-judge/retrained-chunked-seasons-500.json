@@ -1,0 +1,93 @@
+{
+  "run": "/gscratch/simondu/siting/lakebench-evidence-v24-scene-20261207/experiments/retrained-chunked-other-games-20261214/seasons-500-paid-job-44175618/20261214T190253Z-c3bcb0d4",
+  "game": "seasons",
+  "rubric_id": "lakebench-core-seasons",
+  "rubric_version": "0.1.0-draft",
+  "frames": 500,
+  "stride": 1,
+  "milestones_reached": 3,
+  "milestones_supported": 7,
+  "milestones_total": 21,
+  "milestones": {
+    "spring_egg": {
+      "status": "achieved",
+      "first_step": 32
+    },
+    "spring_cube": {
+      "status": "achieved",
+      "first_step": 111
+    },
+    "spring_transition": {
+      "status": "unsupported",
+      "reason": "visual: season change"
+    },
+    "summer_safe": {
+      "status": "unsupported",
+      "reason": "visual: safe open"
+    },
+    "summer_lamp_fragment": {
+      "status": "achieved",
+      "first_step": 195
+    },
+    "summer_cube": {
+      "status": "unsupported",
+      "reason": "the game prints the same 'cube' label for every season's cube; no signal distinguishes them"
+    },
+    "summer_transition": {
+      "status": "unsupported",
+      "reason": "visual: season change"
+    },
+    "autumn_cube": {
+      "status": "unsupported",
+      "reason": "the game prints the same 'cube' label for every season's cube; no signal distinguishes them"
+    },
+    "autumn_transition": {
+      "status": "unsupported",
+      "reason": "visual: season change"
+    },
+    "winter_blue_cube": {
+      "status": "unsupported",
+      "reason": "the game prints the same 'cube' label for every season's cube; no signal distinguishes them"
+    },
+    "season_travel": {
+      "status": "unsupported",
+      "reason": "visual: time travel"
+    },
+    "past_seed": {
+      "status": "unsupported",
+      "reason": "visual: seed planted"
+    },
+    "bird_freed": {
+      "status": "unsupported",
+      "reason": "visual: bird freed"
+    },
+    "past_pipe": {
+      "status": "unsupported",
+      "reason": "visual: pipe changed"
+    },
+    "past_candles": {
+      "status": "unsupported",
+      "reason": "visual: candles lit"
+    },
+    "future_pill": {
+      "status": "unsupported",
+      "reason": "the printed text \"prozac\" is not unique to the pill item (it also appears on menu screens) and the item-label OCR is unreliable (\"prozdc\"); no usable signal, reported unsupported not zero"
+    },
+    "future_fruit": {
+      "status": "not_achieved"
+    },
+    "future_mushroom": {
+      "status": "not_achieved"
+    },
+    "future_flower": {
+      "status": "not_achieved"
+    },
+    "generator_ready": {
+      "status": "unsupported",
+      "reason": "visual: generator ready"
+    },
+    "ending": {
+      "status": "not_achieved"
+    }
+  }
+}
