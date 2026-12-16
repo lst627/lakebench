@@ -46,17 +46,24 @@ stateless baseline is the 1,000-decision basic-player run above.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Stateless baseline | 7/15 | 2/14 | 0/15 | 2/8 | 2/7 |
 | Paradigm 3 retained | 15/15 | 5/14 | 5/15 | 2/8 | 3/7 |
-| retrained_chunked | — | 2/14 | 4/15 | 2/8 | 3/7 |
+| retrained_chunked | 12/15 | 2/14 | 4/15 | 2/8 | 3/7 |
 
-The retrained_chunked outcome cells are separate 500-decision runs. Its first
-Lake attempt was interrupted after 175 decisions by a provider refusal. That
-prefix reached 9/15 supported milestones but did not reach an ending, so it is
-excluded from the full-game table.
+The four non-Lake retrained_chunked runs have a 500-decision ceiling. Its Lake
+run had a 1,000-decision ceiling but reached the ending in 357 decisions and
+356 executed actions. The deterministic outcome judge found 12/15 supported
+milestones, including the ending in saved frame `0355-after.png`. Three intermediate Lake
+predicates missed visibly present objects, so the milestone count may rise
+after an evaluator repair; the ending result is visually confirmed.
 
 The bars compare the six process dimension means (0–4, event-weighted) across
-the three Astra harnesses. The Lake is outside this four-game process comparison.
+the three Astra harnesses for Arles, The Mill, Theatre, and Seasons.
 
 ![Bar plots of stateless, Paradigm 3, and retrained_chunked Astra process scores for Arles, The Mill, Theatre, and Seasons](docs/figures/process-three-astra-harnesses.png)
+
+For the retrained_chunked Lake run, the process judge scored all 45/45 packets.
+Its six means were **3.73** interface control, **3.57** state tracking,
+**3.76** clue integration, **3.47** exploration planning, **3.00** error recovery,
+and **3.38** verification and stopping.
 
 The [retrained_chunked process report](reports/retrained-chunked-astra-process-2026-12-16.md)
 and [stateless process report](reports/stateless-astra-process-2026-12-12.md)
