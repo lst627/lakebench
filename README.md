@@ -46,9 +46,9 @@ stateless baseline is the 1,000-decision basic-player run above.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Stateless baseline | 7/15 | 2/14 | 0/15 | 2/8 | 2/7 |
 | Paradigm 3 retained | 15/15 | 5/14 | 5/15 | 2/8 | 3/7 |
-| `retrained_chunked` | — | 2/14 | 4/15 | 2/8 | 3/7 |
+| retrained_chunked | — | 2/14 | 4/15 | 2/8 | 3/7 |
 
-The `retrained_chunked` results are from separate 500-decision runs; The Lake
+The retrained_chunked results are from separate 500-decision runs; The Lake
 has not been run with this harness.
 
 The paired bars compare the six process dimension means (0–4, event-weighted)
