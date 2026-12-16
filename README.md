@@ -48,18 +48,19 @@ stateless baseline is the 1,000-decision basic-player run above.
 | Paradigm 3 retained | 15/15 | 5/14 | 5/15 | 2/8 | 3/7 |
 | retrained_chunked | — | 2/14 | 4/15 | 2/8 | 3/7 |
 
-The retrained_chunked results are from separate 500-decision runs; The Lake
-has not been run with this harness.
+The retrained_chunked outcome cells are separate 500-decision runs. Its first
+Lake attempt was interrupted after 175 decisions by a provider refusal. That
+prefix reached 9/15 supported milestones but did not reach an ending, so it is
+excluded from the full-game table.
 
-The paired bars compare the six process dimension means (0–4, event-weighted)
-for the retained-conversation Paradigm 3 runs and their stateless prefixes.
-The right-hand number for each pair is the Paradigm 3 minus stateless change.
+The bars compare the six process dimension means (0–4, event-weighted) across
+the three Astra harnesses. The Lake is outside this four-game process comparison.
 
-![Paired bar plots of Paradigm 3 and stateless Astra process scores for Arles, The Mill, Theatre, and Seasons](docs/figures/process-paradigm3-vs-stateless.png)
+![Bar plots of stateless, Paradigm 3, and retrained_chunked Astra process scores for Arles, The Mill, Theatre, and Seasons](docs/figures/process-three-astra-harnesses.png)
 
-The Lake stateless run is outside this four-game process comparison. The
-[process report](reports/stateless-astra-process-2026-12-12.md) records packet
-coverage, score provenance, and judge spending.
+The [retrained_chunked process report](reports/retrained-chunked-astra-process-2026-12-16.md)
+and [stateless process report](reports/stateless-astra-process-2026-12-12.md)
+record packet coverage, scored opportunities, provenance, and judge spending.
 
 These are descriptive single-run results, not evidence of a repeatable causal
 effect. Process means describe judged opportunities, not whole-game competence.
