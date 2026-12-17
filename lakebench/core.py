@@ -192,6 +192,9 @@ def _record_from_response(model, response, preferences, token_limit_feedback=Fal
     response_error = getattr(response, "error", None)
     if response_error is not None:
         record["response_error"] = response_error.model_dump() if hasattr(response_error, "model_dump") else response_error
+    if response.status == "failed" and isinstance(record.get("response_error"), dict) and record["response_error"].get("code") == "invalid_prompt":
+        record["no_action_reason"] = "provider_refusal"
+        return None, record
     refusals = [content.refusal for output in response.output or [] if output.type == "message"
                 for content in output.content if content.type == "refusal"]
     if refusals:

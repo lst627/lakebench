@@ -72,6 +72,16 @@ class FeedbackAdapterTests(unittest.TestCase):
             self.assertNotIn("validation_error", record)
             self.assertEqual(record["usage"]["total_tokens"], 7)
 
+    def test_failed_invalid_prompt_is_provider_refusal(self):
+        client = Mock()
+        response = self.response('', status='failed')
+        response.error = SimpleNamespace(model_dump=lambda: {'code': 'invalid_prompt', 'message': 'flagged'})
+        client.responses.create.return_value = response
+        action, record = decide(client, 'requested-model', [], 4096, invalid_action_policy='feedback')
+        self.assertIsNone(action)
+        self.assertEqual(record['no_action_reason'], 'provider_refusal')
+        self.assertEqual(record['response_error']['code'], 'invalid_prompt')
+
     def test_malformed_json_is_logged_without_guessing_a_fix(self):
         client = Mock()
         client.responses.create.return_value = self.response('not valid JSON')
@@ -127,6 +137,22 @@ class FeedbackRunTests(unittest.TestCase):
             crop=[100,80,600,400], headless=True, skip_setup=True, output=directory, width=900,height=600,
             steps=steps,minutes=1,token_budget=1000,max_output_tokens=100,history=12,settle_ms=50,
             condition="notes",effort="low",efficient=True,invalid_action_policy="feedback")
+
+    def test_provider_refusal_preserves_prefix_and_fails_run(self):
+        with tempfile.TemporaryDirectory() as directory:
+            args = self.args(directory, steps=1)
+            refused = usage_record(status='failed', response_error={'code': 'invalid_prompt'},
+                                   no_action_reason='provider_refusal')
+            with patch.dict(os.environ, {'OPENROUTER_API_KEY': 'test-not-used'}), \
+                    patch('lakebench.__main__.decide', return_value=(None, refused)):
+                with self.assertRaisesRegex(RuntimeError, 'Provider refused'):
+                    run(args)
+            folder = next(Path(directory).iterdir())
+            summary = json.loads((folder / 'summary.json').read_text())
+            self.assertEqual(summary['status'], 'provider_refusal')
+            self.assertEqual(summary['decisions_received'], 1)
+            self.assertEqual(len((folder / 'steps.jsonl').read_text().splitlines()), 1)
+            self.assertTrue((folder / 'final.png').exists())
 
     def test_rejections_consume_turns_preserve_cost_and_resume_axis(self):
         with tempfile.TemporaryDirectory() as directory:

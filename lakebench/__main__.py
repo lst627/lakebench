@@ -963,6 +963,8 @@ def run(args, *, accounting=None):
                                     summary['status'] = returned_failure_plan['stop_reason']
                                     break
                                 summary["status"] = terminal
+                                if terminal == "provider_refusal":
+                                    raise RuntimeError("Provider refused the prompt; the episode did not finish")
                                 break
                             continue
                         if action is None:
@@ -1015,7 +1017,9 @@ def run(args, *, accounting=None):
     except KeyboardInterrupt:
         summary["status"] = "interrupted"
     except Exception as e:
-        summary.update(status="error", error=str(e))
+        summary["error"] = str(e)
+        if summary["status"] != "provider_refusal":
+            summary["status"] = "error"
         raise
     finally:
         summary["play_seconds"] = time.monotonic() - start if start else 0

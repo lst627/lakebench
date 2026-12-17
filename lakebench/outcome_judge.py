@@ -86,6 +86,16 @@ def label_text(path, min_height=LABEL_MIN_HEIGHT):
     return " ".join(dict.fromkeys(tokens))
 
 
+def label_region_text(path, box):
+    """Read a known item-label position when whole-frame OCR misses thin glyphs."""
+    from PIL import Image
+    import numpy as np
+    im = Image.open(path).convert("RGB").crop(tuple(box))
+    im = im.resize((im.width * 2, im.height * 2))
+    res, _ = _engine()(np.asarray(im))
+    return " ".join(text.lower() for _box, text, _conf in (res or []))
+
+
 # Label glyph box; dark-column count in this strip is 42-106 when the game prints
 # a label and 0 when it does not (validated on labelled vs plain frames).
 GLYPH_BOX = (425, 26, 610, 52)
@@ -293,6 +303,9 @@ def judge(run, spec, stride=1):
             results[m["id"]] = {"status": "unsupported", "reason": m.get("reason", "")}
             continue
         text_at = band_at if kind == "label" else full_at
+        if kind == "label" and m.get("fallback_region"):
+            box = m["fallback_region"]
+            text_at = lambda i, box=box: band_at(i) + " " + label_region_text(frames[i], box)
         # `after_step` restricts the search to frames at/after that step: an
         # earlier appearance of the same token is a different object (e.g. the
         # floor "small key" before the sunflower key). Searching only the later window is the correct read;
