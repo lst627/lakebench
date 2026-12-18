@@ -1,132 +1,119 @@
 # LakeBench
 
-**A screenshot-based benchmark for agents solving Rusty Lake escape-room games.**
+LakeBench evaluates long-horizon visual problem solving in screenshot-driven agents. Its five *Cube Escape* games ask an agent to explore rooms, track changing state, combine clues and objects, and reach an ending through browser actions. Recorded trajectories support two complementary evaluations: **what the agent achieved** and **how it acted**. The experiments below compare models and the context supplied by three agent harnesses.
 
-[Main results](#main-results) · [Quickstart](#quickstart) · [Rubrics](RUBRICS.md)
+[Benchmark](#benchmark) · [Evaluation](#evaluation) · [Agent harnesses](#agent-harnesses) · [Results](#results) · [Quickstart](#quickstart)
 
-> **Research prototype.** Five games are registered. Rollouts record trajectories;
-> outcome judging is deterministic, process judging uses an LLM, and diagnosis
-> summarizes the six-skill profile. Reported results are provisional.
+## Benchmark
 
-## Main results
+The player receives a cropped game screenshot and returns a click, drag, allowed key, or wait action. The runner applies it, records before/after frames and feedback, and repeats until an ending, a model stop, or a decision or time limit. The player does not receive the DOM, game state, rubric, or walkthrough. Revisitable scenes and separated puzzle prerequisites make progress depend on exploration and state tracking over many decisions. [Game registration](lakebench/games.py) specifies the current five-game scope.
 
-Four basic-player models each attempted The Lake and Arles once, at a
-1,000-decision ceiling. The per-milestone outcome judge reported:
-
-| Model | The Lake (15) | Arles (14) |
+| Game | Defined milestones | Currently detectable |
 | --- | ---: | ---: |
-| DeepSeek V4.1 Flash | 0 | 2 |
-| Qwen3.8-27B | 0 | 1 |
-| GPT-6 Astra | **7** | 2 |
-| Claude Opus 5.5 | **8** | 2 |
+| The Lake | 15 | 15 |
+| Arles | 16 | 14 |
+| The Mill | 21 | 15 |
+| Theatre | 21 | 8 |
+| Seasons | 21 | 7 |
 
-All 15 Lake milestones and 14 of 16 Arles milestones are scored; two Arles
-milestones are unsupported because their printed text is not unique. The later
-retained-conversation GPT-6 Astra run and four-game comparison are summarized below.
+The detectable count is the denominator below. It describes **current detector coverage**, not all game achievements or difficulty. The [milestone inventory](MILESTONES.md) lists every criterion and detector status; individual experiments cover different subsets of these five games.
 
-**Caveats.** One run per model and game—what is achievable, not how often. Process
-scores come from the LLM judge and are provisional; outcome counts are
-deterministic but not independently adjudicated, and this is not a leaderboard.
+## Evaluation
 
-### Paradigm 3: retained conversation
+Both evaluations read saved trajectories and produce separate results. LakeBench does not combine them into one score. The [rubric](RUBRICS.md) gives the full criteria and calculations.
 
-GPT-6 Astra with the `paradigm3` retained-conversation harness completed The Lake
-in 214 decisions: **15/15 supported milestones**, with the ending verified at
-decision 212. Its six process dimensions received full coverage (27/27 packets);
-ratings ranged from 75/100 (error recovery, one opportunity) to 100/100 (interface
-control and state tracking). The stateless baseline reached 7/15 in 1,000
-decisions. This is one run per condition, and the process scores are provisional.
+### Outcome evaluation
 
-The comparison against stateless Astra is below. Scores use each game's
-supported milestones; denominators differ, so do not compare fractions across
-games. The Lake result is from the separate 500-decision Paradigm 3 run, while its
-stateless baseline is the 1,000-decision basic-player run above.
+The deterministic [outcome judge](lakebench/outcome_judge.py) scans hash-verified after-frames for game-specific milestone signals. It uses OCR for printed labels or phrases and pixel predicates for supported visual transitions. Each milestone is credited at most once. A missing detector is reported as **unsupported**, never as unachieved; `reached/detectable` therefore describes observed progress only within current coverage. The Lake also has a separately verified whole-game ending detector. A perfect detectable-milestone count in another game does not itself establish completion. See [MILESTONES.md](MILESTONES.md) for detector status and validation limits.
 
-| Astra harness | The Lake | Arles | The Mill | Theatre | Seasons |
+### Process evaluation
+
+An LLM judge reviews screenshot and action evidence at **reviewable opportunities**, rather than rating every click. The reported comparisons use the provisional `0.1.0-draft` [process rubric](rubrics/core-five-v1-draft/process.json) and the registered `google/gemini-3.8-flash` judge. Its six dimensions are:
+
+| Dimension | What it assesses |
+| --- | --- |
+| Interface control | Operating visible targets and responding to UI feedback. |
+| State tracking | Acting consistently with previously observed items, clues, and changes. |
+| Clue integration / observable insight | Applying visible clues in a test or solution, without claiming access to private reasoning. |
+| Exploration / planning | Choosing informative tests and plausible subgoals. |
+| Error recovery / non-repetition | Revising behavior after clear negative feedback. |
+| Verification / stopping | Checking effects and distinguishing intermediate progress from an ending. |
+
+Each reviewable opportunity receives a 0–4 rating. The [canonical rubric](RUBRICS.md#process-calculation) averages ratings within a puzzle, then averages scored puzzles and scales each dimension to 0–100. `no_opportunity`, `unobservable`, and uncovered evidence are not scored as zero or four. The comparison figure below instead plots **event-weighted 0–4 means** over scored opportunities; those descriptive means are not the canonical puzzle-weighted aggregates. Process ratings are provisional LLM judgments, with coverage and opportunity counts needed to interpret them.
+
+## Agent harnesses
+
+A harness controls the context delivered to a fixed model at each decision. These experiments use the same screenshot/action interface, but differ in prior context. Exact identifiers matter for reproduction.
+
+| Display name | Identifier and implementation | Decision-time context |
+| --- | --- | --- |
+| Stateless | `baseline` in [harness.py](lakebench/harness.py) with `--memory stateless` | Current screenshot, recent action window, and the agent's persistent text note; each request is rebuilt. |
+| Retained conversation | `paradigm3` in [harness.py](lakebench/harness.py) with `--memory retained` | Current screenshot plus prior conversation turns and screenshots; the separate rolling action window and notes field are omitted. |
+| Chunked retained conversation | `retrained_chunked` in [retrained_chunked.py](experiments/retrained_chunked.py) with `--memory retained` | Paradigm 3 context, with older turns removed in batches (36 to 18) and historical images stripped in batches (more than 7 to 2). The current screenshot remains. |
+
+The chunked implementation preserves the Paradigm 3 prompt and action schema. Recorded trials initially registered it as `m4_retained_chunked`; renaming did not change its context algorithm. See the [harness specification](experiments/README_RETRAINED_CHUNKED.md) and [Arles comparison report](reports/astra-arles-three-harnesses-2026-12-14.md). Some earlier provider responses contained no reusable encrypted reasoning, so “retained” describes conversation context, not a guarantee of reasoning carry-over.
+
+## Results
+
+These are descriptive **single episodes**, not success rates or a leaderboard. Counts use the detectable-milestone denominator above; compare runs within a game, not fractions across games. A recorded ending is stated separately from milestone progress.
+
+### Baseline model comparison
+
+How far did four models get with the same stateless basic player? Each attempted The Lake and Arles once with a **1,000-decision ceiling**; some stopped earlier. The [four-model outcome report](reports/outcome-judge/four-model-outcome-2026-11-09.md) documents the deterministic rescore.
+
+| Model | The Lake (15 detectable) | Arles (14 detectable) |
+| --- | ---: | ---: |
+| DeepSeek V4.1 Flash | 0/15 | 2/14 |
+| Qwen3.8-27B | 0/15 | 1/14 |
+| GPT-6 Astra | 7/15 | 2/14 |
+| Claude Opus 5.5 | 8/15 | 2/14 |
+
+The Lake separates these particular episodes more than Arles does; none reached a verified ending. The counts do not estimate how often each model would succeed on a new attempt.
+
+### Effect of agent harnesses
+
+How did **GPT-6 Astra** progress with three context strategies? The table uses one trajectory per game and harness, scored with the current deterministic outcome specifications. Retained and chunked runs reached The Lake's verified ending; the stateless run did not. In Arles, Paradigm 3 reached five supported milestones while stateless and chunked reached two.
+
+| GPT-6 Astra harness | The Lake | Arles | The Mill | Theatre | Seasons |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Stateless baseline | 7/15 | 2/14 | 0/15 | 2/8 | 2/7 |
-| Paradigm 3 retained | 15/15 | 5/14 | 5/15 | 2/8 | 3/7 |
-| retrained_chunked | 15/15 | 2/14 | 4/15 | 2/8 | 3/7 |
+| Stateless | 7/15 | 2/14 | 0/15 | 2/8 | 2/7 |
+| Retained conversation (`paradigm3`) | 15/15 | 5/14 | 5/15 | 2/8 | 3/7 |
+| Chunked retained (`retrained_chunked`) | 15/15 | 2/14 | 4/15 | 2/8 | 3/7 |
 
-The four non-Lake retrained_chunked runs have a 500-decision ceiling. Its Lake
-run had a 1,000-decision ceiling but reached the ending in 357 decisions and
-356 executed actions. The current deterministic outcome judge finds 15/15
-supported milestones, including the ending in saved frame `0355-after.png`.
-The earlier 12/15 count used the previous Lake milestone specification and is
-superseded by its v1.0.2 rescore.
+**Comparison limits:** Stateless Lake and Arles had 1,000-decision ceilings; retained Lake ended in 214 of 500; chunked Lake ended in 357 of 1,000. Other retained and chunked episodes targeted 500; some stateless and retained runs stopped earlier. These are unmatched single runs with differing context cost and lengths. The Mill retained run also has a [restored-state caveat](reports/astra-harness-results-provenance.md). Chunking bounded context cost but did **not** meet the predeclared Arles baseline-substitution gate. See the [Arles comparison](reports/astra-arles-three-harnesses-2026-12-14.md) and [result provenance](reports/astra-harness-results-provenance.md).
 
-### Same harness, two Astra models
+### Behavioral analysis across harnesses
 
-Both models below used `retrained_chunked` with low reasoning effort. Cells
-show reached/supported milestones from the deterministic outcome judge. An em
-dash means no completed, scored run is available.
+Which behaviors changed in the four non-Lake games? The figure compares **0–4 event-weighted means** for scored opportunities in Arles, The Mill, Theatre, and Seasons, from one GPT-6 Astra run per harness and game. It includes neither The Lake nor GPT-6.3 Astra.
 
-| Model | The Lake | Arles | The Mill | Theatre | Seasons |
+![Six process dimensions for stateless, Paradigm 3, and retrained_chunked GPT-6 Astra across Arles, The Mill, Theatre, and Seasons](docs/figures/process-three-astra-harnesses.png)
+
+In these judged opportunities, chunked context often scored above stateless on state tracking and clue integration, especially in Seasons, while Theatre remained mixed. This does not establish that judged behavior caused an outcome difference: opportunities and coverage vary by episode, and the outcome table shows limited progress in several games despite high process means. The [stateless](reports/stateless-astra-process-2026-12-12.md) and [chunked](reports/retrained-chunked-astra-process-2026-12-16.md) process reports record coverage and counts; [result provenance](reports/astra-harness-results-provenance.md) records the retained comparison and Lake details.
+
+### Preliminary model comparison under a fixed harness
+
+What changes when the underlying Astra model changes while both use chunked retained context and low reasoning effort? The GPT-6.3 comparison is incomplete. A dash means **no completed, scored run is available**, not zero progress.
+
+| Model using `retrained_chunked` | The Lake | Arles | The Mill | Theatre | Seasons |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | GPT-6 Astra | 15/15 | 2/14 | 4/15 | 2/8 | 3/7 |
 | GPT-6.3 Astra | 15/15 | — | 2/15 | — | — |
 
-The GPT-6.3 Astra Lake run ended after 217 decisions; its Mill run reached
-the 500-decision ceiling. The Arles run stopped after 331 decisions following
-a provider refusal. Its 3/14 prefix score is excluded from this comparison.
-Theatre and Seasons have not yet completed valid starts on Klone.
-
-The bars compare the six process dimension means (0–4, event-weighted) across
-the three Astra harnesses for Arles, The Mill, Theatre, and Seasons.
-
-![Bar plots of stateless, Paradigm 3, and retrained_chunked Astra process scores for Arles, The Mill, Theatre, and Seasons](docs/figures/process-three-astra-harnesses.png)
-
-For the retrained_chunked Lake run, the process judge scored all 45/45 packets.
-Its six means were **3.73** interface control, **3.57** state tracking,
-**3.76** clue integration, **3.47** exploration planning, **3.00** error recovery,
-and **3.38** verification and stopping.
-
-The [retrained_chunked process report](reports/retrained-chunked-astra-process-2026-12-16.md)
-and [stateless process report](reports/stateless-astra-process-2026-12-12.md)
-record packet coverage, scored opportunities, provenance, and judge spending.
-
-These are descriptive single-run results, not evidence of a repeatable causal
-effect. Process means describe judged opportunities, not whole-game competence.
-The [reports index](reports/README.md) links the reports available in this checkout.
-
-## The benchmark
-
-Agents explore rooms, combine items, apply earlier clues, and try to reach the
-actual ending—not merely declare success:
-`screenshot → action → feedback → recorded trajectory → evaluation`.
-
-| Component | Current scope |
-| --- | --- |
-| **Games** | The Lake · Arles · The Mill · Theatre · Seasons |
-| **Observations** | Cropped screenshots plus declared history/notes; no DOM, walkthroughs, or game state |
-| **Actions** | Click, drag, allowed keys, and wait; terminal declarations recorded apart |
-| **Evidence** | Recorded actions, before/after frames, config, provenance, usage records |
-
-## Evaluation
-
-Outcomes and process are separate. `lakebench.outcome_judge` deterministically
-scores per-game milestones from hash-verified frames. `lakebench.cli grade RUN
---judge` runs the paid LLM process judge and records its verdicts; `lakebench.cli
-diagnose RUN` reads those verdicts and summarizes six behavioral dimensions
-(0–4 per reviewable opportunity). `grade RUN` also runs the registered whole-game
-ending detector for The Lake; it does not currently provide an ending detector for
-the other games. These commands do not produce a combined score. See
-**[RUBRICS.md](RUBRICS.md)** and **[MILESTONES.md](MILESTONES.md)** for definitions
-and detector coverage.
+GPT-6.3 Astra reached The Lake's verified ending in 217 decisions; its Mill run reached the 500-decision ceiling. The Arles run stopped after 331 decisions following a provider refusal, so its 3/14 prefix score is excluded. Local Theatre and Seasons retries also stopped before 500 decisions; neither is entered as a completed comparison cell. [Result provenance](reports/astra-harness-results-provenance.md) retains the run details. Single runs cannot establish a model-version effect.
 
 ## Quickstart
 
-Requires Python 3.11+. From the repository root:
+Requires Python 3.11+, an authorized game-access route, and an OpenRouter API key. From the repository root:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-pip install rapidocr_onnxruntime  # required by the outcome judge
+pip install rapidocr_onnxruntime
 PLAYWRIGHT_BROWSERS_PATH="$PWD/.browsers" python -m playwright install chromium
 ```
 
-Put your key in `.env` (`OPENROUTER_API_KEY=sk-or-v1-...`), then:
+Put `OPENROUTER_API_KEY=...` in a local `.env` file or the process environment. This is a **runnable example**, not reproduction of the reported cells, which used their recorded configurations and budgets:
 
 ```bash
 python -m lakebench.cli list
@@ -136,34 +123,21 @@ python -m lakebench.cli grade runs/<run-id> --judge
 python -m lakebench.cli diagnose runs/<run-id>
 ```
 
-`--model` and `--game` are keys from `list`. The registries pin the provider route,
-viewport, crop, and game launch sequence. Rollout runs headless and applies the
-registered launch steps before the model acts. The first-scene visual gate currently
-checks Arles and The Mill; inspect the setup screenshot for the other games. The
-outcome command scans every recorded decision by default. `grade --judge` makes paid
-judge calls; outcome judging and diagnosis do not. Cost controls used during
-development are configured locally and are not part of the benchmark protocol.
-For checkpoint experiments, see the [diagnosis protocol](reports/diagnostic32-protocol-2026-10-18.md);
-that experiment is separate from full-game runs.
+The rollout and `grade --judge` make paid API calls; the deterministic outcome command and diagnosis of saved verdicts do not. The [usage guide](docs/USAGE.md) covers action schemas, setup checks, artifacts, recovery, alternative harnesses, and cost controls.
+
+## Limitations
+
+LakeBench is a research prototype covering one narrative-puzzle family. Current detectors cover only part of Arles, The Mill, Theatre, and Seasons; only The Lake has a verified whole-game ending detector. OCR and visual predicates depend on the recorded build and can require correction. Process judging is contextual and LLM-based, with incomplete or unassessable evidence possible. The model and harness comparisons are single, unmatched episodes with unequal decision budgets, not repeatability or causal estimates. Detailed detector status and experimental caveats remain in the linked rubric and reports.
 
 ## Documentation
 
-- **[Rubrics](RUBRICS.md):** what is scored, per-dimension anchors, scoring formula.
-- **[Usage](docs/USAGE.md):** setup, action schema, artifacts, recovery, scoring.
-- **[Reports](reports/README.md):** scored results and supporting evidence; not a final ranking.
-- **[Models and games](lakebench/models.py):** the pinned registry; games in [games.py](lakebench/games.py).
+- [Usage guide](docs/USAGE.md): installation, rollout, scoring, artifacts, and recovery.
+- [Rubrics](RUBRICS.md) and [milestone inventory](MILESTONES.md): outcome definitions, process anchors, and detector coverage.
+- [Harness specification](experiments/README_RETRAINED_CHUNKED.md) and [implementations](lakebench/harness.py): context construction and identifiers.
+- [Reports index](reports/README.md): outcome rescoring, process coverage, harness comparisons, and run provenance.
 
-## Related work
+## Related work and attribution
 
-Close comparators include [FlashAdventure](https://github.com/ahnjaewoo/FlashAdventure),
-[LongPuzzleBench](https://github.com/bingozhang-verapraxis/LongPuzzleBench),
-[GameWorld](https://github.com/gameworld-project/gameworld), and
-[WebGames](https://github.com/convergence-ai/webgames). LakeBench covers one
-narrative-puzzle family and does not claim to be first.
+Related game-agent benchmarks include [FlashAdventure](https://github.com/ahnjaewoo/FlashAdventure), [LongPuzzleBench](https://github.com/bingozhang-verapraxis/LongPuzzleBench), [GameWorld](https://github.com/gameworld-project/gameworld), and [WebGames](https://github.com/convergence-ai/webgames). LakeBench covers one narrative-puzzle family and makes no priority claim.
 
----
-
-Independent research project; not affiliated with Rusty Lake. Game binaries/media,
-private trajectories, browser storage, and credentials are not distributed here.
-Use an authorized game-access route and keep evaluator criteria and solutions out
-of the player's view during a blind evaluation.
+Independent research project; not affiliated with Rusty Lake. Game binaries/media, private trajectories, browser storage, and credentials are not distributed here. Use an authorized game-access route and keep evaluator criteria and solutions out of the player's view during a blind evaluation.

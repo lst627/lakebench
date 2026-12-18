@@ -21,15 +21,16 @@ zero-API preflight, job array 44237864, validated all four 63-packet bundles.
 For The Lake, zero-API preflight job 44241879 validated 45 packets, and paid
 judge job 44241977 scored all 45. The Lake player rollout was job 44240235,
 with 357 returned decisions, 356 executed actions, and $9.0390655 settled
-player API cost. Deterministic outcome job 44241858 found 12/15 supported
-milestones including the ending in saved frame `0355-after.png` (outcome JSON SHA-256
-`ce4e8093f394564bff77bd631f074336f0d009d93d62cddb75ec8afb88fab2e6`).
-The saved ending frame visibly says “Thank you for playing Cube Escape: The Lake.”
-The outcome judge marked `fishing_rig`, `shrimp_processed`, and `coin_obtained`
-unachieved despite frames showing the attached hook, cut shrimp, and a labeled
-coin. Thus 12/15 is the unchanged script's current result and likely
-undercounts intermediate progress; the player run and independent process
-score remain valid. The evaluator needs separate review and rescoring.
+player API cost. The v1.0.2 deterministic stride-1 rescore of this preserved
+trajectory, Klone job 44272687, found **15/15 supported milestones**, including
+the ending in saved frame `0355-after.png` (outcome JSON SHA-256
+`374488d6c8e751112025443b6aed243fb4db70b8997f3a60162ce30191e89d5c`).
+The repaired detector also found `fishing_rig` at decision 32,
+`shrimp_processed` at 54, and `coin_obtained` at 107. The original outcome job
+44241858 reported 12/15 (JSON SHA-256
+`ce4e8093f394564bff77bd631f074336f0d009d93d62cddb75ec8afb88fab2e6`);
+that result is superseded. The player trajectory, process scores, and charges
+above are unchanged.
 
 | Dimension | The Lake | Arles | The Mill | Theatre | Seasons |
 | --- | ---: | ---: | ---: | ---: | ---: |

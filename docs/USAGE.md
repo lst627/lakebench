@@ -49,6 +49,29 @@ These produce separate outcome and process results, not a combined score.
 Cost controls used during development are local configuration and are not part
 of the benchmark protocol. Check current provider prices before paid runs.
 
+## Harness selection and recorded comparisons
+
+The default `baseline` harness rebuilds each request from the current screenshot,
+recent actions, and persistent text note. To use the built-in retained-conversation
+arm, add `--harness paradigm3 --memory retained` to `rollout`. To use the
+experimental chunked arm, register it in the **same Python process** as the CLI:
+
+```bash
+python -c 'from experiments.retrained_chunked import install; from lakebench.cli import main; install(); main(["rollout", "--model", "astra", "--game", "arles", "--steps", "500", "--harness", "retrained_chunked", "--memory", "retained"])'
+```
+
+The [harness specification](../experiments/README_RETRAINED_CHUNKED.md) describes
+the 36-to-18 turn cut and 7-to-2 historical-image trim. The comparison episodes
+used frozen runner versions and recorded launch checks; the commands above are
+examples, not byte-for-byte reproduction of their configurations. For a reported
+comparison, preserve each episode's model ID, provider route, reasoning effort,
+prompt condition, decision ceiling, harness registration, and judge specification.
+
+The registered first-scene visual gate currently covers Arles and The Mill. For
+other games, inspect the saved setup frame before accepting a paid start; setup
+clicks are not player decisions. A local cost cap can be passed with
+`--estimated-cost-budget`, but provider charges must be reconciled from receipts.
+
 ## Private evidence and recovery
 
 Run directories may contain screenshots, action logs, configuration, browser
