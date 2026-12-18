@@ -46,14 +46,30 @@ stateless baseline is the 1,000-decision basic-player run above.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Stateless baseline | 7/15 | 2/14 | 0/15 | 2/8 | 2/7 |
 | Paradigm 3 retained | 15/15 | 5/14 | 5/15 | 2/8 | 3/7 |
-| retrained_chunked | 12/15 | 2/14 | 4/15 | 2/8 | 3/7 |
+| retrained_chunked | 15/15 | 2/14 | 4/15 | 2/8 | 3/7 |
 
 The four non-Lake retrained_chunked runs have a 500-decision ceiling. Its Lake
 run had a 1,000-decision ceiling but reached the ending in 357 decisions and
-356 executed actions. The deterministic outcome judge found 12/15 supported
-milestones, including the ending in saved frame `0355-after.png`. Three intermediate Lake
-predicates missed visibly present objects, so the milestone count may rise
-after an evaluator repair; the ending result is visually confirmed.
+356 executed actions. The current deterministic outcome judge finds 15/15
+supported milestones, including the ending in saved frame `0355-after.png`.
+The earlier 12/15 count used the previous Lake milestone specification and is
+superseded by its v1.0.2 rescore.
+
+### Same harness, two Astra models
+
+Both models below used `retrained_chunked` with low reasoning effort. Cells
+show reached/supported milestones from the deterministic outcome judge. An em
+dash means no completed, scored run is available.
+
+| Model | The Lake | Arles | The Mill | Theatre | Seasons |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GPT-6 Astra | 15/15 | 2/14 | 4/15 | 2/8 | 3/7 |
+| GPT-6.3 Astra | 15/15 | — | 2/15 | — | — |
+
+The GPT-6.3 Astra Lake run ended after 217 decisions; its Mill run reached
+the 500-decision ceiling. The Arles run stopped after 331 decisions following
+a provider refusal. Its 3/14 prefix score is excluded from this comparison.
+Theatre and Seasons have not yet completed valid starts on Klone.
 
 The bars compare the six process dimension means (0–4, event-weighted) across
 the three Astra harnesses for Arles, The Mill, Theatre, and Seasons.
