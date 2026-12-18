@@ -10,6 +10,8 @@ import time
 from datetime import datetime, timezone
 from uuid import uuid4
 
+from PIL import Image, ImageChops, ImageStat
+
 from .core import Action, decide, decide_retained, execute, request_messages
 from .harness import HarnessContext, build as build_harness
 from .reasoning import (RetainedConversation, retained_observation, request_manifest,
@@ -44,6 +46,23 @@ def checkpoint_counts(summary):
     if "decisions_received" in summary:
         result["decisions_received"] = summary["decisions_received"]
     return result
+
+
+def replay_frame_check(actual_path, expected_path):
+    """Check the full game crop, including inventory, during model-free replay."""
+    actual = Image.open(actual_path).convert('RGB')
+    expected = Image.open(expected_path).convert('RGB')
+    if actual.size != expected.size:
+        raise ValueError('Replay checkpoint has the wrong image size')
+    difference = ImageChops.difference(actual, expected)
+    mean = sum(ImageStat.Stat(difference).mean) / 3
+    tiles = []
+    for y in range(0, actual.height, 80):
+        for x in range(0, actual.width, 80):
+            tile = difference.crop((x, y, min(x + 80, actual.width), min(y + 80, actual.height)))
+            tiles.append(sum(ImageStat.Stat(tile).mean) / 3)
+    return {'mean_rgb_difference': mean, 'maximum_80px_tile_difference': max(tiles),
+            'matched': mean <= 20 and max(tiles) <= 80}
 
 
 def storage_replay_boundary(saved_actions, logged_actions, replay_last_actions=0):
@@ -498,8 +517,10 @@ def run(args, *, accounting=None):
         raise ValueError("Invalid-action feedback is a model-mode condition")
     if accounting is not None and (not feedback_mode or not getattr(args, 'efficient', False) or args.steps > 1000):
         raise ValueError('Accounted episodes require efficiency feedback mode and at most 1000 returned decisions')
+    recovery_plan = None
     if accounting is not None and getattr(args, 'resume_run', None):
-        raise ValueError('Accounted resume is not enabled until cumulative recovery accounting is integrated and verified')
+        from .accounted_resume import plan_resume
+        recovery_plan = plan_resume(args.resume_run, args, accounting)
     if getattr(args, "token_limit_feedback", False) and not feedback_mode:
         raise ValueError("Token-limit feedback requires invalid-action feedback mode")
     memory_mode = getattr(args, "memory", "stateless")
@@ -539,6 +560,8 @@ def run(args, *, accounting=None):
     write_json(folder / "config.json", vars(args) | {"provider": "openrouter", "base_url": "https://openrouter.ai/api/v1"})
     if accounting is not None:
         write_json(folder / 'request-accounting.json', accounting.metadata())
+    if recovery_plan is not None:
+        write_json(folder / 'recovery-plan.json', recovery_plan)
     summary = {"status": "initializing", "completion_verified": None, "actions_executed": 0,
                "input_tokens": 0, "output_tokens": 0, "total_tokens": 0, "estimated_cost_usd": 0}
     if feedback_mode:
@@ -634,6 +657,11 @@ def run(args, *, accounting=None):
                             'source_first_scene': source_ok, 'restored_first_scene': restored_ok})
                         if source_ok is not True or restored_ok is not True:
                             raise ValueError('Resume setup did not restore the verified first playable scene')
+                        if recovery_plan is not None:
+                            check = replay_frame_check(folder / 'restore-start.png', first)
+                            write_json(folder / 'restore-start-frame-check.json', check)
+                            if not check['matched']:
+                                raise ValueError('Replay start differs from the original playable scene')
                     # Directories before the storage source are already baked into
                     # that source's loaded save. Inside the storage source itself the
                     # save reflects only its first `storage_actions` executed actions
@@ -642,8 +670,15 @@ def run(args, *, accounting=None):
                     chain_dirs = [p for p, _ in chain]
                     before = set(chain_dirs[:chain_dirs.index(storage_source)]) if storage_source else set()
                     seen_in_source = 0
+                    omitted_failed_transport_seconds = 0.0
                     recorded = [(prior, config["settle_ms"], line) for prior, config in chain
                                 for line in (prior / "steps.jsonl").read_text().splitlines()]
+                    failed_tail_step = None
+                    if recovery_plan is not None:
+                        from .accounted_resume import recoverable_provider_stop
+                        source_summary = json.loads((source / 'summary.json').read_text())
+                        if recoverable_provider_stop(source, source_summary):
+                            failed_tail_step = source_summary['decisions_received'] - 1
                     for prior, settle_ms, line in recorded:
                         entry = json.loads(line)
                         if entry.get("decision_recorded") and (not entry.get("after") or entry.get("execution_uncertain")):
@@ -656,14 +691,26 @@ def run(args, *, accounting=None):
                         if executed and is_storage_source:
                             seen_in_source += 1
                         if not skip:
-                            page.wait_for_timeout(entry.get("decision_seconds", 0) * 1000)
+                            failed_transport_tail = (prior == source and entry.get('step') == failed_tail_step
+                                                     and executed is False)
+                            if failed_transport_tail:
+                                omitted_failed_transport_seconds += entry.get('decision_seconds', 0) + settle_ms / 1000
+                            else:
+                                page.wait_for_timeout(entry.get("decision_seconds", 0) * 1000)
                             if executed:
                                 execute(page, Action.model_validate(entry["action"]), restore_crop)
-                            page.wait_for_timeout(settle_ms)
+                            if not failed_transport_tail:
+                                page.wait_for_timeout(settle_ms)
                         entry["step"] = len(restored)
                         restored.append(entry)
                         if not skip and len(restored) % 10 == 0:
-                            page.screenshot(path=str(folder / f"restore-{len(restored):04d}.png"), clip=restore_crop)
+                            frame = folder / f"restore-{len(restored):04d}.png"
+                            page.screenshot(path=str(frame), clip=restore_crop)
+                            if recovery_plan is not None:
+                                check = replay_frame_check(frame, prior / entry['after'])
+                                write_json(folder / f"restore-{len(restored):04d}-check.json", check)
+                                if not check['matched']:
+                                    raise ValueError(f'Replay diverged at recorded decision {len(restored)}')
                             print(f"Restored {len(restored)} recorded actions (no API calls)", flush=True)
                     restored_png = page.screenshot(path=str(folder / "restored.png"), clip=restore_crop)
                     restored_sha = hashlib.sha256(restored_png).hexdigest()
@@ -679,6 +726,11 @@ def run(args, *, accounting=None):
                         if hashlib.sha256(source_final.read_bytes()).hexdigest() != last_after['after_sha256']:
                             raise ValueError('Source comparison frame failed its recorded SHA-256 check')
                     source_sha = hashlib.sha256(source_final.read_bytes()).hexdigest()
+                    if recovery_plan is not None:
+                        check = replay_frame_check(folder / 'restored.png', source_final)
+                        write_json(folder / 'restore-final-check.json', check)
+                        if not check['matched']:
+                            raise ValueError('Replay final scene or inventory differs from the source')
                     # Persist the exact pair before an operator compares scene,
                     # inventory, and progress. A prewritten bare "continue" can
                     # no longer authorize an unseen restoration.
@@ -688,11 +740,24 @@ def run(args, *, accounting=None):
                         "method": "storage_plus_action_replay" if storage_source else "recorded_action_replay",
                         "storage_source": str(storage_source) if storage_source else None,
                         "storage_replay_last_actions": replay_last_actions,
+                        "omitted_failed_transport_seconds": omitted_failed_transport_seconds,
                         "actions": sum(entry.get("executed", True) is True for entry in restored), "decisions": len(restored)})
                     challenge = 'continue ' + restored_sha[:12]
                     answer = input(f"Compare restored.png with {source_final}; type '{challenge}' only if state matches: ").strip()
                     if answer != challenge:
                         raise ValueError("Restored state not confirmed")
+                    if recovery_plan is not None:
+                        confirmed_frame = folder / 'confirmed-restored.png'
+                        page.screenshot(path=str(confirmed_frame), clip=restore_crop)
+                        confirmed_check = replay_frame_check(confirmed_frame, source_final)
+                        write_json(folder / 'confirmed-restored-check.json', confirmed_check)
+                        if not confirmed_check['matched']:
+                            raise ValueError('Game state changed while awaiting restore confirmation')
+                        from .accounted_resume import verify_sources
+                        verify_sources(recovery_plan)
+                        write_json(folder / 'restoration-review.json', {
+                            'operator_confirmed': True, 'restored_sha256': restored_sha,
+                            'source_final_sha256': source_sha})
                 elif console:
                     from . import games
                     game_key = next((key for key, game in games.GAMES.items() if game.url == args.url), None)
@@ -860,7 +925,10 @@ def run(args, *, accounting=None):
                             if accounting is not None:
                                 def request_operation(payload):
                                     return accounting.request(client, payload, f'{folder.name}:{step + len(restored)}',
-                                                              start + args.minutes * 60)
+                                                              start + args.minutes * 60,
+                                                              on_response=lambda response: write_json(
+                                                                  folder / f'{step:04d}-returned-{hashlib.sha256(response.id.encode()).hexdigest()[:12]}.json',
+                                                                  response.model_dump(exclude_none=True)))
                                 accounted_options['request_operation'] = request_operation
                             if conversation is not None:
                                 action, record = decide_retained(
@@ -1023,6 +1091,14 @@ def run(args, *, accounting=None):
         raise
     finally:
         summary["play_seconds"] = time.monotonic() - start if start else 0
+        if recovery_plan is not None:
+            prior = recovery_plan['cumulative']
+            summary['cumulative'] = {key: prior[key] + summary[key] for key in
+                ('decisions_received', 'actions_executed', 'input_tokens', 'output_tokens',
+                 'total_tokens', 'invalid_actions', 'play_seconds')}
+            summary['cumulative']['estimated_cost_usd'] = (
+                None if summary['estimated_cost_usd'] is None else
+                prior['estimated_cost_usd'] + summary['estimated_cost_usd'])
         write_json(folder / "summary.json", summary)
         if accounting is not None:
             try:

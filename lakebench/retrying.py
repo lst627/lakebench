@@ -73,8 +73,29 @@ def retryable(error, wall_time=None):
     return isinstance(error, (httpx2.TimeoutException, httpx2.NetworkError, httpx2.RemoteProtocolError))
 
 
+def flagged_prompt_rejection(error):
+    """Only the observed OpenRouter moderation responses get one exact retry."""
+    if not isinstance(error, APIStatusError) or error.status_code not in {400, 403}:
+        return False
+    body = error.body
+    if not isinstance(body, dict) or not isinstance(body.get('error'), dict):
+        return False
+    message = body['error'].get('message', '')
+    return (isinstance(message, str) and
+            ('Invalid prompt: your prompt was flagged' in message or
+             'requires moderation on OpenAI. Your input was flagged' in message))
+
+
+def returned_flagged_prompt_rejection(response):
+    error = getattr(response, 'error', None)
+    code = error.get('code') if isinstance(error, dict) else getattr(error, 'code', None)
+    cost = getattr(getattr(response, 'usage', None), 'cost', None)
+    return getattr(response, 'status', None) == 'failed' and code == 'invalid_prompt' and cost == 0
+
+
 def bounded_request(operation, payload, ledger, pool, request_id, maximum_usd, usage,
-                    deadline, sleep=time.sleep, monotonic=time.monotonic, wall_clock=time.time, request_timeout=600):
+                    deadline, sleep=time.sleep, monotonic=time.monotonic, wall_clock=time.time,
+                    request_timeout=600, on_response=None):
     if type(deadline) not in (int, float) or not math.isfinite(deadline):
         raise ValueError('A finite wall-time deadline is required')
     if type(request_timeout) not in (int, float) or not math.isfinite(request_timeout) or request_timeout <= 0:
@@ -93,7 +114,8 @@ def bounded_request(operation, payload, ledger, pool, request_id, maximum_usd, u
             response = operation(json.loads(canonical), min(request_timeout, remaining))
         except BaseException as error:
             ledger.mark_unknown(pool, request_id, retry_number, type(error).__name__, getattr(error, 'status_code', None))
-            if not isinstance(error, Exception) or not retryable(error, wall_clock()) or retry_number == 2:
+            policy_retry = flagged_prompt_rejection(error) and retry_number == 0
+            if not isinstance(error, Exception) or (not policy_retry and not retryable(error, wall_clock())) or retry_number == 2:
                 raise
             delay = retry_delay(error, (5, 15)[retry_number], wall_clock())
             if monotonic() + delay >= deadline:
@@ -101,6 +123,8 @@ def bounded_request(operation, payload, ledger, pool, request_id, maximum_usd, u
             sleep(delay)
             continue
         try:
+            if on_response is not None:
+                on_response(response)
             cost, evidence = usage(response)
             if cost is None:
                 ledger.mark_returned_unpriced(pool, request_id, retry_number)
@@ -115,6 +139,11 @@ def bounded_request(operation, payload, ledger, pool, request_id, maximum_usd, u
             except Exception:
                 pass
             raise ReturnedResponseError(response) from error
+        if retry_number == 0 and returned_flagged_prompt_rejection(response):
+            delay = 5
+            if monotonic() + delay < deadline:
+                sleep(delay)
+                continue
         return response
 
 
@@ -174,7 +203,7 @@ class RequestAccounting:
                 'max_consecutive_returned_failure_continuations': 2, 'max_returned_failure_continuations': 20,
                 'implementation': 'offline-episode-integration-not-approved-for-production'}
 
-    def request(self, client, payload, request_id, deadline):
+    def request(self, client, payload, request_id, deadline, *, on_response=None):
         self.returned_retry_after = None
 
         def operation(body, timeout):
@@ -188,7 +217,8 @@ class RequestAccounting:
 
         response = bounded_request(operation,
             payload, self.ledger, self.pool, request_id, self.maximum_usd, usage,
-            deadline, sleep=self.sleep, request_timeout=self.request_timeout)
+            deadline, sleep=self.sleep, request_timeout=self.request_timeout,
+            on_response=on_response)
         if usage(response)[0] is None:
             raise ReturnedResponseError(response)
         return response

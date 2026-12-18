@@ -80,10 +80,31 @@ only reviewed aggregate results and approved provenance—not game media, browse
 storage, credentials or raw model requests/responses/reasoning.
 
 Saved browser storage is not a complete snapshot of the active game runtime.
-Recovery must verify the restored scene and preserve cumulative counts and
-settings. Read the [reference and recovery discipline](../.agents/skills/lakebench-reference-discipline/SKILL.md)
-before restoring a run. Current docs do not establish unattended recovery for
-every game.
+The accounted resume path in `lakebench.accounted_resume.plan_resume` audits an
+interrupted source, its ledger settlements, fixed model and harness settings,
+and remaining decision, token, and time allowances before the runner opens a
+browser. The runner then checks the replayed opening, every tenth decision,
+and final scene against saved frames. It makes no further model request until
+the final frame and inventory pass and an operator confirms a hash-bound
+comparison. The new segment records its ancestry and cumulative counters;
+the source run and unresolved transport holds remain intact. The orchestrator
+must provide the original request ledger and prevent duplicate continuations.
+An unexecuted paid retry can be listed as an orphan receipt only when its
+saved frame, request hash, response, price and ledger settlement all agree;
+it remains project spend outside the player episode's decisions and cost.
+One exact retry is allowed for the observed OpenRouter flagged-prompt responses;
+each transport attempt retains its own ledger row. A returned, zero-cost
+`invalid_prompt` stop can be recovered only when its last recorded decision
+executed no input.
+
+The local Astra 6.3 recovery launcher and its use on Theatre and Seasons are
+documented in the private experiment's `RESUME.md`. Browser storage alone
+reopened Theatre at the title screen, so that launcher uses verified action
+replay with the original timing. Read the [reference and recovery discipline](../.agents/skills/lakebench-reference-discipline/SKILL.md)
+before restoring another run. Recovery is gated on visual equivalence; it is
+not an unattended guarantee for every game. Animated frames can fail a strict
+checkpoint; keep the rejected replay and inspect the saved comparison before
+changing the restoration procedure.
 
 ## Tests
 
