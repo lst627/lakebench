@@ -90,16 +90,33 @@ Which behaviors changed in the four non-Lake games? The figure compares **0–4 
 
 In these judged opportunities, chunked context often scored above stateless on state tracking and clue integration, especially in Seasons, while Theatre remained mixed. This does not establish that judged behavior caused an outcome difference: opportunities and coverage vary by episode, and the outcome table shows limited progress in several games despite high process means. The [stateless](reports/stateless-astra-process-2026-12-12.md) and [chunked](reports/retrained-chunked-astra-process-2026-12-16.md) process reports record coverage and counts; [result provenance](reports/astra-harness-results-provenance.md) records the retained comparison and Lake details.
 
-### Preliminary model comparison under a fixed harness
+### Model comparison under a fixed harness
 
-What changes when the underlying Astra model changes while both use chunked retained context and low reasoning effort? The GPT-6.3 comparison is incomplete. A dash means **no completed, scored run is available**, not zero progress.
+What changes when the Astra model version changes while both use `retrained_chunked` and low reasoning effort? These are separate episodes with a **500-decision comparison ceiling**; a verified ending can stop an episode earlier. The table reports only the deterministic outcome of each episode through that ceiling.
 
 | Model using `retrained_chunked` | The Lake | Arles | The Mill | Theatre | Seasons |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | GPT-6 Astra | 15/15 | 2/14 | 4/15 | 2/8 | 3/7 |
-| GPT-6.3 Astra | 15/15 | — | 2/15 | — | — |
+| GPT-6.3 Astra | 15/15 | 4/14 | 2/15 | 2/8 | 3/7 |
 
-GPT-6.3 Astra reached The Lake's verified ending in 217 decisions; its Mill run reached the 500-decision ceiling. The Arles run stopped after 331 decisions following a provider refusal, so its 3/14 prefix score is excluded. Local Theatre and Seasons retries also stopped before 500 decisions; neither is entered as a completed comparison cell. [Result provenance](reports/astra-harness-results-provenance.md) retains the run details. Single runs cannot establish a model-version effect.
+GPT-6.3 Astra reached The Lake's verified ending in 217 decisions. Its Mill, Arles, Theatre, and Seasons comparison episodes ran to 500 decisions without a verified ending. A separate 331-decision Arles prefix and the later 1,000-decision exploratory runs are excluded. [Result provenance](reports/astra-harness-results-provenance.md) retains the run details. Single episodes cannot establish a repeatable model-version effect.
+
+The six **process** dimensions are event-weighted means on a 0–4 scale over judged opportunities. The column labels abbreviate interface control (IC), state tracking (State), clue integration (Clues), exploration planning (Explore), error recovery (Recover), and verification/stopping (Verify). A process profile is shown only when the judge covers every packet of that episode within the 500-decision ceiling.
+
+| Game | Model | IC | State | Clues | Explore | Recover | Verify |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| The Lake | GPT-6 Astra | 3.73 | 3.57 | 3.76 | 3.47 | 3.00 | 3.38 |
+| The Lake | GPT-6.3 Astra | 4.00 | 3.96 | 3.82 | 3.88 | 3.50 | 3.88 |
+| Arles | GPT-6 Astra | 3.59 | 3.38 | 3.09 | 3.25 | 3.21 | 3.26 |
+| Arles | GPT-6.3 Astra | 3.59 | 3.43 | 2.97 | 3.30 | 3.29 | 3.22 |
+| The Mill | GPT-6 Astra | 3.59 | 3.34 | 3.16 | 3.42 | 3.26 | 3.41 |
+| The Mill | GPT-6.3 Astra | 3.45 | 3.11 | 3.07 | 3.13 | 3.00 | 3.16 |
+| Theatre | GPT-6 Astra | 3.51 | 3.37 | 3.18 | 3.30 | 2.88 | 3.06 |
+| Theatre | GPT-6.3 Astra | 3.36 | 3.18 | 2.49 | 3.15 | 2.73 | 3.25 |
+| Seasons | GPT-6 Astra | 3.89 | 3.73 | 3.79 | 3.56 | 3.54 | 3.82 |
+| Seasons | GPT-6.3 Astra | 3.81 | 3.65 | 3.60 | 3.59 | 3.25 | 3.50 |
+
+The [process report](reports/retrained-chunked-astra63-process-2026-12-19.md) records packet coverage, opportunity counts, and judge charges. Process means describe judged behavior on these particular trajectories; they are not an outcome score.
 
 ## Quickstart
 
