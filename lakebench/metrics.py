@@ -4,6 +4,8 @@ import json
 import math
 from pathlib import Path
 
+from .ancestry import resume_sources
+
 
 def validate_rubric(rubric):
     if rubric.get("schema_version") != 1:
@@ -29,8 +31,6 @@ def validate_rubric(rubric):
 
 
 def load_trajectory(folder, artifact_root=None):
-    from .__main__ import resume_sources
-
     sources = resume_sources(folder, artifact_root) if (folder / "config.json").exists() else [(folder.resolve(), {})]
     records = []
     for source, config in sources:

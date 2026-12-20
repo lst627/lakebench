@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 
 from .audit import audit_run
-from .__main__ import resume_sources
+from .ancestry import resume_sources
 from .spending import money_units
 
 

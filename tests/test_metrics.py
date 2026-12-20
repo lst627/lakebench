@@ -1,6 +1,8 @@
 import hashlib
 import json
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -124,6 +126,21 @@ class MetricsTests(unittest.TestCase):
         initial, records = load_trajectory(child)
         self.assertEqual(initial, self.folder)
         self.assertEqual(len(records), 2)
+
+    def test_trajectory_scan_does_not_require_browser_transport(self):
+        (self.folder / 'config.json').write_text('{}')
+        (self.folder / 'steps.jsonl').write_text('')
+        code = (
+            'import sys; sys.modules["httpx2"] = None; '
+            'from lakebench.metrics import load_trajectory; '
+            'from pathlib import Path; '
+            f'assert load_trajectory(Path({str(self.folder)!r}))[1] == []; '
+            'assert "lakebench.__main__" not in sys.modules'
+        )
+        result = subprocess.run([sys.executable, '-c', code],
+                                cwd=Path(__file__).resolve().parent.parent,
+                                text=True, capture_output=True, check=False)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_exported_ancestry_requires_explicit_root_and_preserves_config(self):
         root = self.folder / 'export'
