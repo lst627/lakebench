@@ -59,7 +59,7 @@ The tables show one recorded episode per cell. Outcome counts use each game's sc
 
 ### Baseline model comparison
 
-How far did four models get with the same stateless basic player? Each attempted The Lake and Arles once with a **1,000-decision ceiling**; some stopped earlier. The [four-model outcome report](reports/outcome-judge/four-model-outcome-2026-11-09.md) documents the deterministic rescore.
+All four models used the stateless `baseline` harness described above. Each attempted The Lake and Arles once with a **1,000-decision ceiling**; some stopped earlier. The [four-model outcome report](reports/outcome-judge/four-model-outcome-2026-11-09.md) documents the deterministic rescore.
 
 | Model | The Lake | Arles |
 | --- | ---: | ---: |
