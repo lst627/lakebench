@@ -93,7 +93,7 @@ What changes when the Astra model version changes while both use `retrained_chun
 
 GPT-6.3 Astra reached The Lake's verified ending in 217 decisions. Its Mill, Arles, Theatre, and Seasons comparison episodes ran to 500 decisions without a verified ending. A separate 331-decision Arles prefix and the later 1,000-decision exploratory runs are excluded. [Result provenance](reports/astra-harness-results-provenance.md) retains the run details.
 
-The figure compares the six **process** dimensions as event-weighted means on a 0–4 scale over judged opportunities. Each cell shows GPT-6 Astra → GPT-6.3 Astra and the change; blue marks higher 6.3 means and red marks lower ones. Only episodes with complete process-judge packet coverage are shown.
+The figure compares the six **process** dimensions as event-weighted means on a 0–4 scale over judged opportunities. It uses the same grouped-bar layout as the harness comparison above; blue shows GPT-6 Astra and green shows GPT-6.3 Astra. Only episodes with complete process-judge packet coverage are shown.
 
 ![GPT-6 versus GPT-6.3 Astra process scores across five games and six dimensions](docs/figures/astra-6-vs-63-process.png)
 

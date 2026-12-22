@@ -8,7 +8,6 @@ from pathlib import Path
 import re
 
 import matplotlib.pyplot as plt
-from matplotlib.colors import TwoSlopeNorm
 import numpy as np
 
 
@@ -22,7 +21,8 @@ DIMENSIONS = [
     "Error recovery",
     "Verification and stopping",
 ]
-LABELS = ["Interface", "State", "Clues", "Explore", "Recover", "Verify"]
+COLOR_ASTRA = "#355f91"
+COLOR_ASTRA63 = "#4a896d"
 
 
 def read_means(path: Path) -> np.ndarray:
@@ -42,30 +42,42 @@ def read_means(path: Path) -> np.ndarray:
 def main() -> None:
     astra = read_means(ROOT / "reports/retrained-chunked-astra-process-2026-12-16.md")
     astra63 = read_means(ROOT / "reports/retrained-chunked-astra63-process-2026-12-19.md")
-    change = astra63 - astra
-    fig, ax = plt.subplots(figsize=(12.4, 4.8), layout="constrained")
+    fig, panels = plt.subplots(3, 2, figsize=(16, 13.5))
+    axes = list(panels.flat[:5])
     fig.patch.set_facecolor("white")
-    image = ax.imshow(change, cmap="RdBu", norm=TwoSlopeNorm(vmin=-0.7, vcenter=0, vmax=0.7), aspect="auto")
-    ax.set_xticks(range(len(LABELS)), LABELS, fontsize=11)
-    ax.set_yticks(range(len(GAMES)), GAMES, fontsize=11)
-    ax.tick_params(top=True, labeltop=True, bottom=False, labelbottom=False, length=0, pad=9)
-    ax.set_xticks(np.arange(-0.5, len(LABELS), 1), minor=True)
-    ax.set_yticks(np.arange(-0.5, len(GAMES), 1), minor=True)
-    ax.grid(which="minor", color="white", linewidth=2)
-    ax.tick_params(which="minor", bottom=False, left=False)
-    for spine in ax.spines.values():
-        spine.set_visible(False)
-    for row in range(len(GAMES)):
-        for col in range(len(LABELS)):
-            ax.text(col, row, f"{astra[row, col]:.2f} → {astra63[row, col]:.2f}\n{change[row, col]:+.2f}",
-                    ha="center", va="center", fontsize=9.8,
-                    color="white" if abs(change[row, col]) > 0.45 else "#17202a", linespacing=1.5)
-    colorbar = fig.colorbar(image, ax=ax, fraction=0.025, pad=0.025, ticks=[-0.6, -0.3, 0, 0.3, 0.6])
-    colorbar.set_label("Change (GPT-6.3 minus GPT-6)", fontsize=10)
-    colorbar.ax.tick_params(labelsize=9)
-    ax.set_title("Process scores under the same chunked harness", loc="left", fontsize=15, weight="semibold", pad=20)
+    y = np.arange(len(DIMENSIONS))
+    for game_index, (game, ax) in enumerate(zip(GAMES, axes)):
+        ax.barh(y - 0.17, astra[game_index], height=0.30, color=COLOR_ASTRA, label="GPT-6 Astra")
+        ax.barh(y + 0.17, astra63[game_index], height=0.30, color=COLOR_ASTRA63, label="GPT-6.3 Astra")
+        for dimension_index in range(len(DIMENSIONS)):
+            ax.text(astra[game_index, dimension_index] + 0.025, y[dimension_index] - 0.17,
+                    f"{astra[game_index, dimension_index]:.2f}", va="center", fontsize=9, color="#32465d")
+            ax.text(astra63[game_index, dimension_index] + 0.025, y[dimension_index] + 0.17,
+                    f"{astra63[game_index, dimension_index]:.2f}", va="center", fontsize=9, color="#32465d")
+        ax.set_yticks(y, DIMENSIONS, fontsize=10)
+        ax.invert_yaxis()
+        ax.set_xlim(0, 4.45)
+        ax.set_xticks(range(5))
+        ax.set_xlabel("Process score (0–4)", fontsize=10)
+        ax.set_title(game, fontsize=14, weight="bold", pad=10)
+        ax.xaxis.grid(True, color="#d8dee7", linewidth=0.8)
+        ax.set_axisbelow(True)
+        ax.tick_params(axis="y", length=0)
+        for spine in ("top", "right", "left"):
+            ax.spines[spine].set_visible(False)
+        ax.spines["bottom"].set_color("#b9c3cf")
+    panels.flat[-1].axis("off")
+    fig.suptitle("Astra process scores: GPT-6 vs GPT-6.3", fontsize=20, weight="bold", y=0.985)
+    fig.text(0.5, 0.955, "Event-weighted six-skill means, 0–4 · one run per game and model",
+             ha="center", fontsize=12, color="#5a6573")
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=2, frameon=False, fontsize=12,
+               bbox_to_anchor=(0.5, 0.012))
+    fig.subplots_adjust(left=0.19, right=0.96, top=0.915, bottom=0.075, wspace=0.52, hspace=0.42)
+    bottom = axes[-1].get_position()
+    axes[-1].set_position([0.5 - bottom.width / 2, bottom.y0, bottom.width, bottom.height])
     output = ROOT / "docs/figures/astra-6-vs-63-process.png"
-    fig.savefig(output, dpi=190, bbox_inches="tight", facecolor="white")
+    fig.savefig(output, dpi=180, bbox_inches="tight", facecolor="white")
     print(output)
 
 
