@@ -76,7 +76,7 @@ def main() -> None:
     fig.subplots_adjust(left=0.19, right=0.96, top=0.915, bottom=0.075, wspace=0.52, hspace=0.42)
     bottom = axes[-1].get_position()
     axes[-1].set_position([0.5 - bottom.width / 2, bottom.y0, bottom.width, bottom.height])
-    output = ROOT / "docs/figures/astra-6-vs-63-process.png"
+    output = ROOT / "docs/figures/astra-6-vs-63-process-bars.png"
     fig.savefig(output, dpi=180, bbox_inches="tight", facecolor="white")
     print(output)
 

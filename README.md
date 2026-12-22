@@ -8,6 +8,10 @@ LakeBench evaluates long-horizon visual problem solving in screenshot-driven age
 
 The player receives a cropped game screenshot and returns a click, drag, allowed key, or wait action. The runner applies it, records before/after frames and feedback, and repeats until an ending, a model stop, or a decision or time limit. The player does not receive the DOM, game state, rubric, or walkthrough. Revisitable scenes and separated puzzle prerequisites make progress depend on exploration and state tracking over many decisions. [Game registration](lakebench/games.py) specifies the current five-game scope.
 
+| Measure | The Lake | Arles | The Mill | Theatre | Seasons |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Defined milestones | 15 | 16 | 21 | 21 | 21 |
+
 The [milestone inventory](MILESTONES.md) defines game progress; [interpretation and limitations](docs/LIMITATIONS.md) records current detector coverage.
 
 ## Evaluation
@@ -95,7 +99,7 @@ GPT-6.3 Astra reached The Lake's verified ending in 217 decisions. Its Mill, Arl
 
 The figure compares the six **process** dimensions as event-weighted means on a 0–4 scale over judged opportunities. It uses the same grouped-bar layout as the harness comparison above; blue shows GPT-6 Astra and green shows GPT-6.3 Astra. Only episodes with complete process-judge packet coverage are shown.
 
-![GPT-6 versus GPT-6.3 Astra process scores across five games and six dimensions](docs/figures/astra-6-vs-63-process.png)
+![GPT-6 versus GPT-6.3 Astra grouped-bar process scores across five games and six dimensions](docs/figures/astra-6-vs-63-process-bars.png)
 
 The [process report](reports/retrained-chunked-astra63-process-2026-12-19.md) records packet coverage, opportunity counts, and judge charges. Process means describe judged behavior on these particular trajectories; they are not an outcome score.
 
