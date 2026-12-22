@@ -80,7 +80,7 @@ Chunking bounded context cost. The [Arles comparison](reports/astra-arles-three-
 
 ### Behavioral analysis across harnesses
 
-Which behaviors changed in the four non-Lake games? The figure compares **0–4 event-weighted means** for scored opportunities in Arles, The Mill, Theatre, and Seasons, from one GPT-6 Astra run per harness and game. It includes neither The Lake nor GPT-6.3 Astra.
+Which behaviors changed across the three harnesses? The figure compares **0–4 event-weighted means** for scored opportunities in Arles, The Mill, Theatre, and Seasons, from one GPT-6 Astra run per harness and game. The Lake is absent because this comparison has no stateless Lake process score; its retained and chunked episodes were judged separately. GPT-6.3 Astra is compared below.
 
 ![Six process dimensions for stateless, Paradigm 3, and retrained_chunked GPT-6 Astra across Arles, The Mill, Theatre, and Seasons](docs/figures/process-three-astra-harnesses.png)
 
