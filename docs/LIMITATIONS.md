@@ -1,0 +1,25 @@
+# Interpretation and limitations
+
+LakeBench is a research prototype covering five games from one narrative-puzzle family. Its outcome and process results answer different questions and should be reported separately. The [rubric](../RUBRICS.md) defines the criteria; the [milestone inventory](../MILESTONES.md) records each detector's status.
+
+## Outcome detector coverage
+
+| Game | Defined milestones | Currently detectable |
+| --- | ---: | ---: |
+| The Lake | 15 | 15 |
+| Arles | 16 | 14 |
+| The Mill | 21 | 15 |
+| Theatre | 21 | 8 |
+| Seasons | 21 | 7 |
+
+The outcome judge reports `reached/detectable`. A milestone without a validated detector is `unsupported`: it is excluded from that denominator and is **not** treated as unachieved. For example, 14/14 in Arles would mean all currently detectable milestones were observed, not all 16 defined milestones. The full checklist remains visible so readers can see what the score does not measure and later detector additions do not silently redefine the game. Report both the score and detector coverage. Do not compare fractions across games as if their measured subsets were equivalent.
+
+A detector that misses a real achievement can undercount progress; one that fires on a look-alike can overcount it. OCR and visual predicates depend on the recorded game build and the quality of saved after-frames. Corrections require validation against positive, negative, and look-alike evidence, a versioned spec, and a separate rescore of preserved trajectories. [The Lake](../MILESTONES.md#the-lake-15-milestones) has a validated whole-game ending detector. A perfect detectable-milestone count in another game does not by itself verify its ending.
+
+## Process judge coverage
+
+The six process dimensions are contextual LLM judgments of observable actions, not direct measurements of a model's private reasoning. An opportunity can be scored, have no opportunity, or be unobservable from the supplied evidence. The latter two are not zeros or perfect scores. Coverage, opportunity counts, and the aggregation method must accompany any comparison. The event-weighted 0–4 means plotted in the README are descriptive; the canonical rubric aggregates by puzzle and scales to 0–100. Incomplete packet coverage means a process profile does not represent the entire episode.
+
+## What the current comparisons establish
+
+The README tables contain one recorded episode per model, game, and harness cell. They are not success rates or estimates of repeatability. Episode lengths and decision ceilings differ: the stateless Lake and Arles runs allowed up to 1,000 decisions; retained and chunked runs usually targeted 500, while some ended or stopped earlier. Context length and cost also differ. These comparisons can show what happened in the recorded episodes, but cannot isolate a causal harness or model-version effect. The [result provenance](../reports/astra-harness-results-provenance.md) records run-specific conditions, including the Mill restored-state caveat; the [Arles comparison](../reports/astra-arles-three-harnesses-2026-12-14.md) records the baseline-substitution gate that chunking did not meet.
