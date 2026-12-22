@@ -10,7 +10,7 @@ import tarfile
 
 
 ROOT_FILES = {"README.md", "BROWSER_GAMES.md", "METRICS.md", "CLUSTER.md",
-              "PUBLISHING.md", "PROTOCOL_V2.md", "PROTOCOL_V3.md", "requirements.txt", "rubric.example.json", ".gitignore",
+              "PUBLISHING.md", "PROTOCOL.md", "requirements.txt", "rubric.example.json", ".gitignore",
               "RESULTS.md", "LICENSE"}
 SOURCE_DIRS = ("lakebench", "tests", "scripts", "rubrics", "experiments", "reports")
 EXTENSIONS = {".py", ".sh", ".json", ".md", ".txt", ".html", ".toml", ".csv"}

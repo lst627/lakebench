@@ -56,7 +56,7 @@
   ],
   "invalid_action_policy": "feedback",
   "budget_unit": "decision_turns",
-  "protocol": "PROTOCOL_V3.md",
+  "historical_protocol_version": "v3",
   "explicit_action_schema": true,
   "token_limit_feedback": true
 }

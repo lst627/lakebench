@@ -24,7 +24,16 @@ The Arles 500-decision player API receipts were $18.9569625 for the stateless pr
 
 ## Process figure
 
-The [three-harness figure](../docs/figures/process-three-astra-harnesses.png) shows event-weighted means for the four non-Lake games. It is a descriptive 0–4 summary over scored opportunities, distinct from the rubric's puzzle-weighted 0–100 dimension aggregate. The [stateless](stateless-astra-process-2026-12-12.md) and [chunked](retrained-chunked-astra-process-2026-12-16.md) reports provide opportunity counts, packet coverage, and settled process-judge charges. The stateless Mill and Theatre runs stopped at 479 and 362 decisions; the other plotted stateless runs and the chunked runs reached 500. Two stateless packets were rejected (one each in Arles and Seasons); their means use the covered packets. Opportunity sets vary by run, and higher process means do not prove completion.
+The [three-harness figure](../docs/figures/process-three-astra-harnesses-five-game-mean.png) takes the arithmetic mean of five game-level event-weighted scores for each dimension and harness. This gives each game equal weight, rather than pooling opportunities across games. Its 0–4 values are distinct from the rubric's puzzle-weighted 0–100 aggregate. The [stateless four-game](stateless-astra-process-2026-12-12.md), [retained four-game](paradigm3-astra-process-2026-12-21.md), and [chunked five-game](retrained-chunked-astra-process-2026-12-16.md) reports provide the non-Lake values, opportunity counts, and coverage.
+
+The previously omitted Lake stateless profile comes from the authoritative `fullgame-v2` rejudge of the 1,000-decision basic-player episode: 125/125 packets and 1,000/1,000 decisions covered. Its provisional outcome suggestions are not used; the current deterministic outcome remains 7/15. The Lake retained profile comes from the `lakebench-grade-judge` bundle of the 214-decision episode: 27/27 packets and 214/214 decisions covered. Ordered as interface control, state tracking, clue integration, exploration planning, error recovery, and verification/stopping, their script-produced 0–4 means and opportunity counts are:
+
+| The Lake harness | Interface | State | Clue | Exploration | Recovery | Verification |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Stateless | 3.12 (116) | 3.02 (112) | 3.12 (16) | 3.01 (120) | 2.69 (61) | 3.15 (41) |
+| Retained | 4.00 (27) | 4.00 (26) | 3.69 (13) | 3.92 (25) | 3.00 (1) | 3.75 (16) |
+
+The stateless Mill and Theatre runs stopped at 479 and 362 decisions. Two stateless packets were rejected (one each in Arles and Seasons); their means use the covered packets. Opportunity sets and run lengths vary. The first figure is generated with `python scripts/plot_astra_harness_process.py`; the model-version figure with `python scripts/plot_astra_version_process.py`. Both average published two-decimal game-level values.
 
 ## GPT-6.3 Astra comparison through 500 decisions
 

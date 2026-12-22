@@ -9,7 +9,7 @@ The four stateless prefixes were selected to match the Paradigm 3 retained-conve
 | Theatre | 362 | 46/46 | $1.33369875 | `5c4607ac34b69fba9ef508d05e625230b6b61c15012be0383bce69b3c5c9000d` |
 | Seasons | 500 | 62/63 | $2.29504650 | `47a669f7ee88473e898a60138edf8a075a0ebc65b3d4dfd8b259ca4f00516a98` |
 
-Total settled **judge** spend was **$7.77163875**. Arles packet `d0025-0032` and Seasons packet `d0017-0024` were rejected after the allowed corrections; their plotted means use the covered packets. The Mill and Theatre had no rejected packets. The Lake stateless run is outside this four-game process comparison.
+Total settled **judge** spend was **$7.77163875**. Arles packet `d0025-0032` and Seasons packet `d0017-0024` were rejected after the allowed corrections; their plotted means use the covered packets. The Mill and Theatre had no rejected packets. The Lake stateless run was judged separately; its authoritative profile is recorded in the [five-game comparison provenance](astra-harness-results-provenance.md#process-figure).
 
 | Dimension | Arles | The Mill | Theatre | Seasons |
 | --- | ---: | ---: | ---: | ---: |

@@ -1,8 +1,8 @@
 # LakeBench usage guide
 
 The [README](../README.md) is the public overview and quickstart. This guide
-documents the current registered CLI. It does not define a frozen evaluation
-protocol or authorize paid calls. See [RUBRICS.md](../RUBRICS.md) for scoring
+documents the current registered CLI. See the [protocol](../PROTOCOL.md) for
+the benchmark procedure and [RUBRICS.md](../RUBRICS.md) for scoring
 definitions and the [reports index](../reports/README.md) for results.
 
 ## Install

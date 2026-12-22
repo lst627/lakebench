@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "cheap-vision-v3-fp8",
-  "protocol": "PROTOCOL_V3.md",
+  "historical_protocol_version": "v3",
   "condition": "notes",
   "efficient": false,
   "invalid_action_policy": "feedback",

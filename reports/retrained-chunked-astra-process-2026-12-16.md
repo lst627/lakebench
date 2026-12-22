@@ -43,6 +43,6 @@ above are unchanged.
 
 Parentheses are the numbers of scored opportunities, which vary by dimension
 and game. The four non-Lake game values appear with the previously reported
-stateless and Paradigm 3 means in the [comparison plot](../docs/figures/process-three-astra-harnesses.png).
+stateless and Paradigm 3 means in the [comparison plot](../docs/figures/process-three-astra-harnesses-five-game-mean.png).
 The stateless Mill and Theatre runs ended at 479 and 362 decisions, respectively;
 the other plotted runs have 500 decisions.

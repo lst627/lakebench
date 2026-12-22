@@ -8,9 +8,13 @@ LakeBench evaluates long-horizon visual problem solving in screenshot-driven age
 
 The player receives a cropped game screenshot and returns a click, drag, allowed key, or wait action. The runner applies it, records before/after frames and feedback, and repeats until an ending, a model stop, or a decision or time limit. The player does not receive the DOM, game state, rubric, or walkthrough. Revisitable scenes and separated puzzle prerequisites make progress depend on exploration and state tracking over many decisions. [Game registration](lakebench/games.py) specifies the current five-game scope.
 
+![Opening bedroom in Cube Escape: Arles, with a door, paintings, navigation arrows, and an empty inventory](docs/figures/arles-opening-screenshot.png)
+
+*The agent's opening view in Arles, captured from a recorded episode.*
+
 | Measure | The Lake | Arles | The Mill | Theatre | Seasons |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Defined milestones | 15 | 16 | 21 | 21 | 21 |
+| Scored milestones | 15 | 14 | 15 | 8 | 7 |
 
 The [milestone inventory](MILESTONES.md) defines game progress; [interpretation and limitations](docs/LIMITATIONS.md) records current detector coverage.
 
@@ -20,7 +24,7 @@ Both evaluations read saved trajectories and produce separate results. LakeBench
 
 ### Outcome evaluation
 
-The deterministic [outcome judge](lakebench/outcome_judge.py) scans hash-verified after-frames for game-specific milestone signals. It uses OCR for printed labels or phrases and pixel predicates for supported visual transitions. Each milestone is credited at most once. Tables report `reached/detectable`.
+The deterministic [outcome judge](lakebench/outcome_judge.py) scans hash-verified after-frames for game-specific milestone signals. It uses OCR for printed labels or phrases and pixel predicates for supported visual transitions. Each milestone is credited at most once. Tables report milestones reached out of milestones scored.
 
 ### Process evaluation
 
@@ -51,13 +55,13 @@ The chunked implementation preserves the Paradigm 3 prompt and action schema. Re
 
 ## Results
 
-The tables show one recorded episode per cell. Outcome counts use each game's detectable-milestone denominator.
+The tables show one recorded episode per cell. Outcome counts use each game's scored-milestone denominator.
 
 ### Baseline model comparison
 
 How far did four models get with the same stateless basic player? Each attempted The Lake and Arles once with a **1,000-decision ceiling**; some stopped earlier. The [four-model outcome report](reports/outcome-judge/four-model-outcome-2026-11-09.md) documents the deterministic rescore.
 
-| Model | The Lake (15 detectable) | Arles (14 detectable) |
+| Model | The Lake | Arles |
 | --- | ---: | ---: |
 | DeepSeek V4.1 Flash | 0/15 | 2/14 |
 | Qwen3.8-27B | 0/15 | 1/14 |
@@ -80,11 +84,11 @@ Chunking bounded context cost. The [Arles comparison](reports/astra-arles-three-
 
 ### Behavioral analysis across harnesses
 
-Which behaviors changed across the three harnesses? The figure compares **0–4 event-weighted means** for scored opportunities in Arles, The Mill, Theatre, and Seasons, from one GPT-6 Astra run per harness and game. The Lake is absent because this comparison has no stateless Lake process score; its retained and chunked episodes were judged separately. GPT-6.3 Astra is compared below.
+Which behaviors changed across the three harnesses? For each dimension, the figure averages the five game-level **0–4 process means**, giving each game equal weight. It includes one GPT-6 Astra episode per game and harness.
 
-![Six process dimensions for stateless, Paradigm 3, and retrained_chunked GPT-6 Astra across Arles, The Mill, Theatre, and Seasons](docs/figures/process-three-astra-harnesses.png)
+![Five-game average of six process dimensions for stateless, retained, and chunked GPT-6 Astra](docs/figures/process-three-astra-harnesses-five-game-mean.png)
 
-In these judged opportunities, chunked context often scored above stateless on state tracking and clue integration, especially in Seasons, while Theatre remained mixed. The [stateless](reports/stateless-astra-process-2026-12-12.md) and [chunked](reports/retrained-chunked-astra-process-2026-12-16.md) process reports record coverage and counts.
+Retained context scored above stateless in all six averages. Chunked context also scored above stateless in all six, though these single episodes do not isolate a causal harness effect. [Process provenance](reports/astra-harness-results-provenance.md) records sources and coverage.
 
 ### Model comparison under a fixed harness
 
@@ -97,9 +101,9 @@ What changes when the Astra model version changes while both use `retrained_chun
 
 GPT-6.3 Astra reached The Lake's verified ending in 217 decisions. Its Mill, Arles, Theatre, and Seasons comparison episodes ran to 500 decisions without a verified ending. A separate 331-decision Arles prefix and the later 1,000-decision exploratory runs are excluded. [Result provenance](reports/astra-harness-results-provenance.md) retains the run details.
 
-The figure compares the six **process** dimensions as event-weighted means on a 0–4 scale over judged opportunities. It uses the same grouped-bar layout as the harness comparison above; blue shows GPT-6 Astra and green shows GPT-6.3 Astra. Only episodes with complete process-judge packet coverage are shown.
+The figure averages each model's five game-level **process** means, giving each game equal weight. Both use the same chunked harness and have complete process-judge packet coverage.
 
-![GPT-6 versus GPT-6.3 Astra grouped-bar process scores across five games and six dimensions](docs/figures/astra-6-vs-63-process-bars.png)
+![Five-game average of six process dimensions for GPT-6 and GPT-6.3 Astra](docs/figures/astra-6-vs-63-process-five-game-mean.png)
 
 The [process report](reports/retrained-chunked-astra63-process-2026-12-19.md) records packet coverage, opportunity counts, and judge charges. Process means describe judged behavior on these particular trajectories; they are not an outcome score.
 
@@ -130,6 +134,7 @@ The rollout and `grade --judge` make paid API calls; the deterministic outcome c
 ## Documentation
 
 - [Usage guide](docs/USAGE.md): installation, rollout, scoring, artifacts, and recovery.
+- [Protocol](PROTOCOL.md): current episode and evaluation procedure.
 - [Rubrics](RUBRICS.md) and [milestone inventory](MILESTONES.md): outcome definitions, process anchors, and detector coverage.
 - [Interpretation and limitations](docs/LIMITATIONS.md): detector coverage, score meaning, and comparison constraints.
 - [Harness specification](experiments/README_RETRAINED_CHUNKED.md) and [implementations](lakebench/harness.py): context construction and identifiers.
@@ -139,4 +144,4 @@ The rollout and `grade --judge` make paid API calls; the deterministic outcome c
 
 Related game-agent benchmarks include [FlashAdventure](https://github.com/ahnjaewoo/FlashAdventure), [LongPuzzleBench](https://github.com/bingozhang-verapraxis/LongPuzzleBench), [GameWorld](https://github.com/gameworld-project/gameworld), and [WebGames](https://github.com/convergence-ai/webgames). LakeBench covers one narrative-puzzle family and makes no priority claim.
 
-Independent research project; not affiliated with Rusty Lake. Game binaries/media, private trajectories, browser storage, and credentials are not distributed here. Use an authorized game-access route and keep evaluator criteria and solutions out of the player's view during a blind evaluation.
+Independent research project; not affiliated with Rusty Lake. The opening screenshot is shown for illustration; game binaries, private trajectories, browser storage, and credentials are not distributed here. Use an authorized game-access route and keep evaluator criteria and solutions out of the player's view during a blind evaluation.

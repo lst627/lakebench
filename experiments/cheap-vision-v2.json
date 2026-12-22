@@ -55,5 +55,5 @@
   ],
   "invalid_action_policy": "feedback",
   "budget_unit": "decision_turns",
-  "protocol": "PROTOCOL_V2.md"
+  "historical_protocol_version": "v2"
 }
