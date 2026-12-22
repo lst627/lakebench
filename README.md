@@ -76,7 +76,7 @@ How did **GPT-6 Astra** progress with three context strategies? The table uses o
 
 | GPT-6 Astra harness | The Lake | Arles | The Mill | Theatre | Seasons |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Stateless | 7/15 | 2/14 | 0/15 | 2/8 | 2/7 |
+| Stateless (`baseline`) | 7/15 | 2/14 | 0/15 | 2/8 | 2/7 |
 | Retained conversation (`paradigm3`) | 15/15 | 5/14 | 5/15 | 2/8 | 3/7 |
 | Chunked retained (`retrained_chunked`) | 15/15 | 2/14 | 4/15 | 2/8 | 3/7 |
 
