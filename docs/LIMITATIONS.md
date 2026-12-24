@@ -2,6 +2,19 @@
 
 LakeBench is a research prototype covering five games from one narrative-puzzle family. Its outcome and process results answer different questions and should be reported separately. The [rubric](../RUBRICS.md) defines the criteria; the [milestone inventory](../MILESTONES.md) records each detector's status.
 
+## Games outside the current benchmark
+
+Four other Cube Escape games have Newgrounds uploads but are not registered for current LakeBench rollouts or scores:
+
+| Game | Current limitation |
+| --- | --- |
+| [Harvey's Box](https://www.newgrounds.com/portal/view/660098) | Held out pending validation of audio and timing requirements for the screenshot-only interface. A title-menu launch check did not validate gameplay. |
+| [Case 23](https://www.newgrounds.com/portal/view/661829) | Deferred; its preserved reference is incomplete and no whole-game ending has been verified. |
+| [Birthday](https://www.newgrounds.com/portal/view/671000) | Deferred from the current five-game rubric and runner. |
+| [The Cave](https://www.newgrounds.com/portal/view/691196) | Held pending a rendering and provenance acceptance check. |
+
+These are scope and validation limits, not claims that the uploads themselves are unavailable. The historical [scope record](../reports/benchmark-scope-2026-10-13.md) and [current game registry](../lakebench/games.py) document the distinction. The browser runner also depends on the Newgrounds/Ruffle player starting successfully, which can fail independently of a game's benchmark status.
+
 ## Outcome detector coverage
 
 | Game | Defined milestones | Currently detectable |
