@@ -75,7 +75,11 @@ def bind(root, source, sources, acceptance):
         checkpoints[game] = checkpoint
     source_files = sorted((source / 'validation/collection-c2-20261015/lakebench').glob('*.py'))
     source_files.append(source / 'requirements.txt')
-    source_files.append(source / 'requirements-diagnostic32.txt')
+    # Original pilot snapshots included this supplement. Hash it when present,
+    # while allowing current source trees to use the Pillow pin in requirements.txt.
+    pilot_requirements = source / 'requirements-diagnostic32.txt'
+    if pilot_requirements.is_file():
+        source_files.append(pilot_requirements)
     source_files += [source / 'scripts' / name for name in (
         'diagnostic32.py', 'diagnostic32_environment.py', 'launch_diagnostic32.py',
         'bind_diagnostic32.py', 'diagnostic32_images.py', 'flashadventure_environment.py', 'cluster_diagnostic32.sbatch')]

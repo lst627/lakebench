@@ -85,8 +85,9 @@ and remote execution in `scripts/cluster_diagnostic32.sbatch`.
 
 At the time, the pilot installed `requirements.txt` and the supplemental
 `requirements-diagnostic32.txt`. The current main requirements file already pins
-the same Pillow version. The supplemental file remains unchanged because the
-pilot binder records its hash; new installations need only `requirements.txt`.
+the same Pillow version, so the redundant supplemental file was removed from
+the current tree. The binder still records its hash when run against an original
+pilot snapshot that contains it. New installations need only `requirements.txt`.
 The isolated runner checks are in
 `tests/diagnostic32_checks.py`; the server preflight executes all 18 directly.
 The ordinary test-discovery wrapper skips this optional group if Pillow is absent.
