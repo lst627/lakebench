@@ -83,8 +83,11 @@ in `scripts/diagnostic32.py`, checkpoint setup in
 `scripts/diagnostic32_environment.py`, binding in `scripts/bind_diagnostic32.py`,
 and remote execution in `scripts/cluster_diagnostic32.sbatch`.
 
-Install `requirements.txt` and the optional `requirements-diagnostic32.txt` for
-diagnostic development. The isolated runner checks are in
+At the time, the pilot installed `requirements.txt` and the supplemental
+`requirements-diagnostic32.txt`. The current main requirements file already pins
+the same Pillow version. The supplemental file remains unchanged because the
+pilot binder records its hash; new installations need only `requirements.txt`.
+The isolated runner checks are in
 `tests/diagnostic32_checks.py`; the server preflight executes all 18 directly.
 The ordinary test-discovery wrapper skips this optional group if Pillow is absent.
 Six separate tests cover the zero-request setup retry wrapper.

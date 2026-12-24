@@ -6,7 +6,7 @@ import unittest
 
 
 class FrozenDiagnosticChecks(unittest.TestCase):
-    @unittest.skipUnless(importlib.util.find_spec('PIL'), 'Install requirements-diagnostic32.txt for diagnostic runner checks')
+    @unittest.skipUnless(importlib.util.find_spec('PIL'), 'Install requirements.txt for diagnostic runner checks')
     def test_diagnostic_contract_against_isolated_c2_runtime(self):
         root = Path(__file__).resolve().parents[1]
         result = subprocess.run([sys.executable, '-B', 'tests/diagnostic32_checks.py', '-v'],

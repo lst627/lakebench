@@ -19,6 +19,10 @@ python -m lakebench.cli --help
 python -m lakebench.cli list
 ```
 
+The separate [`requirements-diagnostic32.txt`](../requirements-diagnostic32.txt)
+is retained for the frozen 2026 checkpoint pilot. Its only pin, Pillow 10.4.0,
+is already in `requirements.txt`; it is not needed for a current installation.
+
 Playwright may require additional operating-system browser libraries on Linux.
 Game files are not bundled. The registered rollout command launches the
 configured game and applies its registered launch sequence. The first-scene

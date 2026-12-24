@@ -15,3 +15,8 @@ The outcome judge uses per-game specifications in
 [milestone inventory](../MILESTONES.md). The process judge's six dimensions and
 coverage rules are in [RUBRICS.md](../RUBRICS.md). Raw trajectories and judge
 receipts remain outside this public documentation index.
+
+The October 12 [documentation manifest](documentation-manifest.json), frozen
+experiment specifications, and files under `validation/` are historical
+snapshots. Their recorded hashes and settings should not be read as the current
+source tree or installation instructions.
