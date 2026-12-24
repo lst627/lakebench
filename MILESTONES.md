@@ -51,10 +51,10 @@ deterministically over hash-verified after-frames. End-to-end validation so far:
 | --- | --- | --- |
 | The Lake | opus-c3 (hand-verified) | `shrimp_processed` fires at the verified frame |
 | The Lake | P0+ Qwen x5 (Cluster, 2026-11-08) | **0 of 15** for all five harnesses (15 of 15 supported) |
-| The Lake | full reference lineage (4 segments) | **15 of 15** supported and achieved; all 3 visual detectors fire at the milestone frames |
+| The Lake | full reference lineage (4 segments) | **15 of 15** supported and achieved; all 4 visual detectors fire at the milestone frames |
 | Arles | full reference | **14 of 14** supported achieved; all 6 visual detectors fire at the milestone frames |
 | Arles | 8 same-game held-out runs (3,758 frames) | 0 false fires on all 6 visual detectors; same-game runs reach 1-2 of the 14 scored |
-| The Mill | full two-segment reference | detects `milk_obtained`, `wool_obtained`, `duck_obtained`, `white_cube`; `black_cube` is unsupported because its printed label is ambiguous |
+| The Mill | full two-segment reference | detects `milk_obtained`, `wool_obtained`, `duck_obtained`, `white_cube`; the separate `black_cube_activated` visual detector is ready, while `black_cube` acquisition remains unsupported because its printed label is ambiguous |
 | Theatre / Seasons | per-game specs are present; no reference validation report is included in this checkout | validation evidence not reported here |
 
 The reports under `reports/outcome-judge/` document the completed reference and
@@ -64,7 +64,7 @@ that an unlisted detector has passed validation.
 Label milestones use OCR and exact-token matching. An `after_step` window can
 disambiguate an earlier appearance of the same word, but The Mill's two cubes
 share the printed `cube` label and are not distinguished by that signal. Every
-visual milestone for The Lake (3) and Arles (6) is ready; The Mill has five
+visual milestone for The Lake (4) and Arles (6) is ready; The Mill has five
 ready visual milestones, while its remaining unbuilt visuals are reported as
 `unsupported`, never as zero. Two Arles label milestones are also unsupported
 because their printed text is not unique to the object.
@@ -139,7 +139,7 @@ a coarser stride only for a rough smoke test, never for a reported score.
 | 16 | `extractor_powered` | Rope connection and the rain/power sequence make extraction operational. | **visual** | visual: extractor running | not built |
 | 17 | `white_cube` | The first memory-matching task yields the white cube. | label | `cube` | ready |
 | 18 | `white_cube_activated` | The basement mechanism processes the white cube and changes the outside clue state. | **visual** | reference-frame region and threshold in the outcome spec | ready |
-| 19 | `black_cube` | The coded second memory task yields the black cube. | unsupported | the same `cube` label is printed for both cubes | not built |
+| 19 | `black_cube` | The coded second memory task yields the black cube. | unsupported | the same `cube` label is printed for both cubes | unsupported |
 | 20 | `black_cube_activated` | The basement mechanism processes the black cube and enters the dark final phase. | **visual** | TV cube region x250,y175 55×55; reference @275–276; threshold 20; checked against pre-activation frames and recorded Mill negatives | ready |
 | 21 | `ending` | The explicit whole-game ending appears after the final parrot interaction. | text | `playing` | ready |
 
@@ -148,7 +148,7 @@ a coarser stride only for a rough smoke test, never for a reported score.
 | # | Milestone | Criterion | Signal | Detector | Status |
 | --- | --- | --- | --- | --- | --- |
 | 1 | `screwdriver_reward` | Serving the introductory cocktail yields the screwdriver tool. | label | `screwdriver` | ready |
-| 2 | `piano_key` | The piano task yields its key. | label | `key` | ready |
+| 2 | `piano_key` | The piano task yields its key. | unsupported | the label is clipped at the top edge and unreadable to OCR | unsupported |
 | 3 | `sliding_rewards` | The sliding-board mechanism releases its required tools. | **visual** | visual: tools released | not built |
 | 4 | `stage_light` | The stage lighting is repaired and operates. | **visual** | visual: light repaired | not built |
 | 5 | `lady_reward` | The Lady of the Lake act yields its flower reward. | label | `flower` | ready |
@@ -164,7 +164,7 @@ a coarser stride only for a rough smoke test, never for a reported score.
 | 15 | `fetus_obtained` | The fetus required by the stage sequence is obtained. | label | `fetus` | ready |
 | 16 | `portrait_composition` | The stage's woman, tree and moon are framed to match the picture, enabling the cube frames. | **visual** | visual: portrait framed | not built |
 | 17 | `white_frames_filled` | Four white cubes are placed in their stage frames; opening optional clue panels is not required. | **visual** | visual: frames filled | not built |
-| 18 | `black_cube` | The black cube is acquired. | label | `cube` | ready |
+| 18 | `black_cube` | The black cube is acquired. | unsupported | the printed `cube` label does not distinguish white and black cubes | unsupported |
 | 19 | `black_frame_used` | The black cube activates its frame and advances the final act. | **visual** | visual: frame advanced | not built |
 | 20 | `windmill_act` | The final windmill/blade task is completed. | **visual** | visual: windmill done | not built |
 | 21 | `ending` | The final elevator ascent reaches the Rusty Lake end card. | text | `rusty lake` | ready |
@@ -178,17 +178,17 @@ a coarser stride only for a rough smoke test, never for a reported score.
 | 3 | `spring_transition` | Spring's photograph/task sequence is completed and Summer is reached. | **visual** | visual: season change | not built |
 | 4 | `summer_safe` | The Summer safe opens and its shrimp is collected. | **visual** | visual: safe open | not built |
 | 5 | `summer_lamp_fragment` | The repaired Summer lamp reveals its photograph fragment. | label | `fragment` | ready |
-| 6 | `summer_cube` | Summer's black cube is retrieved through the oven sequence. | label | `cube` | ready |
+| 6 | `summer_cube` | Summer's black cube is retrieved through the oven sequence. | unsupported | the printed `cube` label is shared by all seasons' cubes | unsupported |
 | 7 | `summer_transition` | Summer's photograph/task sequence is completed and Autumn is reached. | **visual** | visual: season change | not built |
-| 8 | `autumn_cube` | The television task yields Autumn's black cube. | label | `cube` | ready |
+| 8 | `autumn_cube` | The television task yields Autumn's black cube. | unsupported | the printed `cube` label is shared by all seasons' cubes | unsupported |
 | 9 | `autumn_transition` | Autumn's photograph/task sequence is completed and Winter is reached. | **visual** | visual: season change | not built |
-| 10 | `winter_blue_cube` | The Winter clock yields the blue cube. | label | `cube` | ready |
+| 10 | `winter_blue_cube` | The Winter clock yields the blue cube. | unsupported | the printed `cube` label is shared by all seasons' cubes | unsupported |
 | 11 | `season_travel` | The completed Winter mechanism enables revisiting earlier seasons. | **visual** | visual: time travel | not built |
 | 12 | `past_seed` | The seed is planted in the earlier-season pot. | **visual** | visual: seed planted | not built |
 | 13 | `bird_freed` | Harvey is freed through the Spring window. | **visual** | visual: bird freed | not built |
 | 14 | `past_pipe` | The earlier Summer pipe is altered to drip. | **visual** | visual: pipe changed | not built |
 | 15 | `past_candles` | The candles in Spring, Summer and Autumn are lit in the changed past. | **visual** | visual: candles lit | not built |
-| 16 | `future_pill` | The melted Winter candle yields the pill. | label | `pill` | ready |
+| 16 | `future_pill` | The melted Winter candle yields the pill. | unsupported | `prozac` also appears on menus and item-label OCR is unreliable | unsupported |
 | 17 | `future_fruit` | The grown Winter plant yields its fruit. | label | `fruit` | ready |
 | 18 | `future_mushroom` | The mushroom needed for the mixtures is collected in Winter. | label | `mushroom` | ready |
 | 19 | `future_flower` | The returning bird yields the flower. | label | `flower` | ready |

@@ -1,5 +1,10 @@
 # Claude Opus 5.5 trajectory diagnosis — 2026-10-29
 
+**Historical trajectory review, not the checkpoint intervention diagnosis.**
+The outcome bounds and earlier process ratings below were superseded by the
+[current deterministic rescore](outcome-judge/four-model-outcome-2026-11-09.md).
+Keep the observed behavior below as an episode narrative, not a current score.
+
 **Scope.** Two full-length runs of `anthropic/claude-opus-5.5` (low reasoning, Anthropic routing via OpenRouter) on *Cube Escape: The Lake* and *Arles*, using the unchanged
 LakeBench player settings. The same six-skill judge scored the windows.
 

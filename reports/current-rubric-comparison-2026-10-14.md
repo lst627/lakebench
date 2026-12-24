@@ -65,7 +65,9 @@ independent validation before final comparisons.
 
 **October 15 owner priority:** evaluate all 2,167 recorded decisions. The table
 below remains a sampled pilot, not the requested full-trajectory comparison.
-No new full-run scores have replaced it. See the [daily execution plan](daily-progress-2026-10-15.md).
+At the time, no full-run scores had replaced it. The earlier daily execution
+plan is not included in this source checkout; use the [current results](../README.md#results)
+for the later full-run comparisons.
 
 Scores are points out of 100: opportunity ratings of 0–4 are averaged within
 each puzzle, then across puzzle groups, and multiplied by 25. Parentheses show

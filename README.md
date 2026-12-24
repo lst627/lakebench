@@ -41,6 +41,8 @@ An LLM judge reviews screenshot and action evidence at **reviewable opportunitie
 
 Each reviewable opportunity receives a 0–4 rating. The [canonical rubric](RUBRICS.md#process-calculation) aggregates scored opportunities by puzzle and scales each dimension to 0–100. The comparison figure below uses descriptive event-weighted means.
 
+Separately, [counterfactual checkpoint diagnosis](reports/diagnostic32-protocol-2026-10-18.md) tests whether bounded clues or assistance help a model continue from a saved local task. Its [pilot review](reports/diagnostic32-outcome-review-2026-10-27.md) found one local success among 30 collected episodes; that does not establish an intervention effect.
+
 ## Agent harnesses
 
 A harness controls the context delivered to a fixed model at each decision. These experiments use the same screenshot/action interface, but differ in prior context. Exact identifiers matter for reproduction.
@@ -126,10 +128,9 @@ python -m lakebench.cli list
 python -m lakebench.cli rollout --model astra --game arles --steps 1000
 python -m lakebench.outcome_judge --game arles --run runs/<run-id> --output outcome.json
 python -m lakebench.cli grade runs/<run-id> --judge
-python -m lakebench.cli diagnose runs/<run-id>
 ```
 
-The rollout and `grade --judge` make paid API calls; the deterministic outcome command and diagnosis of saved verdicts do not. The [usage guide](docs/USAGE.md) covers action schemas, setup checks, artifacts, recovery, alternative harnesses, and cost controls.
+The rollout and `grade --judge` make paid API calls; the deterministic outcome command does not. The [usage guide](docs/USAGE.md) covers action schemas, setup checks, artifacts, recovery, alternative harnesses, and cost controls.
 
 ## Documentation
 

@@ -1,6 +1,14 @@
 # Local reference and recovery update — October 12, 2026
 
-This update reconciles local work with upstream commit `c32faa38f80303ce02a89b6fcec9910371691b83`. It does not replace the earlier [remote progress snapshot](progress-2026-10-12.md), claim current Slurm liveness, or authorize additional model calls. **No completed guided reference or final controlled comparison has been established.**
+**Historical status snapshot.** Later completed references and scored results
+are listed in the [current README](../README.md#results). The earlier remote
+progress note mentioned below is not included in this source checkout.
+
+This update reconciled local work with upstream commit
+`c32faa38f80303ce02a89b6fcec9910371691b83`. It did not replace the earlier
+remote progress snapshot, claim Slurm liveness, or authorize additional model
+calls. **At the time, no completed guided reference or final controlled comparison
+had been established.**
 
 ## Remote-only progress retained
 

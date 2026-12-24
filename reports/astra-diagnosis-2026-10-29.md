@@ -1,5 +1,11 @@
 # Astra trajectory diagnosis — 2026-10-29
 
+**Historical trajectory review, not the checkpoint intervention diagnosis.**
+The outcome bounds and partial process ratings below were superseded by the
+[current deterministic rescore](outcome-judge/four-model-outcome-2026-11-09.md)
+and [full-coverage process provenance](astra-harness-results-provenance.md).
+Keep the observed behavior below as an episode narrative, not a current score.
+
 **Scope.** Two full-length runs of `openai/gpt-6-astra` (low reasoning, OpenRouter) on *Cube Escape: The Lake* and *Arles*, using the unchanged LakeBench player
 settings (800×480 crop, 12-action history, persistent notes, efficiency prompt,
 invalid-action feedback, 1,000-decision ceiling). The same six-skill judge used

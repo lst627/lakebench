@@ -1,11 +1,9 @@
 # Remote execution
 
-The cluster holds the browser, API requests, logs, and checkpoints. A submitted
-Slurm job does not require the initiating SSH connection or laptop to stay online.
-Use compute nodes, not the shared login node, for browser workloads.
-Set `LAKEBENCH_PROJECT_DIR` to the project directory before submitting the
-older diagnostic batch scripts. The retry-wave script also accepts
-`LAKEBENCH_CAMPAIGN_DIR` for its campaign directory.
+Run browser workloads on compute nodes, not the shared login node. A submitted
+Slurm job continues after the initiating SSH session disconnects. This guide
+covers the current `scripts/cluster_trial.sh` launcher; older diagnostic batch
+scripts use separate campaign configuration.
 
 ## Bootstrap and preflight
 
@@ -34,9 +32,9 @@ key in command arguments, or include it in a publication artifact.
 
 ```bash
 sbatch --partition=YOUR_PARTITION --account=YOUR_ACCOUNT --qos=YOUR_QOS \
-  --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=8G --time=08:00:00 --requeue \
+  --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=8G --time=08:00:00 \
   --job-name=lakebench-trial --output=logs/trial-%j.log \
-  scripts/cluster_trial.sh PROJECT_DIRECTORY UNIQUE_TRIAL_ID MODEL_KEY GAME_KEY STEPS
+  scripts/cluster_trial.sh PROJECT_DIRECTORY UNIQUE_TRIAL_ID MODEL_KEY GAME_KEY STEPS CAP_USD
 ```
 
 `cluster_trial.sh` is the generalized model launcher. It accepts any registered
@@ -50,41 +48,31 @@ and local runtime configuration. Every model therefore gets the same contract: n
 `--efficient` + explicit action schema + token-limit feedback, 12-turn history,
 600 s request timeout, and the registry crop `240 229 800 480`.
 
-`STEPS` defaults to 1000. Local cost controls are configured outside the shared
-repository; this guide does not prescribe a threshold or account cap. An
-optional following argument sets a launch cooldown in seconds, and a later
-argument can override the source snapshot that holds `lakebench/cli.py`.
+`STEPS` defaults to 1000 and `CAP_USD` defaults to 8 if omitted. The cap is a
+per-run estimated-spend stop, not a project-wide authorization or a substitute
+for receipt reconciliation. An optional seventh argument sets a 0–600-second
+launch cooldown; an optional eighth argument selects a source snapshot that
+contains `lakebench/cli.py`.
 
 ### Launch gate
 
-The job begins in launch-only setup and prints its control FIFO. Inspect each
-saved `setup-NNNN.png`, send only launch actions, verify the game-only crop and
-fresh title screen, then write `ready` to the FIFO. Do not send puzzle hints or
-solve browser verification. Once started, the model loop requires no local chat
-commands. An unattended setup gate still needs operator verification: submitting
-a waiting job is not the same as starting gameplay.
-
-Named pipes are node-local even when their paths are on shared storage. Use the
-controller on the login node to dispatch the write through the existing allocation:
-
-```bash
-python3 scripts/cluster_control.py JOB_ID TRIAL_ID '{"kind":"wait","milliseconds":3000}'
-python3 scripts/cluster_control.py JOB_ID TRIAL_ID ready
-```
-
-The controller uses an overlapping Slurm step on the job's node and a nonblocking
-FIFO write. If control delivery times out, inspect the setup log before retrying;
-do not assume that an observation timeout means the action was not delivered.
+The generalized launcher runs registered launch actions and finishes setup
+automatically before any model request. The declared target is the first playable
+scene with empty inventory, not the title screen. Arles, The Mill, and Seasons
+have a first-scene visual check; The Lake and Theatre have no programmatic
+first-scene check in this path. Inspect their saved setup screenshots and treat
+an incorrect start as invalid. The launcher does not wait for an operator's
+FIFO command. `scripts/cluster_control.py` serves older interactive campaigns
+and should not be used to control `cluster_trial.sh`.
 
 ### Interruptions
 
 Checkpoint resources can be preempted. The launcher refuses to silently restart
-fresh after requeue, to avoid duplicate paid trajectories. Resume only from the
-last saved trajectory after verifying the restored screenshot and inventory.
-Preserve condition, model, remaining action budget, and source-run ancestry.
-Slurm does not automatically validate browser state, fix API errors, or complete
-the coding assistant's work. A future automated recovery path needs equivalent
-validation before removing this gate.
+fresh after requeue, to avoid duplicate paid trajectories. The accounted resume
+path described in [the usage guide](docs/USAGE.md#private-evidence-and-recovery)
+audits source evidence and remaining budgets, then requires verified replay and
+operator confirmation before another model call; this Slurm launcher does not
+invoke it automatically. Preserve the original run and request ledger.
 
 ### Verification
 

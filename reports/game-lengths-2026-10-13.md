@@ -1,5 +1,10 @@
 # Game-length check and short-first pipeline
 
+**Historical prioritization snapshot.** "Next" and "unfinished" below refer to
+October 13, 2026. The [current five-game registry](../lakebench/games.py) and
+[results](../README.md#results) supersede this work queue; the playtime estimates
+are retained as the dated source comparison.
+
 Checked online on **October 13, 2026**, directly in the browser, using
 **HowLongToBeat's Main Story estimates for the individual games**. This replaces
 the earlier video-duration comparison at the owner's explicit request. Do not

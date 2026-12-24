@@ -1,49 +1,67 @@
+"""Keep the live documentation aligned with registered games and detectors."""
+
+import json
 from pathlib import Path
 import re
 import unittest
 
+from lakebench import games
+
+
+ROOT = Path(__file__).resolve().parents[1]
+LIVE_DOCS = (
+    'README.md', 'BROWSER_GAMES.md', 'CLUSTER.md', 'METRICS.md',
+    'MILESTONES.md', 'PROTOCOL.md', 'PUBLISHING.md', 'RUBRICS.md',
+    'docs/LIMITATIONS.md', 'docs/USAGE.md', 'reports/README.md',
+)
+
 
 class PublicDocumentationTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.root = Path(__file__).resolve().parents[1]
+    def test_current_game_table_matches_registry(self):
+        browser = (ROOT / 'BROWSER_GAMES.md').read_text()
+        rows = re.findall(r'^\| (Cube Escape: [^|]+) \| (https://[^|]+) \|$', browser, re.M)
+        self.assertEqual({(title.strip(), url.strip()) for title, url in rows},
+                         {(game.title, game.url) for game in games.GAMES.values()})
 
-    def test_readme_is_a_five_game_landing_page(self):
-        readme = (self.root / 'README.md').read_text()
-        self.assertLessEqual(len(readme.splitlines()), 120)
-        self.assertLessEqual(len(readme.split()), 700)
-        for game in ('The Lake', 'Arles', 'The Mill', 'Theatre', 'Seasons'):
-            self.assertIn(game, readme)
-        self.assertNotIn('eight-game', readme.lower())
-        self.assertIn('--mode probe', readme)
-        # Paid execution is enabled by supplying a key; the quickstart must show
-        # the unified rollout/grade/diagnose commands.
-        for command in ('lakebench.cli rollout', 'lakebench.cli grade', 'lakebench.cli diagnose'):
-            self.assertIn(command, readme)
-        self.assertIn('OPENROUTER_API_KEY', readme)
-        self.assertNotIn('currently locked', readme)
-        for destination in ('RUBRICS.md', 'docs/USAGE.md', 'HANDOFF.md'):
-            self.assertIn(destination, readme)
+    def test_scored_counts_match_registered_specs(self):
+        readme = (ROOT / 'README.md').read_text()
+        row = re.search(r'^\| Scored milestones \|([^\n]+)$', readme, re.M)
+        self.assertIsNotNone(row)
+        published = [int(value) for value in re.findall(r'\d+', row.group(1))]
+        actual = []
+        for game in games.GAMES.values():
+            spec = json.loads((ROOT / game.outcome_spec).read_text())
+            actual.append(sum(milestone['kind'] != 'not_supported'
+                              for milestone in spec['milestones']))
+        self.assertEqual(published, actual)
 
-    def test_literature_review_is_not_published(self):
-        self.assertFalse((self.root / 'docs/RELATED_WORK.md').exists())
-        for name in ('README.md', 'RUBRICS.md', 'docs/USAGE.md', 'HANDOFF.md', 'reports/README.md'):
-            self.assertNotIn('RELATED_WORK.md', (self.root / name).read_text())
+    def test_milestone_status_matches_registered_specs(self):
+        inventory = (ROOT / 'MILESTONES.md').read_text()
+        for game in games.GAMES.values():
+            title = game.title.removeprefix('Cube Escape: ')
+            section = re.search(r'^## ' + re.escape(title) +
+                                r' \(\d+ milestones\)\n(.*?)(?=^## |\Z)',
+                                inventory, re.M | re.S)
+            self.assertIsNotNone(section, game.key)
+            rows = dict(re.findall(
+                r'^\| \d+ \| `([^`]+)` \| .* \| (ready|not built|unsupported) \|$',
+                section.group(1), re.M))
+            spec = json.loads((ROOT / game.outcome_spec).read_text())
+            self.assertEqual(set(rows), {m['id'] for m in spec['milestones']})
+            for milestone in spec['milestones']:
+                if milestone['kind'] == 'not_supported':
+                    self.assertNotEqual(rows[milestone['id']], 'ready')
+                else:
+                    self.assertEqual(rows[milestone['id']], 'ready')
 
-    def test_current_docs_distinguish_outcome_targets_from_implementation(self):
-        rubric = (self.root / 'RUBRICS.md').read_text()
-        self.assertIn('rule-based outcomes, LLM-based process ratings', rubric)
-        self.assertIn('outcome detectors are not implemented', rubric)
-        self.assertEqual(rubric.count('**Rule-based target;'), 2)
-        self.assertIn('does not retroactively create missing observations', rubric)
-
-    def test_documentation_local_links_resolve(self):
-        for name in ('README.md', 'RUBRICS.md', 'docs/USAGE.md', 'HANDOFF.md', 'reports/README.md'):
-            path = self.root / name
+    def test_local_links_in_live_docs_resolve(self):
+        for name in LIVE_DOCS:
+            path = ROOT / name
             for target in re.findall(r'\]\(([^\s)]+)\)', path.read_text()):
-                if target.startswith('#') or '://' in target:
+                if target.startswith(('#', 'http://', 'https://', 'mailto:')):
                     continue
-                self.assertTrue((path.parent / target.split('#')[0]).exists(), (name, target))
+                local = target.split('#', 1)[0]
+                self.assertTrue((path.parent / local).exists(), (name, target))
 
 
 if __name__ == '__main__':

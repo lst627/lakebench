@@ -1,6 +1,13 @@
-# Evidence-backed progress, version 1.1
+# Historical annotation-based progress metric, version 1.1
 
-The primary metric is **verified milestone progress at a fixed action budget**.
+This document specifies the earlier reviewer-annotation workflow implemented by
+`lakebench.metrics`. The current published comparison uses the deterministic
+[outcome judge](lakebench/outcome_judge.py) and reports reached/scored milestones;
+the separate [process judge](RUBRICS.md#process-calculation) reports behavioral
+ratings. Do not read the weighted interval below as the current outcome score.
+
+In this annotation workflow, the primary metric is **verified milestone progress
+at a fixed action budget**.
 Freeze a game-specific rubric before running a model. Assign each milestone a
 positive weight, publish the weights and rubric version, and keep the rubric out
 of the player context. Prefer meaningful puzzle transitions to mouse clicks or

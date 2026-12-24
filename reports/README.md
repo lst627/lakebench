@@ -5,7 +5,7 @@ current comparison tables. The reports and artifacts
 available in this checkout are:
 
 - [Basic four-model outcome table](outcome-judge/four-model-outcome-2026-11-09.md) and its per-run JSON files in `outcome-judge/`.
-- [Checkpoint diagnosis protocol](diagnostic32-protocol-2026-10-18.md), [outcome review](diagnostic32-outcome-review-2026-10-27.md), and [local-success adjudication](diagnostic32-adjudication-2026-10-27.md) are dated historical records.
+- [Counterfactual checkpoint diagnosis](diagnostic32-protocol-2026-10-18.md): 30 of 32 assigned local episodes were collected; the [outcome review](diagnostic32-outcome-review-2026-10-27.md) found one local success, corroborated in the [adjudication](diagnostic32-adjudication-2026-10-27.md). These are dated pilot results, not full-game scores or a demonstrated intervention effect.
 - [Reference step counts](reference-step-counts.md) for the five core games.
 - [retrained_chunked GPT-6 Astra process scores](retrained-chunked-astra-process-2026-12-16.md), [GPT-6.3 Astra process scores](retrained-chunked-astra63-process-2026-12-19.md), and the [stateless process comparison](stateless-astra-process-2026-12-12.md).
 - [Astra harness result provenance](astra-harness-results-provenance.md) and the [three-harness Arles comparison](astra-arles-three-harnesses-2026-12-14.md) for run lengths, corrections, and comparison limits.

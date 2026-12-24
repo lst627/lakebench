@@ -1,5 +1,11 @@
 # Benchmark scope and measured references — October 13, 2026
 
+**Historical planning snapshot.** The priority order and "next reference" language
+below describe October 2026, not the current pipeline. Use the [five-game
+registry](../lakebench/games.py), [current results](../README.md#results), and
+[limitations](../docs/LIMITATIONS.md#games-outside-the-current-benchmark) for
+present scope and status.
+
 **Later priority update:** the [online length check](game-lengths-2026-10-13.md)
 supersedes the Seasons-first plan in this earlier snapshot. Use The Lake and
 Arles for the pipeline, then The Mill. The owner deferred Case 23, now preserved

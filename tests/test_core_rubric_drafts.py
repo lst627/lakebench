@@ -33,7 +33,7 @@ class CoreRubricDraftTests(unittest.TestCase):
         self.assertIn('`completion.verified`', document)
         self.assertIn('`progress_at_review`', document)
         self.assertIn('not additional rubric', document)
-        for path in ('README.md', 'HANDOFF.md', 'reports/README.md'):
+        for path in ('README.md', 'PROTOCOL.md', 'reports/README.md'):
             self.assertIn('RUBRICS.md', (self.root / path).read_text())
 
     def test_canonical_document_code_links_resolve(self):

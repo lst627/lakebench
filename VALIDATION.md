@@ -33,9 +33,8 @@ Verified the following from saved screenshots:
    the window wall.
 6. Stopped without attempting to solve the game.
 
-Artifacts: [actual-game replay](runs/20261007T072720Z-8e165b44/replay.html),
-[summary](runs/20261007T072720Z-8e165b44/summary.json),
-[final screenshot](runs/20261007T072720Z-8e165b44/final.png).
+The private run `runs/20261007T072720Z-8e165b44/` contains the replay,
+summary, and final screenshot. These files are not in this source checkout.
 
 The observed player crop was x=240, y=229, width=800, height=480. This smoke test
 used full-page screenshots for launch diagnosis; model runs require a game crop.
@@ -43,11 +42,9 @@ These are human-selected control checks, not an autonomous model evaluation.
 Dragging/keys and reset isolation were verified on the local fixture, not through
 game-specific puzzles or a completed real-game save/reset cycle.
 
-## Remaining before a measured model run
+## Current validation
 
-- Configure an API key and an available model ID; the actual API integration has
-  not been called.
-- Confirm the crop and consistent starting screen in each fresh session.
-- Define a game-specific rubric before measured trials.
-- Run and independently score repeated trials. No claim of game-solving ability
-  or model performance is made by these dry-run results.
+The checklist above applied only to the October 7 smoke test. Model rollouts,
+per-game outcome specifications, and process judging were added afterward. For
+current implementation checks, use the [test instructions](docs/USAGE.md#tests),
+the [milestone inventory](MILESTONES.md), and the [result provenance](reports/astra-harness-results-provenance.md).

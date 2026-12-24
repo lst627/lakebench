@@ -22,8 +22,8 @@ python -m lakebench.cli list
 Playwright may require additional operating-system browser libraries on Linux.
 Game files are not bundled. The registered rollout command launches the
 configured game and applies its registered launch sequence. The first-scene
-visual gate currently covers Arles and The Mill; inspect the setup screenshot
-for other games before proceeding.
+visual gate currently covers Arles, The Mill, and Seasons; inspect the setup
+screenshot for other games before proceeding.
 
 ## Roll out and evaluate
 
@@ -34,7 +34,6 @@ key is used for paid model calls. Do not commit credentials or raw requests.
 python -m lakebench.cli rollout --model astra --game arles --steps 1000
 python -m lakebench.outcome_judge --game arles --run runs/<run-id> --output outcome.json
 python -m lakebench.cli grade runs/<run-id> --judge
-python -m lakebench.cli diagnose runs/<run-id>
 ```
 
 Use model and game keys listed by `lakebench.cli list`. Registries specify the
@@ -42,7 +41,7 @@ provider route, viewport, crop and launch sequence. Preserve the run's recorded
 model/provider, prompt condition, reasoning setting, history, output-token
 allowance, action policy and other configuration when comparing episodes.
 Outcome judging is deterministic and scans recorded frames; `grade --judge`
-invokes the paid process judge; diagnosis summarizes saved process ratings.
+invokes the paid process judge and saves its process ratings.
 The registered whole-game ending detector currently applies to The Lake only.
 These produce separate outcome and process results, not a combined score.
 
@@ -67,7 +66,7 @@ examples, not byte-for-byte reproduction of their configurations. For a reported
 comparison, preserve each episode's model ID, provider route, reasoning effort,
 prompt condition, decision ceiling, harness registration, and judge specification.
 
-The registered first-scene visual gate currently covers Arles and The Mill. For
+The registered first-scene visual gate currently covers Arles, The Mill, and Seasons. For
 other games, inspect the saved setup frame before accepting a paid start; setup
 clicks are not player decisions. A local cost cap can be passed with
 `--estimated-cost-budget`, but provider charges must be reconciled from receipts.

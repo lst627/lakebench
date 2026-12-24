@@ -33,7 +33,7 @@ browser profile, or raw browser storage belongs in the source release.
 5. Mark pilot rubrics and unverified game endings accurately; do not claim full
    compatibility from a title-screen screenshot.
 6. Have the owner choose a source license and approve repository visibility.
-7. Only then create/push the repository with the owner's explicit authorization.
+7. Obtain owner authorization before a new release or repository visibility change.
 
 This checklist is a release procedure, not a legal determination about assets.
 
