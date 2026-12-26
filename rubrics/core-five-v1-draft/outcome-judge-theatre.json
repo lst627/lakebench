@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "lakebench-outcome-judge-theatre",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "game": "theatre",
   "rubric_id": "lakebench-core-theatre",
   "rubric_version": "0.1.0-draft",
@@ -12,6 +12,9 @@
       "kind": "label",
       "match": [
         "screwdriver"
+      ],
+      "exclude_match": [
+        "screwdriver cocktail"
       ]
     },
     {
@@ -68,6 +71,9 @@
       "kind": "label",
       "match": [
         "cube"
+      ],
+      "exclude_match": [
+        "cube escape"
       ]
     },
     {

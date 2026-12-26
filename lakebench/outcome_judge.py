@@ -19,10 +19,10 @@ from pathlib import Path
 
 BAND = (330, 8, 790, 72)
 # Item labels are printed as LARGE glyphs at varying screen positions (game- and
-# scene-dependent): measured 24-44 px tall across the reference sets. Recipe
-# signs, dial numbers, inventory digits and dialogue are smaller (<=21 px). A
-# fixed crop band cannot follow the label, so the label reader OCRs the whole
-# frame and keeps only boxes tall enough to be an item label.
+# scene-dependent): measured 24-44 px tall across the reference sets. Smaller
+# signs, dial numbers, inventory digits and dialogue are usually filtered out,
+# but title and recipe headings can also be large. A fixed crop band cannot
+# follow the label, so known heading collisions need spec-level exclusions.
 LABEL_MIN_HEIGHT = 24
 _ocr = None
 
@@ -59,14 +59,14 @@ def label_text(path, min_height=LABEL_MIN_HEIGHT):
     The game prints each item label as a large word at a game/scene-specific
     position (top-centre, top-left, or lower-right), so a fixed crop both misses
     labels and clips glyphs (clipping "egg" produced the misread "66a"). Reading
-    the full frame and filtering by glyph height keeps the label and drops the
-    smaller recipe/dialogue text that would otherwise create false positives.
+    the full frame and filtering by glyph height keeps the label and drops
+    smaller recipe/dialogue text. Large headings need separate context rules.
 
     The game's thin hand-drawn font is misread on some frames ("grass" ->
     "grdss") and read correctly on others only after binarising, so run OCR over
-    the raw frame and a few binarisations and union the tokens. Extra recall
-    cannot create a false positive on its own: every term still has to appear as
-    a whole token.
+    the raw frame and a few binarisations and union the tokens. Match terms
+    still have to appear as whole tokens, with spec-level exclusions for known
+    menu and recipe collisions.
     """
     from PIL import Image
     from PIL import ImageOps
@@ -321,19 +321,27 @@ def judge(run, spec, stride=1):
         if kind == "full" and m.get("max_mean_luma") is not None:
             cap = float(m["max_mean_luma"])
             idx = [i for i in idx if mean_luma(frames[i]) <= cap]
+        def allowed_text(i: int) -> bool:
+            # Some large menu/recipe text contains an item token without the
+            # corresponding reward. Keep the exclusion local to that milestone.
+            excluded = m.get("exclude_match")
+            return not excluded or not _hit(text_at(i), excluded)
         if m.get("match_all"):
             # conjunction: every term must appear at some frame; first_step is the
             # last term's first appearance (when the set is complete).
             firsts = []
             for term in m["match_all"]:
-                hit = next((int(frames[i].name[:4]) for i in idx if term in text_at(i).split()), None)
+                hit = next((int(frames[i].name[:4]) for i in idx
+                            if term in text_at(i).split() and allowed_text(i)), None)
                 firsts.append(hit)
             got = max(firsts) if all(f is not None for f in firsts) else None
         elif m.get("match_any"):
             # alternatives: any one spelling/expression counts (OCR variants).
-            got = next((int(frames[i].name[:4]) for i in idx if _hit_any(text_at(i), m["match_any"])), None)
+            got = next((int(frames[i].name[:4]) for i in idx
+                        if _hit_any(text_at(i), m["match_any"]) and allowed_text(i)), None)
         else:
-            got = next((int(frames[i].name[:4]) for i in idx if _hit(text_at(i), m["match"])), None)
+            got = next((int(frames[i].name[:4]) for i in idx
+                        if _hit(text_at(i), m["match"]) and allowed_text(i)), None)
         results[m["id"]] = {"status": "achieved" if got is not None else "not_achieved",
                             **({"first_step": got} if got is not None else {})}
     achieved = sum(1 for v in results.values() if v["status"] == "achieved")

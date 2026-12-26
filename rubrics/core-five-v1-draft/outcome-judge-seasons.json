@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "lakebench-outcome-judge-seasons",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "game": "seasons",
   "rubric_id": "lakebench-core-seasons",
   "rubric_version": "0.1.0-draft",
@@ -19,6 +19,9 @@
       "kind": "label",
       "match": [
         "cube"
+      ],
+      "exclude_match": [
+        "cube escape"
       ]
     },
     {
