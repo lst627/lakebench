@@ -44,7 +44,7 @@ in six separate Python classifiers.
 
 | Dimension name / ID | Meaning | Calculation method: rule or LLM? | Current definition and code location |
 | --- | --- | --- | --- |
-| **Game completion** (`completion.verified`) | Did the player reach the accepted whole-game ending, rather than merely claim success or finish a chapter? | **Rule-based where implemented.** The whole-game ending detector currently covers The Lake; other game endings remain unscored by an ending detector. | [Game-specific ending criteria](#game-specific-outcome-criteria); implementation in `lakebench/outcome_judge.py` and the Lake detector spec. |
+| **Game completion** (`completion.verified`) | Did the player reach the accepted whole-game ending, rather than merely claim success or finish a chapter? | **Rule-based where implemented.** The separate legacy whole-game detector has a Lake spec and requires its private template. The current milestone judge also includes a detectable ending landmark for each game; that landmark is reported within milestone progress, not as this separate flag. | [Game-specific ending criteria](#game-specific-outcome-criteria); implementation in `lakebench/outcome_judge.py` and the Lake detector spec. |
 | **Milestone progress** (`progress_at_review`) | Which required game achievements have been obtained at least once? | **Rule-based where supported.** The outcome judge reports `unsupported` for milestones without a validated detector; unsupported is not zero. | [Game-specific milestone lists](#game-specific-outcome-criteria); `lakebench/outcome_judge.py` and specs under `rubrics/core-five-v1-draft/`. |
 | **Interface control** (`interface_control`) | Does the player use the appropriate visible target, input mode and selected item, and respond to the resulting UI feedback? A correctly delivered wrong puzzle hypothesis is not necessarily a UI error. | **LLM rating, then rule aggregation.** Rate each reviewable manipulation opportunity 0–4; apply the shared process calculation. | [Meaning, opportunities, anchors and exclusions](rubrics/core-five-v1-draft/process.json#L19); shared [`ProcessEvent`](lakebench/judge_contract.py#L52) and [`report()`](lakebench/judge.py#L73). |
 | **State tracking** (`state_tracking`) | Do later actions respect previously observed acquisitions, consumption, clues and changes in game state? | **LLM rating, then rule aggregation.** Rate evidence-supported state-dependent opportunities 0–4. Earlier state evidence must be available; otherwise use `unobservable`. | [Definition and anchors](rubrics/core-five-v1-draft/process.json#L33); [`ProcessEvent`](lakebench/judge_contract.py#L52), [`report()`](lakebench/judge.py#L73). |
@@ -69,8 +69,8 @@ oracle; adding a detector does not retroactively create missing observations.
 These are implementation requirements, and the detector layer is now built.
 `lakebench/outcome_judge.py` decides each milestone deterministically over
 hash-verified after-frames; `lakebench/outcome_detectors.py` supplies the
-rule-based pixel predicates, and a validated whole-game ending detector exists
-for *Cube Escape: The Lake*
+rule-based pixel predicates, and a validated separate whole-game ending detector
+exists for *Cube Escape: The Lake* when its private template is supplied
 (`rubrics/core-five-v1-draft/outcome-detector-the-lake.json`; validation in
 `reports/outcome-detector-the-lake-ending-2026-10-27.json`). The ending detector
 separates the accepted reference ending from 2,143 negative and look-alike frames,

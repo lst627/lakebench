@@ -10,7 +10,7 @@ from lakebench.sinking_star_adapter import (
     create_openrouter_client, decide_browser_action,
     request_image_manifest, verify_request_image_manifest,
 )
-from lakebench.harness import REGISTRY
+from lakebench.harness import HarnessContext, Paradigm3Harness, REGISTRY
 
 
 class FakeResponsesClient:
@@ -36,6 +36,15 @@ class FakeResponsesClient:
 class SinkingStarAdapterTests(unittest.TestCase):
     def test_only_three_current_harnesses_are_registered(self):
         self.assertEqual(set(REGISTRY), {"stateless", "paradigm3", "retain_all_history"})
+
+    def test_paradigm3_message_builder_embeds_current_frame(self):
+        context = HarnessContext(
+            png=b"frame", crop={"x": 0, "y": 0, "width": 1, "height": 1},
+            history=(), memory="", condition="notes", action_budget=None,
+            last_action_error=None)
+        messages = Paradigm3Harness().build_messages(context)
+        self.assertEqual(messages[1]["content"][1]["image_url"],
+                         "data:image/png;base64,ZnJhbWU=")
 
     def test_openrouter_compaction_requires_pinned_provider(self):
         with self.assertRaisesRegex(ValueError, "pinned OpenRouter provider"):

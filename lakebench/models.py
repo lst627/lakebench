@@ -2,7 +2,8 @@
 
 The provider is pinned deliberately. OpenRouter routes the same model to
 different serving stacks, and a benchmark result is only reproducible if the
-route is fixed. Override with --provider-only if you know your route.
+route is fixed. An intentional new route requires both --provider-only and
+--allow-provider-override in the high-level CLI; record it as a new condition.
 """
 from dataclasses import dataclass
 

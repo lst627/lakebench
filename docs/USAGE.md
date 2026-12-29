@@ -45,7 +45,10 @@ model/provider, prompt condition, reasoning setting, history, output-token
 allowance, action policy and other configuration when comparing episodes.
 Outcome judging is deterministic and scans recorded frames; `grade --judge`
 invokes the paid process judge and saves its process ratings.
-The registered whole-game ending detector currently applies to The Lake only.
+The separate legacy whole-game ending detector currently has a The Lake spec,
+but requires its template file in the run environment. Use
+`lakebench.outcome_judge` for current per-milestone outcome scores on all five
+games.
 These produce separate outcome and process results, not a combined score.
 
 Cost controls used during development are local configuration and are not part
@@ -62,6 +65,12 @@ function tool. The OpenRouter adapter requests automatic compaction through
 `context_management`, with the provider route pinned. It cannot use the
 upstream `compaction_trigger` call on that route. Neither the upstream native
 keyboard-game prompt nor its tools are used for browser coordinates.
+
+The high-level CLI's retained token budget is a ceiling, not a prediction of
+usage after compaction. `paradigm3` writes `sinking-star-conversation.json`;
+`retain_all_history` writes `retained-conversation.json`. The accounted request
+ledger currently rejects `paradigm3` tool calls, so an accounted continuation
+or ledger-enforced spend cap is not available for that harness.
 
 The published harness comparison contains only historical runs from
 `stateless` (formerly `baseline`) and `retain_all_history` (formerly
@@ -84,7 +93,8 @@ only reviewed aggregate results and approved provenance—not game media, browse
 storage, credentials or raw model requests/responses/reasoning.
 
 Saved browser storage is not a complete snapshot of the active game runtime.
-The accounted resume path in `lakebench.accounted_resume.plan_resume` audits an
+For supported harnesses, the accounted resume path in
+`lakebench.accounted_resume.plan_resume` audits an
 interrupted source, its ledger settlements, fixed model and harness settings,
 and remaining decision, token, and time allowances before the runner opens a
 browser. The runner then checks the replayed opening, every tenth decision,

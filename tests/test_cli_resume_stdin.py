@@ -15,6 +15,18 @@ def args(resume):
 
 
 class ResumeStdinTest(TestCase):
+    def test_provider_override_requires_opt_in_and_changes_route(self):
+        request = args(False)
+        request.provider_only = 'another-provider'
+        with self.assertRaisesRegex(SystemExit, 'allow-provider-override'):
+            cli._resolve_model(request)
+        request.allow_provider_override = True
+        with patch.dict('os.environ', {'OPENROUTER_API_KEY': 'offline'}), \
+             patch.object(cli, '_run_player') as player:
+            cli.cmd_rollout(request)
+        argv = player.call_args.args[0]
+        self.assertEqual(argv[argv.index('--provider-only') + 1], 'another-provider')
+
     def test_retained_harness_names_select_retained_memory(self):
         for harness in ('paradigm3', 'retain_all_history'):
             with self.subTest(harness=harness):

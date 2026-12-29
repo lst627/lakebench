@@ -1,7 +1,8 @@
-"""Plot the published five-game average GPT-6 vs GPT-6.3 Astra process means.
+"""Reproduce the archived GPT-6 vs GPT-6.3 Astra chunked-harness figure.
 
 Run from the repository root with ``python scripts/plot_astra_version_process.py``.
-The values are read from the two preserved process reports.
+Both source reports used the retired retrained_chunked harness. This plot is not
+a comparison of either model on the current paradigm3 harness.
 """
 
 from pathlib import Path

@@ -11,6 +11,7 @@ optional LLM judge both read the same key.
 """
 import argparse
 import contextlib
+from dataclasses import replace
 import json
 import os
 import sys
@@ -32,10 +33,12 @@ def _resolve_model(args):
         raise SystemExit('Error: --model is required (see --list)')
     provider = getattr(args, 'provider_only', None)
     if provider and provider != model.provider_only:
-        raise SystemExit(
-            f'Error: {model.key} is pinned to provider {model.provider_only!r}; '
-            f'--provider-only {provider!r} would change the evaluated route. '
-            'Use --allow-provider-override if you intend a new route.')
+        if not getattr(args, 'allow_provider_override', False):
+            raise SystemExit(
+                f'Error: {model.key} is pinned to provider {model.provider_only!r}; '
+                f'--provider-only {provider!r} would change the evaluated route. '
+                'Use --allow-provider-override if you intend a new route.')
+        model = replace(model, provider_only=provider)
     return model
 
 
@@ -47,9 +50,9 @@ def cmd_rollout(args):
     if not os.environ.get('OPENROUTER_API_KEY') and not args.env_file.is_file():
         raise SystemExit(f'Error: no OPENROUTER_API_KEY in environment and {args.env_file} not found')
     if args.token_budget is None:
-        # A retained conversation is resent in full every turn, so its cumulative
-        # input grows with the square of the episode length: ~80M tokens by 500
-        # decisions, versus ~2M for a stateless run. One default cannot serve both.
+        # Retained requests can consume substantially more cumulative tokens than
+        # stateless requests. Paradigm3 may reduce context via provider compaction;
+        # keep its budget explicit in the recorded configuration.
         retained = args.harness in {'paradigm3', 'retain_all_history'} or args.memory == 'retained'
         args.token_budget = 400_000_000 if retained else 20_000_000
 
@@ -175,11 +178,12 @@ def build_parser():
                         '(default 20000, matching the C2 protocol)')
     r.add_argument('--token-budget', type=int, default=None,
                    help='stop after this many cumulative tokens. Defaults are per-condition: '
-                        '20000000 for stateless, 400000000 for retained (which resends the whole '
-                        'growing conversation each turn, so cumulative input is far larger)')
+                        '20000000 for stateless, 400000000 for retained; paradigm3 may compact '
+                        'its history through OpenRouter')
     r.add_argument('--resume-run', type=Path, default=None,
                    help='continue a prior run. Stateless runs replay their recorded actions; a '
-                        'retained run rebuilds its exact conversation from retained-conversation.json.')
+                        'retain_all_history run uses retained-conversation.json; paradigm3 uses '
+                        'sinking-star-conversation.json.')
     r.add_argument('--resume-storage-from', type=Path, default=None,
                    help='load an ancestor run episode\'s saved browser storage before replay')
     r.add_argument('--estimated-cost-budget', type=float,
@@ -191,8 +195,8 @@ def build_parser():
                         'The latter two use retained conversation.')
     r.add_argument('--memory', choices=['stateless', 'retained'], default='stateless',
                    help='stateless (default) rebuilds each request from the window+note; '
-                        'retained keeps one running conversation per episode and resends every reply '
-                        '(encrypted reasoning included). Opt-in A/B condition.')
+                        'retained keeps a conversation per episode; paradigm3 can compact history '
+                        'through OpenRouter. Encrypted reasoning is retained when provided.')
     r.add_argument('--memory-images', type=int, default=None, metavar='N',
                    help='retained memory: keep screenshots on only the newest N observations')
     r.add_argument('--output', type=Path, default=Path('runs'))

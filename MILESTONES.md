@@ -1,12 +1,14 @@
 # Milestone criteria and detectors
 
-Authoritative list of every milestone a LakeBench game is scored on, what each
-means, and **how each is detected**. Milestones are not one detector: each needs
+Authoritative list of every defined milestone, including unsupported ones, what
+each means, and **how it can be detected**. Milestones are not one detector: each needs
 the signal that actually exists for it. Human-readable companion to the machine
 rubrics under [`rubrics/core-five-v1-draft/`](rubrics/core-five-v1-draft/) and the
 detector specs `outcome-judge-<game>.json`.
 
-- Criteria/weights: the per-game rubric files. Scoring: [`metrics.py`](lakebench/metrics.py).
+- Criteria/weights: the per-game rubric files. Current deterministic scoring:
+  [`outcome_judge.py`](lakebench/outcome_judge.py). The annotation-based
+  [`metrics.py`](lakebench/metrics.py) path is historical.
 - What is scored and why: [`RUBRICS.md`](RUBRICS.md).
 
 ## How the milestones were selected
@@ -50,7 +52,7 @@ deterministically over hash-verified after-frames. End-to-end validation so far:
 | Game | Reference check | Result |
 | --- | --- | --- |
 | The Lake | opus-c3 (hand-verified) | `shrimp_processed` fires at the verified frame |
-| The Lake | P0+ Qwen x5 (Cluster, 2026-11-08) | **0 of 15** for all five harnesses (15 of 15 supported) |
+| The Lake | Historical P0+ Qwen x5 (Cluster, 2026-11-08) | **0 of 15** for all five then-tested harnesses (15 of 15 supported); these are not the current three selectable harnesses |
 | The Lake | full reference lineage (4 segments) | **15 of 15** supported and achieved; all 4 visual detectors fire at the milestone frames |
 | Arles | full reference | **14 of 14** supported achieved; all 6 visual detectors fire at the milestone frames |
 | Arles | 8 same-game held-out runs (3,758 frames) | 0 false fires on all 6 visual detectors; same-game runs reach 1-2 of the 14 scored |

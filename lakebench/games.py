@@ -1,7 +1,7 @@
 """Game registry: the one place a game's URL, crop and launch steps live.
 
-Adding a game means adding one entry here. Rollout, grading and diagnosis all
-look the game up by key, so nothing downstream needs to know about it.
+Adding a game means adding one entry here. Rollout and grading look the game
+up by key, so nothing downstream needs to know about it.
 """
 from dataclasses import dataclass, field
 

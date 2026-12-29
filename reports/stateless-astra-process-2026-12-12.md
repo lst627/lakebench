@@ -1,6 +1,6 @@
 # Stateless Astra process comparison
 
-The four stateless prefixes were selected to match the retained-conversation runs now labeled `retain_all_history` in the README outcome comparison. Their recorded harness ID was `paradigm3`. The same six-skill process judge and game rubrics scored both conditions. Scores are event-weighted means on a 0–4 scale; they describe one run per condition.
+The four stateless prefixes were selected to match the retained-conversation runs now labeled `retain_all_history` in the README outcome comparison. Their recorded harness ID was `baseline`; historical `paradigm3` identifies the retained arm. The same six-skill process judge and game rubrics scored both conditions. Scores are event-weighted means on a 0–4 scale; they describe one run per condition.
 
 | Stateless game | Decisions | Packets judged | Judge spend | Result SHA-256 |
 | --- | ---: | ---: | ---: | --- |

@@ -1,4 +1,4 @@
-"""Grade a recorded run: outcome from stored annotations, process from the judge."""
+"""Inspect a recorded run's ending and optional annotations; judge its process."""
 import json
 from pathlib import Path
 
@@ -66,12 +66,12 @@ def grade_run(run, judge=False, env_file=Path('.env'), model=None, game=None, se
     annotations = run / 'outcome-annotations.json'
     if annotations.is_file():
         result['outcome_annotations'] = str(annotations)
-        result['note'] = ('Outcome labels are reviewer annotations, not automatic detectors. '
-                          'See RUBRICS.md for the detector status.')
+        result['note'] = ('Outcome annotations are reviewer supplied. For the current '
+                          'deterministic milestone score, run lakebench.outcome_judge.')
     else:
         result['outcome_annotations'] = None
-        result['note'] = ('No outcome annotations found. Milestone labels are not inferred here; '
-                          'this run has no outcome score until annotated.')
+        result['note'] = ('No reviewer annotations found. For the current deterministic '
+                          'milestone score, run lakebench.outcome_judge.')
 
     if judge:
         from . import judge_pipeline
