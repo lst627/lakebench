@@ -72,6 +72,10 @@ All four models used the harness now named `stateless`. Each attempted The Lake 
 
 The Lake separates these particular episodes more than Arles does. The counts do not estimate how often each model would succeed on a new attempt.
 
+Each process bar averages the two games shared by all four models. Astra's stateless scores for The Mill, Theatre, and Seasons appear in the [five-game harness comparison](#harness-comparison) below. Qwen's judge covered 992/1,000 decisions in each game; the others had full coverage. [Scores and opportunity counts](reports/baseline-model-process.json).
+
+![Two-game mean of six process dimensions for four stateless baseline models](docs/figures/process-baseline-four-models-two-game-mean.png)
+
 ### Harness comparison
 
 The recorded GPT-6 Astra runs compare `stateless` with the implementation now named `retain_all_history`. The new `paradigm3` harness is not in this table because it has not been scored. Each cell is one trajectory scored with the current deterministic outcome specification.
