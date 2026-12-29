@@ -91,6 +91,20 @@ For each process dimension, this plot averages the five game-level **0–4 means
 
 `retain_all_history` scored above `stateless` in all six process averages. These single episodes do not isolate a causal harness effect. [Result provenance](reports/astra-harness-results-provenance.md) records original IDs, run lengths, score sources, and limitations.
 
+### Skydive exploratory results
+
+We gave Skydive only a general instruction to finish as much of each game as possible without consulting walkthroughs; no additional prompts were given. The saved screenshots are intermittent, so these counts show milestones visible in the captured frames, not full-episode scores.
+
+| Game | Screenshots | Milestones visible |
+| --- | ---: | ---: |
+| The Lake | 39 | 3 |
+| Arles | 286 | 1 |
+| The Mill | 92 | 0 |
+| Theatre | 130 | 0 |
+| Seasons | 141 | 2 |
+
+A zero means no milestone was verified in the available screenshots; play between captures is unknown.
+
 ## Quickstart
 
 Requires Python 3.11+, an authorized game-access route, and an OpenRouter API key. From the repository root:
