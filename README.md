@@ -45,15 +45,15 @@ Separately, [counterfactual checkpoint diagnosis](reports/diagnostic32-protocol-
 
 ## Agent harnesses
 
-A harness controls the context delivered to a fixed model at each decision. These experiments use the same screenshot/action interface, but differ in prior context. Exact identifiers matter for reproduction.
+A harness controls what a fixed model sees at each decision. Three names are available for new runs:
 
-| Display name | Identifier and implementation | Decision-time context |
-| --- | --- | --- |
-| Stateless | `baseline` in [harness.py](lakebench/harness.py) with `--memory stateless` | Current screenshot, recent action window, and the agent's persistent text note; each request is rebuilt. |
-| Retained conversation | `paradigm3` in [harness.py](lakebench/harness.py) with `--memory retained` | Current screenshot plus prior conversation turns and screenshots; the separate rolling action window and notes field are omitted. |
-| Chunked retained conversation | `retrained_chunked` in [retrained_chunked.py](experiments/retrained_chunked.py) with `--memory retained` | Paradigm 3 context, with older turns removed in batches (36 to 18) and historical images stripped in batches (more than 7 to 2). The current screenshot remains. |
+| Harness | Context |
+| --- | --- |
+| `stateless` | Current screenshot, recent actions, and a persistent text note; each request is rebuilt. |
+| `paradigm3` | [Sinking Star's retained conversation](lakebench/vendor/sinking_star/README.md), adapted to LakeBench browser actions and OpenRouter's compaction API. Response items, including encrypted reasoning when provided, carry forward until compaction. |
+| `retain_all_history` | LakeBench's earlier retained-conversation implementation: prior turns and screenshots accumulate without a separate rolling action window. |
 
-The chunked implementation preserves the Paradigm 3 prompt and action schema. Recorded trials initially registered it as `m4_retained_chunked`; renaming did not change its context algorithm. See the [harness specification](experiments/README_RETRAINED_CHUNKED.md) and [Arles comparison report](reports/astra-arles-three-harnesses-2026-12-14.md). Some earlier provider responses contained no reusable encrypted reasoning, so “retained” describes conversation context, not a guarantee of reasoning carry-over.
+The new `paradigm3` harness has **no scored LakeBench rollout yet**. Its browser and provider adapters are described in the [usage guide](docs/USAGE.md). Historical runs labeled `paradigm3` used the implementation now called `retain_all_history`; their original run IDs and files remain unchanged. The former `retrained_chunked` arm is retired from new rollouts and the current comparison, with its [dated evidence](reports/astra-arles-three-harnesses-2026-12-14.md) preserved.
 
 ## Results
 
@@ -61,7 +61,7 @@ The tables show one recorded episode per cell. Outcome counts use each game's sc
 
 ### Baseline model comparison
 
-All four models used the stateless `baseline` harness described above. Each attempted The Lake and Arles once with a **1,000-decision ceiling**; some stopped earlier. The [four-model outcome report](reports/outcome-judge/four-model-outcome-2026-11-09.md) documents the deterministic rescore.
+All four models used the harness now named `stateless`. Each attempted The Lake and Arles once with a **1,000-decision ceiling**; some stopped earlier. The [four-model outcome report](reports/outcome-judge/four-model-outcome-2026-11-09.md) documents the deterministic rescore.
 
 | Model | The Lake | Arles |
 | --- | ---: | ---: |
@@ -70,44 +70,22 @@ All four models used the stateless `baseline` harness described above. Each atte
 | GPT-6 Astra | 7/15 | 2/14 |
 | Claude Opus 5.5 | 8/15 | 2/14 |
 
-The Lake separates these particular episodes more than Arles does; none reached a verified ending. The counts do not estimate how often each model would succeed on a new attempt.
+The Lake separates these particular episodes more than Arles does. The counts do not estimate how often each model would succeed on a new attempt.
 
-### Effect of agent harnesses
+### Harness comparison
 
-How did **GPT-6 Astra** progress with three context strategies? The table uses one trajectory per game and harness, scored with the current deterministic outcome specifications. Retained and chunked runs reached The Lake's verified ending; the stateless run did not. In Arles, Paradigm 3 reached five supported milestones while stateless and chunked reached two.
+The recorded GPT-6 Astra runs compare `stateless` with the implementation now named `retain_all_history`. The new `paradigm3` harness is not in this table because it has not been scored. Each cell is one trajectory scored with the current deterministic outcome specification.
 
-| GPT-6 Astra harness | The Lake | Arles | The Mill | Theatre | Seasons |
+| Harness | The Lake | Arles | The Mill | Theatre | Seasons |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Stateless (`baseline`) | 7/15 | 2/14 | 0/15 | 2/8 | 2/7 |
-| Retained conversation (`paradigm3`) | 15/15 | 5/14 | 5/15 | 2/8 | 3/7 |
-| Chunked retained (`retrained_chunked`) | 15/15 | 2/14 | 4/15 | 2/8 | 3/7 |
+| `stateless` | 7/15 | 2/14 | 0/15 | 2/8 | 2/7 |
+| `retain_all_history` | 15/15 | 5/14 | 5/15 | 2/8 | 3/7 |
 
-Chunking bounded context cost. The [Arles comparison](reports/astra-arles-three-harnesses-2026-12-14.md) records its predeclared baseline-substitution gate.
+For each process dimension, this plot averages the five game-level **0–4 means**, giving each game equal weight. It uses the same recorded episodes as the outcome table.
 
-### Behavioral analysis across harnesses
+![Five-game mean of six process dimensions for GPT-6 Astra with stateless and retain_all_history](docs/figures/process-stateless-vs-retain-all-history-five-game-mean.png)
 
-Which behaviors changed across the three harnesses? For each dimension, the figure averages the five game-level **0–4 process means**, giving each game equal weight. It includes one GPT-6 Astra episode per game and harness.
-
-![Five-game average of six process dimensions for stateless, retained, and chunked GPT-6 Astra](docs/figures/process-three-astra-harnesses-five-game-mean.png)
-
-Retained context scored above stateless in all six averages. Chunked context also scored above stateless in all six, though these single episodes do not isolate a causal harness effect. [Process provenance](reports/astra-harness-results-provenance.md) records sources and coverage.
-
-### Model comparison under a fixed harness
-
-What changes when the Astra model version changes while both use `retrained_chunked` and low reasoning effort? These are separate episodes with a **500-decision comparison ceiling**; a verified ending can stop an episode earlier. The table reports only the deterministic outcome of each episode through that ceiling.
-
-| Model using `retrained_chunked` | The Lake | Arles | The Mill | Theatre | Seasons |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| GPT-6 Astra | 15/15 | 2/14 | 4/15 | 2/8 | 3/7 |
-| GPT-6.3 Astra | 15/15 | 4/14 | 2/15 | 2/8 | 3/7 |
-
-GPT-6.3 Astra reached The Lake's verified ending in 217 decisions. Its Mill, Arles, Theatre, and Seasons comparison episodes ran to 500 decisions without a verified ending. A separate 331-decision Arles prefix and the later 1,000-decision exploratory runs are excluded. [Result provenance](reports/astra-harness-results-provenance.md) retains the run details.
-
-The figure averages each model's five game-level **process** means, giving each game equal weight. Both use the same chunked harness and have complete process-judge packet coverage.
-
-![Five-game average of six process dimensions for GPT-6 and GPT-6.3 Astra](docs/figures/astra-6-vs-63-process-five-game-mean.png)
-
-The [process report](reports/retrained-chunked-astra63-process-2026-12-19.md) records packet coverage, opportunity counts, and judge charges. Process means describe judged behavior on these particular trajectories; they are not an outcome score.
+`retain_all_history` scored above `stateless` in all six process averages. These single episodes do not isolate a causal harness effect. [Result provenance](reports/astra-harness-results-provenance.md) records original IDs, run lengths, score sources, and limitations.
 
 ## Quickstart
 
@@ -138,7 +116,7 @@ The rollout and `grade --judge` make paid API calls; the deterministic outcome c
 - [Protocol](PROTOCOL.md): current episode and evaluation procedure.
 - [Rubrics](RUBRICS.md) and [milestone inventory](MILESTONES.md): outcome definitions, process anchors, and detector coverage.
 - [Interpretation and limitations](docs/LIMITATIONS.md): detector coverage, score meaning, and comparison constraints.
-- [Harness specification](experiments/README_RETRAINED_CHUNKED.md) and [implementations](lakebench/harness.py): context construction and identifiers.
+- [Harness implementations](lakebench/harness.py) and [upstream attribution](lakebench/vendor/sinking_star/README.md): context construction and identifiers.
 - [Reports index](reports/README.md): outcome rescoring, process coverage, harness comparisons, and run provenance.
 
 ## Related work and attribution

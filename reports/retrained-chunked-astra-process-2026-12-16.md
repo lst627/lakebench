@@ -1,7 +1,7 @@
 # retrained_chunked Astra process scores
 
 The unchanged LakeBench six-skill process judge scored the five
-retrained_chunked Astra runs used in the README outcome table. The Lake ended
+Historical `retrained_chunked` Astra runs, now retired from the README comparison. The Lake ended
 at 357 decisions; each other run reached 500. Each run has full packet
 coverage, no rejected packets, and no held judge charges. Scores are
 event-weighted means over scored opportunities on a 0–4 scale, from one run
@@ -43,6 +43,6 @@ above are unchanged.
 
 Parentheses are the numbers of scored opportunities, which vary by dimension
 and game. The four non-Lake game values appear with the previously reported
-stateless and Paradigm 3 means in the [comparison plot](../docs/figures/process-three-astra-harnesses-five-game-mean.png).
+stateless and historical `paradigm3` means in the former three-arm plot. This arm is retired from the current comparison.
 The stateless Mill and Theatre runs ended at 479 and 362 decisions, respectively;
 the other plotted runs have 500 decisions.

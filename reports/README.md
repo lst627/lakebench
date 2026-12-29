@@ -7,8 +7,9 @@ available in this checkout are:
 - [Basic four-model outcome table](outcome-judge/four-model-outcome-2026-11-09.md) and its per-run JSON files in `outcome-judge/`.
 - [Counterfactual checkpoint diagnosis](diagnostic32-protocol-2026-10-18.md): 30 of 32 assigned local episodes were collected; the [outcome review](diagnostic32-outcome-review-2026-10-27.md) found one local success, corroborated in the [adjudication](diagnostic32-adjudication-2026-10-27.md). These are dated pilot results, not full-game scores or a demonstrated intervention effect.
 - [Reference step counts](reference-step-counts.md) for the five core games.
-- [retrained_chunked GPT-6 Astra process scores](retrained-chunked-astra-process-2026-12-16.md), [GPT-6.3 Astra process scores](retrained-chunked-astra63-process-2026-12-19.md), and the [stateless process comparison](stateless-astra-process-2026-12-12.md).
-- [Astra harness result provenance](astra-harness-results-provenance.md) and the [three-harness Arles comparison](astra-arles-three-harnesses-2026-12-14.md) for run lengths, corrections, and comparison limits.
+- [Current stateless process report](stateless-astra-process-2026-12-12.md) and [retained process report](retain-all-history-astra-process-2026-12-21.md).
+- Historical retired-arm reports: [retrained_chunked GPT-6 Astra process scores](retrained-chunked-astra-process-2026-12-16.md) and [GPT-6.3 Astra process scores](retrained-chunked-astra63-process-2026-12-19.md).
+- [Astra harness result provenance](astra-harness-results-provenance.md) and the historical [three-harness Arles comparison](astra-arles-three-harnesses-2026-12-14.md) for run lengths, corrections, and comparison limits. The former `paradigm3` result is now labeled `retain_all_history`; the new `paradigm3` has no scored results yet.
 
 The outcome judge uses per-game specifications in
 [`rubrics/core-five-v1-draft/`](../rubrics/core-five-v1-draft/) and the

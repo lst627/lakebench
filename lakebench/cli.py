@@ -50,7 +50,7 @@ def cmd_rollout(args):
         # A retained conversation is resent in full every turn, so its cumulative
         # input grows with the square of the episode length: ~80M tokens by 500
         # decisions, versus ~2M for a stateless run. One default cannot serve both.
-        retained = args.harness in {'paradigm3', 'paradigm3_evidence'} or args.memory == 'retained'
+        retained = args.harness in {'paradigm3', 'retain_all_history'} or args.memory == 'retained'
         args.token_budget = 400_000_000 if retained else 20_000_000
 
     argv = ['run', '--mode', 'model', '--url', game.url,
@@ -66,7 +66,7 @@ def cmd_rollout(args):
             '--crop', *[str(v) for v in games.CROP],
             '--settle-ms', '750',
             '--setup-console', '--headless', '--setup-target', 'first-scene',
-            '--memory', args.memory,
+            '--memory', 'retained' if args.harness in {'paradigm3', 'retain_all_history'} else args.memory,
             '--harness', args.harness,
             '--output', str(args.output)]
     if args.memory_images is not None:
@@ -186,9 +186,9 @@ def build_parser():
                    help='stop when reported spend reaches this many USD')
     r.add_argument('--provider-only', help='override the pinned provider route')
     r.add_argument('--allow-provider-override', action='store_true')
-    r.add_argument('--harness', default='baseline',
-                   help='harness scaffold name (see lakebench.harness.PRIORITY). '
-                        "'paradigm3' and 'paradigm3_evidence' require --memory retained.")
+    r.add_argument('--harness', default='stateless',
+                   help='harness name: stateless, paradigm3, or retain_all_history. '
+                        'The latter two use retained conversation.')
     r.add_argument('--memory', choices=['stateless', 'retained'], default='stateless',
                    help='stateless (default) rebuilds each request from the window+note; '
                         'retained keeps one running conversation per episode and resends every reply '

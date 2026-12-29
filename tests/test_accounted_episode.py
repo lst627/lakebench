@@ -127,7 +127,7 @@ class AccountedEpisodeTests(unittest.TestCase):
         sync = Mock()
         sync.__enter__ = Mock(return_value=playwright)
         sync.__exit__ = Mock(return_value=False)
-        with patch('lakebench.harness.BaselineHarness.postprocess',
+        with patch('lakebench.harness.StatelessHarness.postprocess',
                    side_effect=RuntimeError('injected harness failure')), \
              patch('playwright.sync_api.sync_playwright', return_value=sync), \
              patch('lakebench.__main__.replay'):

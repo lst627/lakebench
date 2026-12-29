@@ -2,40 +2,49 @@
 
 This companion preserves run-specific context behind the [README's outcome and process comparisons](../README.md#results). It does not define a new evaluation protocol or alter any recorded score. The public checkout contains aggregate reports and selected deterministic outputs; raw browser trajectories and API receipts remain private.
 
+The historical run ID `baseline` maps to current `stateless`; historical
+`paradigm3` maps to current `retain_all_history`. Neither ID denotes the new
+upstream-derived `paradigm3` implementation. The retired `retrained_chunked`
+results remain below as dated evidence, outside the current comparison.
+
 ## GPT-6 Astra outcome cells
 
 Each cell is one episode. Fractions mean reached/detectable milestones under the current per-game deterministic outcome specifications, not reached/total defined milestones. The current Arles comparison uses its v1.0.3 specification; The Lake's corrected rescore uses v1.0.2. The reported process comparisons use the `0.1.0-draft` rubric and the registered `google/gemini-3.8-flash` judge.
 
-| Game | Stateless | Retained conversation (`paradigm3`) | Chunked retained (`retrained_chunked`) |
-| --- | --- | --- | --- |
-| The Lake | 7/15; 1,000 decisions | 15/15; ended in 214 of 500, ending detected at decision 212 | 15/15; ended in 357 of 1,000, 356 actions executed |
-| Arles | 2/14; 1,000-decision basic-player run (first 500 also scored 2/14) | 5/14; 500 decisions | 2/14; 500 decisions |
-| The Mill | 0/15; stopped at 479 | 5/15; stopped at 493 | 4/15; 500 decisions |
-| Theatre | 2/8; stopped at 362 | 2/8; stopped at 362 | 2/8; 500 decisions |
-| Seasons | 2/7; 500-decision comparison prefix | 3/7; 500 decisions | 3/7; 500 decisions |
+| Game | `stateless` (recorded as `baseline`) | `retain_all_history` (recorded as `paradigm3`) |
+| --- | --- | --- |
+| The Lake | 7/15; 1,000 decisions | 15/15; ended in 214 of 500, ending detected at decision 212 |
+| Arles | 2/14; 1,000-decision basic-player run (first 500 also scored 2/14) | 5/14; 500 decisions |
+| The Mill | 0/15; stopped at 479 | 5/15; stopped at 493 |
+| Theatre | 2/8; stopped at 362 | 2/8; stopped at 362 |
+| Seasons | 2/7; 500-decision comparison prefix | 3/7; 500 decisions |
 
-The basic-player Lake/Arles values come from the [four-model deterministic rescore](outcome-judge/four-model-outcome-2026-11-09.md). The [Arles three-harness report](astra-arles-three-harnesses-2026-12-14.md) supplies the common 500-decision slice and its source JSON files. The four non-Lake chunked outputs are [Arles](outcome-judge/retrained-chunked-arles-500.json), [The Mill](outcome-judge/retrained-chunked-the-mill-500.json), [Theatre](outcome-judge/retrained-chunked-theatre-500.json), and [Seasons](outcome-judge/retrained-chunked-seasons-500.json). The [chunked process report](retrained-chunked-astra-process-2026-12-16.md) records those run lengths, packet coverage and Lake judge result. The retained four-game cells were assembled from resume ancestry before judging; an earlier partial-segment score is not the full-episode score.
+The basic-player Lake/Arles values come from the [four-model deterministic rescore](outcome-judge/four-model-outcome-2026-11-09.md). The historical [Arles three-harness report](astra-arles-three-harnesses-2026-12-14.md) supplies the common 500-decision slice and its source JSON files. The retired arm's four non-Lake outputs are [Arles](outcome-judge/retrained-chunked-arles-500.json), [The Mill](outcome-judge/retrained-chunked-the-mill-500.json), [Theatre](outcome-judge/retrained-chunked-theatre-500.json), and [Seasons](outcome-judge/retrained-chunked-seasons-500.json). The archived [chunked process report](retrained-chunked-astra-process-2026-12-16.md) records those run lengths, packet coverage and Lake judge result. The retained four-game cells were assembled from resume ancestry before judging; an earlier partial-segment score is not the full-episode score.
 
-The Lake chunked run's prior 12/15 count was superseded by its v1.0.2 deterministic rescore (private output SHA-256 `374488d6c8e751112025443b6aed243fb4db70b8997f3a60162ce30191e89d5c`), which finds **15/15** and the ending in saved frame `0355-after.png`. The raw trajectory is unchanged. Its process judge covered **45/45** packets; event-weighted 0–4 means were 3.73 interface control, 3.57 state tracking, 3.76 clue integration, 3.47 exploration planning, 3.00 error recovery, and 3.38 verification and stopping. The [process report](retrained-chunked-astra-process-2026-12-16.md) records the corrected outcome and preserves the superseded score's provenance, process scores, and charges.
+The retired Lake chunked run's prior 12/15 count was superseded by its v1.0.2 deterministic rescore (private output SHA-256 `374488d6c8e751112025443b6aed243fb4db70b8997f3a60162ce30191e89d5c`), which finds **15/15** and the ending in saved frame `0355-after.png`. The raw trajectory is unchanged. Its process judge covered **45/45** packets; event-weighted 0–4 means were 3.73 interface control, 3.57 state tracking, 3.76 clue integration, 3.47 exploration planning, 3.00 error recovery, and 3.38 verification and stopping. The [process report](retrained-chunked-astra-process-2026-12-16.md) records the corrected outcome and preserves the superseded score's provenance, process scores, and charges.
 
 The retained Lake run's private corrected outcome output has SHA-256 `b2a316b0335d3412cf33595f37c46a83964b6758eece613b137ff2dbd91233fc`. Its process judge covered **27/27** packets. Its canonical per-dimension scores spanned 75/100 for error recovery (one scored opportunity) to 100/100 for interface control and state tracking. Its ending was independently verified; the model's completion declaration alone was not used as proof. The Mill retained episode has a suspected post-resume game-state desynchronization, so its outcome is preserved with this caveat. The Theatre retained episode's earlier 3/8 score included a false ending detection on a settings screen; the current 2/8 score removes that false positive without discarding the rollout.
 
-The Arles 500-decision player API receipts were $18.9569625 for the stateless prefix, $143.208091 for Paradigm 3, and $14.705468 for chunked context, excluding judge charges. The chunked 2/14 result missed the predeclared 4/14 baseline-substitution gate. These unmatched runs do not isolate the effect of context pruning. See the [Arles comparison](astra-arles-three-harnesses-2026-12-14.md) for the outcome and cost figure and source hashes.
+The historical Arles 500-decision player API receipts were $18.9569625 for the stateless prefix, $143.208091 for the arm now named `retain_all_history`, and $14.705468 for the retired chunked arm, excluding judge charges. The chunked 2/14 result missed the predeclared 4/14 baseline-substitution gate. These unmatched runs do not isolate the effect of context pruning. See the [Arles comparison](astra-arles-three-harnesses-2026-12-14.md) for the outcome and cost figure and source hashes.
 
 ## Process figure
 
-The [three-harness figure](../docs/figures/process-three-astra-harnesses-five-game-mean.png) takes the arithmetic mean of five game-level event-weighted scores for each dimension and harness. This gives each game equal weight, rather than pooling opportunities across games. Its 0–4 values are distinct from the rubric's puzzle-weighted 0–100 aggregate. The [stateless four-game](stateless-astra-process-2026-12-12.md), [retained four-game](paradigm3-astra-process-2026-12-21.md), and [chunked five-game](retrained-chunked-astra-process-2026-12-16.md) reports provide the non-Lake values, opportunity counts, and coverage.
+The [two-harness figure](../docs/figures/process-stateless-vs-retain-all-history-five-game-mean.png) takes the arithmetic mean of five game-level event-weighted scores for each dimension and harness. This gives each game equal weight, rather than pooling opportunities across games. Its 0–4 values are distinct from the rubric's puzzle-weighted 0–100 aggregate. The [stateless four-game](stateless-astra-process-2026-12-12.md) and [retain-all-history four-game](retain-all-history-astra-process-2026-12-21.md) reports provide the non-Lake values, opportunity counts, and coverage. The retired [chunked five-game report](retrained-chunked-astra-process-2026-12-16.md) is retained separately.
 
 The previously omitted Lake stateless profile comes from the authoritative `fullgame-v2` rejudge of the 1,000-decision basic-player episode: 125/125 packets and 1,000/1,000 decisions covered. Its provisional outcome suggestions are not used; the current deterministic outcome remains 7/15. The Lake retained profile comes from the `lakebench-grade-judge` bundle of the 214-decision episode: 27/27 packets and 214/214 decisions covered. Ordered as interface control, state tracking, clue integration, exploration planning, error recovery, and verification/stopping, their script-produced 0–4 means and opportunity counts are:
 
 | The Lake harness | Interface | State | Clue | Exploration | Recovery | Verification |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Stateless | 3.12 (116) | 3.02 (112) | 3.12 (16) | 3.01 (120) | 2.69 (61) | 3.15 (41) |
-| Retained | 4.00 (27) | 4.00 (26) | 3.69 (13) | 3.92 (25) | 3.00 (1) | 3.75 (16) |
+| `retain_all_history` | 4.00 (27) | 4.00 (26) | 3.69 (13) | 3.92 (25) | 3.00 (1) | 3.75 (16) |
 
-The stateless Mill and Theatre runs stopped at 479 and 362 decisions. Two stateless packets were rejected (one each in Arles and Seasons); their means use the covered packets. Opportunity sets and run lengths vary. The first figure is generated with `python scripts/plot_astra_harness_process.py`; the model-version figure with `python scripts/plot_astra_version_process.py`. Both average published two-decimal game-level values.
+The stateless Mill and Theatre runs stopped at 479 and 362 decisions. Two stateless packets were rejected (one each in Arles and Seasons); their means use the covered packets. Opportunity sets and run lengths vary. The current figure is generated with `python scripts/plot_astra_harness_process.py` and averages published two-decimal game-level values. The earlier model-version figure and script remain historical artifacts from the retired chunked arm.
 
-## GPT-6.3 Astra comparison through 500 decisions
+## Historical retired-arm results
+
+The following `retrained_chunked` results are preserved for provenance and are not current selectable harness results.
+
+### GPT-6.3 Astra comparison through 500 decisions
 
 Both model versions used `retrained_chunked` with low reasoning effort. The Lake reached **15/15** and a verified ending after 217 decisions; the other GPT-6.3 comparison episodes reached the 500-decision ceiling without a verified ending. The deterministic judge used every saved after-frame (stride 1), with the current per-game specifications. The Lake and Mill score outputs were rechecked without modification. The three local scores were computed from the completed 500-decision evidence after verifying frame hashes; resumed episodes were assembled into ordered scoring views, with original frames left untouched.
 

@@ -1,7 +1,7 @@
-# GPT-6 Astra retained-conversation process scores
+# GPT-6 Astra `retain_all_history` process scores
 
 These four-game event-weighted means are transcribed from the script-produced
-full-episode process table in the preserved 2026-11-21 Paradigm 3 report. The
+full-episode process table in the preserved 2026-11-21 run. Its original harness ID was `paradigm3`; that implementation is now named `retain_all_history`. The
 episodes were assembled from resume ancestry before judging. Coverage was
 Arles 62/63, The Mill 62/62, Theatre 46/46, and Seasons 63/63 packets. The Lake
 is recorded separately in [result provenance](astra-harness-results-provenance.md).

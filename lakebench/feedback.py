@@ -50,6 +50,10 @@ def finish_feedback_turn(page, action, record, entry, crop, settle_ms, snapshot)
                         "drag also requires end_x/end_y. All coordinates must be inside the screenshot "
                         "(0 <= x < width, 0 <= y < height). Use an allowed key and 0–5000 milliseconds. "
                         "No input was executed; this attempt consumed one turn.")}
+        if record.get("action_interface") == "tool":
+            feedback["message"] = ("Action rejected. Call the act tool once with a valid kind and arguments. "
+                                   "Click/drag coordinates must be inside the screenshot; drag requires end_x/end_y. "
+                                   "No game input was executed; this attempt consumed one turn.")
         if record.get("validation_error_kind") == "output_token_limit":
             feedback["message"] = ("The previous response reached its output-token allowance before completing the action. "
                                    "No partial action was executed. Return a compact, complete Action JSON object. "

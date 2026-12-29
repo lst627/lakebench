@@ -2,7 +2,7 @@
 
 Purpose: calibration of the user-supplied harness on The Lake and Arles, separate from existing Paradigm 3 and C2 comparison cells. The supplied README reports MiniMax results, not Astra evidence.
 
-Current code: `experiments/retrained_chunked.py`, installed via `experiments.retrained_chunked.install()` in the same process as `lakebench.cli.main`. The December 10 smoke used the original `m4_retained_chunked` registration copied byte-for-byte from `/home/sitingli/Downloads/m4_retained_chunked.py`. The later rename changes the registration and file name, not the context-management behavior or the recorded run.
+Historical code: `experiments/retrained_chunked.py` was removed from the selectable harnesses on 2026-12-29. The December 10 smoke used the original `m4_retained_chunked` registration copied byte-for-byte from the private `m4_retained_chunked.py` source. The later rename changes the registration and file name, not the context-management behavior or the recorded run.
 
 Protocol: Astra `openai/gpt-6-astra`, provider `openai`, effort `low`; first playable scene, 1280x900 viewport, 800x480 crop, explicit JSON action schema, efficiency instruction and visible decision budget, invalid-action feedback, retained reasoning and history, default chunked thresholds 36/18 turns and 7/2 committed images. Each smoke is capped at 40 returned decisions, 15 minutes, and $3 OpenRouter reported spend. Setup actions excluded; no puzzle hints.
 

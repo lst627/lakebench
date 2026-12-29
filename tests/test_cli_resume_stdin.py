@@ -8,13 +8,24 @@ from lakebench import cli
 
 def args(resume):
     return SimpleNamespace(model='astra', game='the-mill', env_file=Path('/unused'),
-        token_budget=1000, harness='baseline', memory='stateless', steps=2,
+        token_budget=1000, harness='stateless', memory='stateless', steps=2,
         minutes=1, output=Path('/tmp/unused-output'), memory_images=None,
         estimated_cost_budget=None, resume_run=Path('/saved/run') if resume else None,
         resume_storage_from=Path('/saved/run') if resume else None)
 
 
 class ResumeStdinTest(TestCase):
+    def test_retained_harness_names_select_retained_memory(self):
+        for harness in ('paradigm3', 'retain_all_history'):
+            with self.subTest(harness=harness):
+                request = args(False)
+                request.harness = harness
+                with patch.dict('os.environ', {'OPENROUTER_API_KEY': 'offline'}), \
+                     patch.object(cli, '_run_player') as player:
+                    cli.cmd_rollout(request)
+                argv = player.call_args.args[0]
+                self.assertEqual(argv[argv.index('--memory') + 1], 'retained')
+
     def test_resume_keeps_operator_stdin_for_restore_confirmation(self):
         with patch.dict('os.environ', {'OPENROUTER_API_KEY': 'offline'}), \
              patch.object(cli, '_run_player') as player:

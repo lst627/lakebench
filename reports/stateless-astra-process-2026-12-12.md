@@ -1,6 +1,6 @@
 # Stateless Astra process comparison
 
-The four stateless prefixes were selected to match the Paradigm 3 retained-conversation runs in the README outcome comparison. The same six-skill process judge and game rubrics scored both conditions. Scores are event-weighted means on a 0–4 scale; they describe one run per condition.
+The four stateless prefixes were selected to match the retained-conversation runs now labeled `retain_all_history` in the README outcome comparison. Their recorded harness ID was `paradigm3`. The same six-skill process judge and game rubrics scored both conditions. Scores are event-weighted means on a 0–4 scale; they describe one run per condition.
 
 | Stateless game | Decisions | Packets judged | Judge spend | Result SHA-256 |
 | --- | ---: | ---: | ---: | --- |
@@ -20,7 +20,7 @@ Total settled **judge** spend was **$7.77163875**. Arles packet `d0025-0032` and
 | Error recovery | 3.04 (25) | 2.50 (26) | 3.08 (13) | 1.62 (39) |
 | Verification and stopping | 3.09 (11) | 3.33 (18) | 3.37 (19) | 3.00 (25) |
 
-Parentheses give scored opportunities, not decisions. The Paradigm 3 values used in the [paired bar plot](../docs/figures/process-paradigm3-vs-stateless.png) are the previously published README values.
+Parentheses give scored opportunities, not decisions. The historical `paradigm3` values are now labeled `retain_all_history` in the [current plot](../docs/figures/process-stateless-vs-retain-all-history-five-game-mean.png).
 
 ## The Mill cost metadata
 

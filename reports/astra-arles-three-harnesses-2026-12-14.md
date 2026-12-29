@@ -1,4 +1,4 @@
-# Astra on Arles: three harnesses at 500 decisions
+# Historical Astra on Arles: three harnesses at 500 decisions
 
 This comparison uses one recorded Astra trajectory per harness. Each outcome
 file contains 500 decisions and reports against the same 14 supported Arles
@@ -11,23 +11,23 @@ milestones. The stateless observation is the first 500 decisions of an earlier
 | --- | --- |
 | Stateless | Current screenshot, recent actions, and persistent text notes; no retained model-turn conversation. |
 | `retrained_chunked` | Retained conversation, cut from 36 to 18 prior turns at a boundary; historical images are stripped in batches from more than 7 committed images down to 2. The current screenshot is added separately. |
-| Paradigm 3 | Retained conversation and prior screenshots accumulate without those cuts. |
+| `retain_all_history` (recorded as `paradigm3`) | Retained conversation and prior screenshots accumulate without those cuts. |
 
 The stateless and `retrained_chunked` trajectories each reached the same two
 milestones: `first_fragment` and `painting_tools_ready`. Paradigm 3 also reached
 `first_painting_restored`, `both_paintings_restored`, and `palette_obtained` at
-decisions 380, 389, and 398. None reached the verified ending.
+decisions 380, 389, and 398. None reached the verified ending. In this dated figure, “Paradigm 3” labels the historical implementation now named `retain_all_history`, not the new upstream-derived `paradigm3`.
 
 The stateless player's first 500 calls cost **$18.9569625**. The
 `retrained_chunked` player calls cost **$14.705468** versus **$143.208091**
 for Paradigm 3. These amounts exclude process-judge charges. The chart rounds
 the costs to cents.
 
-`retrained_chunked` is the current name of the harness registered as
+`retrained_chunked` was the later name of the now-retired harness registered as
 `m4_retained_chunked` during the recorded trial; the rename did not change its
 context algorithm. The 500-decision trial shows that it bounded cost, but its
 2/14 outcome missed the predeclared 4/14 Arles baseline-substitution gate. It
-was therefore **not selected to replace Paradigm 3**. No 1,000-decision Astra
+was therefore **not selected to replace the retained arm now named `retain_all_history`**. No 1,000-decision Astra
 run or three-way process-judge comparison has been completed. These are single,
 unmatched trajectories, so the outcome difference does not establish that
 context pruning caused the different gameplay route.

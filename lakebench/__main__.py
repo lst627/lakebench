@@ -14,13 +14,23 @@ from PIL import Image, ImageChops, ImageStat
 
 from .core import Action, decide, decide_retained, execute, request_messages
 from .harness import HarnessContext, build as build_harness
-from .reasoning import (RetainedConversation, retained_observation, request_manifest,
+from .reasoning import (RetainedConversation, request_manifest,
                         verify_request_manifest_images)
 from .config import load_api_key, create_client
 from .provenance import game_resource_record
 from .feedback import finish_feedback_turn, history_entry
 from .retrying import ReturnedFailurePolicy, TransientRetryPolicy
 from .ancestry import resume_sources
+from .sinking_star_adapter import (
+    MAX_NUDGES as SINKING_STAR_MAX_NUDGES,
+    MAX_WEIGHTED_TOKENS as SINKING_STAR_MAX_WEIGHTED_TOKENS,
+    answer_browser_action, conversation_state as sinking_star_state,
+    create_openrouter_client as create_sinking_star_client,
+    decide_browser_action as decide_sinking_star_action,
+    new_openrouter_conversation, restore_conversation as restore_sinking_star_conversation,
+    request_image_manifest as sinking_request_manifest,
+    verify_request_image_manifest as verify_sinking_request_manifest,
+)
 
 URL = "https://www.newgrounds.com/portal/view/657107"
 
@@ -505,10 +515,8 @@ def run(args, *, accounting=None):
     memory_mode = getattr(args, "memory", "stateless")
     if memory_mode not in {"stateless", "retained"}:
         raise ValueError("Unknown memory mode")
-    # A named harness selects a condition. ``paradigm3`` is a loop port: it needs the
-    # retained-reasoning channel, so asking for it implies memory=retained rather than
-    # silently running the stateless prompt under a different label.
-    harness_name = getattr(args, "harness", "baseline") or "baseline"
+    # Paradigm3 uses the upstream conversation with browser and provider adapters.
+    harness_name = getattr(args, "harness", "stateless") or "stateless"
     from .harness import REGISTRY as _REGISTRY
     if harness_name not in _REGISTRY:
         raise ValueError(f"Unknown harness {harness_name!r}; choose from {sorted(_REGISTRY)}")
@@ -516,7 +524,17 @@ def run(args, *, accounting=None):
         harness_name, explicit_action_schema=bool(getattr(args, "explicit_action_schema", False)))
     resume_source = Path(args.resume_run).resolve() if getattr(args, "resume_run", None) else None
     resume_is_retained = bool(resume_source and (resume_source / "retained-conversation.json").is_file())
-    if harness_name in {"paradigm3", "paradigm3_evidence"}:
+    resume_is_sinking_star = bool(resume_source and (resume_source / "sinking-star-conversation.json").is_file())
+    if harness_name == "paradigm3":
+        if memory_mode != "retained":
+            raise ValueError("The paradigm3 harness requires --memory retained")
+        if accounting is not None:
+            raise ValueError("The accounted request ledger does not yet support Sinking Star tool calls")
+        if resume_source and not resume_is_sinking_star:
+            raise ValueError("Sinking Star resume requires its conversation checkpoint")
+    if harness_name == "stateless" and memory_mode != "stateless":
+        raise ValueError("The stateless harness requires --memory stateless")
+    if harness_name == "retain_all_history":
         if memory_mode != "retained":
             raise ValueError(f"The {harness_name} harness requires --memory retained")
         if not getattr(args, "explicit_action_schema", False):
@@ -524,13 +542,11 @@ def run(args, *, accounting=None):
         if resume_source and not resume_is_retained:
             raise ValueError(f"The {harness_name} harness can only resume a run that wrote a "
                              "retained-conversation.json checkpoint")
-    # The reverse direction is allowed: --memory retained is the pre-existing condition
-    # and stays valid on its own. Naming the harness is the explicit way to ask for it.
     if memory_mode == "retained" and args.mode != "model":
         raise ValueError("Retained-reasoning memory is a model-mode condition")
-    if memory_mode == "retained" and not getattr(args, "explicit_action_schema", False):
+    if memory_mode == "retained" and harness_name != "paradigm3" and not getattr(args, "explicit_action_schema", False):
         raise ValueError("Retained-reasoning memory requires the explicit action schema")
-    if memory_mode == "retained" and resume_source and not resume_is_retained:
+    if memory_mode == "retained" and resume_source and not (resume_is_retained or resume_is_sinking_star):
         raise ValueError("Retained-reasoning memory cannot resume a stateless run")
     if memory_mode == "retained" and not feedback_mode:
         raise ValueError("Retained-reasoning memory requires invalid-action feedback mode")
@@ -556,12 +572,20 @@ def run(args, *, accounting=None):
         raise ValueError("Storage replay tail requires --resume-storage-from")
     if storage_source and (not source or storage_source not in [p for p, _ in resume_sources(source)]):
         raise ValueError("Storage source must belong to the resumed run's ancestry")
+    sinking_image_refs = {}
     if source:
         ancestry = [folder for folder, _ in resume_sources(source)]
         load_image = conversation_image_loader(ancestry)
         for prior in ancestry:
             for manifest_path in sorted(prior.glob('*-request-manifest.json')):
-                verify_request_manifest_images(json.loads(manifest_path.read_text()), load_image)
+                manifest = json.loads(manifest_path.read_text())
+                if manifest.get("schema_version") == 2:
+                    verify_sinking_request_manifest(manifest, load_image)
+                else:
+                    verify_request_manifest_images(manifest, load_image)
+            for frame in prior.glob('*-before.png'):
+                sinking_image_refs[hashlib.sha256(frame.read_bytes()).hexdigest()] = {
+                    "run": prior.name, "file": frame.name}
     storage_actions = None   # executed actions the loaded save already reflects
     if storage_source:
         saved_counts = json.loads((storage_source / ("checkpoint.json" if (storage_source / "checkpoint.json").exists() else "summary.json")).read_text())
@@ -765,15 +789,40 @@ def run(args, *, accounting=None):
                 if args.mode == "probe":
                     summary["status"] = "probe_captured_not_gameplay_verified"
                     return
-                if args.mode == "model":
+                if args.mode == "model" and harness_name != "paradigm3":
                     client = create_client(timeout=getattr(args, "api_timeout", 120))
                 history, memory, last_action_error = [], "", None
                 last_override = None
                 conversation = None
+                sinking_conversation = None
+                sinking_prior_weighted = 0.0
+                sinking_prior_cost = 0.0
+                sinking_nudges = 0
                 observation_refs = []
-                if memory_mode == "retained":
-                    # Seed from the selected harness. Baseline and paradigm3 produce
-                    # the same system text as the historical direct request path.
+                if harness_name == "paradigm3":
+                    sinking_client = create_sinking_star_client(
+                        args.model, args.effort, args.max_output_tokens,
+                        getattr(args, "provider_only", None),
+                        timeout=getattr(args, "api_timeout", 120))
+                    if resume_source:
+                        state = json.loads((resume_source / "sinking-star-conversation.json").read_text())
+                        sinking_conversation = restore_sinking_star_conversation(
+                            sinking_client, state["conversation"], openrouter=True)
+                        sinking_prior_weighted = float(state["weighted_tokens"])
+                        sinking_prior_cost = (float(state["estimated_cost_usd"])
+                                              if state["estimated_cost_usd"] is not None else None)
+                        sinking_nudges = int(state["nudges"])
+                        if state["decisions"] != len(restored):
+                            raise ValueError("Sinking Star checkpoint and restored action log disagree")
+                    else:
+                        sinking_conversation = new_openrouter_conversation(
+                            sinking_client, images_in_context=getattr(args, "memory_images", None))
+                    write_json(folder / "harness.json", {"harness": selected_harness.meta(),
+                        "upstream_commit": "01f66eb02b8a4c11646debbf4c1e717116a03cc1",
+                        "provider_compaction": "openrouter-context_management",
+                        "browser_action_adapter": "act"})
+                elif memory_mode == "retained":
+                    # Seed the historical retain-all-history conversation.
                     initial_ctx = HarnessContext(
                         png=png, crop=crop, history=(), memory="", condition=args.condition,
                         action_budget={} if getattr(args, "efficient", False) else None,
@@ -836,13 +885,95 @@ def run(args, *, accounting=None):
                     if cost_budget is not None and summary["estimated_cost_usd"] is None:
                         summary["status"] = "cost_unavailable"
                         break
-                    if cost_budget is not None and summary["estimated_cost_usd"] >= cost_budget:
+                    if cost_budget is not None and sinking_conversation is not None and sinking_prior_cost is None:
+                        summary["status"] = "cost_unavailable"
+                        break
+                    episode_cost = summary["estimated_cost_usd"]
+                    if sinking_conversation is not None and episode_cost is not None:
+                        episode_cost = (sinking_prior_cost + episode_cost
+                                        if sinking_prior_cost is not None else None)
+                    if cost_budget is not None and episode_cost is not None and episode_cost >= cost_budget:
                         summary["status"] = "estimated_cost_budget"
+                        break
+                    if (sinking_conversation is not None and
+                            sinking_prior_weighted + summary.get("weighted_tokens", 0) >= SINKING_STAR_MAX_WEIGHTED_TOKENS):
+                        summary["status"] = "weighted_token_budget"
                         break
                     before = f"{step:04d}-before.png"
                     png = snapshot(before)
                     entry = {"step": step, "before": before, "before_sha256": hashlib.sha256(png).hexdigest()}
+                    if sinking_conversation is not None:
+                        sinking_image_refs[entry["before_sha256"]] = {"run": folder.name, "file": before}
                     step_start = time.monotonic()
+                    if sinking_conversation is not None:
+                        def save_sinking_request(state):
+                            # This is the exact request body that the adapted upstream
+                            # client will submit after pending observations are appended.
+                            body = sinking_client._body(
+                                state.instructions, state.items + state.pending,
+                                state.tools, state.cache_key)
+                            manifest = sinking_request_manifest(body, sinking_image_refs)
+                            manifest.update(model=args.model,
+                                            provider_only=getattr(args, "provider_only", None),
+                                            before=before, before_sha256=entry["before_sha256"])
+                            write_json_exclusive(folder / f"{step:04d}-request-manifest.json", manifest)
+                        action, record, call_id = decide_sinking_star_action(
+                            sinking_conversation, png, first=(len(restored) + step == 0),
+                            observe=(sinking_nudges == 0), before_request=save_sinking_request)
+                        record["action_interface"] = "tool"
+                        summary["decisions_received"] += 1
+                        for key in ("input_tokens", "output_tokens", "total_tokens"):
+                            summary[key] += record["usage"].get(key, 0)
+                        summary["weighted_tokens"] = (summary.get("weighted_tokens", 0) +
+                                                      record["upstream_weighted_tokens"])
+                        reported_cost = record["usage"].get("cost")
+                        if reported_cost is not None and summary["estimated_cost_usd"] is not None:
+                            summary["estimated_cost_usd"] += float(reported_cost)
+                        elif reported_cost is None:
+                            summary["estimated_cost_usd"] = None
+                        episode_cost = (sinking_prior_cost + summary["estimated_cost_usd"]
+                                        if sinking_prior_cost is not None and
+                                        summary["estimated_cost_usd"] is not None else None)
+                        if action is not None and destructive_arles_reset(png, action, args.url):
+                            record["validation_error"] = "Destructive Arles Reset Game confirmation blocked"
+                            record["validation_error_kind"] = "destructive_reset"
+                        append(folder / "responses.jsonl", {"step": step, **record})
+                        entry["usage"] = record["usage"]
+                        entry["decision_seconds"] = time.monotonic() - step_start
+                        try:
+                            feedback, terminal = finish_feedback_turn(
+                                page, action, record, entry, crop, args.settle_ms, snapshot)
+                        except Exception as error:
+                            entry.update(error=str(error), execution_uncertain=True, executed=None)
+                            append(folder / "steps.jsonl", entry)
+                            raise
+                        answer_browser_action(sinking_conversation, call_id, action, feedback, bool(entry["executed"]))
+                        summary["actions_executed"] += int(entry["executed"])
+                        summary["invalid_actions"] += int(feedback is not None)
+                        append(folder / "steps.jsonl", entry)
+                        history.append(history_entry(entry, step + len(restored)))
+                        history = history[-args.history:] if args.history else []
+                        if record.get("no_action_reason") == "model_no_action":
+                            sinking_nudges += 1
+                            if sinking_nudges < SINKING_STAR_MAX_NUDGES:
+                                terminal = None
+                        else:
+                            sinking_nudges = 0
+                        write_json(folder / "sinking-star-conversation.json", {
+                            "conversation": sinking_star_state(sinking_conversation),
+                            "decisions": len(restored) + step + 1,
+                            "weighted_tokens": sinking_prior_weighted + summary["weighted_tokens"],
+                            "estimated_cost_usd": episode_cost,
+                            "nudges": sinking_nudges})
+                        write_json(folder / "progress.json", summary | {"status": "running",
+                                   "play_seconds": time.monotonic() - start})
+                        if summary["decisions_received"] % 10 == 0 or terminal:
+                            context.storage_state(path=str(folder / "browser-storage.json"), indexed_db=True)
+                            write_json(folder / "checkpoint.json", checkpoint_counts(summary))
+                        if terminal:
+                            summary["status"] = "no_action" if sinking_nudges >= SINKING_STAR_MAX_NUDGES else terminal
+                            break
+                        continue
                     if args.mode == "manual":
                         raw = input('Action JSON (e.g. {"kind":"click","x":200,"y":200}) or q: ')
                         if raw.strip() == "q":
@@ -867,20 +998,7 @@ def run(args, *, accounting=None):
                             messages[1]["content"][0]["text"] = json.dumps(state)
                         # Save exactly the text context; the image is stored as before.png.
                         if conversation is not None:
-                            if hasattr(selected_harness, "prepare_conversation"):
-                                selected_harness.prepare_conversation(conversation)
-                            if harness_name == "baseline":
-                                # Preserve the existing plain retained-memory arm:
-                                # its observation omits the stateless history and note.
-                                observation = retained_observation(
-                                    png, crop, action_budget if args.mode == "model" else None,
-                                    last_action_error)
-                                if last_override is not None:
-                                    state = json.loads(observation["content"][0]["text"])
-                                    state["last_override"] = last_override
-                                    observation["content"][0]["text"] = json.dumps(state)
-                            else:
-                                observation = messages[1]
+                            observation = messages[1]
                             conversation.enforce_image_limit()
                             sent = conversation.turn_input(observation)
                             current_ref = {'run': folder.name, 'file': before}
@@ -1135,10 +1253,9 @@ def main():
     r.add_argument("--provider-only", help="Opt-in exact OpenRouter provider slug; disable fallbacks and require parameter support")
     r.add_argument("--env-file", default=".env", help="Read OPENROUTER_API_KEY only; existing environment takes precedence")
     r.add_argument("--condition", choices=["history", "notes"], default="notes")
-    r.add_argument("--harness", default="baseline",
-                   help="Harness scaffold name (see lakebench.harness.PRIORITY). 'paradigm3' is a loop port "
-                        "and implies --memory retained. It resumes only from a run that wrote a "
-                        "retained-conversation.json checkpoint.")
+    r.add_argument("--harness", default="stateless",
+                   help="Harness name: stateless, paradigm3, or retain_all_history. "
+                        "The latter two require retained memory.")
     r.add_argument("--memory", choices=["stateless", "retained"], default="stateless",
                    help="stateless: rebuild each request from window+note (default). retained: one running "
                         "conversation per episode, every reply resent including encrypted reasoning")

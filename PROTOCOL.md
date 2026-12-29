@@ -23,13 +23,15 @@ and are not silently repaired. A stopped or interrupted episode remains part
 of the evidence. A resume must preserve the original configuration and pass
 the saved-scene and inventory checks before further model calls.
 
-The three compared harnesses are `baseline` with stateless memory,
-`paradigm3` with retained conversation, and `retrained_chunked` with retained
-conversation and bounded older context. Their exact context construction is
-documented in [the harness specification](experiments/README_RETRAINED_CHUNKED.md).
-The comparisons in the README use one recorded episode per game and condition;
-their run-specific ceilings and provenance are in the
-[result report](reports/astra-harness-results-provenance.md).
+The three selectable harnesses are `stateless`, `paradigm3`, and
+`retain_all_history`. The new `paradigm3` uses the upstream Sinking Star
+conversation loop with LakeBench browser actions and OpenRouter compaction;
+`retain_all_history` is the earlier LakeBench retained loop. The README's
+recorded comparison predates this rename and includes only `stateless` and
+`retain_all_history`. Original run IDs remain in source evidence; the
+[result report](reports/astra-harness-results-provenance.md) maps those IDs to
+current names and documents run-specific ceilings. `retrained_chunked` is a
+retired historical arm and cannot be selected for new episodes.
 
 ## Evaluation
 

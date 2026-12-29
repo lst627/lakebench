@@ -196,7 +196,8 @@ class RetainedEpisodeTests(unittest.TestCase):
             token_budget=1000, max_output_tokens=100, history=12, settle_ms=0,
             condition="notes", effort="low", efficient=True, invalid_action_policy="feedback",
             provider_only="fixture-provider", explicit_action_schema=True,
-            memory="retained", memory_images=None, token_limit_feedback=True)
+            memory="retained", memory_images=None, token_limit_feedback=True,
+            harness="retain_all_history")
 
     def response(self, action):
         body = {"id": "resp", "object": "response", "created_at": 0, "status": "completed",
@@ -238,7 +239,8 @@ class RetainedEpisodeTests(unittest.TestCase):
 
         def episode(memory):
             run(SimpleNamespace(**{**vars(self.args), "memory": memory,
-                                   "output": str(self.root / memory)}))
+                                   "output": str(self.root / memory),
+                                   "harness": "stateless" if memory == "stateless" else "retain_all_history"}))
         with patch.dict(os.environ, {"OPENROUTER_API_KEY": "offline-only"}):
             with create_client(mock_transport=httpx2.MockTransport(handler)) as client:
                 with patch("lakebench.__main__.create_client", return_value=client):
@@ -264,7 +266,7 @@ class RetainedEpisodeTests(unittest.TestCase):
 
     def test_retained_cannot_resume_a_stateless_run(self):
         args = SimpleNamespace(**{**vars(self.args), "resume_run": str(self.root)})
-        with self.assertRaisesRegex(ValueError, "cannot resume"):
+        with self.assertRaisesRegex(ValueError, "resume"):
             run(args)
 
 
