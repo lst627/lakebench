@@ -634,9 +634,17 @@ def run(args, *, accounting=None):
                                 raise ValueError(f"Resume requires matching {key}")
                     full = dict(x=0, y=0, width=args.width, height=args.height)
                     setup_log = chain[0][0] / "setup.jsonl"
-                    for line in setup_log.read_text().splitlines() if setup_log.exists() and not storage_source else []:
-                        execute(page, Action.model_validate(json.loads(line)["action"]), full)
-                        page.wait_for_timeout(1000)
+                    from . import games
+                    if (not storage_source and chain[0][1].get('setup_target') == 'first-scene'
+                            and args.url == games.GAMES['arles'].url):
+                        # Arles's Continue and Play screens load asynchronously. Blindly
+                        # replaying the saved setup clicks can leave the restored run on
+                        # the title screen even though the original reached the bedroom.
+                        finish_arles_fresh_setup(page, folder, full, 0)
+                    else:
+                        for line in setup_log.read_text().splitlines() if setup_log.exists() and not storage_source else []:
+                            execute(page, Action.model_validate(json.loads(line)["action"]), full)
+                            page.wait_for_timeout(1000)
                     if storage_source:
                         setup_console(page, folder, args.width, args.height, saved_game=True)
                     restore_crop = dict(zip(("x", "y", "width", "height"), args.crop))
