@@ -31,6 +31,7 @@ from .sinking_star_adapter import (
     new_openrouter_conversation, restore_conversation as restore_sinking_star_conversation,
     request_image_manifest as sinking_request_manifest,
     verify_request_image_manifest as verify_sinking_request_manifest,
+    weighted_usage as sinking_star_weighted_usage,
 )
 
 URL = "https://www.newgrounds.com/portal/view/657107"
@@ -852,7 +853,7 @@ def run(args, *, accounting=None):
                             sinking_client, images_in_context=getattr(args, "memory_images", None))
                     write_json(folder / "harness.json", {"harness": selected_harness.meta(),
                         "upstream_commit": "01f66eb02b8a4c11646debbf4c1e717116a03cc1",
-                        "provider_compaction": "openrouter-context_management",
+                        "provider_compaction": "openrouter-context_management+upstream-trigger",
                         "browser_action_adapter": "act"})
                 elif memory_mode == "retained":
                     # Seed the historical retain-all-history conversation.
@@ -941,7 +942,8 @@ def run(args, *, accounting=None):
                     if sinking_conversation is not None:
                         def save_sinking_request(state):
                             # This is the exact request body that the adapted upstream
-                            # client will submit after pending observations are appended.
+                            # client will submit after any explicit compaction and
+                            # pending observations are appended.
                             body = sinking_client._body(
                                 state.instructions, state.items + state.pending,
                                 state.tools, state.cache_key)
@@ -950,6 +952,20 @@ def run(args, *, accounting=None):
                                             provider_only=getattr(args, "provider_only", None),
                                             before=before, before_sha256=entry["before_sha256"])
                             write_json_exclusive(folder / f"{step:04d}-request-manifest.json", manifest)
+                            prepared = getattr(state, "_prepared_compaction", None)
+                            if prepared is not None:
+                                compact_usage = prepared.get("usage") or {}
+                                compact_cost = compact_usage.get("cost")
+                                known_cost = (episode_cost + compact_cost
+                                              if episode_cost is not None and compact_cost is not None else None)
+                                write_json_exclusive(folder / f"{step:04d}-pre-request-compaction.json", {
+                                    "conversation": sinking_star_state(state),
+                                    "decisions": len(restored) + step,
+                                    "weighted_tokens": sinking_prior_weighted +
+                                        summary.get("weighted_tokens", 0) +
+                                        sinking_star_weighted_usage(compact_usage),
+                                    "estimated_cost_usd": known_cost,
+                                    "compaction": prepared})
                         action, record, call_id = decide_sinking_star_action(
                             sinking_conversation, png, first=(len(restored) + step == 0),
                             observe=(sinking_nudges == 0), before_request=save_sinking_request)

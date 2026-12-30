@@ -53,7 +53,7 @@ A harness controls what a fixed model sees at each decision. Three names are ava
 | `paradigm3` | [Sinking Star's retained conversation](lakebench/vendor/sinking_star/README.md), adapted to LakeBench browser actions and OpenRouter's compaction API. Response items, including encrypted reasoning when provided, carry forward until compaction. |
 | `retain_all_history` | LakeBench's earlier retained-conversation implementation: prior turns and screenshots accumulate without a separate rolling action window. |
 
-The new `paradigm3` harness has **no scored LakeBench rollout yet**. Its browser and provider adapters are described in the [usage guide](docs/USAGE.md). Historical runs labeled `paradigm3` used the implementation now called `retain_all_history`; their original run IDs and files remain unchanged. The former `retrained_chunked` arm is retired from new rollouts and the current comparison, with its [dated evidence](reports/astra-arles-three-harnesses-2026-12-14.md) preserved.
+The five-game `paradigm3` comparison is in progress; complete verified results will be added below. Its browser and provider adapters are described in the [usage guide](docs/USAGE.md). Historical runs labeled `paradigm3` used the implementation now called `retain_all_history`; their original run IDs and files remain unchanged. The former `retrained_chunked` arm is retired from new rollouts and the current comparison, with its [dated evidence](reports/astra-arles-three-harnesses-2026-12-14.md) preserved.
 
 ## Results
 
@@ -78,7 +78,7 @@ Each process bar averages the two games shared by all four models. Astra's state
 
 ### Harness comparison
 
-The recorded GPT-6 Astra runs compare `stateless` with the implementation now named `retain_all_history`. The new `paradigm3` harness is not in this table because it has not been scored. Each cell is one trajectory scored with the current deterministic outcome specification.
+The recorded GPT-6 Astra runs compare `stateless` with the implementation now named `retain_all_history`. The five-game `paradigm3` comparison is still in progress and is not in this table. Each cell is one trajectory scored with the current deterministic outcome specification.
 
 | Harness | The Lake | Arles | The Mill | Theatre | Seasons |
 | --- | ---: | ---: | ---: | ---: | ---: |

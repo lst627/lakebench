@@ -61,9 +61,11 @@ Sinking Star retained-conversation loop adapted to browser actions. Select
 `--harness retain_all_history` for the earlier LakeBench retained loop. Both
 retained harnesses set `--memory retained` in the high-level CLI. The latter
 requires the explicit action schema; the new `paradigm3` uses a single `act`
-function tool. The OpenRouter adapter requests automatic compaction through
-`context_management`, with the provider route pinned. It cannot use the
-upstream `compaction_trigger` call on that route. Neither the upstream native
+function tool. The OpenRouter adapter pins the provider route and requests
+automatic compaction through `context_management`. It also sends Sinking Star's
+explicit `compaction_trigger` when the upstream token threshold is reached;
+that request uses OpenAI's required 20,000-token output limit, while ordinary
+gameplay requests keep their configured limit. Neither the upstream native
 keyboard-game prompt nor its tools are used for browser coordinates.
 
 The high-level CLI's retained token budget is a ceiling, not a prediction of
@@ -74,7 +76,8 @@ or ledger-enforced spend cap is not available for that harness.
 
 The published harness comparison contains only historical runs from
 `stateless` (formerly `baseline`) and `retain_all_history` (formerly
-`paradigm3`). No scored run exists yet for the new `paradigm3`. The retired
+`paradigm3`). The five-game `paradigm3` comparison is in progress; its complete
+verified results will be added to the published table. The retired
 `retrained_chunked` arm is not selectable; its historical results remain in
 [dated reports](../reports/astra-arles-three-harnesses-2026-12-14.md).
 

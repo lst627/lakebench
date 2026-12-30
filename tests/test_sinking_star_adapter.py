@@ -98,6 +98,49 @@ class SinkingStarAdapterTests(unittest.TestCase):
         self.assertFalse(any(item.get("role") == "user" for item in conversation.items))
         self.assertTrue(any(item.get("type") == "function_call" for item in conversation.items))
 
+    def test_openrouter_explicit_compaction_precedes_manifest_and_counts_cost(self):
+        class Client(FakeResponsesClient):
+            def respond(self, instructions, items, tools, cache_key):
+                result = super().respond(instructions, items, tools, cache_key)
+                result["usage"]["cost"] = 0.003
+                self.last_response = result
+                return result
+
+            def compact(self, instructions, items, cache_key):
+                item, final = super().compact(instructions, items, cache_key)
+                final["usage"]["cost"] = 0.002
+                self.last_compaction_response = final
+                return item, final
+
+        client = Client()
+        conversation = new_openrouter_conversation(client, cache_key="fixed")
+        first_action, _, first_id = decide_browser_action(conversation, b"first", first=True)
+        self.assertIsNotNone(first_action)
+        conversation.answer(first_id, "sent: click")
+        conversation.compact_threshold = 20
+        manifest_items = []
+        _, record, _ = decide_browser_action(
+            conversation, b"second", first=False,
+            before_request=lambda state: manifest_items.extend(json.loads(json.dumps(state.items + state.pending))))
+        self.assertEqual(len(client.compactions), 1)
+        self.assertEqual(conversation.compactions, 1)
+        self.assertTrue(any(item.get("type") == "compaction" for item in manifest_items))
+        self.assertEqual(manifest_items, client.requests[1][1])
+        self.assertEqual(record["usage"]["input_tokens"], 20)
+        self.assertEqual(record["usage"]["output_tokens"], 5)
+        self.assertAlmostEqual(record["usage"]["cost"], 0.005)
+        self.assertIsNotNone(record["compaction"])
+
+    def test_compaction_request_uses_provider_minimum_output_limit(self):
+        from lakebench.sinking_star_adapter import create_openrouter_client
+
+        client = create_openrouter_client("openai/gpt-6-astra", "low", 128, "openai")
+        items = [{"role": "user", "content": [{"type": "input_text", "text": "hello"}]}]
+        normal = client._body("instruction", items, None, "fixed")
+        compact = client._body("instruction", items + [{"type": "compaction_trigger"}], None, "fixed")
+        self.assertEqual(normal["max_output_tokens"], 128)
+        self.assertEqual(compact["max_output_tokens"], 20_000)
+
     def test_upstream_loop_keeps_reasoning_and_tool_result(self):
         client = FakeResponsesClient()
         conversation = new_conversation(client, cache_key="fixed")

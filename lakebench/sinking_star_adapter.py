@@ -1,4 +1,4 @@
-"""Browser-game boundary for Sinking Star's unmodified ResponsesConversation.
+"""Browser-game boundary for Sinking Star's ResponsesConversation.
 
 The upstream conversation implementation lives in vendor/sinking_star.  This
 module supplies only the controls that differ between its keyboard puzzle and
@@ -94,30 +94,50 @@ def new_conversation(client, *, cache_key: str | None = None, images_in_context:
 
 
 class OpenRouterConversation(ResponsesConversation):
-    """Upstream history loop with OpenRouter's in-response compaction boundary.
+    """Upstream history loop with OpenRouter compaction and pinned routing.
 
-    OpenRouter documents ``context_management`` rather than the upstream
-    ``compaction_trigger`` request. All other conversation operations are
-    inherited unchanged. OpenRouter's compaction item replaces its input
-    history; only output items after that item remain alongside it.
+    The provider may return an automatic ``context_management`` item. At the
+    upstream threshold we also issue Sinking Star's explicit compaction trigger
+    before the next player request, since some long image histories exceeded
+    the threshold without an automatic item. Automatic items replace the input
+    history; explicit items retain upstream's recent-turn window.
     """
 
+    def compact(self) -> dict:
+        result = super().compact()
+        raw_usage = (getattr(self.client, "last_compaction_response", None) or {}).get("usage") or {}
+        if raw_usage.get("cost") is not None:
+            result["usage"]["cost"] = raw_usage["cost"]
+        return result
+
+    def prepare_for_request(self) -> dict | None:
+        # OpenRouter's automatic context_management did not compact some long
+        # image histories. Use Sinking Star's explicit trigger at its original
+        # threshold, before the request manifest is frozen.
+        if getattr(self, "_prepared_compaction", None) is not None:
+            raise ValueError("a prepared compaction was not consumed")
+        self._prepared_compaction = self.compact() if self._should_compact() else None
+        return self._prepared_compaction
+
     def ask(self) -> ModelTurn:
+        prepared = getattr(self, "_prepared_compaction", None)
         self.items += self.pending
         self.pending = []
         started = time.monotonic()
         data = self.client.respond(self.instructions, self.items, self.tools, self.cache_key)
+        self._prepared_compaction = None
         output = [{k: v for k, v in item.items() if k != "status"} for item in data["output"]]
         compactions = [(i, item) for i, item in enumerate(output) if item.get("type") == "compaction"]
         if len(compactions) > 1:
             raise ValueError("provider returned more than one compaction item")
-        compaction = None
+        compaction = prepared
         if compactions:
             index, item = compactions[0]
             before = len(self.items)
             self.items = [item] + output[index + 1:]
             self.compactions += 1
-            compaction = {"items_before": before, "items_after": len(self.items), "item": item}
+            automatic = {"items_before": before, "items_after": len(self.items), "item": item}
+            compaction = {"explicit": prepared, "automatic": automatic} if prepared else automatic
         else:
             self.items.extend(output)
         usage = responses_usage(data.get("usage"))
@@ -134,6 +154,20 @@ class OpenRouterResponsesClient(ResponsesClient):
     """Keep upstream request construction and expose raw usage for LakeBench logs."""
 
     last_response: dict | None = None
+    last_compaction_response: dict | None = None
+
+    def _body(self, instructions, items, tools, cache_key):
+        body = super()._body(instructions, items, tools, cache_key)
+        if items and items[-1].get("type") == "compaction_trigger":
+            # OpenAI's Responses route rejects compaction requests with a
+            # smaller maximum, even when the actual compacted output is short.
+            body["max_output_tokens"] = max(20_000, body.get("max_output_tokens") or 0)
+        return body
+
+    def compact(self, instructions, items, cache_key):
+        item, final = super().compact(instructions, items, cache_key)
+        self.last_compaction_response = final
+        return item, final
 
     def respond(self, instructions, items, tools, cache_key):
         response = super().respond(instructions, items, tools, cache_key)
@@ -243,24 +277,27 @@ def decide_browser_action(conversation: ResponsesConversation, png: bytes, *, fi
     """One upstream model turn translated into LakeBench's one-action record."""
     if observe:
         conversation.observe(FIRST_MESSAGE if first else AFTER_ACTIONS, png)
+    explicit_compaction = (conversation.prepare_for_request()
+                           if isinstance(conversation, OpenRouterConversation) else None)
     if before_request is not None:
         before_request(conversation)
     turn = conversation.ask()
     raw = getattr(conversation.client, "last_response", None) or {}
     raw_usage = raw.get("usage") or {}
-    usage = {"input_tokens": raw_usage.get("input_tokens") or 0,
-             "output_tokens": raw_usage.get("output_tokens") or 0,
-             "total_tokens": raw_usage.get("total_tokens") or
-                             (raw_usage.get("input_tokens") or 0) + (raw_usage.get("output_tokens") or 0)}
-    if raw_usage.get("cost") is not None:
-        usage["cost"] = raw_usage["cost"]
+    compact_usage = (explicit_compaction or {}).get("usage") or {}
+    usage = {"input_tokens": (raw_usage.get("input_tokens") or 0) + (compact_usage.get("prompt_tokens") or 0),
+             "output_tokens": (raw_usage.get("output_tokens") or 0) + (compact_usage.get("completion_tokens") or 0)}
+    usage["total_tokens"] = usage["input_tokens"] + usage["output_tokens"]
+    if raw_usage.get("cost") is not None and (not explicit_compaction or compact_usage.get("cost") is not None):
+        usage["cost"] = raw_usage["cost"] + (compact_usage.get("cost") or 0)
     record = {"response_id": raw.get("id"), "status": raw.get("status", "completed"),
               "response_model": turn.model, "usage": usage,
               "reasoning_retained": sum(item.get("type") == "reasoning" and bool(item.get("encrypted_content"))
                                         for item in turn.output),
               "reasoning_summary": turn.reasoning, "raw_output": turn.text,
               "compaction": turn.compaction,
-              "upstream_weighted_tokens": weighted_usage(turn.usage)}
+              "upstream_weighted_tokens": weighted_usage(turn.usage) +
+                                          weighted_usage(compact_usage)}
     if len(turn.calls) != 1:
         error = "Use exactly one act tool call per browser decision"
         for call in turn.calls:
