@@ -26,7 +26,8 @@ MATCH_FIELDS = (
 )
 FINAL_STATUSES = {
     "action_budget", "completion_claim_unverified", "model_no_action", "no_action",
-    "decision_budget", "estimated_cost_budget", "local_success", "blocked",
+    "decision_budget", "estimated_cost_budget", "weighted_token_budget",
+    "local_success", "blocked",
 }
 
 

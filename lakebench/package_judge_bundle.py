@@ -44,10 +44,11 @@ from .judge_evidence import (action_view, digest, image_bytes, read_json,
 
 WINDOW = 8
 CONTEXT = 2
-# Terminal model outcomes. "blocked" is a model's own declaration that the task
-# cannot be completed from the current state; it is recorded, not treated as error.
+# Terminal episode stops, including the upstream harness's weighted-token cap.
+# "blocked" is a model's own declaration, recorded rather than treated as error.
 FINAL_STATUSES = {'action_budget', 'completion_claim_unverified', 'model_no_action', 'no_action',
-                  'decision_budget', 'estimated_cost_budget', 'local_success', 'blocked'}
+                  'decision_budget', 'estimated_cost_budget', 'weighted_token_budget',
+                  'local_success', 'blocked'}
 
 
 class UnpricedPlayerDecision(ValueError):

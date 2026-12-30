@@ -106,3 +106,18 @@ class ResumedEpisodeViewTests(unittest.TestCase):
             manifest.write_text(json.dumps({"runs": [item]}))
             bundle = build(manifest, root, Path(__file__).resolve().parents[1], root / "bundle")
             self.assertEqual(bundle["cases"][0]["phase"], "no_action")
+
+    def test_upstream_weighted_token_ceiling_is_terminal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = self.make_segment(root, "source", 2)
+            child = self.make_segment(root, "child", 1, parent=source,
+                                      status="weighted_token_budget")
+            view = root / "view"
+            self.assertEqual(compose(child, view)["decisions"], 3)
+            item = {"id": "view", "game": "the-mill", "run": str(view),
+                    "rubric": "rubrics/core-five-v1-draft/the-mill.json"}
+            manifest = root / "manifest.json"
+            manifest.write_text(json.dumps({"runs": [item]}))
+            bundle = build(manifest, root, Path(__file__).resolve().parents[1], root / "bundle")
+            self.assertEqual(bundle["cases"][0]["phase"], "weighted_token_budget")
