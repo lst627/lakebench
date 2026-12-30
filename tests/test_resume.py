@@ -2,6 +2,7 @@ from pathlib import Path
 import unittest
 
 from lakebench.resume import recovery_args
+from lakebench.__main__ import replay_delay_ms
 
 
 class RecoveryTests(unittest.TestCase):
@@ -70,6 +71,20 @@ class RecoveryTests(unittest.TestCase):
             summary = self.summary | {'status': 'model_no_action', 'estimated_cost_usd': None}
             with self.assertRaises(ValueError):
                 recovery_args(source, P('/tmp/new'), self.config, summary)
+
+
+class ReplayDelayTests(unittest.TestCase):
+    def test_default_preserves_source_timing(self):
+        self.assertEqual(replay_delay_ms(42.5), (42500.0, 0.0))
+
+    def test_explicit_cap_records_omitted_time(self):
+        self.assertEqual(replay_delay_ms(42.5, 5000), (5000, 37.5))
+        self.assertEqual(replay_delay_ms(2, 5000), (2000.0, 0.0))
+
+    def test_invalid_recorded_delay_is_rejected(self):
+        for value in (-1, float('nan'), float('inf')):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                replay_delay_ms(value, 5000)
 
 
 if __name__ == '__main__':

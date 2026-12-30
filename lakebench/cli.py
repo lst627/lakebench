@@ -80,6 +80,8 @@ def cmd_rollout(args):
         argv += ['--resume-run', str(args.resume_run)]
     if getattr(args, 'resume_storage_from', None) is not None:
         argv += ['--resume-storage-from', str(args.resume_storage_from)]
+    if getattr(args, 'replay_delay_cap_ms', None) is not None:
+        argv += ['--replay-delay-cap-ms', str(args.replay_delay_cap_ms)]
     print(f'rollout: {model.key} ({model.model_id} via {model.provider_only}) on {game.title}')
     if getattr(args, 'resume_run', None) is not None:
         print('resume: compare the restored image with the source and enter the player confirmation interactively')
@@ -186,6 +188,9 @@ def build_parser():
                         'sinking-star-conversation.json.')
     r.add_argument('--resume-storage-from', type=Path, default=None,
                    help='load an ancestor run episode\'s saved browser storage before replay')
+    r.add_argument('--replay-delay-cap-ms', type=int, default=None,
+                   help='on resume, cap each replayed model-response delay in milliseconds; '
+                        'preserve the original step timings and verify every checkpoint')
     r.add_argument('--estimated-cost-budget', type=float,
                    help='stop when reported spend reaches this many USD')
     r.add_argument('--provider-only', help='override the pinned provider route')

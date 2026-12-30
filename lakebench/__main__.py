@@ -3,6 +3,7 @@ from io import BytesIO
 import hashlib
 import html
 import json
+import math
 import os
 from pathlib import Path
 import sys
@@ -475,6 +476,15 @@ def replay(folder):
         '<h1>LakeBench replay</h1><p>Completion claims are unverified until independently scored.</p>' + "".join(rows))
 
 
+def replay_delay_ms(decision_seconds, cap_ms=None):
+    """Return replay wait and omitted delay without altering recorded source timing."""
+    original = float(decision_seconds) * 1000
+    if not math.isfinite(original) or original < 0:
+        raise ValueError("Invalid recorded decision delay for replay")
+    actual = min(original, cap_ms) if cap_ms is not None else original
+    return actual, (original - actual) / 1000
+
+
 def run(args, *, accounting=None):
     if args.mode == "model":
         load_api_key(getattr(args, "env_file", ".env"))
@@ -498,6 +508,12 @@ def run(args, *, accounting=None):
     cost_budget = getattr(args, "estimated_cost_budget", None)
     if cost_budget is not None and cost_budget <= 0:
         raise ValueError("The estimated-cost budget must be positive")
+    replay_cap = getattr(args, "replay_delay_cap_ms", None)
+    if replay_cap is not None:
+        if not isinstance(replay_cap, int) or not 0 <= replay_cap <= 60000:
+            raise ValueError("Replay delay cap must be 0 to 60000 milliseconds")
+        if not getattr(args, "resume_run", None) or accounting is not None:
+            raise ValueError("Replay delay cap requires a non-accounted --resume-run")
     invalid_policy = getattr(args, "invalid_action_policy", "stop")
     if invalid_policy not in {"stop", "feedback"}:
         raise ValueError("Unknown invalid-action policy")
@@ -668,7 +684,7 @@ def run(args, *, accounting=None):
                             'source_first_scene': source_ok, 'restored_first_scene': restored_ok})
                         if source_ok is not True or restored_ok is not True:
                             raise ValueError('Resume setup did not restore the verified first playable scene')
-                        if recovery_plan is not None:
+                        if recovery_plan is not None or replay_cap is not None:
                             check = replay_frame_check(folder / 'restore-start.png', first)
                             write_json(folder / 'restore-start-frame-check.json', check)
                             if not check['matched']:
@@ -682,6 +698,7 @@ def run(args, *, accounting=None):
                     before = set(chain_dirs[:chain_dirs.index(storage_source)]) if storage_source else set()
                     seen_in_source = 0
                     omitted_failed_transport_seconds = 0.0
+                    omitted_replay_decision_seconds = 0.0
                     recorded = [(prior, config["settle_ms"], line) for prior, config in chain
                                 for line in (prior / "steps.jsonl").read_text().splitlines()]
                     failed_tail_step = None
@@ -707,7 +724,9 @@ def run(args, *, accounting=None):
                             if failed_transport_tail:
                                 omitted_failed_transport_seconds += entry.get('decision_seconds', 0) + settle_ms / 1000
                             else:
-                                page.wait_for_timeout(entry.get("decision_seconds", 0) * 1000)
+                                delay_ms, omitted = replay_delay_ms(entry.get("decision_seconds", 0), replay_cap)
+                                omitted_replay_decision_seconds += omitted
+                                page.wait_for_timeout(delay_ms)
                             if executed:
                                 execute(page, Action.model_validate(entry["action"]), restore_crop)
                             if not failed_transport_tail:
@@ -717,8 +736,11 @@ def run(args, *, accounting=None):
                         if not skip and len(restored) % 10 == 0:
                             frame = folder / f"restore-{len(restored):04d}.png"
                             page.screenshot(path=str(frame), clip=restore_crop)
-                            if recovery_plan is not None:
-                                check = replay_frame_check(frame, prior / entry['after'])
+                            if recovery_plan is not None or replay_cap is not None:
+                                source_frame = prior / entry['after']
+                                if hashlib.sha256(source_frame.read_bytes()).hexdigest() != entry['after_sha256']:
+                                    raise ValueError('Replay checkpoint source frame failed its recorded SHA-256 check')
+                                check = replay_frame_check(frame, source_frame)
                                 write_json(folder / f"restore-{len(restored):04d}-check.json", check)
                                 if not check['matched']:
                                     raise ValueError(f'Replay diverged at recorded decision {len(restored)}')
@@ -737,7 +759,7 @@ def run(args, *, accounting=None):
                         if hashlib.sha256(source_final.read_bytes()).hexdigest() != last_after['after_sha256']:
                             raise ValueError('Source comparison frame failed its recorded SHA-256 check')
                     source_sha = hashlib.sha256(source_final.read_bytes()).hexdigest()
-                    if recovery_plan is not None:
+                    if recovery_plan is not None or replay_cap is not None:
                         check = replay_frame_check(folder / 'restored.png', source_final)
                         write_json(folder / 'restore-final-check.json', check)
                         if not check['matched']:
@@ -752,20 +774,23 @@ def run(args, *, accounting=None):
                         "storage_source": str(storage_source) if storage_source else None,
                         "storage_replay_last_actions": replay_last_actions,
                         "omitted_failed_transport_seconds": omitted_failed_transport_seconds,
+                        "replay_delay_cap_ms": replay_cap,
+                        "omitted_replay_decision_seconds": omitted_replay_decision_seconds,
                         "actions": sum(entry.get("executed", True) is True for entry in restored), "decisions": len(restored)})
                     challenge = 'continue ' + restored_sha[:12]
                     answer = input(f"Compare restored.png with {source_final}; type '{challenge}' only if state matches: ").strip()
                     if answer != challenge:
                         raise ValueError("Restored state not confirmed")
-                    if recovery_plan is not None:
+                    if recovery_plan is not None or replay_cap is not None:
                         confirmed_frame = folder / 'confirmed-restored.png'
                         page.screenshot(path=str(confirmed_frame), clip=restore_crop)
                         confirmed_check = replay_frame_check(confirmed_frame, source_final)
                         write_json(folder / 'confirmed-restored-check.json', confirmed_check)
                         if not confirmed_check['matched']:
                             raise ValueError('Game state changed while awaiting restore confirmation')
-                        from .accounted_resume import verify_sources
-                        verify_sources(recovery_plan)
+                        if recovery_plan is not None:
+                            from .accounted_resume import verify_sources
+                            verify_sources(recovery_plan)
                         write_json(folder / 'restoration-review.json', {
                             'operator_confirmed': True, 'restored_sha256': restored_sha,
                             'source_final_sha256': source_sha})
@@ -1294,6 +1319,8 @@ def main():
     r.add_argument("--resume-storage-from", help="Load an ancestor's saved browser storage, verify launch in the console, then replay only later runs")
     r.add_argument("--resume-storage-replay-last-actions", type=int, default=0, metavar="N",
                    help="After loading storage, replay up to 10 recorded source actions to restore transient state; requires visual confirmation")
+    r.add_argument("--replay-delay-cap-ms", type=int, default=None, metavar="N",
+                   help="On a non-accounted resume, cap each replayed model-response delay in milliseconds; record omitted time")
     r.add_argument("--output", default="runs")
     s = commands.add_parser("score")
     s.add_argument("run")

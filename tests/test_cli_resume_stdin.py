@@ -46,6 +46,15 @@ class ResumeStdinTest(TestCase):
         self.assertIn('--resume-run', argv[0])
         self.assertNotIn('stdin_text', kwargs)
 
+    def test_resume_forwards_explicit_replay_delay_cap(self):
+        request = args(True)
+        request.replay_delay_cap_ms = 5000
+        with patch.dict('os.environ', {'OPENROUTER_API_KEY': 'offline'}), \
+             patch.object(cli, '_run_player') as player:
+            cli.cmd_rollout(request)
+        argv = player.call_args.args[0]
+        self.assertEqual(argv[argv.index('--replay-delay-cap-ms') + 1], '5000')
+
     def test_fresh_start_still_sends_registered_launch_steps(self):
         with patch.dict('os.environ', {'OPENROUTER_API_KEY': 'offline'}), \
              patch.object(cli, '_run_player') as player:

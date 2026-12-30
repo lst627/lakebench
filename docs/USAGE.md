@@ -103,6 +103,12 @@ the final frame and inventory pass and an operator confirms a hash-bound
 comparison. The new segment records its ancestry and cumulative counters;
 the source run and unresolved transport holds remain intact. The orchestrator
 must provide the original request ledger and prevent duplicate continuations.
+
+For non-accounted resumes, `--replay-delay-cap-ms N` can shorten the saved
+model-response waits during action replay. The source timings stay unchanged;
+`restoration.json` records the omitted seconds. Compare the replay checkpoints
+and final scene before authorizing any new model call because timing can change
+game state.
 An unexecuted paid retry can be listed as an orphan receipt only when its
 saved frame, request hash, response, price and ledger settlement all agree;
 it remains project spend outside the player episode's decisions and cost.

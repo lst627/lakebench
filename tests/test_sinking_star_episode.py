@@ -84,6 +84,7 @@ class SinkingStarEpisodeTests(unittest.TestCase):
                 run(args)
                 source = next((Path(temp) / "runs").iterdir())
                 args.resume_run = str(source)
+                args.replay_delay_cap_ms = 5000
                 def confirm(prompt):
                     return prompt.split("type '")[1].split("'")[0]
                 with patch("builtins.input", side_effect=confirm):
@@ -91,7 +92,10 @@ class SinkingStarEpisodeTests(unittest.TestCase):
             children = [path for path in (Path(temp) / "runs").iterdir() if path != source]
             self.assertEqual(len(children), 1)
             checkpoint = json.loads((children[0] / "sinking-star-conversation.json").read_text())
+            restoration = json.loads((children[0] / "restoration.json").read_text())
             self.assertEqual(checkpoint["decisions"], 2)
+            self.assertEqual(restoration["replay_delay_cap_ms"], 5000)
+            self.assertGreaterEqual(restoration["omitted_replay_decision_seconds"], 0)
             self.assertEqual(len(fake.requests), 2)
             self.assertTrue(any(item.get("type") == "reasoning" for item in fake.requests[1]["input"]))
 
