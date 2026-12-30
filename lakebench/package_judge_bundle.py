@@ -46,7 +46,7 @@ WINDOW = 8
 CONTEXT = 2
 # Terminal model outcomes. "blocked" is a model's own declaration that the task
 # cannot be completed from the current state; it is recorded, not treated as error.
-FINAL_STATUSES = {'action_budget', 'completion_claim_unverified', 'model_no_action',
+FINAL_STATUSES = {'action_budget', 'completion_claim_unverified', 'model_no_action', 'no_action',
                   'decision_budget', 'estimated_cost_budget', 'local_success', 'blocked'}
 
 

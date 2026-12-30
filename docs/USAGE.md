@@ -51,6 +51,12 @@ but requires its template file in the run environment. Use
 games.
 These produce separate outcome and process results, not a combined score.
 
+For a terminal continuation, create a verified scoring view before outcome
+judging: `python -m lakebench.episode_view --run <last-segment> --output
+<new-view>`. Run both `lakebench.outcome_judge` and `grade --judge` on that
+view so both judges see all decisions with cumulative step numbers. The view
+copies hash-verified frames and records each unchanged source segment's hashes.
+
 Cost controls used during development are local configuration and are not part
 of the benchmark protocol. Check current provider prices before paid runs.
 
