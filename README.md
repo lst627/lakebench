@@ -1,6 +1,6 @@
 # LakeBench
 
-LakeBench evaluates long-horizon visual problem solving in screenshot-driven agents. Its five *Cube Escape* games ask an agent to explore rooms, track changing state, combine clues and objects, and reach an ending through browser actions. Recorded trajectories support two complementary evaluations: **what the agent achieved** and **how it acted**. The experiments below compare models and the context supplied by three agent harnesses.
+LakeBench is built on five games from [Rusty Lake's *Cube Escape* series](https://www.rustylake.com/) to evaluate long-horizon visual problem solving in screenshot-driven agents. The games ask an agent to explore rooms, track changing state, and combine clues and objects through browser actions. Recorded trajectories support two complementary evaluations: **what the agent achieved** and **how it acted**. The experiments below compare models and the context supplied by three agent harnesses.
 
 [Benchmark](#benchmark) · [Evaluation](#evaluation) · [Agent harnesses](#agent-harnesses) · [Results](#results) · [Quickstart](#quickstart)
 
