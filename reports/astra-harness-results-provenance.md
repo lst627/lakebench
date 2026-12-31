@@ -27,9 +27,23 @@ The retained Lake run's private corrected outcome output has SHA-256 `b2a316b033
 
 The historical Arles 500-decision player API receipts were $18.9569625 for the stateless prefix, $143.208091 for the arm now named `retain_all_history`, and $14.705468 for the retired chunked arm, excluding judge charges. The chunked 2/14 result missed the predeclared 4/14 baseline-substitution gate. These unmatched runs do not isolate the effect of context pruning. See the [Arles comparison](astra-arles-three-harnesses-2026-12-14.md) for the outcome and cost figure and source hashes.
 
+## Upstream-derived `paradigm3` cells
+
+These are new `paradigm3` episodes, distinct from the historical runs with that label. The Arles and Mill trajectories each combine one source segment and its verified continuation; their original segments and receipts remain preserved. The deterministic outcome judge scanned every saved after-frame. The registered Gemini process judge used the same `0.1.0-draft` rubric in all five games and covered every packet and decision.
+
+| Game | Decisions | Outcome | Process packets |
+| --- | ---: | ---: | ---: |
+| The Lake | 204 | 15/15 | 26/26 |
+| Arles | 466 | 4/14 | 59/59 |
+| The Mill | 500 | 5/15 | 63/63 |
+| Theatre | 201 | 1/8 | 26/26 |
+| Seasons | 347 | 2/7 | 44/44 |
+
+The [machine-readable aggregate](paradigm3-astra-five-game-results.json) gives each source ID, step-log and score-output SHA-256, six process means, opportunity counts, and full decision coverage. Arles stopped on its token guard; Mill reached its decision ceiling. The Mill judge's first pass had one rejected packet; a separately billed, validated single-packet retry completed coverage. The partial profile is excluded from the comparison.
+
 ## Process figure
 
-The [two-harness figure](../docs/figures/process-stateless-vs-retain-all-history-five-game-mean.png) takes the arithmetic mean of five game-level event-weighted scores for each dimension and harness. This gives each game equal weight, rather than pooling opportunities across games. Its 0–4 values are distinct from the rubric's puzzle-weighted 0–100 aggregate. The [stateless four-game](stateless-astra-process-2026-12-12.md) and [retain-all-history four-game](retain-all-history-astra-process-2026-12-21.md) reports provide the non-Lake values, opportunity counts, and coverage. The retired [chunked five-game report](retrained-chunked-astra-process-2026-12-16.md) is retained separately.
+The [three-harness figure](../docs/figures/process-astra-three-harnesses-five-game-mean.png) takes the arithmetic mean of five game-level event-weighted scores for each dimension and harness. This gives each game equal weight, rather than pooling opportunities across games. Its 0–4 values are distinct from the rubric's puzzle-weighted 0–100 aggregate. The [stateless four-game](stateless-astra-process-2026-12-12.md) and [retain-all-history four-game](retain-all-history-astra-process-2026-12-21.md) reports provide the non-Lake historical values, opportunity counts, and coverage. The retired [chunked five-game report](retrained-chunked-astra-process-2026-12-16.md) is retained separately.
 
 The previously omitted Lake stateless profile comes from the authoritative `fullgame-v2` rejudge of the 1,000-decision basic-player episode: 125/125 packets and 1,000/1,000 decisions covered. Its provisional outcome suggestions are not used; the current deterministic outcome remains 7/15. The Lake retained profile comes from the `lakebench-grade-judge` bundle of the 214-decision episode: 27/27 packets and 214/214 decisions covered. Ordered as interface control, state tracking, clue integration, exploration planning, error recovery, and verification/stopping, their script-produced 0–4 means and opportunity counts are:
 

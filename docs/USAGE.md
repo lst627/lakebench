@@ -80,10 +80,9 @@ usage after compaction. `paradigm3` writes `sinking-star-conversation.json`;
 ledger currently rejects `paradigm3` tool calls, so an accounted continuation
 or ledger-enforced spend cap is not available for that harness.
 
-The published harness comparison contains only historical runs from
-`stateless` (formerly `baseline`) and `retain_all_history` (formerly
-`paradigm3`). The five-game `paradigm3` comparison is in progress; its complete
-verified results will be added to the published table. The retired
+The published harness comparison contains runs from `stateless` (formerly
+`baseline`), `retain_all_history` (formerly `paradigm3`), and the new
+upstream-derived `paradigm3`. The retired
 `retrained_chunked` arm is not selectable; its historical results remain in
 [dated reports](../reports/astra-arles-three-harnesses-2026-12-14.md).
 

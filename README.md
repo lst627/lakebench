@@ -53,7 +53,7 @@ A harness controls what a fixed model sees at each decision. Three names are ava
 | `paradigm3` | [Sinking Star's retained conversation](lakebench/vendor/sinking_star/README.md), adapted to LakeBench browser actions and OpenRouter's compaction API. Response items, including encrypted reasoning when provided, carry forward until compaction. |
 | `retain_all_history` | LakeBench's earlier retained-conversation implementation: prior turns and screenshots accumulate without a separate rolling action window. |
 
-The five-game `paradigm3` comparison is in progress; complete verified results will be added below. Its browser and provider adapters are described in the [usage guide](docs/USAGE.md). Historical runs labeled `paradigm3` used the implementation now called `retain_all_history`; their original run IDs and files remain unchanged. The former `retrained_chunked` arm is retired from new rollouts and the current comparison, with its [dated evidence](reports/astra-arles-three-harnesses-2026-12-14.md) preserved.
+The [usage guide](docs/USAGE.md) describes the `paradigm3` browser and provider adapters. Historical runs labeled `paradigm3` used the implementation now called `retain_all_history`; their original files remain unchanged. The former `retrained_chunked` arm is retired, with its [dated evidence](reports/astra-arles-three-harnesses-2026-12-14.md) preserved.
 
 ## Results
 
@@ -78,18 +78,19 @@ Each process bar averages the two games shared by all four models. Astra's state
 
 ### Harness comparison
 
-The recorded GPT-6 Astra runs compare `stateless` with the implementation now named `retain_all_history`. The five-game `paradigm3` comparison is still in progress and is not in this table. Each cell is one trajectory scored with the current deterministic outcome specification.
+Each GPT-6 Astra cell is one recorded trajectory scored with the current deterministic outcome specification.
 
 | Harness | The Lake | Arles | The Mill | Theatre | Seasons |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `stateless` | 7/15 | 2/14 | 0/15 | 2/8 | 2/7 |
 | `retain_all_history` | 15/15 | 5/14 | 5/15 | 2/8 | 3/7 |
+| `paradigm3` | 15/15 | 4/14 | 5/15 | 1/8 | 2/7 |
 
 For each process dimension, this plot averages the five game-level **0–4 means**, giving each game equal weight. It uses the same recorded episodes as the outcome table.
 
-![Five-game mean of six process dimensions for GPT-6 Astra with stateless and retain_all_history](docs/figures/process-stateless-vs-retain-all-history-five-game-mean.png)
+![Five-game mean of six process dimensions for GPT-6 Astra with three harnesses](docs/figures/process-astra-three-harnesses-five-game-mean.png)
 
-`retain_all_history` scored above `stateless` in all six process averages. These single episodes do not isolate a causal harness effect. [Result provenance](reports/astra-harness-results-provenance.md) records original IDs, run lengths, score sources, and limitations.
+Both retained-context harnesses scored above `stateless` in all six process averages, although outcome counts did not improve in every game. These single episodes do not isolate a causal harness effect. [Result provenance](reports/astra-harness-results-provenance.md) and [per-game `paradigm3` scores](reports/paradigm3-astra-five-game-results.json) record sources, coverage, and run lengths.
 
 ### Skydive exploratory results
 

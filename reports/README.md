@@ -10,7 +10,7 @@ available in this checkout are:
 - [Reference step counts](reference-step-counts.md) for the five core games.
 - [Current stateless process report](stateless-astra-process-2026-12-12.md) and [retained process report](retain-all-history-astra-process-2026-12-21.md).
 - Historical retired-arm reports: [retrained_chunked GPT-6 Astra process scores](retrained-chunked-astra-process-2026-12-16.md) and [GPT-6.3 Astra process scores](retrained-chunked-astra63-process-2026-12-19.md).
-- [Astra harness result provenance](astra-harness-results-provenance.md) and the historical [three-harness Arles comparison](astra-arles-three-harnesses-2026-12-14.md) for run lengths, corrections, and comparison limits. The former `paradigm3` result is now labeled `retain_all_history`; the new `paradigm3` has no scored results yet.
+- [Astra harness result provenance](astra-harness-results-provenance.md), [new five-game `paradigm3` scores](paradigm3-astra-five-game-results.json), and the historical [three-harness Arles comparison](astra-arles-three-harnesses-2026-12-14.md) for run lengths, corrections, and comparison limits. The former `paradigm3` result is now labeled `retain_all_history`.
 
 The outcome judge uses per-game specifications in
 [`rubrics/core-five-v1-draft/`](../rubrics/core-five-v1-draft/) and the

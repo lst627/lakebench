@@ -20,7 +20,7 @@ Total settled **judge** spend was **$7.77163875**. Arles packet `d0025-0032` and
 | Error recovery | 3.04 (25) | 2.50 (26) | 3.08 (13) | 1.62 (39) |
 | Verification and stopping | 3.09 (11) | 3.33 (18) | 3.37 (19) | 3.00 (25) |
 
-Parentheses give scored opportunities, not decisions. The historical `paradigm3` values are now labeled `retain_all_history` in the [current plot](../docs/figures/process-stateless-vs-retain-all-history-five-game-mean.png).
+Parentheses give scored opportunities, not decisions. The historical `paradigm3` values are now labeled `retain_all_history` in the [current plot](../docs/figures/process-astra-three-harnesses-five-game-mean.png).
 
 ## The Mill cost metadata
 

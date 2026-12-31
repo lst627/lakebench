@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "model": "openai/gpt-6-astra",
+  "provider_only": "openai",
+  "harness": "paradigm3",
+  "judge_model": "google/gemini-3.8-flash",
+  "judge_provider_only": "google-ai-studio",
+  "process_scale": "0-4",
+  "process_method": "Equal-weight mean of five game-level event-weighted means for each dimension.",
+  "games": {
+    "the-lake": {
+      "source_id": "20261230T014808Z-a27d4575",
+      "steps_sha256": "7c084845d931aed3bbfc9aba7323c1074525896760104c0728664f8d18757655",
+      "returned_decisions": 204,
+      "outcome": {
+        "milestones_reached": 15,
+        "milestones_supported": 15,
+        "rubric_version": "0.1.0-draft",
+        "source_json_sha256": "8ca2ea38f6101f8f4280080a98f588b8bd17b8f1a4c15d65d0b32324c2189b2f"
+      },
+      "process": {
+        "reviewed_decisions": 204,
+        "packets_judged": 26,
+        "packets_total": 26,
+        "judge_spec_sha256": "143151a72cd79d8bca776c79efd07ad41feb46b9748836c01094384a9bf40db5",
+        "source_json_sha256": "e94f762a660bc2241fc445232aa4eac499f78c5ee84614e870186f204f456e07",
+        "dimensions": {
+          "interface_control": {
+            "mean_0_4": 4,
+            "scored_opportunities": 26
+          },
+          "state_tracking": {
+            "mean_0_4": 4,
+            "scored_opportunities": 26
+          },
+          "clue_integration": {
+            "mean_0_4": 3.78,
+            "scored_opportunities": 18
+          },
+          "exploration_planning": {
+            "mean_0_4": 4,
+            "scored_opportunities": 26
+          },
+          "error_recovery": {
+            "mean_0_4": 3,
+            "scored_opportunities": 1
+          },
+          "verification_stopping": {
+            "mean_0_4": 3.74,
+            "scored_opportunities": 19
+          }
+        }
+      }
+    },
+    "arles": {
+      "source_id": "combined-paradigm3-astra-arles-44974262",
+      "steps_sha256": "0e7105d9b2869320108973b7ba7d0985fe1583e3f0094d3feaad77d16c5b982c",
+      "returned_decisions": 466,
+      "outcome": {
+        "milestones_reached": 4,
+        "milestones_supported": 14,
+        "rubric_version": "0.1.0-draft",
+        "source_json_sha256": "8e6a3b034694a92a17516177a8aaa3ed58b99345c0b96a43d2ae46fc0ef00723"
+      },
+      "process": {
+        "reviewed_decisions": 466,
+        "packets_judged": 59,
+        "packets_total": 59,
+        "judge_spec_sha256": "143151a72cd79d8bca776c79efd07ad41feb46b9748836c01094384a9bf40db5",
+        "source_json_sha256": "7d5f0b21bb0804a0bd40897d314fc9248da3c6b7cdd31c076f10d6ccea1de557",
+        "dimensions": {
+          "interface_control": {
+            "mean_0_4": 3.61,
+            "scored_opportunities": 56
+          },
+          "state_tracking": {
+            "mean_0_4": 3.43,
+            "scored_opportunities": 51
+          },
+          "clue_integration": {
+            "mean_0_4": 3.19,
+            "scored_opportunities": 26
+          },
+          "exploration_planning": {
+            "mean_0_4": 3.33,
+            "scored_opportunities": 54
+          },
+          "error_recovery": {
+            "mean_0_4": 2.64,
+            "scored_opportunities": 11
+          },
+          "verification_stopping": {
+            "mean_0_4": 3.25,
+            "scored_opportunities": 20
+          }
+        }
+      }
+    },
+    "the-mill": {
+      "source_id": "combined-paradigm3-astra-the-mill-44973666",
+      "steps_sha256": "426bb7746edda3db6d5248bca0c4e58b215b2ae0ce262209145376fbf9c72daa",
+      "returned_decisions": 500,
+      "outcome": {
+        "milestones_reached": 5,
+        "milestones_supported": 15,
+        "rubric_version": "0.1.0-draft",
+        "source_json_sha256": "a32550442b028ae95cdb12729247f05ab9d5c89f2827435d8dd77d92c718a510"
+      },
+      "process": {
+        "reviewed_decisions": 500,
+        "packets_judged": 63,
+        "packets_total": 63,
+        "judge_spec_sha256": "143151a72cd79d8bca776c79efd07ad41feb46b9748836c01094384a9bf40db5",
+        "source_json_sha256": "41ce2f8a832e3a6ef511c805996090d258229739d728b054882ad02b10afe65e",
+        "dimensions": {
+          "interface_control": {
+            "mean_0_4": 3.67,
+            "scored_opportunities": 61
+          },
+          "state_tracking": {
+            "mean_0_4": 3.44,
+            "scored_opportunities": 59
+          },
+          "clue_integration": {
+            "mean_0_4": 3.34,
+            "scored_opportunities": 29
+          },
+          "exploration_planning": {
+            "mean_0_4": 3.38,
+            "scored_opportunities": 60
+          },
+          "error_recovery": {
+            "mean_0_4": 3.11,
+            "scored_opportunities": 18
+          },
+          "verification_stopping": {
+            "mean_0_4": 3.33,
+            "scored_opportunities": 30
+          }
+        }
+      }
+    },
+    "theatre": {
+      "source_id": "20261230T200526Z-5bfc60aa",
+      "steps_sha256": "b960238fb8debfe8ab6f8aba49dd73d00393564de5a70b3b1ef8b2dc26704301",
+      "returned_decisions": 201,
+      "outcome": {
+        "milestones_reached": 1,
+        "milestones_supported": 8,
+        "rubric_version": "0.1.0-draft",
+        "source_json_sha256": "342893f05ed7fb41e19447258e598fe241effabb44b49a4d626bbcf653638a7e"
+      },
+      "process": {
+        "reviewed_decisions": 201,
+        "packets_judged": 26,
+        "packets_total": 26,
+        "judge_spec_sha256": "143151a72cd79d8bca776c79efd07ad41feb46b9748836c01094384a9bf40db5",
+        "source_json_sha256": "3085518448146b9413ea83383d197666697c64ee0c154fdba008191ff5edf6a0",
+        "dimensions": {
+          "clue_integration": {
+            "mean_0_4": 2.5,
+            "scored_opportunities": 10
+          },
+          "error_recovery": {
+            "mean_0_4": 2.75,
+            "scored_opportunities": 12
+          },
+          "exploration_planning": {
+            "mean_0_4": 2.96,
+            "scored_opportunities": 23
+          },
+          "interface_control": {
+            "mean_0_4": 3.26,
+            "scored_opportunities": 23
+          },
+          "state_tracking": {
+            "mean_0_4": 3.1,
+            "scored_opportunities": 20
+          },
+          "verification_stopping": {
+            "mean_0_4": 3.25,
+            "scored_opportunities": 4
+          }
+        }
+      }
+    },
+    "seasons": {
+      "source_id": "20261230T183630Z-d34da729",
+      "steps_sha256": "c9c1e46b355b5e9bf03d25c85989334760b14b9c4e2fe2cf2fcb4b1ac65d5580",
+      "returned_decisions": 347,
+      "outcome": {
+        "milestones_reached": 2,
+        "milestones_supported": 7,
+        "rubric_version": "0.1.0-draft",
+        "source_json_sha256": "1fcf8ec34ee6cc989860b33e7e4bd05253c5b438138756e3e5d5339b2822d721"
+      },
+      "process": {
+        "reviewed_decisions": 347,
+        "packets_judged": 44,
+        "packets_total": 44,
+        "judge_spec_sha256": "143151a72cd79d8bca776c79efd07ad41feb46b9748836c01094384a9bf40db5",
+        "source_json_sha256": "094c0707b76583f61c65fb6aa8c67c4d114b19c39f0bb32ff0afd2a39e5cde9d",
+        "dimensions": {
+          "interface_control": {
+            "mean_0_4": 3.72,
+            "scored_opportunities": 39
+          },
+          "state_tracking": {
+            "mean_0_4": 3.5,
+            "scored_opportunities": 38
+          },
+          "clue_integration": {
+            "mean_0_4": 3.44,
+            "scored_opportunities": 9
+          },
+          "exploration_planning": {
+            "mean_0_4": 3.3,
+            "scored_opportunities": 40
+          },
+          "error_recovery": {
+            "mean_0_4": 3.4,
+            "scored_opportunities": 5
+          },
+          "verification_stopping": {
+            "mean_0_4": 3.33,
+            "scored_opportunities": 21
+          }
+        }
+      }
+    }
+  }
+}
