@@ -59,6 +59,8 @@ The [usage guide](docs/USAGE.md) describes the `paradigm3` browser and provider 
 
 The tables show one recorded episode per cell. Outcome counts use each game's scored-milestone denominator.
 
+The LakeBench rollouts below had a 500-step budget, except the historical stateless Lake and Arles runs, which had a 1,000-step budget.
+
 ### Baseline model comparison
 
 All four models used the harness now named `stateless`. Each attempted The Lake and Arles once with a **1,000-decision ceiling**; some stopped earlier. The [four-model outcome report](reports/outcome-judge/four-model-outcome-2026-11-09.md) documents the deterministic rescore.
