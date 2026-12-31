@@ -21,6 +21,8 @@ ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions'
 VERDICT_CONSTRAINTS = '''Structural requirements, not extra scoring dimensions:
 Every event's start_decision/end_decision must enclose every cited frame and classified input.
 Its anchor_decision must be in this packet's core. Earlier context is never a new scored input.
+The end_decision and every frame cited by a scored event must be at or before packet.core_end.
+Frames after packet.core_end are context for orientation only; score them in their own core packet.
 Only interface_control events may have nonempty ui_attempt_decisions or ui_success_decisions.
 Only error_recovery events may have nonempty unjustified_repeat_decisions; leave other diagnostic arrays empty.
 Each individually classified input must cite its before AND after frame. UI successes must be a subset of attempts.
@@ -195,6 +197,7 @@ def correction_request(base, previous, approval):
             'Return a corrected complete verdict for the same evidence, not prose. '
             'Preserve supported judgments; do not invent observations to satisfy validation. '
             'Every event span must include all its cited frame decisions. Its anchor must be in the core. '
+            'No scored event may extend beyond packet.core_end or cite frames after packet.core_end. '
             'Only interface_control events may have nonempty ui_attempt_decisions or ui_success_decisions. '
             'Only error_recovery events may have nonempty unjustified_repeat_decisions. '
             'Each individually classified input requires its supplied before and after references. '
