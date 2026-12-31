@@ -19,7 +19,7 @@ class Model:
 
 MODELS = {
     'deepseek': Model('deepseek', 'deepseek/deepseek-v4.1-flash', 'deepinfra/fp8'),
-    'qwen': Model('qwen', 'qwen/qwen3.8-27b', 'deepinfra/bf16'),
+    'qwen': Model('qwen', 'qwen/qwen3.8-27b', 'crusoe/bf16'),
     'astra': Model('astra', 'openai/gpt-6-astra', 'openai'),
     'opus': Model('opus', 'anthropic/claude-opus-5.5', 'anthropic'),
 }
