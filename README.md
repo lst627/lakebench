@@ -63,20 +63,20 @@ The LakeBench rollouts below had a 500-step budget, except the historical statel
 
 ### Baseline model comparison
 
-All four models used the harness now named `stateless`. Each attempted The Lake and Arles once with a **1,000-decision ceiling**; some stopped earlier. The [four-model outcome report](reports/outcome-judge/four-model-outcome-2026-11-09.md) documents the deterministic rescore.
+All four models used the harness now named `stateless`, with one episode per game. The Lake and Arles had a 1,000-decision ceiling; The Mill, Theatre, and Seasons had a 500-decision ceiling. The [earlier outcome report](reports/outcome-judge/four-model-outcome-2026-11-09.md) and [new-game result record](reports/baseline-stateless-three-game-results.json) document the scores.
 
-| Model | The Lake | Arles |
-| --- | ---: | ---: |
-| DeepSeek V4.1 Flash | 0/15 | 2/14 |
-| Qwen3.8-27B | 0/15 | 1/14 |
-| GPT-6 Astra | 7/15 | 2/14 |
-| Claude Opus 5.5 | 8/15 | 2/14 |
+| Model | The Lake | Arles | The Mill | Theatre | Seasons |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| DeepSeek V4.1 Flash | 0/15 | 2/14 | 1/15 | 0/8 | 0/7 |
+| Qwen3.8-27B | 0/15 | 1/14 | 1/15 | 0/8 | 0/7 |
+| GPT-6 Astra | 7/15 | 2/14 | 0/15 | 1/8 | 2/7 |
+| Claude Opus 5.5 | 8/15 | 2/14 | 1/15 | 0/8 | 1/7 |
 
-The Lake separates these particular episodes more than Arles does. The counts do not estimate how often each model would succeed on a new attempt.
+The Lake shows the widest spread in these episodes. These counts do not estimate success rates over new attempts.
 
-Each process bar averages the two games shared by all four models. Astra's stateless scores for The Mill, Theatre, and Seasons appear in the [five-game harness comparison](#harness-comparison) below. Qwen's judge covered 992/1,000 decisions in each game; the others had full coverage. [Scores and opportunity counts](reports/baseline-model-process.json).
+Each process bar gives equal weight to the five game-level scores. Qwen's Lake and Arles reviews cover 992/1,000 decisions each; Astra's Seasons review covers 492/500. The other cells have full coverage. [Scores and opportunity counts](reports/baseline-model-process.json).
 
-![Two-game mean of six process dimensions for four stateless baseline models](docs/figures/process-baseline-four-models-two-game-mean.png)
+![Five-game mean of six process dimensions for four stateless baseline models](docs/figures/process-baseline-four-models-five-game-mean.png)
 
 ### Harness comparison
 

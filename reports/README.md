@@ -4,8 +4,8 @@ Use the [main README](../README.md) for the benchmark overview, setup, and
 current comparison tables. The reports and artifacts
 available in this checkout are:
 
-- [Basic four-model outcome table](outcome-judge/four-model-outcome-2026-11-09.md) and its per-run JSON files in `outcome-judge/`.
-- [Four-model process scores](baseline-model-process.json) for the same two games, including judge coverage and scored-opportunity counts.
+- [Four-model outcome scores](outcome-judge/four-model-outcome-2026-11-09.md) for The Lake and Arles, and [new stateless baseline scores](baseline-stateless-three-game-results.json) for The Mill, Theatre, and Seasons.
+- [Five-game four-model process scores](baseline-model-process.json), including judge coverage and scored-opportunity counts.
 - [Counterfactual checkpoint diagnosis](diagnostic32-protocol-2026-10-18.md): 30 of 32 assigned local episodes were collected; the [outcome review](diagnostic32-outcome-review-2026-10-27.md) found one local success, corroborated in the [adjudication](diagnostic32-adjudication-2026-10-27.md). These are dated pilot results, not full-game scores or a demonstrated intervention effect.
 - [Reference step counts](reference-step-counts.md) for the five core games.
 - [Current stateless process report](stateless-astra-process-2026-12-12.md) and [retained process report](retain-all-history-astra-process-2026-12-21.md).

@@ -1,4 +1,4 @@
-"""Plot the recorded two-game, four-model stateless process comparison.
+"""Plot the recorded five-game stateless process comparison.
 
 The checked aggregate in reports/baseline-model-process.json is derived from
 stored judge verdicts; generating this figure makes no API calls.
@@ -14,7 +14,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "reports/baseline-model-process.json"
-OUTPUT = ROOT / "docs/figures/process-baseline-four-models-two-game-mean.png"
+OUTPUT = ROOT / "docs/figures/process-baseline-four-models-five-game-mean.png"
 DIMENSIONS = [
     ("interface_control", "Interface control"),
     ("state_tracking", "State tracking"),
@@ -29,7 +29,7 @@ MODELS = [
     ("astra", "GPT-6 Astra", "#355f91"),
     ("opus", "Claude Opus 5.5", "#8064a2"),
 ]
-GAMES = ("the-lake", "arles")
+GAMES = ("the-lake", "arles", "the-mill", "theatre", "seasons")
 
 
 def load_means() -> dict[str, np.ndarray]:
@@ -42,7 +42,7 @@ def load_means() -> dict[str, np.ndarray]:
     for model, _, _ in MODELS:
         cases = data["models"][model]
         if set(cases) != set(GAMES):
-            raise ValueError(f"Expected both games for {model}")
+            raise ValueError(f"Expected all reported games for {model}")
         game_values = []
         for game in GAMES:
             case = cases[game]
@@ -86,7 +86,7 @@ def main() -> None:
         ax.spines[spine].set_visible(False)
     ax.spines["bottom"].set_color("#b9c3cf")
     fig.suptitle("Baseline models: process scores", fontsize=19, weight="bold", y=0.985)
-    fig.text(0.5, 0.92, "Equal-weight mean of The Lake and Arles · one stateless run per model and game",
+    fig.text(0.5, 0.92, "Equal-weight mean of five games · one stateless run per model and game",
              ha="center", fontsize=11, color="#5a6573")
     handles, labels = ax.get_legend_handles_labels()
     legend_order = (0, 2, 1, 3)  # Matplotlib fills two-column legends by column.

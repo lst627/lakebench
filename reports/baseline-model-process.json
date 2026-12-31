@@ -3,9 +3,12 @@
   "scale": "0-4",
   "games": [
     "the-lake",
-    "arles"
+    "arles",
+    "the-mill",
+    "theatre",
+    "seasons"
   ],
-  "method": "Each dimension is the equal-weight mean of the two game-level event-weighted means, excluding unassigned events.",
+  "method": "Each dimension is the equal-weight mean of five game-level event-weighted means, excluding unassigned events.",
   "judge_spec_sha256": "143151a72cd79d8bca776c79efd07ad41feb46b9748836c01094384a9bf40db5",
   "judge_model": "google/gemini-3.8-flash",
   "process_rubric_version": "0.1.0-draft",
@@ -19,6 +22,10 @@
       "reviewer": "c2-rejudge-v1",
       "manifest_sha256": "ab3c98cbf01670e2bb701a516a37c38019b5fd7ae7dcd59ab94be64f576f6555",
       "report_sha256": "5a967f99094fbd36211cd0025347f8c519c154e7d74e4eab900645fb09389eaa"
+    },
+    "new_baselines": {
+      "source_manifest_sha256": "c24bdd0f311a3f8bbcdf1cfd4bf4997c84c76fe07f653e6c160247ca2d0fdb19",
+      "astra_stateless_report_sha256": "6e0e088bae2dfb135c3b2ca4da3ad1f4095f505ecb22eaacdee16ecd98e7d892"
     }
   },
   "models": {
@@ -82,6 +89,108 @@
           "verification_stopping": {
             "mean_0_4": 2.88,
             "scored_opportunities": 16
+          }
+        }
+      },
+      "the-mill": {
+        "source_id": "20261231T023705Z-f96f795e",
+        "provider_only": "deepinfra/fp8",
+        "source_steps_sha256": "6dba5072a52ea9aade945b2b937936af7891ba5d0f410d53f5c4d75f3aa99c31",
+        "process_json_sha256": "8931fdf17dd6ce1d212f0c8ee9c316ef48e02a09960e280ab40f37ef8951ff35",
+        "reviewed_decisions": 500,
+        "returned_decisions": 500,
+        "dimensions": {
+          "interface_control": {
+            "mean_0_4": 2.62,
+            "scored_opportunities": 55
+          },
+          "state_tracking": {
+            "mean_0_4": 2.27,
+            "scored_opportunities": 55
+          },
+          "clue_integration": {
+            "mean_0_4": 2,
+            "scored_opportunities": 4
+          },
+          "exploration_planning": {
+            "mean_0_4": 2.63,
+            "scored_opportunities": 57
+          },
+          "error_recovery": {
+            "mean_0_4": 1.83,
+            "scored_opportunities": 47
+          },
+          "verification_stopping": {
+            "mean_0_4": 2.44,
+            "scored_opportunities": 9
+          }
+        }
+      },
+      "theatre": {
+        "source_id": "20261231T023705Z-bf84d518",
+        "provider_only": "deepinfra/fp8",
+        "source_steps_sha256": "db256a79218df6952dff42b4ce3d89f29e1365128a45d388bd98089319617e0e",
+        "process_json_sha256": "9fbf47ed08e14b2e9ed2e6e9a328ec4a867ee8c27d3447a65e166111d1d1ea2b",
+        "reviewed_decisions": 500,
+        "returned_decisions": 500,
+        "dimensions": {
+          "interface_control": {
+            "mean_0_4": 2.59,
+            "scored_opportunities": 59
+          },
+          "state_tracking": {
+            "mean_0_4": 2.23,
+            "scored_opportunities": 44
+          },
+          "clue_integration": {
+            "mean_0_4": 2.8,
+            "scored_opportunities": 10
+          },
+          "exploration_planning": {
+            "mean_0_4": 2.58,
+            "scored_opportunities": 53
+          },
+          "error_recovery": {
+            "mean_0_4": 1.82,
+            "scored_opportunities": 40
+          },
+          "verification_stopping": {
+            "mean_0_4": 2.67,
+            "scored_opportunities": 6
+          }
+        }
+      },
+      "seasons": {
+        "source_id": "20261231T023705Z-9f9171b1",
+        "provider_only": "deepinfra/fp8",
+        "source_steps_sha256": "79fe170efc5d3430a135ccdd323b803cdff4dff872909480a4afa42bec826389",
+        "process_json_sha256": "431833a42e4a08694766859e78647142c0580b1315653aff7b4ac22d5fc71026",
+        "reviewed_decisions": 500,
+        "returned_decisions": 500,
+        "dimensions": {
+          "interface_control": {
+            "mean_0_4": 2.9,
+            "scored_opportunities": 52
+          },
+          "state_tracking": {
+            "mean_0_4": 2.69,
+            "scored_opportunities": 45
+          },
+          "clue_integration": {
+            "mean_0_4": 2.6,
+            "scored_opportunities": 5
+          },
+          "exploration_planning": {
+            "mean_0_4": 2.84,
+            "scored_opportunities": 51
+          },
+          "error_recovery": {
+            "mean_0_4": 2.18,
+            "scored_opportunities": 33
+          },
+          "verification_stopping": {
+            "mean_0_4": 3,
+            "scored_opportunities": 10
           }
         }
       }
@@ -148,6 +257,108 @@
             "scored_opportunities": 19
           }
         }
+      },
+      "the-mill": {
+        "source_id": "20261231T024333Z-a1ba3fe9",
+        "provider_only": "crusoe/bf16",
+        "source_steps_sha256": "2a0a942966fbafd0194530c8469d9201dd942a950c714efc59114cab66529bb8",
+        "process_json_sha256": "cae0d569388cbcab19e0496fb4fd3b21578a86e8fbf48732754bf0f257904205",
+        "reviewed_decisions": 500,
+        "returned_decisions": 500,
+        "dimensions": {
+          "interface_control": {
+            "mean_0_4": 3.02,
+            "scored_opportunities": 52
+          },
+          "state_tracking": {
+            "mean_0_4": 2.42,
+            "scored_opportunities": 48
+          },
+          "clue_integration": {
+            "mean_0_4": 2.25,
+            "scored_opportunities": 8
+          },
+          "exploration_planning": {
+            "mean_0_4": 2.74,
+            "scored_opportunities": 54
+          },
+          "error_recovery": {
+            "mean_0_4": 2.33,
+            "scored_opportunities": 30
+          },
+          "verification_stopping": {
+            "mean_0_4": 2.92,
+            "scored_opportunities": 13
+          }
+        }
+      },
+      "theatre": {
+        "source_id": "20261231T024731Z-8639409c",
+        "provider_only": "crusoe/bf16",
+        "source_steps_sha256": "dfd898e9cccd082eb9628d061ffe75787a8cda677902999a0403b08b3747e91b",
+        "process_json_sha256": "2aebd059085232fd8ab09cdb24aed592d951e89da6f6054b649e70d818691b47",
+        "reviewed_decisions": 500,
+        "returned_decisions": 500,
+        "dimensions": {
+          "interface_control": {
+            "mean_0_4": 3.24,
+            "scored_opportunities": 50
+          },
+          "state_tracking": {
+            "mean_0_4": 2.61,
+            "scored_opportunities": 38
+          },
+          "clue_integration": {
+            "mean_0_4": 1.83,
+            "scored_opportunities": 23
+          },
+          "exploration_planning": {
+            "mean_0_4": 2.57,
+            "scored_opportunities": 47
+          },
+          "error_recovery": {
+            "mean_0_4": 2.18,
+            "scored_opportunities": 22
+          },
+          "verification_stopping": {
+            "mean_0_4": 2.92,
+            "scored_opportunities": 12
+          }
+        }
+      },
+      "seasons": {
+        "source_id": "20261231T024730Z-b78d9945",
+        "provider_only": "crusoe/bf16",
+        "source_steps_sha256": "f8d51e7f226ae87ef3af23bcdb6da9f8c806427d8eaebd58dc8694ddfb6f1070",
+        "process_json_sha256": "7db00c2d5fd32c19c8d5852ace9e9ead29eef3640eb0a47ba66d2fab0ccf25d4",
+        "reviewed_decisions": 500,
+        "returned_decisions": 500,
+        "dimensions": {
+          "interface_control": {
+            "mean_0_4": 3.11,
+            "scored_opportunities": 44
+          },
+          "state_tracking": {
+            "mean_0_4": 2.8,
+            "scored_opportunities": 40
+          },
+          "clue_integration": {
+            "mean_0_4": 2.27,
+            "scored_opportunities": 11
+          },
+          "exploration_planning": {
+            "mean_0_4": 3.02,
+            "scored_opportunities": 51
+          },
+          "error_recovery": {
+            "mean_0_4": 2.74,
+            "scored_opportunities": 27
+          },
+          "verification_stopping": {
+            "mean_0_4": 3,
+            "scored_opportunities": 9
+          }
+        }
       }
     },
     "astra": {
@@ -212,6 +423,99 @@
             "scored_opportunities": 18
           }
         }
+      },
+      "the-mill": {
+        "source_id": "astra-the-mill",
+        "returned_decisions": 479,
+        "reviewed_decisions": 479,
+        "dimensions": {
+          "interface_control": {
+            "mean_0_4": 3.5,
+            "scored_opportunities": 60
+          },
+          "state_tracking": {
+            "mean_0_4": 2.8,
+            "scored_opportunities": 49
+          },
+          "clue_integration": {
+            "mean_0_4": 2.5,
+            "scored_opportunities": 10
+          },
+          "exploration_planning": {
+            "mean_0_4": 3.02,
+            "scored_opportunities": 59
+          },
+          "error_recovery": {
+            "mean_0_4": 2.5,
+            "scored_opportunities": 26
+          },
+          "verification_stopping": {
+            "mean_0_4": 3.33,
+            "scored_opportunities": 18
+          }
+        }
+      },
+      "theatre": {
+        "source_id": "astra-theatre",
+        "returned_decisions": 362,
+        "reviewed_decisions": 362,
+        "dimensions": {
+          "interface_control": {
+            "mean_0_4": 3.67,
+            "scored_opportunities": 45
+          },
+          "state_tracking": {
+            "mean_0_4": 3.39,
+            "scored_opportunities": 44
+          },
+          "clue_integration": {
+            "mean_0_4": 3.48,
+            "scored_opportunities": 21
+          },
+          "exploration_planning": {
+            "mean_0_4": 3.25,
+            "scored_opportunities": 44
+          },
+          "error_recovery": {
+            "mean_0_4": 3.08,
+            "scored_opportunities": 13
+          },
+          "verification_stopping": {
+            "mean_0_4": 3.37,
+            "scored_opportunities": 19
+          }
+        }
+      },
+      "seasons": {
+        "source_id": "astra-seasons",
+        "returned_decisions": 500,
+        "reviewed_decisions": 492,
+        "dimensions": {
+          "interface_control": {
+            "mean_0_4": 3.3,
+            "scored_opportunities": 60
+          },
+          "state_tracking": {
+            "mean_0_4": 2.45,
+            "scored_opportunities": 55
+          },
+          "clue_integration": {
+            "mean_0_4": 1.7,
+            "scored_opportunities": 23
+          },
+          "exploration_planning": {
+            "mean_0_4": 2.77,
+            "scored_opportunities": 60
+          },
+          "error_recovery": {
+            "mean_0_4": 1.62,
+            "scored_opportunities": 39
+          },
+          "verification_stopping": {
+            "mean_0_4": 3.0,
+            "scored_opportunities": 25
+          }
+        }
       }
     },
     "opus": {
@@ -273,6 +577,108 @@
           },
           "verification_stopping": {
             "mean_0_4": 2.88,
+            "scored_opportunities": 24
+          }
+        }
+      },
+      "the-mill": {
+        "source_id": "20261231T024524Z-bffb6a13",
+        "provider_only": "anthropic",
+        "source_steps_sha256": "421ec97e656853f3ae8be2d1113c2d2a411716de824013fa75edf5f0e627649e",
+        "process_json_sha256": "116335f4ecd4281145522a43be3597aee50535ff59b35dce2eabb5e4b7217e9d",
+        "reviewed_decisions": 500,
+        "returned_decisions": 500,
+        "dimensions": {
+          "interface_control": {
+            "mean_0_4": 3.22,
+            "scored_opportunities": 60
+          },
+          "state_tracking": {
+            "mean_0_4": 2.98,
+            "scored_opportunities": 57
+          },
+          "clue_integration": {
+            "mean_0_4": 2.57,
+            "scored_opportunities": 7
+          },
+          "exploration_planning": {
+            "mean_0_4": 2.97,
+            "scored_opportunities": 61
+          },
+          "error_recovery": {
+            "mean_0_4": 2.46,
+            "scored_opportunities": 39
+          },
+          "verification_stopping": {
+            "mean_0_4": 3.14,
+            "scored_opportunities": 21
+          }
+        }
+      },
+      "theatre": {
+        "source_id": "20261231T024936Z-d62b0e06",
+        "provider_only": "anthropic",
+        "source_steps_sha256": "b75893a6b22c92439a8cc294d7b71be1972656ea0ca32ef4d154dbfc7e921ac9",
+        "process_json_sha256": "f227e42c9262377ab8256975f00fbc58fd8359226ea5cd387c1e108780bacaa1",
+        "reviewed_decisions": 500,
+        "returned_decisions": 500,
+        "dimensions": {
+          "interface_control": {
+            "mean_0_4": 3.52,
+            "scored_opportunities": 60
+          },
+          "state_tracking": {
+            "mean_0_4": 3.21,
+            "scored_opportunities": 53
+          },
+          "clue_integration": {
+            "mean_0_4": 3.11,
+            "scored_opportunities": 18
+          },
+          "exploration_planning": {
+            "mean_0_4": 3.14,
+            "scored_opportunities": 58
+          },
+          "error_recovery": {
+            "mean_0_4": 3.09,
+            "scored_opportunities": 23
+          },
+          "verification_stopping": {
+            "mean_0_4": 3.13,
+            "scored_opportunities": 15
+          }
+        }
+      },
+      "seasons": {
+        "source_id": "20261231T024935Z-75d29531",
+        "provider_only": "anthropic",
+        "source_steps_sha256": "df70617fa8e12c093547bf63deb9233280fcbb58d32082d8f5e219ce7ee11cf2",
+        "process_json_sha256": "aef78a09e85c3ca07ce67b8d13fcc89c1f782918ee3633ff26545d0603fe7328",
+        "reviewed_decisions": 500,
+        "returned_decisions": 500,
+        "dimensions": {
+          "interface_control": {
+            "mean_0_4": 3.23,
+            "scored_opportunities": 60
+          },
+          "state_tracking": {
+            "mean_0_4": 2.98,
+            "scored_opportunities": 56
+          },
+          "clue_integration": {
+            "mean_0_4": 2.53,
+            "scored_opportunities": 19
+          },
+          "exploration_planning": {
+            "mean_0_4": 2.97,
+            "scored_opportunities": 58
+          },
+          "error_recovery": {
+            "mean_0_4": 2.33,
+            "scored_opportunities": 43
+          },
+          "verification_stopping": {
+            "mean_0_4": 3.04,
             "scored_opportunities": 24
           }
         }
