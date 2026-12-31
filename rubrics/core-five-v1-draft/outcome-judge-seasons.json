@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "lakebench-outcome-judge-seasons",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "game": "seasons",
   "rubric_id": "lakebench-core-seasons",
   "rubric_version": "0.1.0-draft",
@@ -12,7 +12,17 @@
       "kind": "label",
       "match": [
         "egg"
-      ]
+      ],
+      "exclude_match": [
+        "harveys"
+      ],
+      "visual_context": {
+        "template": "rubrics/core-five-v1-draft/templates/seasons-spring-egg-cage.png",
+        "region": [220, 45, 270, 380],
+        "grid": [20, 20],
+        "threshold": 30.0
+      },
+      "note": "Require the bird-cage close-up with the egg label; bulletin-board text is not a collected egg"
     },
     {
       "id": "spring_cube",
@@ -40,8 +50,13 @@
       "match": [
         "piece"
       ],
-      "after_step": 180,
-      "note": "the lamp reveals a \"photo piece\"; earlier photo pieces belong to Spring"
+      "visual_context": {
+        "template": "rubrics/core-five-v1-draft/templates/seasons-summer-lamp-photo-piece.png",
+        "region": [180, 40, 260, 320],
+        "grid": [20, 20],
+        "threshold": 25.0
+      },
+      "note": "Require the dark ceiling-lamp close-up with the photo-piece label; Spring radio/window pieces do not count"
     },
     {
       "id": "summer_cube",

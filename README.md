@@ -84,9 +84,9 @@ Each GPT-6 Astra cell is one recorded trajectory scored with the current determi
 
 | Harness | The Lake | Arles | The Mill | Theatre | Seasons |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `stateless` | 7/15 | 2/14 | 0/15 | 2/8 | 2/7 |
-| `retain_all_history` | 15/15 | 5/14 | 5/15 | 2/8 | 3/7 |
-| `paradigm3` | 15/15 | 4/14 | 5/15 | 1/8 | 2/7 |
+| `stateless` | 7/15 | 2/14 | 0/15 | 1/8 | 2/7 |
+| `retain_all_history` | 15/15 | 5/14 | 5/15 | 1/8 | 3/7 |
+| `paradigm3` | 15/15 | 4/14 | 5/15 | 0/8 | 2/7 |
 
 For each process dimension, this plot averages the five game-level **0–4 means**, giving each game equal weight. It uses the same recorded episodes as the outcome table.
 

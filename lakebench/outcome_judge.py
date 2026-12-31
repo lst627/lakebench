@@ -321,6 +321,14 @@ def judge(run, spec, stride=1):
         if kind == "full" and m.get("max_mean_luma") is not None:
             cap = float(m["max_mean_luma"])
             idx = [i for i in idx if mean_luma(frames[i]) <= cap]
+        if kind == "label" and m.get("visual_context"):
+            context = m["visual_context"]
+            box = context["region"]
+            grid = tuple(context.get("grid", (20, 20)))
+            template = _visual_feature(resolve_template(context["template"]), box, grid)
+            threshold = float(context["threshold"])
+            idx = [i for i in idx
+                   if _visual_distance(_visual_feature(frames[i], box, grid), template) <= threshold]
         def allowed_text(i: int) -> bool:
             # Some large menu/recipe text contains an item token without the
             # corresponding reward. Keep the exclusion local to that milestone.

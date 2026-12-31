@@ -145,10 +145,10 @@
       "steps_sha256": "b960238fb8debfe8ab6f8aba49dd73d00393564de5a70b3b1ef8b2dc26704301",
       "returned_decisions": 201,
       "outcome": {
-        "milestones_reached": 1,
+        "milestones_reached": 0,
         "milestones_supported": 8,
         "rubric_version": "0.1.0-draft",
-        "source_json_sha256": "342893f05ed7fb41e19447258e598fe241effabb44b49a4d626bbcf653638a7e"
+        "source_json_sha256": "19848a59c8c1dc747ab2921fbe30455e537537e9fec3be9f37b7835fe7579728"
       },
       "process": {
         "reviewed_decisions": 201,
@@ -192,7 +192,7 @@
         "milestones_reached": 2,
         "milestones_supported": 7,
         "rubric_version": "0.1.0-draft",
-        "source_json_sha256": "1fcf8ec34ee6cc989860b33e7e4bd05253c5b438138756e3e5d5339b2822d721"
+        "source_json_sha256": "8b4251c3bd1606166c53e0228c294f5786b9e06d4a33cc8b6eb3ec3f397b87c6"
       },
       "process": {
         "reviewed_decisions": 347,
